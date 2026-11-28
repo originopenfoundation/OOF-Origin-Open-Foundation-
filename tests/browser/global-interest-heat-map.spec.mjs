@@ -114,6 +114,14 @@ test("a first-party map script failure remains detectable", async ({ page }) => 
   await expect(page.locator("#global-interest-globe.leaflet-container")).toHaveCount(0);
 });
 
+test("missing retrieval metadata does not imply fresh data", async ({ page }) => {
+  await mockDataset(page, {lastSuccessfulCloudflareRetrievalAt: null, lastCheckedAt: null});
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-updated")).toHaveText("Unavailable");
+  await expect(page.locator("#global-interest-stale-warning")).toContainText("freshness cannot be verified");
+  await expect(page.locator("#global-interest-stale-warning")).toBeVisible();
+});
+
 test("seven-day dataset presents four distinct categories", async ({ page }) => {
   await mockDataset(page, { algorithmVersion: "4.0", windowStart: "2026-09-23T00:00:00Z", windowEnd: "2026-09-30T00:00:00Z" });
   await page.goto("/global-interest-heat-map.html");

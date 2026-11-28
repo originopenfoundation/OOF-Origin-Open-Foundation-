@@ -58,3 +58,20 @@ test('an unavailable analysis is neutral and does not claim an architecture', as
   await expect(card).toContainText('Analysis is not available for this record.');
   await expect(card).not.toContainText('Candidate applicability');
 });
+
+test('trend, source, and severity links expose actual dataset filters', async ({ page }) => {
+  await page.goto('/ai-incidents/');
+  const trend = page.locator('.oof-dashboard-trend');
+  await expect(trend.locator('.oof-trend-data summary')).toBeVisible();
+  await trend.locator('.oof-trend-data summary').click();
+  await expect(trend.locator('.oof-trend-data li')).toHaveCount(30);
+  await expect(trend.locator('.oof-trend-line circle')).toHaveCount(30);
+  await expect(trend.locator('.oof-trend-data a').first()).toHaveAttribute('href', /dateFrom=\d{4}-\d{2}-\d{2}&dateTo=/);
+  const source = page.locator('.oof-dashboard-sources .oof-source-name').first();
+  await expect(source).toHaveAttribute('href', /\?source=/);
+  const high = page.locator('.oof-dashboard-severity .oof-severity-filter').filter({hasText: /^High$/});
+  await expect(high).toHaveAttribute('href', '/ai-incidents/?severity=High');
+  await high.click();
+  await expect(page).toHaveURL(/severity=High/);
+  await expect(page.locator('#incident-filters select[name="severity"]')).toHaveValue('High');
+});

@@ -149,6 +149,7 @@
   }
 
   function validDate(value) {
+    if (!value) return null;
     const parsed = new Date(value);
     return Number.isNaN(parsed.getTime()) ? null : parsed;
   }
@@ -170,7 +171,12 @@
       dataWindow.textContent = start && lastDay ? `Rolling ${days} days: ${formatter.format(start)} to ${formatter.format(lastDay)} (UTC)` : "Observation period unavailable";
     }
     if (dataSource) dataSource.textContent = dataset.source || "Cloudflare Web Analytics";
-    if (staleWarning) staleWarning.hidden = !retrieved || Date.now() - retrieved.getTime() <= STALE_AFTER_MS;
+    if (staleWarning) {
+      staleWarning.hidden = Boolean(retrieved) && Date.now() - retrieved.getTime() <= STALE_AFTER_MS;
+      staleWarning.textContent = retrieved
+        ? "The latest valid dataset is more than 36 hours old. The map remains available while the next verified refresh is pending."
+        : "The last successful data retrieval is unavailable, so freshness cannot be verified.";
+    }
   }
 
   function refreshHighlights() { countryLayers.forEach(({ feature, layer }) => layer.setStyle(countryStyle(feature))); }

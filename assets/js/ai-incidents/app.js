@@ -250,7 +250,12 @@ function renderDashboardCharts(aggregations, summary) {
       const row = document.createElement('li');
       const swatch = document.createElement('i');
       swatch.style.backgroundColor = colors[index];
-      row.append(swatch, element('span', '', item.key[0].toUpperCase() + item.key.slice(1)), element('b', '', String(item.count)));
+      const label = item.key[0].toUpperCase() + item.key.slice(1);
+      const link = element('a', 'oof-severity-filter', label);
+      link.href = `/ai-incidents/?severity=${encodeURIComponent(label)}`;
+      link.title = `View ${label.toLowerCase()} records, including any without an event date`;
+      const value = `${item.count} (${classified ? Math.round(item.count * 1000 / classified) / 10 : 0}%)`;
+      row.append(swatch, link, element('b', '', value));
       legend.append(row);
     });
     chart.append(donut, legend);
@@ -282,12 +287,42 @@ function renderDailyTrend(items, generatedAt) {
   if (line) line.setAttribute('points', counts.map((count, index) => `${index * 240 / 29},${60 - count / max * 52}`).join(' '));
   const total = counts.reduce((sum, count) => sum + count, 0);
   const dateLabel = exportDate.toISOString().slice(0, 10);
+  const startLabel = new Date(end - 29 * day).toISOString().slice(0, 10);
   const disclosure = `${total} records with an event date in the 30 days ending ${dateLabel}. Event dates are not the same as publication dates; recent events may be missing.`;
   panel.title = disclosure;
   chart?.setAttribute('aria-label', disclosure);
+  chart?.querySelectorAll('circle').forEach((node) => node.remove());
+  counts.forEach((count, index) => {
+    if (!chart) return;
+    const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    point.setAttribute('cx', String(index * 240 / 29));
+    point.setAttribute('cy', String(60 - count / max * 52));
+    point.setAttribute('r', '2.5');
+    const date = new Date(end - (29 - index) * day).toISOString().slice(0, 10);
+    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    title.textContent = `${date}: ${count} public records by event date`;
+    point.append(title);
+    chart.append(point);
+  });
   let note = panel.querySelector('.oof-trend-note');
   if (!note) { note = element('p', 'oof-trend-note'); panel.append(note); }
-  note.textContent = `${total} dated events · through ${dateLabel}`;
+  note.textContent = `${total} dated events · ${startLabel} to ${dateLabel} (UTC)`;
+  let details = panel.querySelector('.oof-trend-data');
+  if (!details) {
+    details = document.createElement('details');
+    details.className = 'oof-trend-data';
+    details.append(element('summary', '', 'Daily event-date data'), document.createElement('ol'));
+    panel.append(details);
+  }
+  const list = details.querySelector('ol');
+  list.replaceChildren(...counts.map((count, index) => {
+    const date = new Date(end - (29 - index) * day).toISOString().slice(0, 10);
+    const row = document.createElement('li');
+    const link = element('a', '', `${date}: ${count}`);
+    link.href = `/ai-incidents/?dateFrom=${date}&dateTo=${date}`;
+    row.append(link);
+    return row;
+  }));
 }
 
 async function start() {
@@ -470,7 +505,8 @@ function renderSummary(summary) {
     const publishers = transparency.publishers || [];
     publishers.forEach((publisher) => {
       const row = document.createElement('li');
-      const name = element('span', 'oof-source-name', publisher);
+      const name = element('a', 'oof-source-name', publisher);
+      name.href = `/ai-incidents/?source=${encodeURIComponent(publisher)}`;
       row.append(name);
       if (publishers.length === 1 && Number.isFinite(Number(summary.totalIncidents))) {
         const count = element('strong', 'oof-source-count', Number(summary.totalIncidents).toLocaleString('en'));
