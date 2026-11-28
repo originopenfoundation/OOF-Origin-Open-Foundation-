@@ -103,7 +103,7 @@
   function applyViewPresentation() {
     const definition = viewDefinition();
     const available = definition && definition.status === "available";
-    if (mapTitle) mapTitle.textContent = `OOF® Global Interest Heat Map™ — ${definition ? definition.label : "Traffic Map"}`;
+    if (mapTitle) mapTitle.textContent = "OOF® Global Interest Heat Map™";
     if (viewNotice) viewNotice.textContent = available
       ? definition.description
       : definition && definition.reason ? definition.reason : "This traffic quality view is unavailable.";
@@ -209,7 +209,7 @@
     });
     const marker = L.marker(center, { icon, interactive: Boolean(callout), keyboard: Boolean(callout), title: callout ? `Show ${countryLabel(feature)}` : undefined });
     if (callout) marker.on("click", () => selectCountry(catalog.get(iso), true));
-    labelLayers.push({ minimumZoom, maximumZoom, layer: marker });
+    labelLayers.push({ minimumZoom, maximumZoom, layer: marker, priority: state.status === "insufficient" ? 1 : 0 });
   }
 
   function updateLabels() {
@@ -219,6 +219,18 @@
       const shouldShow = zoom >= item.minimumZoom && (!item.maximumZoom || zoom < item.maximumZoom);
       if (shouldShow && !map.hasLayer(item.layer)) item.layer.addTo(map);
       if (!shouldShow && map.hasLayer(item.layer)) item.layer.removeFrom(map);
+    });
+    const occupied = [];
+    labelLayers.slice().sort((a, b) => a.priority - b.priority).forEach(item => {
+      if (!map.hasLayer(item.layer)) return;
+      const element = item.layer.getElement();
+      const label = element && element.querySelector("span");
+      if (!label) return;
+      element.style.visibility = "visible";
+      const rect = label.getBoundingClientRect();
+      const overlaps = occupied.some(other => rect.left < other.right + 3 && rect.right + 3 > other.left && rect.top < other.bottom + 3 && rect.bottom + 3 > other.top);
+      if (overlaps) element.style.visibility = "hidden";
+      else occupied.push(rect);
     });
   }
 
@@ -335,7 +347,7 @@
       }
     }).addTo(map);
     updateLabels();
-    map.on("zoomend", () => { updateLabels(); refreshHighlights(); });
+    map.on("zoomend moveend", () => { updateLabels(); refreshHighlights(); });
     if ("ResizeObserver" in window) new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(container);
     else window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
   }
@@ -375,7 +387,7 @@
       if (!dataset || dataset.schemaVersion !== "1.3" || !["3.2", "4.0"].includes(dataset.algorithmVersion) || !Array.isArray(dataset.countries) || !dataset.trafficViews) throw new Error("Public Global Interest Heat Map dataset is invalid");
       activeDataset = dataset;
       if (dataset.algorithmVersion === "4.0") {
-        Object.assign(COLORS, { "very-high": "#167a45", high: "#2468b4", moderate: "#d57219" });
+        Object.assign(COLORS, { "very-high": "#22bd79", high: "#418eeb", moderate: "#ed8739", emerging: "#e8ba39" });
         STATUS_LABELS["very-high"] = "Very High Interest";
         document.body.classList.add("oof-interest-v4");
         const legendItem = document.getElementById("global-interest-very-high");

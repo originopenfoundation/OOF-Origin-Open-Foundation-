@@ -325,19 +325,23 @@ class IncidentDomainTests(unittest.TestCase):
         sheet.append(['AI Incident Database export'])
         sheet.append(['INCIDENT IDENTITY'])
         sheet.append(['Incident ID', 'date', 'title', 'Country Code'])
-        for number in range(1, 126):
+        for number in range(1, 326):
             sheet.append([number, datetime(2020, 1, 1), f'Incident {number}', None])
         output = io.BytesIO()
         workbook.save(output)
         first = incidents.AIIDWeeklyExcelAdapter(workbook_bytes=output.getvalue(), snapshot_url='https://example.test/snapshot.xlsx')
         first_rows = first.fetch_new_records(None)
-        self.assertEqual(first.history_cursor, 16)
-        self.assertEqual(len(first_rows), 110)
+        self.assertEqual(first.history_cursor, 126)
+        self.assertEqual(len(first_rows), 200)
         second = incidents.AIIDWeeklyExcelAdapter(workbook_bytes=output.getvalue(), snapshot_url='https://example.test/snapshot.xlsx', history_cursor=first.history_cursor)
         second_rows = second.fetch_new_records(None)
-        self.assertEqual(second.history_cursor, 6)
-        self.assertTrue({row['Incident ID'] for row in first_rows if row['Incident ID'] < 26}.isdisjoint(
-            {row['Incident ID'] for row in second_rows if row['Incident ID'] < 26}))
+        self.assertEqual(second.history_cursor, 26)
+        self.assertTrue({row['Incident ID'] for row in first_rows if row['Incident ID'] < 226}.isdisjoint(
+            {row['Incident ID'] for row in second_rows if row['Incident ID'] < 226}))
+        with mock.patch.dict('os.environ', {'OOF_INCIDENT_HISTORICAL_BATCH_LIMIT': '0'}):
+            paused = incidents.AIIDWeeklyExcelAdapter(workbook_bytes=output.getvalue(), snapshot_url='https://example.test/snapshot.xlsx', history_cursor=126)
+            self.assertEqual(len(paused.fetch_new_records(None)), 100)
+            self.assertEqual(paused.history_cursor, 126)
 
     def test_country_and_architecture_are_inferred_from_incident_context(self):
         item = record(title="License plate reader misread a plate in New Mexico")

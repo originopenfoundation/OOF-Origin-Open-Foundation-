@@ -652,8 +652,14 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
         if self.history_cursor != 'complete' and newest:
             cursor = int(self.history_cursor) if self.history_cursor is not None else min(int(row['Incident ID']) for row in newest)
             eligible = [row for row in rows if int(row['Incident ID']) < cursor and not str(row.get('Country Code') or '').strip()]
-            historical = sorted(eligible, key=lambda row: int(row['Incident ID']), reverse=True)[:DAILY_PROCESSING_LIMIT]
-            self.history_cursor = min(int(row['Incident ID']) for row in historical) if historical else 'complete'
+            # Bound backfill to the current source batch while allowing an operator
+            # to reduce or increase it without changing the publication limit.
+            budget = configured_daily_limit('OOF_INCIDENT_HISTORICAL_BATCH_LIMIT', max(1, len(newest)))
+            historical = sorted(eligible, key=lambda row: int(row['Incident ID']), reverse=True)[:budget]
+            if historical:
+                self.history_cursor = min(int(row['Incident ID']) for row in historical)
+            elif not eligible:
+                self.history_cursor = 'complete'
         selected = {int(row["Incident ID"]): row for row in newest + located + historical}
         return [{**row, "_snapshotUrl": snapshot_url} for row in selected.values()]
 

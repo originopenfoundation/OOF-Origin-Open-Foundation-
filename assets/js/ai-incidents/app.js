@@ -83,13 +83,23 @@ function enhanceDashboardLayout() {
     label.textContent = 'More';
     const menu = document.createElement('div');
     [...nav.querySelectorAll('a')].filter((link) => !mainLinks.includes(link)).forEach((link) => menu.append(link));
+    mainLinks.slice(3).filter(Boolean).forEach((link) => {
+      const copy = link.cloneNode(true);
+      copy.classList.add('oof-nav-mobile-extra');
+      menu.append(copy);
+      link.classList.add('oof-nav-secondary');
+    });
     more.append(label, menu);
     mainLinks.filter(Boolean).forEach((link) => nav.append(link));
     nav.append(more);
   }
   const metrics = document.querySelector('.oof-incident-metrics');
   if (metrics) {
-    const featured = ['totalIncidents', 'countriesAffected', 'automatedAnalyses', 'humanReviewPriorityQueue'];
+    const publisher = document.createElement('div');
+    publisher.innerHTML = '<dt>Source Publishers</dt><dd data-metric="sourcePublishers">—</dd>';
+    metrics.append(publisher);
+    const featured = ['totalIncidents', 'countriesAffected', 'automatedAnalyses', 'sourcePublishers'];
+    const destinations = {totalIncidents: '/ai-incidents/incidents/', countriesAffected: '/ai-incidents/countries/', automatedAnalyses: '/ai-incidents/?lens=systems', sourcePublishers: '/ai-incidents/#dashboard-sources-title'};
     const extra = document.createElement('dl');
     extra.className = 'oof-incident-metrics';
     extra.setAttribute('aria-label', 'Additional incident dataset metrics');
@@ -98,7 +108,14 @@ function enhanceDashboardLayout() {
     });
     featured.forEach((name) => {
       const item = metrics.querySelector(`[data-metric="${name}"]`)?.parentElement;
-      if (item) metrics.append(item);
+      if (item) {
+        const link = document.createElement('a');
+        link.href = destinations[name];
+        link.className = 'oof-metric-link';
+        link.setAttribute('aria-label', `View ${item.querySelector('dt').textContent}`);
+        item.append(link);
+        metrics.append(item);
+      }
     });
     const disclosure = document.createElement('details');
     disclosure.className = 'oof-dashboard-extra-metrics';
@@ -425,7 +442,7 @@ async function loadArchitectureLinks(signal) {
 
 function renderSummary(summary) {
   document.querySelectorAll("[data-metric]").forEach((element) => {
-    const value = summary[element.dataset.metric];
+    const value = element.dataset.metric === 'sourcePublishers' ? summary.sourceTransparency?.publisherCount : summary[element.dataset.metric];
     element.textContent = Number.isFinite(Number(value)) ? Number(value).toLocaleString("en") : "—";
     if (element.dataset.metric === "architecturesExposed" && element.previousElementSibling) element.previousElementSibling.textContent = "Architectures identified for review";
     if (element.dataset.metric === "incidentsThisMonth") {

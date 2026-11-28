@@ -1082,6 +1082,7 @@ html[data-ai-incidents-view="dashboard"] .oof-incident-nav { display: flex; alig
 .oof-nav-more > div { position: absolute; z-index: 1001; right: 0; top: 100%; min-width: 180px; padding: 6px; border: 1px solid #afb4b5; border-radius: 4px; background: #62696a; box-shadow: 0 5px 15px #3338; }
 .oof-nav-more > div a { display: flex; white-space: nowrap; }
 .oof-nav-more > div a::before { display: none; }
+.oof-nav-more > div a.oof-nav-mobile-extra { display: none; }
 .oof-dashboard-kpis { grid-template-columns: minmax(0, 2.6fr) minmax(240px, 1.15fr); margin-bottom: 12px; }
 .oof-dashboard-kpis > .oof-incident-metrics { gap: 8px; }
 .oof-dashboard-kpis .oof-incident-metrics > div { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; align-content: center; min-height: 100px; padding: 12px; background: #858b8d; border-color: #a8afb0; }
@@ -1089,7 +1090,11 @@ html[data-ai-incidents-view="dashboard"] .oof-incident-nav { display: flex; alig
 .oof-dashboard-kpis .oof-incident-metrics > div:has([data-metric="totalIncidents"])::before { mask-image: url('/assets/icons/lucide/layers.svg'); }
 .oof-dashboard-kpis .oof-incident-metrics > div:has([data-metric="countriesAffected"])::before { mask-image: url('/assets/icons/lucide/globe.svg'); }
 .oof-dashboard-kpis .oof-incident-metrics > div:has([data-metric="automatedAnalyses"])::before { mask-image: url('/assets/icons/lucide/chart-no-axes-column-increasing.svg'); }
-.oof-dashboard-kpis .oof-incident-metrics > div:has([data-metric="humanReviewPriorityQueue"])::before { mask-image: url('/assets/icons/lucide/database.svg'); }
+.oof-dashboard-kpis .oof-incident-metrics > div:has([data-metric="sourcePublishers"])::before { mask-image: url('/assets/icons/lucide/database.svg'); }
+.oof-dashboard-kpis .oof-incident-metrics > div { position: relative; }
+.oof-metric-link { position: absolute; inset: 0; border-radius: inherit; }
+.oof-dashboard-kpis .oof-incident-metrics > div:has(.oof-metric-link:hover) { border-color: #d4e9ff; }
+.oof-metric-link:focus-visible { outline: 3px solid #d4e9ff; outline-offset: 2px; }
 .oof-dashboard-kpis .oof-incident-metrics dt { min-height: 0; font-size: 11px; text-transform: none; }
 .oof-dashboard-kpis .oof-incident-metrics dd { margin-top: 2px; font-size: 28px; }
 .oof-dashboard-trend, .oof-dashboard-severity, .oof-dashboard-sources, .oof-incident-app .oof-incident-map-pane, .oof-incident-app .oof-incident-list-pane { background: #858b8d; border-color: #a8afb0; border-radius: 6px; }
@@ -1133,6 +1138,8 @@ html[data-ai-incidents-view="dashboard"] .oof-card-disclosure[open] { flex-basis
   .oof-dashboard-kpis { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
+  .oof-incident-app .oof-incident-nav > a.oof-nav-secondary { display: none; }
+  .oof-nav-more > div a.oof-nav-mobile-extra { display: flex; }
   html[data-ai-incidents-view="dashboard"] .oof-incident-header { min-height: 0; padding: 5px 40px 12px 0; text-align: left; }
   html[data-ai-incidents-view="dashboard"] .oof-incident-header h1 { font-size: 21px; }
   html[data-ai-incidents-view="dashboard"] .oof-incident-header > div > p { font-size: 11px; }

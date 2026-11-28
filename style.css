@@ -3671,7 +3671,7 @@ padding:10px;
   cursor: grab;
   touch-action: none;
   overscroll-behavior: contain;
-  background: #5f5f5f;
+  background: #222831;
   contain: layout paint size;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -3682,7 +3682,7 @@ padding:10px;
 }
 
 .oof-global-interest-globe.leaflet-container {
-  background: #5f5f5f;
+  background: #222831;
   color: #fff;
   font-family: inherit;
   outline: none;
@@ -3701,6 +3701,10 @@ padding:10px;
   pointer-events: none;
   text-shadow: 0 1px 2px #222;
 }
+
+.oof-global-interest-map-title strong,
+.oof-global-interest-map-title span { display: block; }
+.oof-global-interest-map-title span { margin-top: 4px; font: 400 12px/1.3 Arial, sans-serif; }
 
 .oof-global-interest-globe .leaflet-pane svg {
   shape-rendering: geometricPrecision;
@@ -3808,12 +3812,13 @@ padding:10px;
   margin: 0;
   color: rgba(255,255,255,0.95);
   font: 700 11px/1.35 Arial, sans-serif;
-  pointer-events: none;
+  pointer-events: auto;
   text-shadow: 0 1px 2px #222;
 }
 
-.oof-global-interest-signature span {
+.oof-global-interest-signature a {
   font-weight: 400;
+  color: inherit;
 }
 
 .oof-global-interest-country-card + .oof-global-interest-signature {
@@ -3959,7 +3964,7 @@ padding:10px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  padding: 12px 0;
+  padding: 12px;
   border-top: 1px solid rgba(255,255,255,0.38);
   border-bottom: 1px solid rgba(255,255,255,0.38);
 }
@@ -3985,14 +3990,17 @@ padding:10px;
 .oof-global-interest-legend .is-insufficient { background: #a3a3a3; }
 .oof-global-interest-legend [hidden] { display: none; }
 .oof-interest-v4 .oof-global-interest-legend .is-very-high,
-.oof-interest-v4 .oof-global-interest-country-swatch.is-very-high { background: #167a45; }
+.oof-interest-v4 .oof-global-interest-country-swatch.is-very-high { background: #22bd79; }
 .oof-interest-v4 .oof-global-interest-legend .is-high,
-.oof-interest-v4 .oof-global-interest-country-swatch.is-high { background: #2468b4; }
+.oof-interest-v4 .oof-global-interest-country-swatch.is-high { background: #418eeb; }
 .oof-interest-v4 .oof-global-interest-legend .is-moderate,
-.oof-interest-v4 .oof-global-interest-country-swatch.is-moderate { background: #d57219; }
-.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-very-high span { background: #167a45; }
-.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-high span { background: #2468b4; }
-.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-moderate span { background: #9a4e0a; }
+.oof-interest-v4 .oof-global-interest-country-swatch.is-moderate { background: #ed8739; }
+.oof-interest-v4 .oof-global-interest-legend .is-emerging,
+.oof-interest-v4 .oof-global-interest-country-swatch.is-emerging { background: #e8ba39; }
+.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-very-high span { background: #22bd79; color: #12251e; }
+.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-high span { background: #418eeb; color: #10233d; }
+.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-moderate span { background: #ed8739; color: #2d1c10; }
+.oof-interest-v4 .oof-country-label-marker.is-tiny-callout.is-emerging span { background: #e8ba39; color: #2b210b; }
 
 .oof-global-interest-principle {
   margin: 10px 0 0;
@@ -4003,7 +4011,7 @@ padding:10px;
   flex-wrap: wrap;
   gap: 7px 20px;
   margin-top: 12px;
-  padding-top: 12px;
+  padding: 12px;
   border-top: 1px solid rgba(255,255,255,0.45);
   font-size: 12px;
   line-height: 1.45;

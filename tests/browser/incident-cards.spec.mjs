@@ -1,9 +1,26 @@
 import { expect, test } from '@playwright/test';
 
-for (const width of [320, 360, 375, 390, 430, 1440]) {
+test.beforeEach(async ({ page }) => {
+  await page.route('**/assets/data/oof-analytics-config.json', route => route.fulfill({
+    status: 200, contentType: 'application/json', body: JSON.stringify({enabled: false})
+  }));
+});
+
+for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
   test(`incident card stays readable and interactive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/ai-incidents/');
+    const featured = page.locator('.oof-dashboard-kpis .oof-incident-metrics');
+    await expect(featured.locator('[data-metric="sourcePublishers"]')).not.toHaveText('—');
+    await expect(featured.locator('[data-metric="humanReviewPriorityQueue"]')).toHaveCount(0);
+    for (const name of ['Total Incidents', 'Countries', 'Automated Analyses', 'Source Publishers']) {
+      await expect(featured.getByRole('link', {name: `View ${name}`})).toHaveAttribute('href', /\/ai-incidents\//);
+    }
+    if (width <= 620) {
+      await expect(page.locator('.oof-incident-nav > a.oof-nav-secondary').first()).toBeHidden();
+      await page.locator('.oof-nav-more summary').click();
+      await expect(page.locator('.oof-nav-more .oof-nav-mobile-extra').first()).toBeVisible();
+    }
     const card = page.locator('.oof-incident-row').first();
     await expect(card).toBeVisible();
     await expect(card.getByRole('heading', { name: 'Analytical Insight' })).toBeVisible();

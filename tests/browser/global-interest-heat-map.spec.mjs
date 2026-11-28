@@ -118,6 +118,11 @@ test("seven-day dataset presents four distinct categories", async ({ page }) => 
   await mockDataset(page, { algorithmVersion: "4.0", windowStart: "2026-09-23T00:00:00Z", windowEnd: "2026-09-30T00:00:00Z" });
   await page.goto("/global-interest-heat-map.html");
   await expect(page.locator("#global-interest-very-high")).toBeVisible();
+  const legend = page.locator(".oof-global-interest-map-panel .oof-global-interest-legend");
+  for (const name of ["Emerging Interest", "Moderate Interest", "High Interest", "Very High Interest", "Insufficient Signal"]) {
+    await expect(legend.getByText(name, {exact: true})).toBeVisible();
+  }
+  await expect(page.locator(".oof-global-interest-signature a")).toHaveAttribute("href", "https://originopenfoundation.org/");
   await expect(page.locator("#global-interest-window")).toContainText("Rolling 7 days");
   for (const [iso, status] of [["SG", "Very High Interest"], ["SK", "High Interest"], ["US", "Moderate Interest"], ["BR", "Emerging Interest"]]) {
     await page.locator("#global-interest-country-select").selectOption(iso);
@@ -125,6 +130,18 @@ test("seven-day dataset presents four distinct categories", async ({ page }) => 
   }
   const colors = await page.locator("#global-interest-country-list .oof-global-interest-country-swatch").evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
   expect(new Set(colors).size).toBe(4);
+});
+
+test("visible country labels do not collide at mobile overview", async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await mockDataset(page, {algorithmVersion: "4.0"});
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+  const overlaps = await page.locator(".oof-country-label-marker span").evaluateAll(nodes => {
+    const rects = nodes.filter(node => getComputedStyle(node.parentElement).visibility === "visible").map(node => node.getBoundingClientRect());
+    return rects.some((a, i) => rects.slice(i + 1).some(b => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
+  });
+  expect(overlaps).toBe(false);
 });
 
 test("quality-adjusted view does not reuse raw country classifications without evidence", async ({ page }) => {
@@ -163,7 +180,7 @@ test("mobile map has no horizontal overflow", async ({ page }) => {
   await expect(page.locator("#global-interest-country-status")).toContainText("High Interest");
 });
 
-for (const width of [320, 375, 390, 430, 768, 1440]) {
+for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
   test(`world overview and assistant stay usable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({width, height: 850});
     await mockDataset(page, {algorithmVersion: "4.0", windowStart: "2026-09-23T00:00:00Z", windowEnd: "2026-09-30T00:00:00Z"});
