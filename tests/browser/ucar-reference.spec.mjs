@@ -14,6 +14,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator('#header a[href*="ucar-universal-chain-accountability"]').first()).toHaveAttribute('href', /ucar-universal-chain-accountability/);
     const figures = page.locator('.ucar-reference-figure');
     await expect(figures).toHaveCount(2);
+    await expect(figures.nth(1).locator('img')).toHaveAttribute('src', /oof-ucar-reference-model-structure-header\.png$/);
     for (const figure of await figures.all()) {
       const image = figure.locator('img');
       await image.scrollIntoViewIfNeeded();
@@ -26,3 +27,8 @@ for (const width of [320, 390, 768, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+test('Governance Space Map links to UCAR as a reference model', async ({ page }) => {
+  await page.goto('/reference-architectures.html');
+  await expect(page.getByRole('link', { name: /UCAR — Universal Chain of Accountability/ })).toHaveAttribute('href', /ucar-universal-chain-accountability-responsibility-control-reference-model\.html$/);
+});
