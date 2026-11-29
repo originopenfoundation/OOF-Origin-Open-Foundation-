@@ -312,7 +312,14 @@ function getSiteRootUrl() {
 
 function getCurrentPagePdfUrl() {
   const siteRoot = getSiteRootUrl();
-  const pageUrl = new URL(window.location.href);
+  let pageUrl = new URL(window.location.href);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    try {
+      const candidate = new URL(canonical.href, pageUrl);
+      if (candidate.origin === pageUrl.origin || ["originopenfoundation.org", "www.originopenfoundation.org"].includes(candidate.hostname)) pageUrl = candidate;
+    } catch (_) { /* Keep the current page URL if the canonical URL is invalid. */ }
+  }
   const rootPath = decodeURIComponent(siteRoot.pathname);
   const pagePath = decodeURIComponent(pageUrl.pathname);
   let relativePath = pagePath.startsWith(rootPath)
@@ -328,29 +335,56 @@ function setupPagePdfDownload() {
   const footer = document.querySelector("#footer .footer2, footer.footer2");
   if (!footer) return;
 
-  // Incident PDFs are not published; do not advertise links that return 404.
-  if (/^\/ai-incidents(?:\/|$)/.test(window.location.pathname)) {
-    footer.querySelector(".page-pdf-download")?.remove();
-    return;
-  }
-
   let download = footer.querySelector(".page-pdf-download");
   if (!download) {
     download = document.createElement("div");
     download.className = "page-pdf-download";
-    download.innerHTML = '<a download>Download this page as PDF</a>';
+    download.innerHTML = '<a href="#">Print / save this page as PDF</a>';
     footer.insertBefore(download, footer.firstChild);
   }
 
   const link = download.querySelector("a");
   if (link) {
     const canonicalPdf = oofLocalizedUi[getCurrentOofLanguage().code]?.canonicalPdf;
-    link.href = canonicalPdf ? new URL("pdf/index.pdf", getSiteRootUrl()).href : getCurrentPagePdfUrl();
-    if (canonicalPdf) {
-      link.textContent = canonicalPdf;
-      link.hreflang = "en";
+    const pdfUrl = canonicalPdf ? new URL("pdf/index.pdf", getSiteRootUrl()).href : getCurrentPagePdfUrl();
+    if (link.dataset.pdfUrl === pdfUrl) return;
+    link.dataset.pdfUrl = pdfUrl;
+    link.dataset.pdfMode = "print";
+    link.href = "#";
+    link.removeAttribute("download");
+    link.removeAttribute("hreflang");
+    link.textContent = "Print / save this page as PDF";
+    link.title = "Opens the browser print dialog; choose Save as PDF";
+    if (!link.dataset.pdfBound) {
+      link.addEventListener("click", event => {
+        if (link.dataset.pdfMode !== "print") return;
+        event.preventDefault();
+        window.print();
+      });
+      link.dataset.pdfBound = "true";
     }
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    fetch(pdfUrl, { method: "HEAD", credentials: "same-origin" })
+      .then(response => {
+        const type = response.headers.get("content-type") || "";
+        if (!response.ok || !/^application\/pdf(?:\s*;|$)/i.test(type) || link.dataset.pdfUrl !== pdfUrl) return;
+        link.href = pdfUrl;
+        link.setAttribute("download", "");
+        link.dataset.pdfMode = "download";
+        link.textContent = canonicalPdf || "Download this page as PDF";
+        link.title = "Download the available PDF";
+        if (canonicalPdf) link.hreflang = "en";
+      })
+      .catch(() => { /* The print option stays available if the PDF cannot be checked. */ });
   }
+}
+
+function watchFooterPdfDownload() {
+  const root = getById("footer");
+  if (!root || root.dataset.pdfWatcher === "true") return;
+  root.dataset.pdfWatcher = "true";
+  new MutationObserver(setupPagePdfDownload).observe(root, { childList: true });
+  setupPagePdfDownload();
 }
 
 function normalizePageLinks(root = document) {
@@ -884,6 +918,8 @@ function watchHeaderNavigation() {
 
 watchHeaderNavigation();
 document.addEventListener("DOMContentLoaded", watchHeaderNavigation);
+watchFooterPdfDownload();
+document.addEventListener("DOMContentLoaded", watchFooterPdfDownload);
 loadCloudflareAnalytics();
 if (!document.querySelector('script[data-oof-website-analytics]')) {
   const tracker = document.createElement('script');
