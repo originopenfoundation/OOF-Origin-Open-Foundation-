@@ -58,6 +58,37 @@ async function mockDataset(page, overrides = {}) {
   }));
 }
 
+test("country card only appears after selection and hides on reset", async ({ page }) => {
+  await mockDataset(page);
+  await page.goto("/global-interest-heat-map.html");
+  const card = page.locator("#global-interest-country-card");
+  await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+  await expect(card).toBeHidden();
+  await page.locator("#global-interest-globe .leaflet-interactive").first().dispatchEvent("mouseover");
+  await expect(card).toBeHidden();
+  await page.locator("#global-interest-country-select").selectOption("SG");
+  await expect(card).toBeVisible();
+  await expect(page.locator("#global-interest-country-name")).toContainText("Singapore");
+  await page.getByRole("button", { name: "Reset map view" }).click();
+  await expect(card).toBeHidden();
+});
+
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  test(`map information does not overlap the legend at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await mockDataset(page);
+    await page.goto("/global-interest-heat-map.html");
+    await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+    await page.locator("#global-interest-country-select").selectOption("SG");
+    const card = await page.locator("#global-interest-country-card").boundingBox();
+    const signature = await page.locator(".oof-global-interest-signature").boundingBox();
+    const legend = await page.locator(".oof-global-interest-legend").boundingBox();
+    expect(card.y + card.height).toBeLessThanOrEqual(legend.y + 1);
+    expect(signature.y + signature.height).toBeLessThanOrEqual(legend.y + 1);
+    expect(card.y + card.height <= signature.y + 1 || signature.y + signature.height <= card.y + 1).toBeTruthy();
+  });
+}
+
 test("desktop map supports all states, selection, zoom, reset and small countries", async ({ page }) => {
   const consoleErrors = [];
   const applicationErrors = [];

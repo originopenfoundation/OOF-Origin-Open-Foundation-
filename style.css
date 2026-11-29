@@ -3676,6 +3676,11 @@ padding:10px;
   border-bottom: 1px solid rgba(255,255,255,0.55);
 }
 
+.oof-global-interest-map-stage {
+  position: relative;
+  min-width: 0;
+}
+
 .oof-global-interest-globe {
   width: 100%;
   height: min(74vh, 760px);
@@ -3789,20 +3794,32 @@ padding:10px;
   text-align: center;
 }
 
-.oof-global-interest-country-card {
+.oof-global-interest-map-info {
   position: absolute;
   left: 18px;
   bottom: 18px;
+  z-index: 800;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 4px;
+  width: min(310px, calc(100% - 36px));
+}
+
+.oof-global-interest-country-card {
   display: grid;
   gap: 3px;
-  width: min(310px, calc(100% - 36px));
+  width: 100%;
   padding: 13px 15px;
   border: 1px solid rgba(255,255,255,0.6);
   border-radius: 4px;
   background: rgba(64,64,64,0.9);
   color: white;
   pointer-events: none;
-  z-index: 800;
+}
+
+.oof-global-interest-country-card[hidden] {
+  display: none;
 }
 
 .oof-global-interest-card-label {
@@ -3817,10 +3834,6 @@ padding:10px;
 }
 
 .oof-global-interest-signature {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
-  z-index: 790;
   margin: 0;
   color: rgba(255,255,255,0.95);
   font: 700 11px/1.35 Arial, sans-serif;
@@ -3831,10 +3844,6 @@ padding:10px;
 .oof-global-interest-signature a {
   font-weight: 400;
   color: inherit;
-}
-
-.oof-global-interest-country-card + .oof-global-interest-signature {
-  bottom: 116px;
 }
 
 .oof-global-interest-country-list {
@@ -4086,18 +4095,21 @@ padding:10px;
     max-height: 560px;
   }
 
-  .oof-global-interest-country-card {
+  .oof-global-interest-map-info {
     position: static;
     width: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .oof-global-interest-country-card {
     min-height: 82px;
     padding: 12px 14px;
     border-width: 1px 0 0;
     background: rgba(64,64,64,0.98);
   }
 
-  .oof-global-interest-signature,
-  .oof-global-interest-country-card + .oof-global-interest-signature {
-    position: static;
+  .oof-global-interest-signature {
     display: block;
     padding: 8px 0 0;
     color: rgba(255,255,255,0.88);

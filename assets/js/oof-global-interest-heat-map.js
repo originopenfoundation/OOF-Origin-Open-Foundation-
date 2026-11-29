@@ -119,6 +119,7 @@
   }
 
   function showCountry(entry) {
+    card.hidden = !entry;
     if (!entry) {
       countryName.textContent = "Select a country";
       countryStatus.textContent = "Interest classification will appear here.";
@@ -337,8 +338,8 @@
         countryLayers.push({ feature, layer });
         layer.on({
           click: () => selectCountry(catalog.get(countryCode(feature)), false),
-          mouseover: () => { if (!precisePointer) return; hoveredFeature = feature; showCountry(catalog.get(countryCode(feature))); refreshHighlights(); layer.bringToFront(); },
-          mouseout: () => { if (!precisePointer) return; hoveredFeature = null; showCountry(selectedEntry); refreshHighlights(); }
+          mouseover: () => { if (!precisePointer) return; hoveredFeature = feature; refreshHighlights(); layer.bringToFront(); },
+          mouseout: () => { if (!precisePointer) return; hoveredFeature = null; refreshHighlights(); }
         });
         const hasPublicSignal = stateForFeature(feature).status !== "insufficient";
         if (isTinyFeature(feature) && hasPublicSignal) {
