@@ -43,7 +43,7 @@
     button.setAttribute("aria-pressed", "true");
     panel.hidden = false;
     title.textContent = item.displayName || `${item.acronym} — ${item.name}`;
-    selectedStatus.textContent = item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture";
+    selectedStatus.textContent = item.type === "reference-model" ? "Reference Model" : item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture";
     links.replaceChildren();
 
     if (item.status === "development") {
@@ -69,13 +69,15 @@
     const positions = new Map(architectureOrder.map((acronym, index) => [acronym, index]));
     const items = [...data.architectures, ...data.developmentArchitectures]
       .sort((left, right) => (positions.get(left.acronym) ?? 999) - (positions.get(right.acronym) ?? 999));
+    const ucarPage = { url: "content/u/ucar-universal-chain-accountability-responsibility-control-reference-model.html", label: "UCAR Reference Model" };
+    items.push({ acronym: "UCAR", name: "Universal Chain of Accountability, Responsibility & Control Reference Model", status: "completed", type: "reference-model", primaryPage: ucarPage, pages: [ucarPage] });
     items.forEach((item) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "oof-map-territory";
       button.dataset.status = item.status;
       button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", `${item.displayName || `${item.acronym} — ${item.name}`}. Status: ${item.status === "development" ? "In Development" : "Completed / Published Architecture"}.`);
+      button.setAttribute("aria-label", `${item.displayName || `${item.acronym} — ${item.name}`}. ${item.type === "reference-model" ? "Reference Model" : item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture"}.`);
       const icon = document.createElement("span");
       icon.className = "oof-map-icon";
       icon.setAttribute("aria-hidden", "true");
@@ -96,7 +98,7 @@
       root.append(button);
     });
     root.setAttribute("aria-busy", "false");
-    status.textContent = `${data.architectures.length} completed architectures from the official Architecture Index${data.developmentArchitectures.length ? ` · ${data.developmentArchitectures.length} in development` : ""}.`;
+    status.textContent = `${data.architectures.length} completed architectures from the official Architecture Index${data.developmentArchitectures.length ? ` · ${data.developmentArchitectures.length} in development` : ""} · 1 reference model.`;
   }
 
   fetch("data/oof-architecture-registry.json")

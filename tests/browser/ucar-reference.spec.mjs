@@ -30,5 +30,9 @@ for (const width of [320, 390, 768, 1440]) {
 
 test('Governance Space Map links to UCAR as a reference model', async ({ page }) => {
   await page.goto('/reference-architectures.html');
-  await expect(page.getByRole('link', { name: /UCAR — Universal Chain of Accountability/ })).toHaveAttribute('href', /ucar-universal-chain-accountability-responsibility-control-reference-model\.html$/);
+  const tile = page.getByRole('button', { name: /UCAR — Universal Chain of Accountability.*Reference Model/ });
+  await expect(tile).toBeVisible();
+  await tile.click();
+  await expect(page.locator('#oof-selected-status')).toHaveText('Reference Model');
+  await expect(page.locator('#oof-selected-page')).toHaveAttribute('src', /ucar-universal-chain-accountability-responsibility-control-reference-model\.html$/);
 });
