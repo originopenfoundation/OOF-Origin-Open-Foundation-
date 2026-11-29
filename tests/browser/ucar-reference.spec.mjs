@@ -14,7 +14,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator('#header a[href*="ucar-universal-chain-accountability"]').first()).toHaveAttribute('href', /ucar-universal-chain-accountability/);
     const figures = page.locator('.ucar-reference-figure');
     await expect(figures).toHaveCount(2);
-    await expect(figures.nth(1).locator('img')).toHaveAttribute('src', /oof-ucar-reference-model-structure-header\.png$/);
+    await expect(figures.nth(1).locator('img')).toHaveAttribute('src', /oof-ucar-reference-model-structure\.png$/);
     for (const figure of await figures.all()) {
       const image = figure.locator('img');
       await image.scrollIntoViewIfNeeded();
