@@ -103,7 +103,7 @@ test("desktop map supports all states, selection, zoom, reset and small countrie
   await mockDataset(page);
   await page.goto("/global-interest-heat-map.html");
   await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
-  await expect(page.getByText("High Interest", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Interest classification legend").getByText("High Interest", { exact: true })).toBeVisible();
 
   for (const [iso, status] of [["SG", "High Interest"], ["SK", "High Interest"], ["US", "Moderate Interest"], ["BR", "Emerging Interest"], ["CA", "Insufficient Signal"]]) {
     await page.locator("#global-interest-country-select").selectOption(iso);

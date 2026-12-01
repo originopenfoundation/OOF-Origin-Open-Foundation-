@@ -13,14 +13,16 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.getByRole('heading', { level: 1, name: /About UCAR/ })).toBeVisible();
     await expect(page.locator('#header a[href*="ucar-universal-chain-accountability"]').first()).toHaveAttribute('href', /ucar-universal-chain-accountability/);
     const figures = page.locator('.ucar-reference-figure');
-    await expect(figures).toHaveCount(2);
-    await expect(figures.nth(1).locator('img')).toHaveAttribute('src', /oof-ucar-reference-model-structure\.png$/);
+    await expect(figures).toHaveCount(3);
+    await expect(figures.first().locator('img')).toHaveAttribute('src', /oof-ucar-final\.png$/);
+    await page.getByText('Earlier UCAR reference illustrations', { exact: true }).click();
+    await expect(figures.nth(2).locator('img')).toHaveAttribute('src', /oof-ucar-reference-model-structure\.png$/);
     for (const figure of await figures.all()) {
       const image = figure.locator('img');
       await image.scrollIntoViewIfNeeded();
       await expect(image).toBeVisible();
       expect(await image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
-      await expect(figure.locator('figcaption')).toContainText('Universal Chain of Accountability');
+      await expect(figure.locator('figcaption')).not.toBeEmpty();
     }
     await expect(page.getByRole('heading', {name: '29. Final Declaration'})).toBeVisible();
     await expect(page.getByText('Accountability Must Not Disappear Within the Chain.', {exact: true})).toBeVisible();
