@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>AVM — Asset Version Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="AVM — Asset Version Module | OOF®. OIGA overview Standards &amp; modules index AVM — Asset Version Module AVM — Asset Version Module Architecture: OIGA™ —." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/01-airos-module-5.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/01-airos-module-5.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/01-airos-module-5.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="AVM — Asset Version Module | OOF®" />
+<meta property="og:description" content="AVM — Asset Version Module | OOF®. OIGA overview Standards &amp; modules index AVM — Asset Version Module AVM — Asset Version Module Architecture: OIGA™ —." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/01-airos-module-5.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — AVM — Asset Version Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AVM — Asset Version Module | OOF®" />
+<meta name="twitter:description" content="AVM — Asset Version Module | OOF®. OIGA overview Standards &amp; modules index AVM — Asset Version Module AVM — Asset Version Module Architecture: OIGA™ —." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — AVM — Asset Version Module | OOF®" />
+<meta name="DC.title" content="AVM — Asset Version Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/01-airos-module-5.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-5.html#webpage","url":"https://originopenfoundation.org/content/oiga/01-airos-module-5.html","name":"AVM — Asset Version Module | OOF®","description":"AVM — Asset Version Module | OOF®. OIGA overview Standards & modules index AVM — Asset Version Module AVM — Asset Version Module Architecture: OIGA™ —.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-5.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"AVM — Asset Version Module | OOF®","item":"https://originopenfoundation.org/content/oiga/01-airos-module-5.html"}]},"headline":"AVM — Asset Version Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/01-airos-module-5.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Asset Version Governance, Version Identity, Revision & Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity & Lifecycle Continuity Type: Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Governed Space: Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Governed Space","value":"Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition & Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty & Governance Determination Module ID: OIGA-PS01-M05 Origin ID: OOF-OIGA-AIROS-AVM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="avm-asset-version-module" data-oof-section-id="true" role="heading" aria-level="1">AVM — Asset Version Module</h1><p>AVM — Asset Version Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> AIROS — Asset Identity &amp; Rights Object Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Asset Version Governance, Version Identity, Revision &amp; Configuration Integrity, Component Change Traceability, Asset Evolution, Derivative Relationships, Version-Specific Rights Object References, Historical State Preservation, Temporal Integrity &amp; Lifecycle Continuity <strong>Type:</strong> Core Module <strong>Governed Space:</strong> Asset Version Identity, Version Classification, Revision Identity, Configuration Baselines, Component Version Relationships, Asset Evolution, Version Lineage, Copies, Forks, Derivatives, Component Addition &amp; Removal, Component Substitution, Structural Changes, Functional Changes, Subject-Matter Changes, Version-Specific Boundaries, Version Evidence, Version Conflicts, Version Substitution, Historical Asset States, Retrospective Reassessment, Temporal Integrity, Version Verification, Uncertainty &amp; Governance Determination <strong>Module ID:</strong> OIGA-PS01-M05 <strong>Origin ID:</strong> OOF-OIGA-AIROS-AVM <strong>Version:</strong> 1.0 Draft <strong>Status:</strong> Core Module Draft · Pending Canonical Validation <strong>Effective Date:</strong> 14.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> (MIP) Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>AVM — Asset Version Module</strong> establishes the methodological requirements for identifying, distinguishing, documenting, verifying, and historically governing versions, revisions, configurations, and material evolutionary states of identifiable assets and candidate rights objects.</p>
+<p>AVM governs how an asset changes over time while preserving the relationship between its persistent identity, individual versions, component composition, defined boundaries, supporting evidence, and historical assessment states.</p>
+<p>An asset may retain the same commercial name or persistent identifier while undergoing substantial changes.</p>
+<p>A software platform may introduce new functionality, replace third-party libraries, modify its architecture, or incorporate additional datasets.</p>
+<p>An industrial machine may receive a new control system, modified mechanical components, or updated embedded software.</p>
+<p>A technical design may undergo revisions that alter its documented subject matter.</p>
+<p>A dataset may gain records, remove information, change its structure, or incorporate new external sources.</p>
+<p>A creative work may be edited, expanded, translated, adapted, or combined with additional material.</p>
+<p>These changes may affect the identity of the version being assessed, its component relationships, its boundaries, and the evidence relevant to subsequent rights assessments.</p>
+<p>AVM distinguishes:</p>
+<p><strong>Persistent Asset Identity</strong></p>
+<p><strong>Asset Version Identity</strong></p>
+<p><strong>Revision Identity</strong></p>
+<p><strong>Configuration Identity</strong></p>
+<p><strong>Component Version Identity</strong></p>
+<p><strong>Version Lineage</strong></p>
+<p><strong>Copy Relationship</strong></p>
+<p><strong>Fork Relationship</strong></p>
+<p><strong>Derivative Relationship</strong></p>
+<p><strong>Historical Asset State</strong></p>
+<p><strong>Version-Specific Rights Object Reference</strong></p>
+<p><strong>Version Evidence</strong></p>
+<p><strong>Version Verification</strong></p>
+<p>A new version does not automatically constitute a legally new rights object.</p>
+<p>A technical modification does not automatically establish new ownership.</p>
+<p>A copy does not automatically establish a new independently created asset.</p>
+<p>A derivative relationship does not independently establish whether the derivation was authorized.</p>
+<p>A later version does not retroactively change the composition, boundaries, or evidence of an earlier version.</p>
+<p>AVM therefore preserves the distinction between technical evolution, identity continuity, subject-matter changes, and rights-related consequences.</p>
+<p>Its principal governance sequence is:</p>
+<p><strong>Identified Asset → Existing Version State → Change or Version Event → Version Classification → Composition &amp; Boundary Comparison → Lineage Assessment → Evidence &amp; Verification → New Version State → Historical Continuity</strong></p>
+<p>Its principal output is the <strong>Asset Version &amp; Continuity Record</strong>. ------------------------------ 2. Operational Role</p>
+<p>AVM establishes the asset version and historical continuity layer of AIROS.</p>
+<p>It governs:</p>
+<ul><li>Asset version identification.</li><li>Revision identification.</li><li>Configuration baseline identification.</li><li>Component version relationships.</li><li>Version lineage.</li><li>Version succession.</li><li>Copies, forks, and derivative relationships.</li><li>Material asset changes.</li><li>Component additions and removals.</li><li>Component substitutions.</li><li>Structural and functional changes.</li><li>Version-specific subject-matter changes.</li><li>Version-specific composition references.</li><li>Version-specific boundary references.</li><li>Version evidence and provenance references.</li><li>Version conflicts and substitution risks.</li><li>Historical asset state preservation.</li><li>Retrospective version reassessment.</li><li>Temporal integrity.</li><li>Version verification.</li><li>Governance determination continuity.</li></ul>
+<p>AVM does not independently determine ownership, authorship, inventorship, legal protection, licensing validity, or transfer authority.</p>
+<p>It establishes the version-specific identity and continuity foundation required for those assessments. ------------------------------ 3. Operational Question</p>
+<p><strong>How can versions, revisions, configurations, copies, forks, derivatives, and material changes of identifiable assets be governed so that each assessed object remains traceable to its actual historical state without confusing persistent asset identity with version identity, technical evolution with legal entitlement, or later evidence with what was established at an earlier point in time?</strong> ------------------------------ 4. Position Within AIROS</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p>AIDM — Asset Identification Module</p>
+<p>↓</p>
+<p>ARCM — Asset &amp; Rights Object Classification Module</p>
+<p>↓</p>
+<p>ACM — Asset Composition Module</p>
+<p>↓</p>
+<p>ABM — Asset Boundary Module</p>
+<p>↓</p>
+<p><strong>AVM — Asset Version Module</strong></p>
+<p>AIDM establishes persistent asset identity.</p>
+<p>ARCM provides asset and candidate rights object classifications.</p>
+<p>ACM identifies material components and their relationships.</p>
+<p>ABM establishes included, excluded, and unresolved subject-matter boundaries.</p>
+<p>AVM preserves the version-specific and historical continuity of these outputs.</p>
+<p>A material version change may require reassessment by AIDM, ARCM, ACM, or ABM.</p>
+<p>AVM coordinates version continuity without replacing their specialized responsibilities. ------------------------------ 5. Governed Space</p>
+<p>AVM governs:</p>
+<p><strong>Persistent Asset Identity References</strong></p>
+<p><strong>Asset Version Identity</strong></p>
+<p><strong>Revision Identity</strong></p>
+<p><strong>Configuration Identity</strong></p>
+<p><strong>Component Version Relationships</strong></p>
+<p><strong>Version Lineage</strong></p>
+<p><strong>Version Succession</strong></p>
+<p><strong>Copies &amp; Forks</strong></p>
+<p><strong>Derivative Relationships</strong></p>
+<p><strong>Structural Changes</strong></p>
+<p><strong>Functional Changes</strong></p>
+<p><strong>Component Changes</strong></p>
+<p><strong>Subject-Matter Changes</strong></p>
+<p><strong>Version-Specific Boundaries</strong></p>
+<p><strong>Version Evidence</strong></p>
+<p><strong>Version Conflicts</strong></p>
+<p><strong>Version Substitution</strong></p>
+<p><strong>Historical Asset States</strong></p>
+<p><strong>Retrospective Reassessment</strong></p>
+<p><strong>Temporal Integrity</strong></p>
+<p><strong>Governance Determination Continuity</strong> ------------------------------ 6. Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>An identifiable version or material evolutionary state of an asset or candidate rights object, together with its configuration, composition, boundary references, lineage relationships, supporting evidence, uncertainty, and historical continuity.</strong></p>
+<p>Relevant fields include:</p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Version Record ID</strong></p>
+<p><strong>Version ID</strong></p>
+<p><strong>Revision ID</strong></p>
+<p><strong>Configuration ID</strong></p>
+<p><strong>Parent Version References</strong></p>
+<p><strong>Version Relationship Type</strong></p>
+<p><strong>Change Event ID</strong></p>
+<p><strong>Change Classification</strong></p>
+<p><strong>Component Composition Reference</strong></p>
+<p><strong>Asset Boundary Reference</strong></p>
+<p><strong>Rights Object Boundary Reference</strong></p>
+<p><strong>Version Evidence References</strong></p>
+<p><strong>Version Effective Time</strong></p>
+<p><strong>Evidence Availability Time</strong></p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p><strong>Verification Status</strong></p>
+<p><strong>Version Conflict Status</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Historical State References</strong></p>
+<p>A version record identifies the assessed state of an asset.</p>
+<p>It does not independently establish ownership or legal rights over that state. ------------------------------ 7. Scope</p>
+<p>AVM applies to versioned or evolving assets, including:</p>
+<p><strong>Software Systems</strong></p>
+<p><strong>Digital Products</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Technical Designs</strong></p>
+<p><strong>Industrial Equipment</strong></p>
+<p><strong>Manufactured Products</strong></p>
+<p><strong>Engineering Assemblies</strong></p>
+<p><strong>Creative Works</strong></p>
+<p><strong>Research Outputs</strong></p>
+<p><strong>Documentation Collections</strong></p>
+<p><strong>AI-Generated Artifacts</strong></p>
+<p><strong>Composite Physical &amp; Digital Assets</strong></p>
+<p><strong>Other Assets with Material Historical States</strong></p>
+<p>AVM also applies where no formal version numbering system exists but evidence establishes distinguishable asset states.</p>
+<p>A version identifier may be semantic, numerical, chronological, content-based, configuration-based, or otherwise appropriate to the asset.</p>
+<p>No proprietary version-control technology is mandatory. ------------------------------ 8. Foundational Principle</p>
+<p><strong>Persistent Asset Identity ≠ Version Identity ≠ Ownership Entitlement.</strong></p>
+<p>An asset may retain its persistent identity while its components, configuration, functionality, or subject matter change.</p>
+<p>Additional distinctions apply:</p>
+<p><strong>Same Asset Name ≠ Same Asset Version.</strong></p>
+<p><strong>Same Version Label ≠ Identical Content.</strong></p>
+<p><strong>Technical Revision ≠ New Ownership.</strong></p>
+<p><strong>Copy ≠ Independent Creation.</strong></p>
+<p><strong>Fork ≠ Authorized Derivation.</strong></p>
+<p><strong>Derivative Relationship ≠ Established Legal Derivative-Work Status.</strong></p>
+<p><strong>Updated Configuration ≠ Verified Earlier Configuration.</strong></p>
+<p><strong>Current Version ≠ Historical Version.</strong></p>
+<p><strong>Later Evidence ≠ Evidence Available at Original Assessment.</strong></p>
+<p><strong>Verified Version ≠ Authorized Use.</strong> ------------------------------ 9. Persistent Asset Identity</p>
+<p>AVM preserves the relationship between persistent asset identity and individual versions.</p>
+<p>Relevant references include:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Asset Classification</strong></p>
+<p><strong>Original Identification Reference</strong></p>
+<p><strong>Version Register</strong></p>
+<p><strong>Current Known Version</strong></p>
+<p><strong>Historical Version References</strong></p>
+<p><strong>Identity Continuity Status</strong></p>
+<p>Persistent identity must not be inferred solely from a product name, file name, project title, or organizational label.</p>
+<p>AIDM governs the underlying asset identity determination.</p>
+<p>AVM records its continuity across versions. ------------------------------ 10. Asset Version Identity</p>
+<p>Every material version must possess an identifiable reference.</p>
+<p>Relevant fields include:</p>
+<p><strong>Version ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Version Description</strong></p>
+<p><strong>Version Classification</strong></p>
+<p><strong>Version Creation or Effective Time</strong></p>
+<p><strong>Configuration Reference</strong></p>
+<p><strong>Component Composition Reference</strong></p>
+<p><strong>Boundary Reference</strong></p>
+<p><strong>Parent Version Reference</strong></p>
+<p><strong>Evidence References</strong></p>
+<p><strong>Verification Status</strong></p>
+<p>A version must be distinguishable from other materially relevant versions.</p>
+<p>Where precise identification is unavailable, AVM must preserve the uncertainty rather than inventing a verified version. ------------------------------ 11. Version Identification Methods</p>
+<p>Version identification may use:</p>
+<p><strong>Numerical Version Identifiers</strong></p>
+<p><strong>Semantic Version Identifiers</strong></p>
+<p><strong>Revision Codes</strong></p>
+<p><strong>Build Identifiers</strong></p>
+<p><strong>Configuration Identifiers</strong></p>
+<p><strong>Artifact Digests</strong></p>
+<p><strong>Release Identifiers</strong></p>
+<p><strong>Manufacturing Revision References</strong></p>
+<p><strong>Document Revision References</strong></p>
+<p><strong>Timestamped State Identifiers</strong></p>
+<p>The method must be appropriate to the asset.</p>
+<p>A version label alone may be insufficient where different artifacts share the same label.</p>
+<p>Content-based identifiers can support integrity verification but do not independently establish origin, ownership, or authorization. ------------------------------ 12. Version Versus Revision</p>
+<p>AVM distinguishes:</p>
+<p><strong>Asset Version</strong></p>
+<p>An identifiable asset state relevant to the applicable assessment.</p>
+<p><strong>Revision</strong></p>
+<p>A documented modification or revision state within an applicable versioning framework.</p>
+<p><strong>Configuration</strong></p>
+<p>The arrangement of components, parameters, dependencies, or other material characteristics defining a particular asset state.</p>
+<p>A revision may or may not constitute a separately material version.</p>
+<p>The classification must follow explicit criteria. ------------------------------ 13. Configuration Identity</p>
+<p>An asset version may exist in multiple configurations.</p>
+<p>Relevant elements include:</p>
+<p><strong>Configuration ID</strong></p>
+<p><strong>Applicable Asset Version</strong></p>
+<p><strong>Component Baseline</strong></p>
+<p><strong>Software or Firmware Configuration</strong></p>
+<p><strong>Physical Configuration</strong></p>
+<p><strong>Operational Parameters</strong></p>
+<p><strong>Relevant Dependencies</strong></p>
+<p><strong>Configuration Evidence</strong></p>
+<p>A shared version label does not establish identical configurations.</p>
+<p>AVM must distinguish materially different configurations where they affect the assessed asset or candidate rights object. ------------------------------ 14. Component Version Relationships</p>
+<p>A composite asset may contain components with independent version histories.</p>
+<p>AVM identifies:</p>
+<p><strong>Primary Asset Version</strong></p>
+<p><strong>Component ID</strong></p>
+<p><strong>Component Version</strong></p>
+<p><strong>Component Configuration</strong></p>
+<p><strong>Component Inclusion Status</strong></p>
+<p><strong>Relevant Dependency Version</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p>A change to one component may alter the complete asset configuration.</p>
+<p>It does not automatically establish that every component has changed. ------------------------------ 15. Version Baseline</p>
+<p>A version baseline identifies the material state against which subsequent changes are assessed.</p>
+<p>Relevant elements include:</p>
+<p><strong>Baseline Version ID</strong></p>
+<p><strong>Baseline Configuration</strong></p>
+<p><strong>Baseline Component Composition</strong></p>
+<p><strong>Baseline Asset Boundary</strong></p>
+<p><strong>Baseline Rights Object References</strong></p>
+<p><strong>Baseline Evidence</strong></p>
+<p><strong>Baseline Verification Status</strong></p>
+<p>A baseline must be explicitly identified.</p>
+<p>A later baseline must not silently replace an earlier historical baseline. ------------------------------ 16. Version Lineage</p>
+<p>Version lineage records the relationships between identifiable asset states.</p>
+<p>Relevant relationships include:</p>
+<p><strong>Predecessor Version</strong></p>
+<p><strong>Successor Version</strong></p>
+<p><strong>Derived Version</strong></p>
+<p><strong>Forked Version</strong></p>
+<p><strong>Copied Version</strong></p>
+<p><strong>Merged Version</strong></p>
+<p><strong>Superseding Version</strong></p>
+<p><strong>Unresolved Lineage</strong></p>
+<p>Each material relationship must be supported by evidence.</p>
+<p>A chronological sequence alone does not necessarily establish derivation. ------------------------------ 17. Version Succession</p>
+<p>Version succession occurs when a later asset state follows an earlier state within an identifiable lineage.</p>
+<p>AVM records:</p>
+<p><strong>Previous Version</strong></p>
+<p><strong>Successor Version</strong></p>
+<p><strong>Succession Event</strong></p>
+<p><strong>Change Description</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Continuity Status</strong></p>
+<p>Succession does not automatically establish that the earlier version is invalid, withdrawn, or legally superseded.</p>
+<p>Those effects require separate applicable evidence and authority. ------------------------------ 18. Copy Relationships</p>
+<p>A copy relationship concerns an identifiable reproduction or duplication of an asset state.</p>
+<p>AVM distinguishes:</p>
+<p><strong>Identical Copy</strong></p>
+<p><strong>Modified Copy</strong></p>
+<p><strong>Partial Copy</strong></p>
+<p><strong>Unverified Copy</strong></p>
+<p><strong>Unresolved Similarity</strong></p>
+<p>A matching digest may support content identity for the material covered by the digest.</p>
+<p>It does not independently establish who created the content or whether copying was authorized.</p>
+<p><strong>Content Identity ≠ Legal Permission to Reproduce.</strong> ------------------------------ 19. Fork Relationships</p>
+<p>A fork occurs when an identifiable development or modification path branches from another asset state.</p>
+<p>AVM records:</p>
+<p><strong>Source Version</strong></p>
+<p><strong>Fork Event</strong></p>
+<p><strong>Forked Asset or Version ID</strong></p>
+<p><strong>Initial Relationship</strong></p>
+<p><strong>Subsequent Changes</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p>A fork may establish a technical lineage relationship.</p>
+<p>It does not independently establish entitlement to create, distribute, or commercially exploit the fork. ------------------------------ 20. Derivative Relationships</p>
+<p>A derivative relationship may concern an asset that incorporates, transforms, adapts, or materially develops from another identifiable asset.</p>
+<p>AVM distinguishes:</p>
+<p><strong>Technical Derivation</strong></p>
+<p><strong>Documented Adaptation</strong></p>
+<p><strong>Partial Reuse</strong></p>
+<p><strong>Transformation</strong></p>
+<p><strong>Independent Creation Claim</strong></p>
+<p><strong>Unresolved Relationship</strong></p>
+<p>Technical derivation must not automatically be equated with a legally recognized derivative work.</p>
+<p>Legal classification and entitlement belong to the applicable OIGA™ standards and competent legal authorities. ------------------------------ 21. Independent Version Development</p>
+<p>Two assets may evolve independently while sharing similar characteristics.</p>
+<p>AVM must not infer common lineage solely from:</p>
+<p><strong>Similar Functionality</strong></p>
+<p><strong>Similar Design</strong></p>
+<p><strong>Similar Source Structure</strong></p>
+<p><strong>Similar Documentation</strong></p>
+<p><strong>Similar Technical Solutions</strong></p>
+<p><strong>Comparable Output</strong></p>
+<p>Evidence of independent development, common origin, or copying must be evaluated through the applicable provenance and contribution assessments.</p>
+<p><strong>Similarity ≠ Proof of Derivation.</strong> ------------------------------ 22. Version Branching</p>
+<p>Version branching may occur when multiple development paths originate from a common version.</p>
+<p>AVM preserves:</p>
+<p><strong>Common Ancestor Reference</strong></p>
+<p><strong>Branch Identifiers</strong></p>
+<p><strong>Branch Creation Events</strong></p>
+<p><strong>Branch-Specific Changes</strong></p>
+<p><strong>Component Differences</strong></p>
+<p><strong>Boundary Differences</strong></p>
+<p><strong>Evidence References</strong></p>
+<p><strong>Unresolved Lineage Conflicts</strong></p>
+<p>Parallel branches must not be silently merged into one historical state. ------------------------------ 23. Version Merging</p>
+<p>A merge may combine elements from multiple version branches.</p>
+<p>Relevant records include:</p>
+<p><strong>Source Versions</strong></p>
+<p><strong>Merge Event</strong></p>
+<p><strong>Resulting Version</strong></p>
+<p><strong>Included Changes</strong></p>
+<p><strong>Excluded Changes</strong></p>
+<p><strong>Conflict Resolution References</strong></p>
+<p><strong>Component Composition</strong></p>
+<p><strong>Evidence</strong></p>
+<p>A merged technical version may contain material from multiple development histories.</p>
+<p>AVM records the lineage.</p>
+<p>It does not independently determine ownership allocation among contributors or source branches. ------------------------------ 24. Component Addition</p>
+<p>A component addition may change an asset&#x27;s composition or candidate rights object boundaries.</p>
+<p>AVM records:</p>
+<p><strong>Added Component ID</strong></p>
+<p><strong>Added Component Version</strong></p>
+<p><strong>Affected Asset Version</strong></p>
+<p><strong>Addition Event</strong></p>
+<p><strong>Composition Reference</strong></p>
+<p><strong>Boundary Impact Reference</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p>A new component must not automatically inherit the ownership, origin, or licensing attributes of the existing asset. ------------------------------ 25. Component Removal</p>
+<p>A component removal may alter:</p>
+<p><strong>Asset Composition</strong></p>
+<p><strong>Functional Dependencies</strong></p>
+<p><strong>Technical Configuration</strong></p>
+<p><strong>Candidate Rights Object Scope</strong></p>
+<p><strong>Historical Comparability</strong></p>
+<p>AVM preserves the previous component relationship and the resulting state.</p>
+<p>Removal from a later version does not establish that the component was absent from an earlier version. ------------------------------ 26. Component Substitution</p>
+<p>Component substitution replaces an identifiable component with another.</p>
+<p>AVM records:</p>
+<p><strong>Previous Component</strong></p>
+<p><strong>Replacement Component</strong></p>
+<p><strong>Affected Asset Version</strong></p>
+<p><strong>Substitution Event</strong></p>
+<p><strong>Configuration Impact</strong></p>
+<p><strong>Boundary Impact</strong></p>
+<p><strong>Evidence</strong></p>
+<p>A replacement component may have different provenance, licensing conditions, or rights-related characteristics.</p>
+<p>AVM identifies the substitution and routes relevant questions to the applicable standards. ------------------------------ 27. Structural Changes</p>
+<p>Structural changes may include:</p>
+<p><strong>Architecture Modification</strong></p>
+<p><strong>Assembly Reconfiguration</strong></p>
+<p><strong>Document Restructuring</strong></p>
+<p><strong>Dataset Schema Changes</strong></p>
+<p><strong>Software Package Reorganization</strong></p>
+<p><strong>Component Relationship Changes</strong></p>
+<p>AVM identifies whether the structural change materially affects the asset state or its candidate rights object references.</p>
+<p>A structural change does not automatically establish a new legally protected work or invention. ------------------------------ 28. Functional Changes</p>
+<p>Functional changes may include:</p>
+<p><strong>New Functionality</strong></p>
+<p><strong>Removed Functionality</strong></p>
+<p><strong>Modified Behavior</strong></p>
+<p><strong>Changed Operating Parameters</strong></p>
+<p><strong>Changed Processing Logic</strong></p>
+<p><strong>Changed System Interfaces</strong></p>
+<p>AVM records relevant functional differences.</p>
+<p>Technical functionality must remain distinguishable from the legal scope of asserted rights. ------------------------------ 29. Subject-Matter Changes</p>
+<p>A version change may alter the identifiable subject matter of a candidate rights object.</p>
+<p>Examples include:</p>
+<p><strong>New Technical Features</strong></p>
+<p><strong>Modified Expressive Content</strong></p>
+<p><strong>Additional Software Code</strong></p>
+<p><strong>Changed Dataset Content</strong></p>
+<p><strong>Revised Design Elements</strong></p>
+<p><strong>Expanded Documentation</strong></p>
+<p>AVM identifies the changed subject matter.</p>
+<p>ARCM and ABM determine whether classification or boundary reassessment is required.</p>
+<p>Legal consequences remain outside AVM&#x27;s independent authority. ------------------------------ 30. Version-Specific Asset Boundaries</p>
+<p>Different versions may possess different asset boundaries.</p>
+<p>AVM preserves:</p>
+<p><strong>Previous Boundary Reference</strong></p>
+<p><strong>Current Boundary Reference</strong></p>
+<p><strong>Added Elements</strong></p>
+<p><strong>Removed Elements</strong></p>
+<p><strong>Unresolved Elements</strong></p>
+<p><strong>Boundary Change Evidence</strong></p>
+<p>A boundary change must not silently overwrite the boundary of an earlier version.</p>
+<p>ABM governs the substantive boundary assessment. ------------------------------ 31. Version-Specific Rights Object References</p>
+<p>A candidate rights object may relate to one version, several versions, or specific elements within a version.</p>
+<p>AVM records:</p>
+<p><strong>Rights Object Reference</strong></p>
+<p><strong>Applicable Asset Version</strong></p>
+<p><strong>Relevant Subject Matter</strong></p>
+<p><strong>Boundary Reference</strong></p>
+<p><strong>Historical Relationship</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p>A rights object reference must not automatically extend to every future version.</p>
+<p>The applicable legal and entitlement consequences require separate assessment. ------------------------------ 32. Version-Specific Ownership Claims</p>
+<p>An ownership claim may concern:</p>
+<p><strong>An Original Version</strong></p>
+<p><strong>A Modified Version</strong></p>
+<p><strong>A Particular Component Version</strong></p>
+<p><strong>A Forked Version</strong></p>
+<p><strong>A Defined Derivative Asset</strong></p>
+<p><strong>Multiple Historical Versions</strong></p>
+<p>AVM identifies the version-specific subject matter of the claim.</p>
+<p>It does not determine whether the claimant owns that version.</p>
+<p>A claim concerning one version must not automatically be treated as an established claim over all related versions. ------------------------------ 33. Version-Specific Licensing References</p>
+<p>Licensing conditions may differ across versions or components.</p>
+<p>AVM records relevant references to:</p>
+<p><strong>Licensed Asset Version</strong></p>
+<p><strong>Component Version</strong></p>
+<p><strong>License Reference</strong></p>
+<p><strong>Applicable Configuration</strong></p>
+<p><strong>Version-Specific Restrictions</strong></p>
+<p><strong>Historical License Context</strong></p>
+<p>LERS — Licensing &amp; Exploitation Rights Standard determines the applicable licensing assessment.</p>
+<p>AVM does not independently establish license validity or authorized use. ------------------------------ 34. Version-Specific Transfer References</p>
+<p>A transfer may concern a defined asset version, component version, or identifiable subject-matter scope.</p>
+<p>AVM preserves:</p>
+<p><strong>Transferred Version Reference</strong></p>
+<p><strong>Relevant Asset ID</strong></p>
+<p><strong>Applicable Boundary Reference</strong></p>
+<p><strong>Transfer Event Reference</strong></p>
+<p><strong>Historical Version State</strong></p>
+<p><strong>Unresolved Version Differences</strong></p>
+<p>RTES — Rights Transfer &amp; Encumbrance Standard governs transfer authority, effect, and restrictions.</p>
+<p>AVM does not execute or validate a legal transfer. ------------------------------ 35. Version Evidence</p>
+<p>Version evidence may include:</p>
+<p><strong>Version-Control Records</strong></p>
+<p><strong>Build Records</strong></p>
+<p><strong>Release Manifests</strong></p>
+<p><strong>Artifact Digests</strong></p>
+<p><strong>Technical Drawings</strong></p>
+<p><strong>Revision Histories</strong></p>
+<p><strong>Manufacturing Records</strong></p>
+<p><strong>Configuration Baselines</strong></p>
+<p><strong>Repository Snapshots</strong></p>
+<p><strong>Document Revision Records</strong></p>
+<p><strong>Dataset Snapshots</strong></p>
+<p><strong>Physical Inspection Records</strong></p>
+<p>Evidence must support the specific version assertion.</p>
+<p>A version label without supporting identity evidence may be insufficient. ------------------------------ 36. Evidence Provenance</p>
+<p>Material version evidence must preserve:</p>
+<p><strong>Evidence ID</strong></p>
+<p><strong>Evidence Source</strong></p>
+<p><strong>Affected Asset</strong></p>
+<p><strong>Affected Version</strong></p>
+<p><strong>Relevant Change Event</strong></p>
+<p><strong>Evidence Availability Time</strong></p>
+<p><strong>Integrity Reference</strong></p>
+<p><strong>Assessment Use</strong></p>
+<p>Evidence authenticity must remain distinguishable from substantive accuracy.</p>
+<p>A cryptographically valid artifact may still be incorrectly described or associated with the wrong asset. ------------------------------ 37. Version Integrity</p>
+<p>Version integrity concerns whether the assessed version corresponds to its recorded identity, composition, configuration, and supporting evidence.</p>
+<p>AVM evaluates:</p>
+<p><strong>Version Identifier Consistency</strong></p>
+<p><strong>Artifact Identity</strong></p>
+<p><strong>Configuration Consistency</strong></p>
+<p><strong>Component Version Consistency</strong></p>
+<p><strong>Boundary Reference Consistency</strong></p>
+<p><strong>Lineage Evidence</strong></p>
+<p><strong>Historical Record Integrity</strong></p>
+<p>A valid digest can support artifact identity.</p>
+<p>It does not establish ownership, lawful origin, or authorization. ------------------------------ 38. Version Substitution</p>
+<p>Version substitution occurs when one version is represented or used as another.</p>
+<p>Examples include:</p>
+<p><strong>Delivered Version Differs From Declared Version</strong></p>
+<p><strong>Tested Version Differs From Assessed Version</strong></p>
+<p><strong>Recorded Configuration Differs From Actual Configuration</strong></p>
+<p><strong>Historical Version Is Replaced Without Disclosure</strong></p>
+<p><strong>Component Version Is Incorrectly Identified</strong></p>
+<p>AVM must preserve material substitution findings.</p>
+<p>It does not independently establish technical defects or legal wrongdoing. ------------------------------ 39. Declared Versus Observed Version</p>
+<p>AVM distinguishes:</p>
+<p><strong>Declared Version</strong></p>
+<p>The version represented by a participant or record.</p>
+<p><strong>Observed Version</strong></p>
+<p>The version established through relevant inspection or observation.</p>
+<p><strong>Evidence-Supported Version</strong></p>
+<p>The version supported by applicable evidence.</p>
+<p><strong>Verified Version</strong></p>
+<p>The version satisfying the applicable identity and integrity criteria.</p>
+<p><strong>Unresolved Version</strong></p>
+<p>A version whose identity cannot be defensibly established.</p>
+<p>These states must not be silently treated as equivalent. ------------------------------ 40. Version Conflicts</p>
+<p>Version conflicts may arise when:</p>
+<p>- Two artifacts share a version label but contain different material content. - A release manifest identifies a different component baseline. - A technical drawing references an incompatible revision. - A repository record conflicts with a delivered artifact. - Historical version records describe incompatible lineage. - A component is represented as belonging to the wrong version. - A derivative relationship lacks sufficient evidence.</p>
+<p>Material conflicts must remain visible.</p>
+<p>AVM must not resolve them solely by accepting the preferred declaration of one participant. ------------------------------ 41. Version Conflict Resolution</p>
+<p>Conflict resolution requires:</p>
+<p><strong>Conflict Identification</strong></p>
+<p><strong>Affected Asset and Version References</strong></p>
+<p><strong>Contradictory Records</strong></p>
+<p><strong>Applicable Identity Criteria</strong></p>
+<p><strong>Evidence Comparison</strong></p>
+<p><strong>Alternative Explanations</strong></p>
+<p><strong>Reasoned Resolution</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p><strong>Recorded Outcome</strong></p>
+<p>Where evidence remains insufficient, the version conflict must remain unresolved.</p>
+<p>A forced version identity determination is prohibited. ------------------------------ 42. Version Uncertainty</p>
+<p>Version uncertainty may arise from:</p>
+<p><strong>Missing Historical Artifacts</strong></p>
+<p><strong>Incomplete Revision Records</strong></p>
+<p><strong>Unknown Component Versions</strong></p>
+<p><strong>Ambiguous Version Labels</strong></p>
+<p><strong>Unverified Configuration States</strong></p>
+<p><strong>Conflicting Lineage Evidence</strong></p>
+<p><strong>Unavailable Change Records</strong></p>
+<p><strong>Uncertain Effective Dates</strong></p>
+<p>Material uncertainty must remain explicit.</p>
+<p>An unresolved version must not be represented as verified merely because it shares a name or identifier with a known version. ------------------------------ 43. Version Status</p>
+<p>AVM applies:</p>
+<p><strong>IDENTIFIED</strong></p>
+<p>The version is sufficiently identified for the specified assessment.</p>
+<p><strong>PARTIALLY IDENTIFIED</strong></p>
+<p>Material version attributes remain unresolved.</p>
+<p><strong>CONFLICTED</strong></p>
+<p>Material evidence supports incompatible version conclusions.</p>
+<p><strong>UNRESOLVED</strong></p>
+<p>Available evidence is insufficient to establish the required version.</p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>The version requirement does not apply.</p>
+<p>Version status does not establish ownership, licensing validity, or operational authorization. ------------------------------ 44. Confidence Classification</p>
+<p>AVM applies:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable evidence supports the version finding.</p>
+<p><strong>Reconciled</strong> — The finding is supported through documented reconciliation.</p>
+<p><strong>Estimated</strong> — The finding depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence supports incompatible version conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence must refer to the specific version finding.</p>
+<p>It must not be presented as unrestricted assurance concerning the asset. ------------------------------ 45. Version Change Classification</p>
+<p>AVM distinguishes:</p>
+<p><strong>Content Change</strong></p>
+<p><strong>Structural Change</strong></p>
+<p><strong>Functional Change</strong></p>
+<p><strong>Configuration Change</strong></p>
+<p><strong>Component Addition</strong></p>
+<p><strong>Component Removal</strong></p>
+<p><strong>Component Substitution</strong></p>
+<p><strong>Boundary Change</strong></p>
+<p><strong>Metadata-Only Change</strong></p>
+<p><strong>Evidence Correction</strong></p>
+<p><strong>Version Record Correction</strong></p>
+<p><strong>Combined Change</strong></p>
+<p>A single change event may involve multiple categories.</p>
+<p>The classification must reflect the actual evidence. ------------------------------ 46. Materiality Assessment</p>
+<p>Not every modification requires a new rights-related assessment.</p>
+<p>AVM evaluates materiality according to:</p>
+<p><strong>Asset Identity Impact</strong></p>
+<p><strong>Composition Impact</strong></p>
+<p><strong>Boundary Impact</strong></p>
+<p><strong>Candidate Rights Object Impact</strong></p>
+<p><strong>Version Comparability</strong></p>
+<p><strong>Relevant Dependency Changes</strong></p>
+<p><strong>Evidence Integrity</strong></p>
+<p><strong>Downstream Assessment Requirements</strong></p>
+<p>Materiality must be assessed against the specific purpose.</p>
+<p>A minor technical revision may be immaterial to one assessment but significant to another.</p>
+<p>AVM must not impose arbitrary universal thresholds. ------------------------------ 47. Version Change Propagation</p>
+<p>A material version change may affect related governance objects.</p>
+<p>Example:</p>
+<p><strong>Software Library Replacement</strong></p>
+<p>may affect:</p>
+<p><strong>Component Composition</strong></p>
+<p><strong>Configuration Baseline</strong></p>
+<p><strong>Software Asset Version</strong></p>
+<p><strong>Candidate Rights Object References</strong></p>
+<p><strong>Origin Evidence References</strong></p>
+<p><strong>Licensing Assessment</strong></p>
+<p><strong>Historical Version Comparability</strong></p>
+<p>AVM identifies the affected relationships and initiates applicable reassessment references.</p>
+<p>It does not independently determine the resulting legal consequences. ------------------------------ 48. Cross-Module Change Propagation</p>
+<p>Material changes may require reassessment within:</p>
+<p><strong>AIDM</strong></p>
+<p>Where persistent asset identity or distinguishing characteristics become uncertain.</p>
+<p><strong>ARCM</strong></p>
+<p>Where asset classification or candidate rights object classification changes.</p>
+<p><strong>ACM</strong></p>
+<p>Where components or composition relationships change.</p>
+<p><strong>ABM</strong></p>
+<p>Where included, excluded, or unresolved subject matter changes.</p>
+<p>AVM preserves the version-specific relationships between these assessments. ------------------------------ 49. Version Continuity Versus New Asset Identity</p>
+<p>A material modification may raise the question of whether the resulting object remains a version of the same asset or constitutes a separately identifiable asset.</p>
+<p>AVM records:</p>
+<p><strong>Original Asset Reference</strong></p>
+<p><strong>Resulting Object Reference</strong></p>
+<p><strong>Continuity Evidence</strong></p>
+<p><strong>Material Changes</strong></p>
+<p><strong>Identity Uncertainty</strong></p>
+<p><strong>Alternative Identity Interpretations</strong></p>
+<p>AIDM governs the underlying asset identity determination.</p>
+<p>AVM must not automatically classify every substantial modification as a new asset.</p>
+<p>It must also not automatically preserve the same asset identity when evidence supports a material identity break. ------------------------------ 50. Version Continuity Versus Legal Continuity</p>
+<p>Technical version continuity does not automatically establish continuity of legal rights.</p>
+<p>A new version may contain:</p>
+<p><strong>New Contributions</strong></p>
+<p><strong>New Third-Party Components</strong></p>
+<p><strong>New Licensed Materials</strong></p>
+<p><strong>Modified Technical Subject Matter</strong></p>
+<p><strong>Different Contractual Conditions</strong></p>
+<p><strong>New External Dependencies</strong></p>
+<p>AVM records the relevant technical changes.</p>
+<p>The applicable OIGA™ standards evaluate legal recognition, entitlement, licensing, and transfer implications.</p>
+<p><strong>Technical Continuity ≠ Automatic Rights Continuity.</strong> ------------------------------ 51. Historical Version Preservation</p>
+<p>Every material historical version state must remain reconstructable.</p>
+<p>Required references may include:</p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Version ID</strong></p>
+<p><strong>Configuration Baseline</strong></p>
+<p><strong>Component Composition</strong></p>
+<p><strong>Asset Boundary</strong></p>
+<p><strong>Rights Object References</strong></p>
+<p><strong>Version Evidence</strong></p>
+<p><strong>Lineage Relationships</strong></p>
+<p><strong>Known Conflicts</strong></p>
+<p><strong>Verification Status</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A later version must not silently replace the evidence or assessment record of an earlier version. ------------------------------ 52. Version Record Corrections</p>
+<p>A version record correction may be required when:</p>
+<p><strong>A Version Was Misidentified</strong></p>
+<p><strong>A Component Version Was Incorrect</strong></p>
+<p><strong>A Configuration Record Was Incomplete</strong></p>
+<p><strong>A Lineage Relationship Was Misclassified</strong></p>
+<p><strong>A Historical Timestamp Was Incorrect</strong></p>
+<p><strong>New Evidence Reveals an Earlier Error</strong></p>
+<p>The correction must preserve:</p>
+<p><strong>Original Record</strong></p>
+<p><strong>Correction Reason</strong></p>
+<p><strong>Corrected Record</strong></p>
+<p><strong>Correction Timestamp</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Affected Assessments</strong></p>
+<p>The original record must remain historically traceable. ------------------------------ 53. Physical Change Versus Knowledge Change</p>
+<p>AVM distinguishes:</p>
+<p><strong>Actual Asset Modification</strong></p>
+<p><strong>Newly Discovered Historical Configuration</strong></p>
+<p><strong>Revised Component Identification</strong></p>
+<p><strong>Corrected Version Evidence</strong></p>
+<p><strong>Revised Lineage Interpretation</strong></p>
+<p><strong>Changed Assessment Scope</strong></p>
+<p><strong>Combined Causes</strong></p>
+<p>A new understanding of an earlier version does not establish that the earlier asset physically or digitally changed at the time of reassessment. ------------------------------ 54. Retrospective Version Reassessment</p>
+<p>Retrospective reassessment evaluates an earlier asset version using evidence or methods available later.</p>
+<p>It must distinguish:</p>
+<p><strong>Original Version Assessment</strong></p>
+<p><strong>Original Evidence Basis</strong></p>
+<p><strong>Later Evidence</strong></p>
+<p><strong>Revised Interpretation</strong></p>
+<p><strong>Retrospective Conclusion</strong></p>
+<p><strong>Reason for Difference</strong></p>
+<p>A retrospective reassessment must not be represented as the original historical determination. ------------------------------ 55. Temporal Integrity</p>
+<p>AVM distinguishes three mandatory temporal dimensions. Asset Valid Time</p>
+<p>The time during which the relevant version, configuration, or component relationship applied. Evidence Availability Time</p>
+<p>The time when supporting evidence became available to the assessment process. Assessment Issuance Time</p>
+<p>The time when the version assessment or governance determination was issued.</p>
+<p>Where relevant, AVM also records:</p>
+<p><strong>Change Event Time</strong></p>
+<p><strong>Version Creation Time</strong></p>
+<p><strong>Release Time</strong></p>
+<p><strong>Delivery Time</strong></p>
+<p><strong>Supersession Time</strong></p>
+<p>These events must not be silently collapsed into one timestamp.</p>
+<p>A historical as-of assessment must not incorporate evidence unavailable at the applicable cutoff without explicitly identifying a retrospective reassessment. ------------------------------ 56. Version Verification</p>
+<p>AVM verifies whether:</p>
+<p><strong>The Primary Asset Is Identifiable</strong></p>
+<p><strong>The Version Is Distinguishable</strong></p>
+<p><strong>The Configuration Is Appropriately Identified</strong></p>
+<p><strong>Material Component Versions Are Traceable</strong></p>
+<p><strong>Version Lineage Is Evidence-Supported</strong></p>
+<p><strong>Copy and Fork Relationships Are Appropriately Classified</strong></p>
+<p><strong>Derivative Relationships Are Properly Qualified</strong></p>
+<p><strong>Version-Specific Boundaries Are Referenced</strong></p>
+<p><strong>Material Version Changes Are Recorded</strong></p>
+<p><strong>Version Conflicts Remain Visible</strong></p>
+<p><strong>Historical Version States Are Preserved</strong></p>
+<p><strong>Temporal Integrity Is Maintained</strong></p>
+<p>Verification must remain bounded by the applicable assessment scope and evidence. ------------------------------ 57. Version Verification Versus Technical Validation</p>
+<p>Version verification establishes which asset version is being assessed and whether its identity and continuity records satisfy applicable requirements.</p>
+<p>Technical validation evaluates whether the version satisfies specified technical requirements.</p>
+<p>These functions are distinct.</p>
+<p>A verified version may contain technical defects.</p>
+<p>A technically tested version may differ from the version delivered or assessed.</p>
+<p><strong>Verified Version Identity ≠ Technical Correctness.</strong> ------------------------------ 58. Version Verification Versus Rights Verification</p>
+<p>Version verification does not establish:</p>
+<p><strong>Ownership</strong></p>
+<p><strong>Authorship</strong></p>
+<p><strong>Inventorship</strong></p>
+<p><strong>Patentability</strong></p>
+<p><strong>Copyright Protection</strong></p>
+<p><strong>Licensing Validity</strong></p>
+<p><strong>Transfer Authority</strong></p>
+<p><strong>Freedom to Operate</strong></p>
+<p>A verified software version may contain third-party components.</p>
+<p>A verified technical design revision may include contributions from different participants.</p>
+<p>A verified derivative relationship may remain legally unauthorized.</p>
+<p><strong>Verified Version ≠ Verified Rights Clearance.</strong> ------------------------------ 59. Version Verification Versus Operational Authorization</p>
+<p>A verified version does not authorize:</p>
+<p><strong>Deployment</strong></p>
+<p><strong>Manufacture</strong></p>
+<p><strong>Use</strong></p>
+<p><strong>Reproduction</strong></p>
+<p><strong>Modification</strong></p>
+<p><strong>Distribution</strong></p>
+<p><strong>Commercial Exploitation</strong></p>
+<p><strong>Licensing</strong></p>
+<p><strong>Transfer</strong></p>
+<p>Operational authorization requires separate applicable rights, safety, governance, and competent authority assessments.</p>
+<p>AVM must not convert version verification into permission. ------------------------------ 60. Governance Determination</p>
+<p>AVM applies:</p>
+<p><strong>PASS</strong> — Applicable version identity and continuity requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The version assessment is supportable only under explicit conditions.</p>
+<p><strong>FAIL</strong> — A material version governance requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Evidence is insufficient for a defensible determination.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>A methodological PASS does not establish legal ownership, rights clearance, technical correctness, or operational authorization. ------------------------------ 61. Fifty Governance Requirements</p>
+<p>A conforming AVM implementation must satisfy the following applicable requirements. Version Identity &amp; Configuration</p>
+<p>1. Require an identifiable primary asset. 2. Establish persistent version identifiers. 3. Distinguish asset identity from version identity. 4. Identify material revision states. 5. Identify applicable configuration baselines. 6. Preserve material component version references. 7. Identify relevant version creation or effective times. 8. Preserve version-specific composition references. 9. Preserve version-specific boundary references. 10. Preserve supporting version evidence.</p>
+<p>Lineage &amp; Evolution</p>
+<p>11. Identify material predecessor relationships. 12. Identify material successor relationships. 13. Identify relevant copy relationships. 14. Identify relevant fork relationships. 15. Identify relevant derivative relationships. 16. Preserve version branching relationships. 17. Preserve version merging relationships. 18. Identify material component additions. 19. Identify material component removals. 20. Identify material component substitutions.</p>
+<p>Change &amp; Subject-Matter Integrity</p>
+<p>21. Identify material structural changes. 22. Identify material functional changes. 23. Identify material subject-matter changes. 24. Identify version-specific rights object references. 25. Identify version-specific licensing references where relevant. 26. Identify version-specific transfer references where relevant. 27. Evaluate version change materiality. 28. Evaluate cross-module change propagation. 29. Distinguish technical continuity from legal continuity. 30. Avoid inferring ownership from technical evolution.</p>
+<p>Evidence, Conflict &amp; Uncertainty</p>
+<p>31. Preserve version evidence provenance. 32. Evaluate version evidence relevance. 33. Distinguish declared from observed versions. 34. Identify material version substitution. 35. Identify material version conflicts. 36. Preserve contradictory version records. 37. Evaluate alternative lineage explanations. 38. Identify material version uncertainty. 39. Apply an appropriate version status. 40. Apply evidence-supported confidence classification.</p>
+<p>Verification &amp; Historical Continuity</p>
+<p>41. Verify applicable version identity requirements. 42. Verify material configuration references. 43. Verify material component version relationships. 44. Verify applicable version lineage. 45. Verify version-specific composition and boundary references. 46. Preserve original records when corrections occur. 47. Preserve historical version states. 48. Preserve temporal integrity. 49. Apply an appropriate governance determination. 50. Produce an Asset Version &amp; Continuity Record.</p>
+<p>------------------------------ 62. Governance Logic</p>
+<p><strong>Persistent Asset Identity → Existing Version → Change Event → Change Classification → Composition &amp; Boundary Comparison → Lineage Assessment → Evidence → Verification → New Version State → Historical Preservation</strong></p>
+<p>For component changes:</p>
+<p><strong>Existing Component Baseline → Component Change → Revised Composition → Revised Configuration → Version Assessment</strong></p>
+<p>For branching:</p>
+<p><strong>Common Ancestor → Branch Event → Independent Version Paths → Evidence-Supported Lineage</strong></p>
+<p>For merging:</p>
+<p><strong>Source Versions → Merge Event → Resulting Version → Component &amp; Boundary Reconciliation → Historical Lineage Preservation</strong></p>
+<p>For evidence corrections:</p>
+<p><strong>Original Version Record → New Evidence → Correction Assessment → Retrospective Reassessment → Linked Historical Record</strong></p>
+<p>For continuity:</p>
+<p><strong>Original Version Assessment → Change Event → New Version Assessment → Preserved Historical States</strong> ------------------------------ 63. Governance Outputs</p>
+<p>The principal output is:</p>
+<p><strong>Asset Version &amp; Continuity Record</strong></p>
+<p>Supporting outputs may include:</p>
+<p><strong>Asset Version Register</strong></p>
+<p><strong>Revision Register</strong></p>
+<p><strong>Configuration Baseline Record</strong></p>
+<p><strong>Component Version Register</strong></p>
+<p><strong>Version Lineage Map</strong></p>
+<p><strong>Version Succession Record</strong></p>
+<p><strong>Copy Relationship Record</strong></p>
+<p><strong>Fork Relationship Record</strong></p>
+<p><strong>Derivative Relationship Record</strong></p>
+<p><strong>Version Branch Register</strong></p>
+<p><strong>Version Merge Record</strong></p>
+<p><strong>Component Change Record</strong></p>
+<p><strong>Structural Change Record</strong></p>
+<p><strong>Functional Change Record</strong></p>
+<p><strong>Subject-Matter Change Record</strong></p>
+<p><strong>Version-Specific Boundary Record</strong></p>
+<p><strong>Version-Specific Rights Object Reference Register</strong></p>
+<p><strong>Version Evidence Register</strong></p>
+<p><strong>Version Conflict Record</strong></p>
+<p><strong>Version Substitution Record</strong></p>
+<p><strong>Version Uncertainty Record</strong></p>
+<p><strong>Historical Asset State Register</strong></p>
+<p><strong>Retrospective Reassessment Record</strong></p>
+<p><strong>Version Verification Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>Outputs must remain linked to the relevant asset, version, component, boundary, and assessment identifiers. ------------------------------ 64. Asset Version &amp; Continuity Record</p>
+<p>The principal record must contain sufficient information to reconstruct the version assessment.</p>
+<p>Minimum fields include:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Version ID</strong></p>
+<p><strong>Revision ID, Where Applicable</strong></p>
+<p><strong>Configuration ID</strong></p>
+<p><strong>Version Classification</strong></p>
+<p><strong>Version Description</strong></p>
+<p><strong>Parent Version References</strong></p>
+<p><strong>Lineage Relationship Types</strong></p>
+<p><strong>Change Event References</strong></p>
+<p><strong>Change Classification</strong></p>
+<p><strong>Component Composition References</strong></p>
+<p><strong>Component Version References</strong></p>
+<p><strong>Asset Boundary Reference</strong></p>
+<p><strong>Rights Object Boundary References</strong></p>
+<p><strong>Version-Specific Rights Object References</strong></p>
+<p><strong>Version Evidence References</strong></p>
+<p><strong>Declared Version</strong></p>
+<p><strong>Observed Version, Where Available</strong></p>
+<p><strong>Material Version Conflicts</strong></p>
+<p><strong>Version Status</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Version Valid Time</strong></p>
+<p><strong>Evidence Availability Time</strong></p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p><strong>Historical Version References</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values must remain distinguishable from values that are not applicable. ------------------------------ 65. Minimum Implementation Framework</p>
+<p>A minimum AVM implementation establishes eight governance layers. Layer 1 — Asset &amp; Version Intake</p>
+<p>Receive the identifiable asset, existing version references, composition records, and boundary references. Layer 2 — Version Identity</p>
+<p>Establish version, revision, and configuration identifiers appropriate to the asset. Layer 3 — Change Identification</p>
+<p>Identify material changes affecting components, structure, functionality, configuration, or subject matter. Layer 4 — Lineage &amp; Relationship Mapping</p>
+<p>Establish evidence-supported predecessor, successor, copy, fork, merge, and derivative relationships. Layer 5 — Composition &amp; Boundary Reassessment</p>
+<p>Identify affected component and boundary references and route material changes to the applicable AIROS modules. Layer 6 — Evidence, Conflict &amp; Uncertainty</p>
+<p>Preserve version evidence, evaluate conflicting records, and identify unresolved version relationships. Layer 7 — Verification &amp; Governance Determination</p>
+<p>Verify applicable version requirements and issue a bounded methodological determination. Layer 8 — Historical Continuity &amp; Interoperability</p>
+<p>Preserve original version states, corrections, retrospective reassessments, temporal references, and machine-readable relationships.</p>
+<p>No proprietary version-control platform, product lifecycle management system, database, or graph engine is mandatory. ------------------------------ 66. Practical Use Case 1 — Software Version Includes a New Third-Party ComponentSituation</p>
+<p>A hypothetical software company develops an application.</p>
+<p><strong>Version 1.0</strong></p>
+<p>Contains:</p>
+<p><strong>Original Application Code</strong></p>
+<p><strong>Original User Interface</strong></p>
+<p><strong>Internally Developed Processing Module</strong></p>
+<p>The company subsequently releases version 2.0.</p>
+<p><strong>Version 2.0</strong></p>
+<p>Contains:</p>
+<p><strong>Original Application Code</strong></p>
+<p><strong>Modified User Interface</strong></p>
+<p><strong>Internally Developed Processing Module</strong></p>
+<p><strong>New Third-Party Software Library</strong></p>
+<p>Management declares:</p>
+<p><strong>&quot;Version 2.0 is entirely our intellectual property because it is an update of our original application.&quot;</strong> AVM Assessment</p>
+<p>AVM identifies the continuity between versions 1.0 and 2.0.</p>
+<p>It records the addition of the third-party library.</p>
+<p>The new component changes the composition of version 2.0.</p>
+<p>The version-specific composition and candidate rights object references must be updated.</p>
+<p>AVM does not determine the library&#x27;s ownership or licensing validity.</p>
+<p>Those questions require separate applicable assessments. Governance Determination</p>
+<p><strong>FAIL — The Version 2.0 Rights Representation Is Not Supported by the Version-Specific Component Composition.</strong></p>
+<p>The version lineage may remain technically valid while the broad rights representation requires correction. Methodological Lesson</p>
+<p><strong>Ownership or Rights Conclusions Concerning an Earlier Version Must Not Automatically Be Extended to New Components Introduced in a Later Version.</strong> ------------------------------ 67. Practical Use Case 2 — Two Software Artifacts Share the Same Version LabelSituation</p>
+<p>A hypothetical software developer produces two application builds.</p>
+<p>Both are labeled:</p>
+<p><strong>Version 3.1</strong></p>
+<p>However:</p>
+<p><strong>Artifact A</strong></p>
+<p>Contains configuration X and library version 2.4.</p>
+<p><strong>Artifact B</strong></p>
+<p>Contains configuration Y and library version 2.6.</p>
+<p>The organization uses the same version label in both technical records.</p>
+<p>A later assessment refers only to:</p>
+<p><strong>&quot;Application Version 3.1.&quot;</strong> AVM Assessment</p>
+<p>AVM identifies two materially different configurations.</p>
+<p>The shared version label is insufficient to establish which artifact is being assessed.</p>
+<p>Additional identifiers or evidence are required.</p>
+<p>The version record must distinguish the two configurations and preserve their respective component baselines. Governance Determination</p>
+<p><strong>FAIL — The Version Identifier Does Not Uniquely Distinguish the Materially Different Assessed Configurations.</strong> Methodological Lesson</p>
+<p><strong>A Shared Version Label Does Not Establish That Two Artifacts Are Identical.</strong> ------------------------------ 68. Practical Use Case 3 — A Forked Technical Project Is Claimed as Independently CreatedSituation</p>
+<p>A hypothetical engineering team develops a software-based technical system.</p>
+<p>The project begins from an existing open-source codebase.</p>
+<p>The team creates a fork and subsequently introduces:</p>
+<p><strong>New Processing Logic</strong></p>
+<p><strong>Modified User Interfaces</strong></p>
+<p><strong>Additional Technical Modules</strong></p>
+<p><strong>Revised Configuration</strong></p>
+<p>The team later describes the entire resulting system as:</p>
+<p><strong>&quot;An independently created product with no relationship to previous software.&quot;</strong> AVM Assessment</p>
+<p>AVM identifies the source version and fork relationship.</p>
+<p>It records subsequent modifications and the resulting version lineage.</p>
+<p>The new contributions may be separately identifiable.</p>
+<p>However, the technical development history does not support a representation that the complete system has no relationship to the source codebase.</p>
+<p>AVM does not determine copyright ownership, license compliance, or the legal status of the modifications. Governance Determination</p>
+<p><strong>FAIL — The Declared Independent Version Origin Contradicts the Evidence-Supported Fork Lineage.</strong> Methodological Lesson</p>
+<p><strong>A Modified or Forked Asset May Contain New Contributions Without Erasing Its Documented Relationship to Earlier Versions.</strong> ------------------------------ 69. Practical Use Case 4 — Historical Technical Drawing Is Silently Replaced Situation</p>
+<p>A hypothetical engineering organization issues a technical drawing in 2024.</p>
+<p><strong>Original Drawing</strong></p>
+<p>Revision A</p>
+<p>The drawing is used for a documented technical assessment.</p>
+<p>In 2026, the organization discovers an error and issues:</p>
+<p><strong>Corrected Drawing</strong></p>
+<p>Revision B</p>
+<p>The organization replaces the original digital file without preserving Revision A.</p>
+<p>A later review attempts to reconstruct the technical information available during the original assessment. AVM Assessment</p>
+<p>AVM identifies the original revision and subsequent correction.</p>
+<p>The corrected drawing may provide a more accurate technical representation.</p>
+<p>However, it must not erase the historical revision used in the earlier assessment.</p>
+<p>The organization must preserve the original version, correction event, revised version, evidence, and historical relationship. Governance Determination</p>
+<p><strong>FAIL — Historical Version Integrity Is Violated When the Original Drawing Revision Is Silently Replaced.</strong> Methodological Lesson</p>
+<p><strong>A Corrected Version Must Not Erase the Version That Actually Existed and Was Assessed at an Earlier Point in Time.</strong> ------------------------------ 70. Historical Version Reconstruction</p>
+<p>A historical version assessment must remain reconstructable from:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Version ID</strong></p>
+<p><strong>Revision ID</strong></p>
+<p><strong>Configuration Baseline</strong></p>
+<p><strong>Component Composition</strong></p>
+<p><strong>Component Versions</strong></p>
+<p><strong>Asset Boundary</strong></p>
+<p><strong>Candidate Rights Object References</strong></p>
+<p><strong>Version Lineage</strong></p>
+<p><strong>Change Event Records</strong></p>
+<p><strong>Version Evidence Available at Issuance</strong></p>
+<p><strong>Known Version Conflicts</strong></p>
+<p><strong>Original Verification Findings</strong></p>
+<p><strong>Original Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p>Reconstruction must distinguish the historical assessment basis from later corrections or new evidence. ------------------------------ 71. Reassessment Trigger Framework</p>
+<p>Material reassessment triggers may include:</p>
+<p><strong>Component Addition</strong></p>
+<p><strong>Component Removal</strong></p>
+<p><strong>Component Substitution</strong></p>
+<p><strong>Structural Modification</strong></p>
+<p><strong>Functional Modification</strong></p>
+<p><strong>Configuration Change</strong></p>
+<p><strong>Subject-Matter Change</strong></p>
+<p><strong>New Fork or Derivative Relationship Evidence</strong></p>
+<p><strong>Version Identity Conflict</strong></p>
+<p><strong>Version Substitution Finding</strong></p>
+<p><strong>Boundary Change</strong></p>
+<p><strong>Historical Evidence Correction</strong></p>
+<p><strong>Material Lineage Uncertainty</strong></p>
+<p>A trigger must initiate an assessment of relevance and materiality.</p>
+<p>It does not automatically require every historical version or downstream rights assessment to be recalculated. ------------------------------ 72. Verification Framework</p>
+<p>AVM supports:</p>
+<p><strong>Persistent Asset Identity Reference Verification</strong></p>
+<p><strong>Version Identity Verification</strong></p>
+<p><strong>Revision Identity Verification</strong></p>
+<p><strong>Configuration Baseline Verification</strong></p>
+<p><strong>Component Version Verification</strong></p>
+<p><strong>Version Lineage Verification</strong></p>
+<p><strong>Version Succession Verification</strong></p>
+<p><strong>Copy Relationship Verification</strong></p>
+<p><strong>Fork Relationship Verification</strong></p>
+<p><strong>Derivative Relationship Verification</strong></p>
+<p><strong>Branching Verification</strong></p>
+<p><strong>Merging Verification</strong></p>
+<p><strong>Component Addition Verification</strong></p>
+<p><strong>Component Removal Verification</strong></p>
+<p><strong>Component Substitution Verification</strong></p>
+<p><strong>Structural Change Verification</strong></p>
+<p><strong>Functional Change Verification</strong></p>
+<p><strong>Subject-Matter Change Verification</strong></p>
+<p><strong>Version-Specific Boundary Verification</strong></p>
+<p><strong>Version Evidence Verification</strong></p>
+<p><strong>Version Substitution Detection</strong></p>
+<p><strong>Version Conflict Verification</strong></p>
+<p><strong>Historical State Preservation Verification</strong></p>
+<p><strong>Retrospective Reassessment Verification</strong></p>
+<p><strong>Temporal Integrity Verification</strong></p>
+<p><strong>Governance Determination Verification</strong></p>
+<p>Verification findings must identify the applicable assessment scope, criteria, supporting evidence, and unresolved limitations. ------------------------------ 73. Non-Conformity Classification</p>
+<p>AVM recognizes:</p>
+<p><strong>Version Identity Non-Conformity</strong></p>
+<p><strong>Revision Identity Non-Conformity</strong></p>
+<p><strong>Configuration Identity Non-Conformity</strong></p>
+<p><strong>Component Version Non-Conformity</strong></p>
+<p><strong>Version Lineage Non-Conformity</strong></p>
+<p><strong>Version Succession Non-Conformity</strong></p>
+<p><strong>Copy Relationship Non-Conformity</strong></p>
+<p><strong>Fork Relationship Non-Conformity</strong></p>
+<p><strong>Derivative Relationship Non-Conformity</strong></p>
+<p><strong>Branching Non-Conformity</strong></p>
+<p><strong>Merging Non-Conformity</strong></p>
+<p><strong>Component Addition Non-Conformity</strong></p>
+<p><strong>Component Removal Non-Conformity</strong></p>
+<p><strong>Component Substitution Non-Conformity</strong></p>
+<p><strong>Structural Change Non-Conformity</strong></p>
+<p><strong>Functional Change Non-Conformity</strong></p>
+<p><strong>Subject-Matter Change Non-Conformity</strong></p>
+<p><strong>Version-Specific Boundary Non-Conformity</strong></p>
+<p><strong>Version Evidence Non-Conformity</strong></p>
+<p><strong>Version Substitution Non-Conformity</strong></p>
+<p><strong>Version Conflict Non-Conformity</strong></p>
+<p><strong>Historical Version Preservation Non-Conformity</strong></p>
+<p><strong>Retrospective Reassessment Non-Conformity</strong></p>
+<p><strong>Temporal Integrity Non-Conformity</strong></p>
+<p><strong>Version Verification Non-Conformity</strong></p>
+<p>A methodological version non-conformity does not independently establish infringement, invalid ownership, contractual breach, fraud, or legal liability. ------------------------------ 74. Cross-Module Boundary</p>
+<p><strong>AIDM — Asset Identification Module</strong></p>
+<p>Provides persistent asset identity and distinguishing evidence.</p>
+<p><strong>ARCM — Asset &amp; Rights Object Classification Module</strong></p>
+<p>Provides asset and candidate rights object classifications.</p>
+<p><strong>ACM — Asset Composition Module</strong></p>
+<p>Provides component identities, composition structures, and material dependency relationships.</p>
+<p><strong>ABM — Asset Boundary Module</strong></p>
+<p>Provides included, excluded, and unresolved subject-matter boundaries.</p>
+<p>AVM governs the version-specific and historical continuity of these references.</p>
+<p>It does not replace the specialized responsibilities of the preceding modules. ------------------------------ 75. Cross-Standard Boundary</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Evaluates version-specific origin and development evidence.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Evaluates contributions and attribution associated with asset versions.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Evaluates applicable legal recognition requirements and their temporal scope.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Evaluates ownership and entitlement claims concerning identified versions and subject matter.</p>
+<p><strong>JOAS — Joint Ownership &amp; Allocation Standard</strong></p>
+<p>Evaluates shared rights and decision authority where applicable.</p>
+<p><strong>KTS — Know-How &amp; Trade Secret Rights Standard</strong></p>
+<p>Evaluates version-specific confidential information and know-how conditions.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Evaluates licensing and exploitation conditions applicable to versions and components.</p>
+<p><strong>RTES — Rights Transfer &amp; Encumbrance Standard</strong></p>
+<p>Evaluates version-specific transfer subject matter and restrictions.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Evaluates competing claims concerning asset versions and their subject matter.</p>
+<p><strong>OCRLS — Ownership Continuity &amp; Rights Lifecycle Standard</strong></p>
+<p>Evaluates the continuity, change, expiry, and reassessment of rights over time.</p>
+<p>AVM provides version-specific identity and historical evidence references without assuming these standards&#x27; responsibilities. ------------------------------ 76. GIE™ Compatibility</p>
+<p>AVM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>Potential machine-readable objects include:</p>
+<p><strong>Primary Asset</strong></p>
+<p><strong>Asset Version</strong></p>
+<p><strong>Revision</strong></p>
+<p><strong>Configuration Baseline</strong></p>
+<p><strong>Component Version</strong></p>
+<p><strong>Version Lineage Relationship</strong></p>
+<p><strong>Predecessor Version</strong></p>
+<p><strong>Successor Version</strong></p>
+<p><strong>Copy Relationship</strong></p>
+<p><strong>Fork Relationship</strong></p>
+<p><strong>Derivative Relationship</strong></p>
+<p><strong>Branch Event</strong></p>
+<p><strong>Merge Event</strong></p>
+<p><strong>Component Change</strong></p>
+<p><strong>Structural Change</strong></p>
+<p><strong>Functional Change</strong></p>
+<p><strong>Subject-Matter Change</strong></p>
+<p><strong>Version-Specific Asset Boundary</strong></p>
+<p><strong>Version-Specific Rights Object Reference</strong></p>
+<p><strong>Version Evidence</strong></p>
+<p><strong>Version Conflict</strong></p>
+<p><strong>Version Substitution</strong></p>
+<p><strong>Historical Asset State</strong></p>
+<p><strong>Retrospective Reassessment</strong></p>
+<p><strong>Verification Finding</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A compatible implementation may evaluate whether:</p>
+<p>- Two materially different artifacts share an ambiguous version identifier. - A version record lacks a supporting configuration baseline. - A component change is omitted from version history. - A fork relationship is incorrectly represented as independent creation. - A derivative relationship lacks sufficient supporting evidence. - A later version inherits unsupported rights-related attributes from an earlier version. - A tested version differs from the version being assessed. - Historical version records are silently overwritten. - A historical as-of assessment incorporates future evidence. - A retrospective reassessment is represented as an original historical determination. - A version verification result is incorrectly represented as legal rights clearance. - Material version changes fail to trigger relevant cross-module reassessment.</p>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed production integration, validated software behavior, independent certification, or regulatory approval. ------------------------------ 77. Implementation Verification &amp; Acceptance</p>
+<p>AVM implementation acceptance requires evidence appropriate to the implemented functionality.</p>
+<p>Verification should include:</p>
+<p><strong>Positive Version Cases</strong></p>
+<p>Correct identification of asset versions and configurations.</p>
+<p><strong>Negative Version Cases</strong></p>
+<p>Rejection or qualification of unsupported version assertions.</p>
+<p><strong>Component Change Cases</strong></p>
+<p>Correct identification of material component additions, removals, and substitutions.</p>
+<p><strong>Lineage Cases</strong></p>
+<p>Correct reconstruction of predecessor, successor, fork, copy, merge, and derivative relationships.</p>
+<p><strong>Configuration Conflict Cases</strong></p>
+<p>Detection of materially different configurations sharing ambiguous identifiers.</p>
+<p><strong>Historical Cases</strong></p>
+<p>Preservation of original versions and later corrections.</p>
+<p><strong>Temporal Cases</strong></p>
+<p>Correct separation of asset valid time, evidence availability time, and assessment issuance time.</p>
+<p><strong>Cross-Module Cases</strong></p>
+<p>Correct interaction with AIDM, ARCM, ACM, and ABM.</p>
+<p><strong>Adversarial Cases</strong></p>
+<p>Resistance to misleading version labels, substituted artifacts, fabricated lineage claims, concealed component changes, and false rights clearance.</p>
+<p><strong>Regression Cases</strong></p>
+<p>Preservation of previously verified behavior after changes.</p>
+<p>Test outcomes must distinguish:</p>
+<p><strong>PASS</strong></p>
+<p><strong>CONDITIONAL</strong></p>
+<p><strong>FAIL</strong></p>
+<p><strong>NOT EXECUTED</strong></p>
+<p>A design scenario is not an executed software test.</p>
+<p>A successful unit test does not establish operational verification.</p>
+<p>Production authorization requires separate applicable evidence and approval. ------------------------------ 78. Canonical Boundary</p>
+<p><strong>AVM — Asset Version Module governs the identification, documentation, verification, and historical continuity of asset versions, revisions, configurations, material changes, and evidence-supported evolutionary relationships while preserving version-specific composition and boundary references.</strong></p>
+<p>Its responsibility begins with an identifiable asset and applicable existing or candidate version states.</p>
+<p>Its responsibility ends with an appropriately qualified Asset Version &amp; Continuity Record.</p>
+<p>AVM does not independently establish:</p>
+<p><strong>Persistent Asset Identity</strong></p>
+<p><strong>Final Asset or Rights Object Classification</strong></p>
+<p><strong>Complete Component Composition</strong></p>
+<p><strong>Final Asset Boundary Determination</strong></p>
+<p><strong>Origin or Development Provenance</strong></p>
+<p><strong>Authorship or Inventorship</strong></p>
+<p><strong>Legal Protection</strong></p>
+<p><strong>Ownership Entitlement</strong></p>
+<p><strong>Licensing Validity</strong></p>
+<p><strong>Transfer Authority</strong></p>
+<p><strong>Technical Correctness</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with the applicable AIROS modules, other OIGA™ Parent Standards, or competent external authorities. ------------------------------ 79. Canonical Closing Statement</p>
+<p><strong>An asset&#x27;s name may remain unchanged while the object behind that name evolves, and rights-related conclusions cannot remain reliable if the versions to which they refer are no longer distinguishable.</strong></p>
+<p>A software application may introduce third-party components in a later release.</p>
+<p>A technical design may change its subject matter through successive revisions.</p>
+<p>A dataset may incorporate new records and external sources.</p>
+<p>An industrial machine may receive replacement components and updated embedded software.</p>
+<p>A forked project may contain new contributions while retaining a traceable relationship to earlier work.</p>
+<p>Two artifacts may share the same version label while containing materially different configurations.</p>
+<p>And a corrected historical document may provide better information without replacing the version that actually existed at the original assessment time.</p>
+<p>AVM establishes the methodological structure required to govern these differences.</p>
+<p>It connects persistent asset identity, version identification, configuration baselines, component changes, structural and functional evolution, version lineage, candidate rights object references, evidence, verification, uncertainty, retrospective reassessment, and historical continuity into one coherent version governance framework.</p>
+<p>It ensures that an asset&#x27;s evolution remains traceable without automatically extending earlier ownership, licensing, or entitlement conclusions to materially different later versions.</p>
+<p>Within AIROS, AVM completes the asset identity, classification, composition, boundary, and version foundation upon which the remaining OIGA™ Parent Standards may depend.</p>
+<p><strong>AVM ensures that every material asset version remains identifiable, evidence-supported, historically reconstructable, and distinguishable from its predecessors and successors—without confusing technical evolution, version continuity, or successful verification with legal entitlement or authorization for real-world use.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

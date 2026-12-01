@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>ABM — Asset Boundary Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="ABM — Asset Boundary Module | OOF®. OIGA overview Standards &amp; modules index ABM — Asset Boundary Module ABM — Asset Boundary Module Architecture: OIGA™ —." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/01-airos-module-4.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/01-airos-module-4.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/01-airos-module-4.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="ABM — Asset Boundary Module | OOF®" />
+<meta property="og:description" content="ABM — Asset Boundary Module | OOF®. OIGA overview Standards &amp; modules index ABM — Asset Boundary Module ABM — Asset Boundary Module Architecture: OIGA™ —." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/01-airos-module-4.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — ABM — Asset Boundary Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ABM — Asset Boundary Module | OOF®" />
+<meta name="twitter:description" content="ABM — Asset Boundary Module | OOF®. OIGA overview Standards &amp; modules index ABM — Asset Boundary Module ABM — Asset Boundary Module Architecture: OIGA™ —." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — ABM — Asset Boundary Module | OOF®" />
+<meta name="DC.title" content="ABM — Asset Boundary Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/01-airos-module-4.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-4.html#webpage","url":"https://originopenfoundation.org/content/oiga/01-airos-module-4.html","name":"ABM — Asset Boundary Module | OOF®","description":"ABM — Asset Boundary Module | OOF®. OIGA overview Standards & modules index ABM — Asset Boundary Module ABM — Asset Boundary Module Architecture: OIGA™ —.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-4.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"ABM — Asset Boundary Module | OOF®","item":"https://originopenfoundation.org/content/oiga/01-airos-module-4.html"}]},"headline":"ABM — Asset Boundary Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/01-airos-module-4.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion & Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity & Cross-Standard Traceability Type: Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Governed Space: Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Governed Space","value":"Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification & Governance Determination Module ID: OIGA-PS01-M04 Origin ID: OOF-OIGA-AIROS-ABM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="abm-asset-boundary-module" data-oof-section-id="true" role="heading" aria-level="1">ABM — Asset Boundary Module</h1><p>ABM — Asset Boundary Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> AIROS — Asset Identity &amp; Rights Object Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Asset Boundary Governance, Rights Object Scope Delimitation, Inclusion &amp; Exclusion Integrity, Component Boundary Mapping, Composite Asset Boundaries, Overlapping Subject Matter, Boundary Evidence, Uncertainty, Historical Boundary Continuity &amp; Cross-Standard Traceability <strong>Type:</strong> Core Module <strong>Governed Space:</strong> Asset Boundary Identification, Rights Object Boundary Identification, Boundary Scope, Included Elements, Excluded Elements, Unresolved Elements, Component-Level Boundaries, Physical Boundaries, Digital Boundaries, Intangible Subject-Matter Boundaries, Composite Asset Boundaries, Embedded Components, External Dependencies, Shared Components, Overlapping Rights Objects, Boundary Evidence, Boundary Conflicts, Boundary Completeness, Boundary Corrections, Boundary Changes, Historical Boundary Preservation, Temporal Integrity, Verification &amp; Governance Determination <strong>Module ID:</strong> OIGA-PS01-M04 <strong>Origin ID:</strong> OOF-OIGA-AIROS-ABM <strong>Version:</strong> 1.0 Draft <strong>Status:</strong> Core Module Draft · Pending Canonical Validation <strong>Effective Date:</strong> 14.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> (MIP) Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>ABM — Asset Boundary Module</strong> establishes the methodological requirements for identifying, defining, verifying, and historically governing the boundaries of identifiable assets and candidate rights objects.</p>
+<p>ABM determines which identifiable elements fall within a specified asset or rights object boundary, which elements remain outside that boundary, and which elements cannot be conclusively classified as included or excluded on the available evidence.</p>
+<p>An asset may be identifiable and its components may be documented without establishing the precise scope of the object being assessed.</p>
+<p>A software product may contain original code, third-party libraries, external services, datasets, and independently licensed components.</p>
+<p>A manufactured machine may contain physical assemblies, embedded software, technical documentation, and externally supplied technology.</p>
+<p>A research project may produce an invention, technical drawings, datasets, publications, and confidential know-how.</p>
+<p>A digital platform may combine internally developed functionality with externally controlled infrastructure and content.</p>
+<p>In each situation, the boundary of the operational product may differ from the boundary of a particular asserted rights object.</p>
+<p>ABM therefore distinguishes:</p>
+<p><strong>Asset Boundary</strong></p>
+<p><strong>Component Boundary</strong></p>
+<p><strong>Rights Object Boundary</strong></p>
+<p><strong>Assessment Boundary</strong></p>
+<p><strong>Included Subject Matter</strong></p>
+<p><strong>Excluded Subject Matter</strong></p>
+<p><strong>Unresolved Subject Matter</strong></p>
+<p><strong>External Dependency</strong></p>
+<p><strong>Overlapping Subject Matter</strong></p>
+<p><strong>Boundary Evidence</strong></p>
+<p><strong>Historical Boundary State</strong></p>
+<p>These distinctions are essential because an ownership-related claim may be expressed more broadly than the identifiable subject matter supported by the evidence.</p>
+<p>A claim concerning a complete product must not automatically extend to every embedded component.</p>
+<p>A technical dependency must not automatically be included within an asset boundary.</p>
+<p>A reference to a dataset does not establish that the dataset itself belongs to the referenced asset.</p>
+<p>An asserted rights object must not silently expand beyond its identifiable subject matter.</p>
+<p>ABM establishes the methodological boundary needed for subsequent provenance, legal recognition, entitlement, licensing, transfer, and ownership claims assessments.</p>
+<p>It does not independently establish legal protection, ownership, licensing validity, or authority to exercise rights.</p>
+<p>Its principal governance sequence is:</p>
+<p><strong>Identified Asset → Classification &amp; Composition References → Boundary Purpose → Candidate Boundary → Inclusion &amp; Exclusion Assessment → Overlap &amp; Conflict Analysis → Evidence &amp; Uncertainty Review → Boundary Verification → Governed Boundary Record</strong></p>
+<p>Its principal output is the <strong>Asset &amp; Rights Object Boundary Record</strong>. ------------------------------ 2. Operational Role</p>
+<p>ABM establishes the asset and rights object boundary layer of AIROS.</p>
+<p>It governs:</p>
+<ul><li>Asset boundary identification.</li><li>Candidate rights object boundary identification.</li><li>Assessment scope delimitation.</li><li>Included and excluded elements.</li><li>Unresolved boundary elements.</li><li>Component-level boundary relationships.</li><li>Physical and digital asset boundaries.</li><li>Intangible subject-matter boundaries.</li><li>Composite asset boundaries.</li><li>Embedded and external component distinctions.</li><li>Overlapping subject matter.</li><li>Boundary evidence and provenance.</li><li>Boundary completeness.</li><li>Boundary conflicts.</li><li>Boundary uncertainty.</li><li>Boundary corrections.</li><li>Historical boundary continuity.</li><li>Cross-module boundary traceability.</li></ul>
+<p>ABM does not replace asset identification, rights object classification, composition mapping, or version governance.</p>
+<p>It uses their outputs to establish the precise scope of the asset or candidate rights object being assessed. ------------------------------ 3. Operational Question</p>
+<p><strong>How can the boundaries of identifiable assets and candidate rights objects be established, verified, and preserved so that ownership-related assessments concern precisely defined subject matter without silently including external components, excluding material elements, expanding claims beyond available evidence, or confusing asset boundaries with legally recognized rights?</strong> ------------------------------ 4. Position Within AIROS</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p>AIDM — Asset Identification Module</p>
+<p>↓</p>
+<p>ARCM — Asset &amp; Rights Object Classification Module</p>
+<p>↓</p>
+<p>ACM — Asset Composition Module</p>
+<p>↓</p>
+<p><strong>ABM — Asset Boundary Module</strong></p>
+<p>↓</p>
+<p>AVM — Asset Version Module</p>
+<p>AIDM establishes the identity of the asset.</p>
+<p>ARCM identifies relevant asset classifications and candidate rights objects.</p>
+<p>ACM establishes material component and dependency relationships.</p>
+<p>ABM determines the applicable inclusion, exclusion, and unresolved boundaries.</p>
+<p>AVM governs boundary-related changes across material asset versions and historical states.</p>
+<p>These modules may operate iteratively when new evidence reveals previously unidentified components, changed classifications, or incorrect boundary assumptions. ------------------------------ 5. Governed Space</p>
+<p>ABM governs:</p>
+<p><strong>Asset Boundary Identity</strong></p>
+<p><strong>Rights Object Boundary Identity</strong></p>
+<p><strong>Assessment Boundary</strong></p>
+<p><strong>Boundary Purpose</strong></p>
+<p><strong>Included Elements</strong></p>
+<p><strong>Excluded Elements</strong></p>
+<p><strong>Unresolved Elements</strong></p>
+<p><strong>Component-Level Boundaries</strong></p>
+<p><strong>Composite Asset Boundaries</strong></p>
+<p><strong>Physical &amp; Digital Boundaries</strong></p>
+<p><strong>Intangible Subject-Matter Boundaries</strong></p>
+<p><strong>Embedded Component Boundaries</strong></p>
+<p><strong>External Dependency Boundaries</strong></p>
+<p><strong>Overlapping Subject Matter</strong></p>
+<p><strong>Boundary Evidence</strong></p>
+<p><strong>Boundary Completeness</strong></p>
+<p><strong>Boundary Conflicts</strong></p>
+<p><strong>Boundary Uncertainty</strong></p>
+<p><strong>Historical Boundary Continuity</strong> ------------------------------ 6. Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>An evidence-supported boundary definition identifying the included, excluded, and unresolved subject matter of an identifiable asset or candidate rights object for a specified assessment purpose, together with its component relationships, supporting evidence, uncertainty, and historical references.</strong></p>
+<p>Relevant fields include:</p>
+<p><strong>Boundary Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID</strong></p>
+<p><strong>Boundary Assessment ID</strong></p>
+<p><strong>Boundary Purpose</strong></p>
+<p><strong>Boundary Type</strong></p>
+<p><strong>Boundary Description</strong></p>
+<p><strong>Included Element References</strong></p>
+<p><strong>Excluded Element References</strong></p>
+<p><strong>Unresolved Element References</strong></p>
+<p><strong>Component Relationship References</strong></p>
+<p><strong>External Dependency References</strong></p>
+<p><strong>Overlapping Boundary References</strong></p>
+<p><strong>Boundary Evidence</strong></p>
+<p><strong>Boundary Status</strong></p>
+<p><strong>Material Conflicts</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Boundary References</strong></p>
+<p>A boundary definition identifies the subject matter of an assessment.</p>
+<p>It does not independently establish ownership or legally enforceable rights over that subject matter. ------------------------------ 7. Scope</p>
+<p>ABM applies to boundary assessments involving:</p>
+<p><strong>Physical Assets</strong></p>
+<p><strong>Digital Assets</strong></p>
+<p><strong>Software Products</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Technical Designs</strong></p>
+<p><strong>Documented Inventions</strong></p>
+<p><strong>Creative Works</strong></p>
+<p><strong>Confidential Know-How</strong></p>
+<p><strong>Composite Products</strong></p>
+<p><strong>Mixed Physical and Intangible Assets</strong></p>
+<p><strong>Shared or Overlapping Subject Matter</strong></p>
+<p><strong>Other Identifiable Rights-Related Objects</strong></p>
+<p>The required boundary precision must be proportionate to the assessment purpose and material rights-related risks.</p>
+<p>A broad asset description may be sufficient for preliminary identification but insufficient for a component-specific ownership or licensing assessment. ------------------------------ 8. Foundational Principle</p>
+<p><strong>Identifiable Asset ≠ Defined Rights Object Boundary ≠ Established Legal Entitlement.</strong></p>
+<p>Knowing that an asset exists does not establish which elements belong to a particular asserted rights object or who is entitled to exercise rights over them.</p>
+<p>Additional distinctions apply:</p>
+<p><strong>Asset Boundary ≠ Ownership Boundary.</strong></p>
+<p><strong>Component Inclusion ≠ Component Ownership.</strong></p>
+<p><strong>Functional Dependency ≠ Boundary Inclusion.</strong></p>
+<p><strong>Physical Possession ≠ Rights Object Scope.</strong></p>
+<p><strong>Referenced Information ≠ Included Information.</strong></p>
+<p><strong>Operational Product Boundary ≠ Intellectual Property Boundary.</strong></p>
+<p><strong>Overlapping Subject Matter ≠ Identical Legal Rights.</strong></p>
+<p><strong>Verified Boundary ≠ Rights Clearance.</strong></p>
+<p><strong>Boundary Completeness ≠ Operational Authorization.</strong> ------------------------------ 9. Boundary Identity</p>
+<p>Every material boundary assessment must possess an identifiable record.</p>
+<p>Required references include:</p>
+<p><strong>Boundary Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID, Where Applicable</strong></p>
+<p><strong>Assessment Purpose</strong></p>
+<p><strong>Boundary Description</strong></p>
+<p><strong>Boundary Evidence</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Responsible Assessment Function</strong></p>
+<p>A boundary record must remain distinguishable from the identity of the underlying asset.</p>
+<p>Multiple boundary assessments may concern the same asset for different purposes. ------------------------------ 10. Boundary Purpose</p>
+<p>ABM requires the purpose of each boundary assessment to be explicit.</p>
+<p>Relevant purposes may include:</p>
+<p><strong>Asset Identification Support</strong></p>
+<p><strong>Rights Object Delimitation</strong></p>
+<p><strong>Component-Level Assessment</strong></p>
+<p><strong>Provenance Assessment Preparation</strong></p>
+<p><strong>Ownership Claim Scope Identification</strong></p>
+<p><strong>Licensing Assessment Preparation</strong></p>
+<p><strong>Transfer Subject-Matter Identification</strong></p>
+<p><strong>Historical Boundary Reconstruction</strong></p>
+<p>The assessment purpose determines which boundary distinctions are material.</p>
+<p>A boundary established for technical inventory purposes must not automatically be treated as sufficient for legal entitlement analysis. ------------------------------ 11. Boundary Types</p>
+<p>ABM distinguishes:</p>
+<p><strong>Physical Boundary</strong></p>
+<p><strong>Digital Boundary</strong></p>
+<p><strong>Informational Boundary</strong></p>
+<p><strong>Technical Subject-Matter Boundary</strong></p>
+<p><strong>Creative Subject-Matter Boundary</strong></p>
+<p><strong>Composite Asset Boundary</strong></p>
+<p><strong>Component Boundary</strong></p>
+<p><strong>Candidate Rights Object Boundary</strong></p>
+<p><strong>Assessment Boundary</strong></p>
+<p>A single asset may require multiple boundary types.</p>
+<p>These boundaries may overlap without being identical. ------------------------------ 12. Asset Boundary Versus Rights Object Boundary</p>
+<p>An asset boundary identifies the scope of an identifiable asset.</p>
+<p>A rights object boundary identifies the specific subject matter to which an asserted right refers.</p>
+<p>For example:</p>
+<p>An industrial machine may constitute one physical asset.</p>
+<p>Its embedded software may constitute separately identifiable subject matter.</p>
+<p>Its technical drawings may constitute another subject-matter object.</p>
+<p>A patented claim, where legally established, may concern defined technical subject matter that does not correspond exactly to the machine&#x27;s physical boundary.</p>
+<p>ABM preserves these distinctions.</p>
+<p>It does not determine whether the asserted legal rights exist. ------------------------------ 13. Included Elements</p>
+<p>Included elements are those supported as falling within the specified boundary.</p>
+<p>Relevant information includes:</p>
+<p><strong>Element ID</strong></p>
+<p><strong>Element Description</strong></p>
+<p><strong>Parent Asset Reference</strong></p>
+<p><strong>Inclusion Basis</strong></p>
+<p><strong>Applicable Boundary Scope</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Inclusion Status</strong></p>
+<p>Inclusion must be justified by evidence appropriate to the object and assessment.</p>
+<p>An element must not be included merely because it is associated with the same organization, project, product name, or commercial offering. ------------------------------ 14. Excluded Elements</p>
+<p>Excluded elements are those established as outside the specified boundary.</p>
+<p>Relevant information includes:</p>
+<p><strong>Element ID</strong></p>
+<p><strong>Exclusion Description</strong></p>
+<p><strong>Exclusion Basis</strong></p>
+<p><strong>Relevant External Relationship</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Assessment Scope</strong></p>
+<p>An excluded element may remain operationally relevant.</p>
+<p>Exclusion from one boundary does not establish that the element is irrelevant to all subsequent assessments.</p>
+<p>An excluded software library may remain relevant to licensing.</p>
+<p>An excluded external dataset may remain relevant to data access and use restrictions. ------------------------------ 15. Unresolved Elements</p>
+<p>An unresolved element is one whose boundary status cannot be defensibly established from the available evidence.</p>
+<p>Relevant causes include:</p>
+<p><strong>Incomplete Documentation</strong></p>
+<p><strong>Conflicting Component Records</strong></p>
+<p><strong>Ambiguous Subject Matter</strong></p>
+<p><strong>Unknown External Dependencies</strong></p>
+<p><strong>Missing Technical Evidence</strong></p>
+<p><strong>Unclear Historical Scope</strong></p>
+<p><strong>Disputed Inclusion</strong></p>
+<p><strong>Insufficient Rights Object Description</strong></p>
+<p>Unresolved elements must remain visible.</p>
+<p>ABM must not automatically classify them as included or excluded.</p>
+<p><strong>Unknown Boundary Status ≠ Confirmed Exclusion.</strong> ------------------------------ 16. Boundary Inclusion Criteria</p>
+<p>Inclusion criteria must be appropriate to the boundary type.</p>
+<p>Possible criteria include:</p>
+<p><strong>Physical Integration</strong></p>
+<p><strong>Documented Component Membership</strong></p>
+<p><strong>Digital Package Membership</strong></p>
+<p><strong>Defined Information Content</strong></p>
+<p><strong>Identifiable Technical Subject Matter</strong></p>
+<p><strong>Documented Expressive Content</strong></p>
+<p><strong>Explicit Scope Definition</strong></p>
+<p><strong>Supported Structural Relationship</strong></p>
+<p>No single criterion is universally sufficient.</p>
+<p>Physical integration may support a physical asset boundary without establishing intellectual property entitlement.</p>
+<p>A contractual description may identify the intended subject matter without proving ownership or legal validity. ------------------------------ 17. Boundary Exclusion Criteria</p>
+<p>Exclusion may be supported by:</p>
+<p><strong>Separate Object Identity</strong></p>
+<p><strong>External Hosting</strong></p>
+<p><strong>Independent Component Reference</strong></p>
+<p><strong>Documented Non-Inclusion</strong></p>
+<p><strong>Defined Scope Limitation</strong></p>
+<p><strong>Evidence of Separate Subject Matter</strong></p>
+<p><strong>Applicable Boundary Criteria</strong></p>
+<p>An exclusion must be supported by the relevant assessment framework.</p>
+<p>The absence of evidence of inclusion does not automatically establish evidence of exclusion. ------------------------------ 18. Boundary Granularity</p>
+<p>Boundary granularity determines the level of detail at which the subject matter is delimited.</p>
+<p>Relevant levels include:</p>
+<p><strong>Complete Asset</strong></p>
+<p><strong>Subsystem</strong></p>
+<p><strong>Component</strong></p>
+<p><strong>Subcomponent</strong></p>
+<p><strong>Individual Digital Artifact</strong></p>
+<p><strong>Defined Information Collection</strong></p>
+<p><strong>Specific Technical Feature</strong></p>
+<p><strong>Specific Expressive Element</strong></p>
+<p><strong>Candidate Rights Object</strong></p>
+<p>The required granularity depends on the assessment.</p>
+<p>A whole-product boundary may be inadequate where a claim concerns a single software component or technical feature.</p>
+<p>ABM must preserve the level of precision necessary for defensible downstream assessment. ------------------------------ 19. Physical Asset Boundaries</p>
+<p>Physical asset boundaries may concern:</p>
+<p><strong>Manufactured Products</strong></p>
+<p><strong>Machines</strong></p>
+<p><strong>Assemblies</strong></p>
+<p><strong>Equipment</strong></p>
+<p><strong>Materials</strong></p>
+<p><strong>Physical Documents</strong></p>
+<p><strong>Other Tangible Objects</strong></p>
+<p>ABM identifies the relevant physical inclusion and exclusion criteria.</p>
+<p>Physical attachment does not independently establish ownership of the attached component.</p>
+<p>Physical boundaries must not be confused with the scope of associated intangible rights. ------------------------------ 20. Digital Asset Boundaries</p>
+<p>Digital boundaries may concern:</p>
+<p><strong>Source-Code Repositories</strong></p>
+<p><strong>Software Packages</strong></p>
+<p><strong>Executable Artifacts</strong></p>
+<p><strong>Configuration Files</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Digital Documents</strong></p>
+<p><strong>Media Files</strong></p>
+<p><strong>Digital Product Components</strong></p>
+<p>ABM distinguishes files or components included in the assessed object from external resources referenced by it.</p>
+<p>A repository boundary does not automatically establish the boundary of a distributed software product.</p>
+<p>A software package boundary does not automatically establish ownership of every included component. ------------------------------ 21. Software Product Boundaries</p>
+<p>Software products may involve:</p>
+<p><strong>Original Code</strong></p>
+<p><strong>Third-Party Libraries</strong></p>
+<p><strong>Embedded Dependencies</strong></p>
+<p><strong>Configuration Artifacts</strong></p>
+<p><strong>Documentation</strong></p>
+<p><strong>External APIs</strong></p>
+<p><strong>Remote Services</strong></p>
+<p><strong>Associated Data</strong></p>
+<p>ABM identifies which elements fall within the specified software asset boundary.</p>
+<p>It preserves external dependencies and separately identifiable subject matter.</p>
+<p>The boundary must not silently expand from the delivered software artifact to external systems on which it depends. ------------------------------ 22. Dataset Boundaries</p>
+<p>Dataset boundaries may involve:</p>
+<p><strong>Included Records</strong></p>
+<p><strong>Excluded Records</strong></p>
+<p><strong>Data Fields</strong></p>
+<p><strong>Schema Elements</strong></p>
+<p><strong>Source References</strong></p>
+<p><strong>External Data Links</strong></p>
+<p><strong>Collection Versions</strong></p>
+<p><strong>Defined Data Subsets</strong></p>
+<p>ABM distinguishes the identified dataset from external information sources and associated processing systems.</p>
+<p>A dataset boundary does not establish exclusive ownership of the information it contains.</p>
+<p>It also does not establish unrestricted processing or disclosure permission. ------------------------------ 23. Technical Design Boundaries</p>
+<p>Technical design boundaries may concern:</p>
+<p><strong>Drawings</strong></p>
+<p><strong>Models</strong></p>
+<p><strong>Specifications</strong></p>
+<p><strong>Defined Technical Features</strong></p>
+<p><strong>Engineering Calculations</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p><strong>Design Components</strong></p>
+<p>ABM identifies the specific technical subject matter under assessment.</p>
+<p>A technical drawing may describe an entire machine while a particular asserted right concerns only a defined feature.</p>
+<p>The boundary of the documentation must not automatically be equated with the boundary of the asserted legal right. ------------------------------ 24. Invention-Related Subject-Matter Boundaries</p>
+<p>An invention-related assessment may require distinguishing:</p>
+<p><strong>Technical Concept</strong></p>
+<p><strong>Documented Implementation</strong></p>
+<p><strong>Specific Technical Features</strong></p>
+<p><strong>Prototype</strong></p>
+<p><strong>Technical Drawings</strong></p>
+<p><strong>Claimed Invention Scope</strong></p>
+<p>ABM identifies candidate technical subject-matter boundaries.</p>
+<p>It does not determine patentability, the legally operative scope of patent claims, inventorship, or patent entitlement.</p>
+<p>Those questions require the applicable legal and specialized assessments. ------------------------------ 25. Creative Work Boundaries</p>
+<p>Creative works may contain:</p>
+<p><strong>Original Expression</strong></p>
+<p><strong>Third-Party Materials</strong></p>
+<p><strong>Referenced Works</strong></p>
+<p><strong>Embedded Media</strong></p>
+<p><strong>Collaborative Contributions</strong></p>
+<p><strong>Separately Identifiable Elements</strong></p>
+<p>ABM identifies the relevant expressive subject matter.</p>
+<p>It does not establish originality, copyright subsistence, authorship, ownership, or infringement.</p>
+<p>A complete publication may contain material governed by different rights relationships. ------------------------------ 26. Know-How and Confidential Information Boundaries</p>
+<p>Know-how boundaries may concern:</p>
+<p><strong>Documented Procedures</strong></p>
+<p><strong>Technical Methods</strong></p>
+<p><strong>Process Parameters</strong></p>
+<p><strong>Confidential Specifications</strong></p>
+<p><strong>Defined Information Collections</strong></p>
+<p><strong>Identifiable Operational Knowledge</strong></p>
+<p>ABM identifies the information claimed to fall within the relevant subject matter.</p>
+<p>A broad assertion that an entire business process is confidential is not sufficient to establish the precise boundary of a candidate trade secret.</p>
+<p>Legal trade secret qualification belongs to KTS — Know-How &amp; Trade Secret Rights Standard. ------------------------------ 27. Composite Asset Boundaries</p>
+<p>Composite assets may contain multiple independently relevant elements.</p>
+<p>ABM identifies:</p>
+<p><strong>Primary Asset Boundary</strong></p>
+<p><strong>Included Components</strong></p>
+<p><strong>Excluded Components</strong></p>
+<p><strong>External Dependencies</strong></p>
+<p><strong>Shared Components</strong></p>
+<p><strong>Unresolved Components</strong></p>
+<p><strong>Candidate Rights Object Boundaries</strong></p>
+<p>A complete product boundary may coexist with narrower component-level boundaries.</p>
+<p>The existence of one integrated product does not establish one uniform rights object. ------------------------------ 28. Embedded Component Boundaries</p>
+<p>Embedded components may include:</p>
+<p><strong>Firmware</strong></p>
+<p><strong>Software Libraries</strong></p>
+<p><strong>Electronic Subsystems</strong></p>
+<p><strong>Technical Designs</strong></p>
+<p><strong>Licensed Digital Materials</strong></p>
+<p><strong>Integrated Third-Party Technology</strong></p>
+<p>ABM determines whether the embedded component falls within the relevant technical or asset boundary.</p>
+<p>It does not establish that the owner of the larger asset owns the component&#x27;s underlying intellectual property. ------------------------------ 29. External Dependency Boundaries</p>
+<p>External dependencies may include:</p>
+<p><strong>Cloud Services</strong></p>
+<p><strong>External Databases</strong></p>
+<p><strong>Third-Party APIs</strong></p>
+<p><strong>Remote Processing Systems</strong></p>
+<p><strong>External Technical Documentation</strong></p>
+<p><strong>Externally Hosted Software</strong></p>
+<p>ABM distinguishes dependency from inclusion.</p>
+<p>An asset may require an external service to operate.</p>
+<p>That does not make the external service part of the asset being transferred or claimed.</p>
+<p><strong>Operational Dependency ≠ Boundary Membership.</strong> ------------------------------ 30. Shared Component Boundaries</p>
+<p>A component may appear in multiple asset structures.</p>
+<p>ABM must preserve the distinction between:</p>
+<p><strong>Component Identity</strong></p>
+<p><strong>Component Instance</strong></p>
+<p><strong>Component Inclusion in a Particular Asset</strong></p>
+<p><strong>Shared Reference</strong></p>
+<p><strong>Candidate Rights Object Scope</strong></p>
+<p>A shared component may be included in several technical asset boundaries without establishing shared ownership.</p>
+<p>Component-level entitlement remains a separate assessment. ------------------------------ 31. Overlapping Asset Boundaries</p>
+<p>Two or more asset boundaries may overlap.</p>
+<p>Examples include:</p>
+<p><strong>Shared Software Components</strong></p>
+<p><strong>Common Engineering Documentation</strong></p>
+<p><strong>Reusable Design Elements</strong></p>
+<p><strong>Shared Information Collections</strong></p>
+<p><strong>Common Physical Subassemblies</strong></p>
+<p>ABM identifies the overlap and its evidentiary basis.</p>
+<p>Overlap does not automatically establish that the assets are identical or that their ownership rights are shared. ------------------------------ 32. Overlapping Rights Object Boundaries</p>
+<p>Different asserted rights may concern overlapping subject matter.</p>
+<p>For example, a technical design may be referenced in copyright-related, design-related, patent-related, or contractual claims.</p>
+<p>ABM identifies the relevant overlap.</p>
+<p>It does not determine whether the corresponding legal rights coexist, conflict, or are enforceable.</p>
+<p><strong>Overlapping Subject Matter ≠ Identical Legal Entitlement.</strong> ------------------------------ 33. Whole-Asset Claims Versus Partial-Asset Claims</p>
+<p>An ownership-related claim may concern:</p>
+<p><strong>An Entire Asset</strong></p>
+<p><strong>A Defined Component</strong></p>
+<p><strong>A Specific Technical Feature</strong></p>
+<p><strong>A Particular Creative Element</strong></p>
+<p><strong>A Defined Dataset Subset</strong></p>
+<p><strong>A Limited Rights Object</strong></p>
+<p>ABM requires the asserted scope to remain distinguishable from the broader asset.</p>
+<p>A claim supported only for a component must not be represented as covering the entire product. ------------------------------ 34. Boundary Overreach</p>
+<p>Boundary overreach occurs when an asserted or recorded boundary extends beyond the subject matter supported by applicable evidence.</p>
+<p>Indicators may include:</p>
+<p><strong>Unsupported Inclusion of Third-Party Components</strong></p>
+<p><strong>Unjustified Whole-Product Scope</strong></p>
+<p><strong>Inclusion of External Services</strong></p>
+<p><strong>Unsubstantiated Dataset Coverage</strong></p>
+<p><strong>Unclear Technical Feature Expansion</strong></p>
+<p><strong>Unverified Rights Object Enlargement</strong></p>
+<p>ABM identifies methodological overreach.</p>
+<p>It does not independently determine legal infringement or invalidity. ------------------------------ 35. Boundary Understatement</p>
+<p>Boundary understatement occurs when material elements are omitted from a boundary that purports to represent the complete assessed object.</p>
+<p>Examples include:</p>
+<p><strong>Undeclared Embedded Components</strong></p>
+<p><strong>Missing Software Dependencies</strong></p>
+<p><strong>Omitted Technical Documentation</strong></p>
+<p><strong>Unrecorded Dataset Elements</strong></p>
+<p><strong>Missing Composite Asset Components</strong></p>
+<p>ABM evaluates whether the omission affects the stated boundary purpose.</p>
+<p>An intentionally narrow boundary is not a non-conformity when its limitations are explicit and appropriate. ------------------------------ 36. Boundary Evidence</p>
+<p>Boundary evidence may include:</p>
+<p><strong>Asset Inventories</strong></p>
+<p><strong>Bills of Materials</strong></p>
+<p><strong>Technical Drawings</strong></p>
+<p><strong>Software Manifests</strong></p>
+<p><strong>Repository Records</strong></p>
+<p><strong>Dataset Schemas</strong></p>
+<p><strong>Document Inventories</strong></p>
+<p><strong>Physical Inspection Records</strong></p>
+<p><strong>Technical Specifications</strong></p>
+<p><strong>Defined Subject-Matter Descriptions</strong></p>
+<p><strong>Contractual Scope References</strong></p>
+<p>Evidence must support the particular inclusion, exclusion, or unresolved finding.</p>
+<p>The existence of a document does not independently establish the accuracy of its boundary declaration. ------------------------------ 37. Boundary Evidence Provenance</p>
+<p>Material boundary evidence must preserve:</p>
+<p><strong>Evidence ID</strong></p>
+<p><strong>Evidence Source</strong></p>
+<p><strong>Affected Asset or Rights Object</strong></p>
+<p><strong>Boundary Assertion</strong></p>
+<p><strong>Relevant Component References</strong></p>
+<p><strong>Evidence Availability Time</strong></p>
+<p><strong>Integrity Reference</strong></p>
+<p><strong>Assessment Use</strong></p>
+<p>Source authenticity must remain distinguishable from substantive boundary accuracy.</p>
+<p>A signed statement may still describe an incorrect boundary. ------------------------------ 38. Declared Versus Verified Boundaries</p>
+<p>ABM distinguishes:</p>
+<p><strong>Declared Boundary</strong></p>
+<p>The scope represented by a participant or source.</p>
+<p><strong>Observed Boundary</strong></p>
+<p>The scope established through applicable observation or inspection.</p>
+<p><strong>Evidence-Supported Boundary</strong></p>
+<p>The scope supported by the available evidence.</p>
+<p><strong>Verified Boundary</strong></p>
+<p>The scope that satisfies the applicable verification criteria.</p>
+<p><strong>Unresolved Boundary</strong></p>
+<p>The scope that cannot be conclusively established.</p>
+<p>These states must not be silently treated as equivalent. ------------------------------ 39. Boundary Completeness</p>
+<p>Boundary completeness concerns whether the specified assessment has sufficiently identified material included, excluded, and unresolved elements.</p>
+<p>ABM distinguishes:</p>
+<p><strong>Complete for Defined Assessment Scope</strong></p>
+<p><strong>Partially Complete</strong></p>
+<p><strong>Incomplete</strong></p>
+<p><strong>Conflicted</strong></p>
+<p><strong>Indeterminate</strong></p>
+<p>Completeness must be evaluated against explicit criteria.</p>
+<p>A complete boundary record does not establish that every included element is legally owned, licensed, or authorized for use. ------------------------------ 40. Boundary Conflict</p>
+<p>Boundary conflicts may arise when:</p>
+<ul><li>Different records identify incompatible asset scopes.</li><li>A component is simultaneously declared included and excluded.</li><li>A software package manifest conflicts with the delivered artifact.</li><li>A rights object description exceeds the documented subject matter.</li><li>An external dependency is represented as an included component.</li><li>Historical records describe incompatible boundaries.</li><li>A component&#x27;s identity or relationship remains disputed.</li></ul>
+<p>Material conflicts must remain visible.</p>
+<p>ABM must not automatically adopt the broadest boundary or the claimant&#x27;s preferred interpretation. ------------------------------ 41. Boundary Conflict Resolution</p>
+<p>Conflict resolution requires:</p>
+<p><strong>Identification of Conflicting Boundaries</strong></p>
+<p><strong>Affected Asset and Rights Object References</strong></p>
+<p><strong>Applicable Boundary Criteria</strong></p>
+<p><strong>Supporting and Contradictory Evidence</strong></p>
+<p><strong>Alternative Boundary Interpretations</strong></p>
+<p><strong>Reasoned Resolution</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p><strong>Recorded Outcome</strong></p>
+<p>Where the evidence does not support a defensible resolution, the boundary must remain unresolved. ------------------------------ 42. Boundary Uncertainty</p>
+<p>Boundary uncertainty may arise from:</p>
+<p><strong>Incomplete Component Information</strong></p>
+<p><strong>Ambiguous Subject Matter</strong></p>
+<p><strong>Missing Documentation</strong></p>
+<p><strong>Conflicting Asset Records</strong></p>
+<p><strong>Unknown External Dependencies</strong></p>
+<p><strong>Unclear Technical Scope</strong></p>
+<p><strong>Unverified Historical Boundaries</strong></p>
+<p><strong>Insufficient Rights Object Identification</strong></p>
+<p>Material uncertainty must remain explicit.</p>
+<p>An unresolved element must not be silently treated as included, excluded, or legally cleared. ------------------------------ 43. Boundary Status</p>
+<p>ABM applies:</p>
+<p><strong>DEFINED</strong></p>
+<p>The boundary is sufficiently established for the specified assessment purpose.</p>
+<p><strong>PARTIALLY DEFINED</strong></p>
+<p>Material elements remain unresolved.</p>
+<p><strong>CONFLICTED</strong></p>
+<p>Material evidence supports incompatible boundary conclusions.</p>
+<p><strong>UNRESOLVED</strong></p>
+<p>Available evidence is insufficient to establish the required boundary.</p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>The boundary requirement does not apply.</p>
+<p>Boundary status does not establish ownership or legal entitlement. ------------------------------ 44. Confidence Classification</p>
+<p>ABM applies:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable evidence supports the boundary finding.</p>
+<p><strong>Reconciled</strong> — The boundary is supported through documented reconciliation.</p>
+<p><strong>Estimated</strong> — The finding depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence supports incompatible boundary conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence must refer to the specific boundary finding.</p>
+<p>It must not be presented as unrestricted assurance concerning ownership or rights. ------------------------------ 45. Boundary Corrections</p>
+<p>A boundary correction may be required when:</p>
+<p><strong>A Component Was Incorrectly Included</strong></p>
+<p><strong>A Material Component Was Omitted</strong></p>
+<p><strong>An External Dependency Was Misclassified</strong></p>
+<p><strong>A Rights Object Was Defined Too Broadly</strong></p>
+<p><strong>A Rights Object Was Defined Too Narrowly</strong></p>
+<p><strong>New Evidence Resolves an Ambiguity</strong></p>
+<p><strong>A Historical Boundary Error Is Identified</strong></p>
+<p>A correction must preserve:</p>
+<p><strong>Original Boundary</strong></p>
+<p><strong>Correction Reason</strong></p>
+<p><strong>Corrected Boundary</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Correction Timestamp</strong></p>
+<p><strong>Affected Assessments</strong></p>
+<p>The original boundary record must not be silently erased. ------------------------------ 46. Boundary Changes Versus Boundary Corrections</p>
+<p>ABM distinguishes:</p>
+<p><strong>Actual Boundary Change</strong></p>
+<p>A material change in the asset or subject matter.</p>
+<p><strong>Boundary Correction</strong></p>
+<p>A correction of an earlier description or assessment.</p>
+<p><strong>Assessment Scope Revision</strong></p>
+<p>A change in the purpose or extent of the assessment.</p>
+<p><strong>New Evidence</strong></p>
+<p>Information that changes what can be established about an existing boundary.</p>
+<p>These events must not be silently treated as equivalent.</p>
+<p>A revised description does not necessarily establish that the underlying asset physically or digitally changed. ------------------------------ 47. Historical Boundary Continuity</p>
+<p>Every material boundary state must remain reconstructable.</p>
+<p>Relevant references include:</p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Boundary Record Version</strong></p>
+<p><strong>Included Elements</strong></p>
+<p><strong>Excluded Elements</strong></p>
+<p><strong>Unresolved Elements</strong></p>
+<p><strong>Boundary Criteria</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Known Conflicts</strong></p>
+<p><strong>Boundary Status</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>Later corrections must preserve the original historical record.</p>
+<p>AVM governs the associated asset version continuity. ------------------------------ 48. Temporal Integrity</p>
+<p>ABM distinguishes:</p>
+<p><strong>Boundary Valid Time</strong></p>
+<p>The time during which the relevant asset or subject-matter boundary applied.</p>
+<p><strong>Evidence Availability Time</strong></p>
+<p>The time when supporting evidence became available.</p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p>The time when the boundary assessment was issued.</p>
+<p>These dimensions must remain distinguishable.</p>
+<p>A historical as-of assessment must not silently incorporate future evidence.</p>
+<p>A retrospective reassessment may use later evidence but must be identified as retrospective. ------------------------------ 49. Boundary Verification</p>
+<p>ABM verifies whether:</p>
+<p><strong>The Asset Is Identifiable</strong></p>
+<p><strong>The Candidate Rights Object Is Identifiable</strong></p>
+<p><strong>The Boundary Purpose Is Explicit</strong></p>
+<p><strong>Included Elements Are Supported</strong></p>
+<p><strong>Excluded Elements Are Supported</strong></p>
+<p><strong>Unresolved Elements Remain Visible</strong></p>
+<p><strong>Component Relationships Are Consistent</strong></p>
+<p><strong>External Dependencies Are Distinguished</strong></p>
+<p><strong>Material Overlaps Are Identified</strong></p>
+<p><strong>Boundary Conflicts Are Evaluated</strong></p>
+<p><strong>Boundary Completeness Is Appropriately Qualified</strong></p>
+<p><strong>Historical Boundary References Are Preserved</strong></p>
+<p>Verification must remain bounded by the applicable assessment scope. ------------------------------ 50. Boundary Verification Versus Rights Verification</p>
+<p>ABM verifies boundary integrity.</p>
+<p>It does not establish whether the subject matter is legally protected or owned by a particular claimant.</p>
+<p>A correctly defined software component may remain subject to a third-party license.</p>
+<p>A clearly identified technical feature may not qualify for patent protection.</p>
+<p>A defined dataset may remain subject to external rights or restrictions.</p>
+<p><strong>Verified Boundary ≠ Verified Entitlement.</strong> ------------------------------ 51. Boundary Verification Versus Operational Authorization</p>
+<p>A verified boundary does not authorize:</p>
+<p><strong>Use</strong></p>
+<p><strong>Reproduction</strong></p>
+<p><strong>Manufacture</strong></p>
+<p><strong>Modification</strong></p>
+<p><strong>Distribution</strong></p>
+<p><strong>Disclosure</strong></p>
+<p><strong>Commercial Exploitation</strong></p>
+<p><strong>Licensing</strong></p>
+<p><strong>Transfer</strong></p>
+<p>Operational authorization requires separate applicable rights and authority assessments.</p>
+<p>ABM must not convert boundary verification into permission. ------------------------------ 52. Governance Determination</p>
+<p>ABM applies:</p>
+<p><strong>PASS</strong> — Applicable boundary requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The boundary assessment is supportable only under explicit conditions.</p>
+<p><strong>FAIL</strong> — A material boundary requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Evidence is insufficient for a defensible determination.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>A methodological PASS does not establish legal ownership, rights clearance, technical correctness, or operational authorization. ------------------------------ 53. Fifty Governance Requirements</p>
+<p>A conforming ABM implementation must satisfy the following applicable requirements. Boundary Identity &amp; Scope</p>
+<p>1. Require an identifiable primary asset. 2. Identify candidate rights objects where applicable. 3. Establish a persistent boundary record identifier. 4. Define the boundary assessment purpose. 5. Identify the applicable boundary type. 6. Establish appropriate boundary granularity. 7. Preserve relevant classification references. 8. Preserve relevant composition references. 9. Identify applicable boundary criteria. 10. Preserve the boundary assessment scope.</p>
+<p>Inclusion, Exclusion &amp; Relationships</p>
+<p>11. Identify material included elements. 12. Identify material excluded elements. 13. Preserve unresolved element status. 14. Establish evidence-supported inclusion relationships. 15. Establish evidence-supported exclusion relationships. 16. Distinguish included components from external dependencies. 17. Identify relevant embedded components. 18. Identify shared component relationships where material. 19. Identify material overlapping asset boundaries. 20. Identify material overlapping rights object boundaries.</p>
+<p>Boundary Integrity</p>
+<p>21. Distinguish asset boundaries from rights object boundaries. 22. Distinguish technical boundaries from legal entitlement. 23. Identify unsupported boundary expansion. 24. Identify material boundary omissions. 25. Avoid inferring ownership from component inclusion. 26. Avoid inferring inclusion from functional dependency. 27. Preserve appropriate whole-asset and partial-asset distinctions. 28. Identify boundary completeness limitations. 29. Avoid unsupported complete-boundary claims. 30. Preserve material boundary evidence references.</p>
+<p>Evidence, Conflict &amp; Uncertainty</p>
+<p>31. Preserve boundary evidence provenance. 32. Evaluate boundary evidence relevance. 33. Distinguish declared from verified boundaries. 34. Identify material boundary conflicts. 35. Preserve contradictory boundary evidence. 36. Evaluate alternative boundary interpretations. 37. Identify missing boundary evidence. 38. Preserve material boundary uncertainty. 39. Apply an appropriate boundary status. 40. Apply evidence-supported confidence classification.</p>
+<p>Verification &amp; Continuity</p>
+<p>41. Verify applicable inclusion findings. 42. Verify applicable exclusion findings. 43. Verify material unresolved element classifications. 44. Verify relevant component and dependency relationships. 45. Verify applicable boundary completeness. 46. Preserve original records when corrections occur. 47. Distinguish boundary changes from boundary corrections. 48. Preserve historical and temporal integrity. 49. Apply an appropriate governance determination. 50. Produce an Asset &amp; Rights Object Boundary Record.</p>
+<p>------------------------------ 54. Governance Logic</p>
+<p><strong>Asset Identity → Rights Object Classification → Composition References → Boundary Purpose → Inclusion &amp; Exclusion Assessment → Unresolved Elements → Evidence Review → Conflict &amp; Uncertainty Assessment → Verification → Boundary Record</strong></p>
+<p>For composite assets:</p>
+<p><strong>Composite Asset → Component Inventory → Included Components → Excluded Components → External Dependencies → Unresolved Elements → Defined Boundary</strong></p>
+<p>For rights object assessments:</p>
+<p><strong>Candidate Rights Object → Subject-Matter Description → Boundary Criteria → Supported Scope → Unresolved Scope → Qualified Boundary Finding</strong></p>
+<p>For conflicting boundaries:</p>
+<p><strong>Competing Boundary Descriptions → Evidence Comparison → Alternative Interpretations → Reasoned Resolution or Preserved Uncertainty</strong></p>
+<p>For corrections:</p>
+<p><strong>Original Boundary → New Evidence or Identified Error → Reassessment → Corrected Boundary → Preserved Historical Record</strong> ------------------------------ 55. Governance Outputs</p>
+<p>The principal output is:</p>
+<p><strong>Asset &amp; Rights Object Boundary Record</strong></p>
+<p>Supporting outputs may include:</p>
+<p><strong>Asset Boundary Profile</strong></p>
+<p><strong>Rights Object Boundary Profile</strong></p>
+<p><strong>Boundary Scope Declaration</strong></p>
+<p><strong>Included Element Register</strong></p>
+<p><strong>Excluded Element Register</strong></p>
+<p><strong>Unresolved Element Register</strong></p>
+<p><strong>Component Boundary Map</strong></p>
+<p><strong>External Dependency Boundary Record</strong></p>
+<p><strong>Shared Component Boundary Record</strong></p>
+<p><strong>Overlapping Boundary Register</strong></p>
+<p><strong>Boundary Evidence Register</strong></p>
+<p><strong>Boundary Completeness Assessment</strong></p>
+<p><strong>Boundary Conflict Record</strong></p>
+<p><strong>Boundary Uncertainty Record</strong></p>
+<p><strong>Boundary Correction Record</strong></p>
+<p><strong>Historical Boundary Record</strong></p>
+<p><strong>Boundary Verification Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>Outputs must remain linked to the relevant asset, rights object, component, and assessment identifiers. ------------------------------ 56. Asset &amp; Rights Object Boundary Record</p>
+<p>The principal record must contain sufficient information to reconstruct the boundary assessment.</p>
+<p>Minimum fields include:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID, Where Applicable</strong></p>
+<p><strong>Boundary Assessment ID</strong></p>
+<p><strong>Assessment Purpose</strong></p>
+<p><strong>Boundary Type</strong></p>
+<p><strong>Boundary Description</strong></p>
+<p><strong>Boundary Criteria</strong></p>
+<p><strong>Boundary Granularity</strong></p>
+<p><strong>Included Element References</strong></p>
+<p><strong>Excluded Element References</strong></p>
+<p><strong>Unresolved Element References</strong></p>
+<p><strong>Component Relationship References</strong></p>
+<p><strong>External Dependency References</strong></p>
+<p><strong>Overlapping Boundary References</strong></p>
+<p><strong>Boundary Evidence References</strong></p>
+<p><strong>Boundary Completeness Status</strong></p>
+<p><strong>Boundary Status</strong></p>
+<p><strong>Material Conflicts</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Boundary References</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values must remain distinguishable from values that are not applicable. ------------------------------ 57. Minimum Implementation Framework</p>
+<p>A minimum ABM implementation establishes eight governance layers. Layer 1 — Asset &amp; Rights Object Intake</p>
+<p>Receive the identifiable asset, candidate rights object references, classifications, and composition evidence. Layer 2 — Boundary Purpose &amp; Criteria</p>
+<p>Establish the assessment purpose, boundary type, materiality criteria, and required granularity. Layer 3 — Inclusion Mapping</p>
+<p>Identify elements supported as falling within the specified boundary. Layer 4 — Exclusion &amp; Dependency Mapping</p>
+<p>Identify excluded elements, external dependencies, and relevant shared components. Layer 5 — Unresolved &amp; Overlapping Subject Matter</p>
+<p>Preserve uncertain elements and material overlapping boundaries. Layer 6 — Evidence, Conflict &amp; Completeness</p>
+<p>Evaluate supporting evidence, contradictory records, boundary overreach, omissions, and completeness. Layer 7 — Verification &amp; Governance Determination</p>
+<p>Verify applicable requirements and issue a bounded methodological determination. Layer 8 — Historical Continuity &amp; Interoperability</p>
+<p>Preserve original boundary states, corrections, temporal references, and machine-readable relationships.</p>
+<p>No proprietary asset management platform, legal ontology, database, or graph engine is mandatory. ------------------------------ 58. Practical Use Case 1 — A Software Company Claims Ownership of an Entire Platform Including External ServicesSituation</p>
+<p>A hypothetical company develops a commercial software platform.</p>
+<p>The platform includes:</p>
+<p><strong>Internally Developed Source Code</strong></p>
+<p><strong>A User Interface</strong></p>
+<p><strong>Configuration Files</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p>It also depends on:</p>
+<p><strong>An External Payment Service</strong></p>
+<p><strong>A Third-Party Authentication Service</strong></p>
+<p><strong>A Remote Data Provider</strong></p>
+<p>The company states:</p>
+<p><strong>&quot;We own the entire platform and all technology required for its operation.&quot;</strong> ABM Assessment</p>
+<p>ABM distinguishes the internally developed software asset from external services.</p>
+<p>The external payment, authentication, and data services may be operationally necessary.</p>
+<p>However, their functional importance does not establish inclusion within the company&#x27;s owned asset or candidate rights object boundary.</p>
+<p>ABM records the external dependency relationships.</p>
+<p>It does not determine the company&#x27;s ownership of its internally developed components or the legal conditions of the external services. Governance Determination</p>
+<p><strong>FAIL — The Asserted Whole-Platform Boundary Improperly Includes External Services Without Supporting Boundary Evidence.</strong> Methodological Lesson</p>
+<p><strong>A Product May Depend on External Technology Without Including or Owning That Technology.</strong> ------------------------------ 59. Practical Use Case 2 — A Technical Invention Claim Extends Beyond the Documented Subject MatterSituation</p>
+<p>A hypothetical engineering team develops a specialized mechanical component.</p>
+<p>The technical documentation identifies:</p>
+<p><strong>A Particular Mechanical Configuration</strong></p>
+<p><strong>Defined Operating Parameters</strong></p>
+<p><strong>A Specific Functional Arrangement</strong></p>
+<p>Management describes the result as ownership of:</p>
+<p><strong>&quot;All mechanical solutions using the same general operating principle.&quot;</strong></p>
+<p>The available documentation supports only the specific developed configuration. ABM Assessment</p>
+<p>ABM identifies the documented technical subject matter.</p>
+<p>It distinguishes the supported technical boundary from the broader asserted scope.</p>
+<p>The available evidence does not establish that all implementations of the general principle fall within the identified subject matter.</p>
+<p>ABM does not determine patent claim scope or patentability.</p>
+<p>Those matters require separate applicable legal assessments. Governance Determination</p>
+<p><strong>FAIL — The Asserted Subject-Matter Boundary Exceeds the Scope Supported by the Available Technical Evidence.</strong> Methodological Lesson</p>
+<p><strong>Evidence of One Technical Implementation Does Not Establish Rights Over Every Possible Implementation of a General Principle.</strong> ------------------------------ 60. Practical Use Case 3 — A Research Dataset Contains Externally Supplied RecordsSituation</p>
+<p>A hypothetical research organization assembles a dataset containing:</p>
+<p><strong>Internally Generated Measurements</strong></p>
+<p><strong>Publicly Available Records</strong></p>
+<p><strong>Externally Licensed Data</strong></p>
+<p><strong>Research Partner Contributions</strong></p>
+<p>The organization identifies the complete dataset as its exclusive asset.</p>
+<p>It does not distinguish the externally supplied elements. ABM Assessment</p>
+<p>ABM identifies the dataset boundary and its constituent information categories.</p>
+<p>The complete collection may constitute one identifiable dataset.</p>
+<p>However, the candidate rights object boundaries associated with individual elements, selection, arrangement, or other relevant subject matter may differ.</p>
+<p>The presence of externally supplied records does not automatically establish unrestricted rights over them.</p>
+<p>ABM records the relevant component and boundary distinctions. Governance Determination</p>
+<p><strong>CONDITIONAL — The Dataset Boundary Is Identifiable, but the Component-Level Subject-Matter Boundaries Require Explicit Qualification Before Broader Rights Claims Can Be Assessed.</strong> Methodological Lesson</p>
+<p><strong>A Defined Information Collection May Contain Elements Subject to Different Rights and Restrictions.</strong> ------------------------------ 61. Verification Framework</p>
+<p>ABM supports:</p>
+<p><strong>Asset Boundary Identity Verification</strong></p>
+<p><strong>Rights Object Boundary Identity Verification</strong></p>
+<p><strong>Boundary Purpose Verification</strong></p>
+<p><strong>Boundary Criteria Verification</strong></p>
+<p><strong>Boundary Granularity Verification</strong></p>
+<p><strong>Included Element Verification</strong></p>
+<p><strong>Excluded Element Verification</strong></p>
+<p><strong>Unresolved Element Verification</strong></p>
+<p><strong>Physical Boundary Verification</strong></p>
+<p><strong>Digital Boundary Verification</strong></p>
+<p><strong>Intangible Subject-Matter Boundary Verification</strong></p>
+<p><strong>Composite Asset Boundary Verification</strong></p>
+<p><strong>Embedded Component Boundary Verification</strong></p>
+<p><strong>External Dependency Boundary Verification</strong></p>
+<p><strong>Shared Component Boundary Verification</strong></p>
+<p><strong>Overlapping Boundary Verification</strong></p>
+<p><strong>Boundary Evidence Verification</strong></p>
+<p><strong>Boundary Completeness Verification</strong></p>
+<p><strong>Boundary Conflict Verification</strong></p>
+<p><strong>Boundary Uncertainty Verification</strong></p>
+<p><strong>Boundary Correction Verification</strong></p>
+<p><strong>Historical Boundary Verification</strong></p>
+<p><strong>Temporal Integrity Verification</strong></p>
+<p><strong>Governance Determination Verification</strong></p>
+<p>Verification findings must identify the applicable scope, criteria, supporting evidence, and unresolved limitations. ------------------------------ 62. Non-Conformity Classification</p>
+<p>ABM recognizes:</p>
+<p><strong>Asset Boundary Identity Non-Conformity</strong></p>
+<p><strong>Rights Object Boundary Identity Non-Conformity</strong></p>
+<p><strong>Boundary Purpose Non-Conformity</strong></p>
+<p><strong>Boundary Criteria Non-Conformity</strong></p>
+<p><strong>Boundary Granularity Non-Conformity</strong></p>
+<p><strong>Inclusion Boundary Non-Conformity</strong></p>
+<p><strong>Exclusion Boundary Non-Conformity</strong></p>
+<p><strong>Unresolved Element Non-Conformity</strong></p>
+<p><strong>Component Boundary Non-Conformity</strong></p>
+<p><strong>External Dependency Boundary Non-Conformity</strong></p>
+<p><strong>Shared Component Boundary Non-Conformity</strong></p>
+<p><strong>Overlapping Boundary Non-Conformity</strong></p>
+<p><strong>Boundary Overreach Non-Conformity</strong></p>
+<p><strong>Boundary Omission Non-Conformity</strong></p>
+<p><strong>Boundary Evidence Non-Conformity</strong></p>
+<p><strong>Boundary Completeness Non-Conformity</strong></p>
+<p><strong>Boundary Conflict Non-Conformity</strong></p>
+<p><strong>Boundary Uncertainty Non-Conformity</strong></p>
+<p><strong>Boundary Correction Non-Conformity</strong></p>
+<p><strong>Historical Boundary Continuity Non-Conformity</strong></p>
+<p><strong>Temporal Integrity Non-Conformity</strong></p>
+<p><strong>Boundary Verification Non-Conformity</strong></p>
+<p>A methodological boundary non-conformity does not independently establish invalid ownership, infringement, contractual breach, fraud, or legal liability. ------------------------------ 63. Historical Boundary Reconstruction</p>
+<p>A historical boundary assessment must remain reconstructable from:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID</strong></p>
+<p><strong>Original Boundary Purpose</strong></p>
+<p><strong>Original Boundary Criteria</strong></p>
+<p><strong>Original Included Elements</strong></p>
+<p><strong>Original Excluded Elements</strong></p>
+<p><strong>Original Unresolved Elements</strong></p>
+<p><strong>Original Component Relationships</strong></p>
+<p><strong>Original External Dependencies</strong></p>
+<p><strong>Original Supporting Evidence</strong></p>
+<p><strong>Known Boundary Conflicts</strong></p>
+<p><strong>Original Boundary Status</strong></p>
+<p><strong>Original Confidence Classification</strong></p>
+<p><strong>Original Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p>Later boundary corrections must remain distinguishable from the original assessment.</p>
+<p>A historical as-of assessment must not silently incorporate evidence or criteria unavailable at the applicable cutoff. ------------------------------ 64. Cross-Module Boundary</p>
+<p><strong>AIDM — Asset Identification Module</strong></p>
+<p>Provides persistent asset identity and distinguishing evidence.</p>
+<p><strong>ARCM — Asset &amp; Rights Object Classification Module</strong></p>
+<p>Provides asset and candidate rights object classifications.</p>
+<p><strong>ACM — Asset Composition Module</strong></p>
+<p>Provides component identities, composition relationships, embedded components, and external dependency references.</p>
+<p><strong>AVM — Asset Version Module</strong></p>
+<p>Provides version and historical continuity references for material asset and boundary changes.</p>
+<p>ABM uses these outputs without replacing their specialized responsibilities.</p>
+<p>Where a boundary assessment reveals missing components, incorrect classifications, or inconsistent asset identity, ABM must preserve the finding and initiate the appropriate cross-module reassessment. ------------------------------ 65. Cross-Standard Boundary</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Evaluates the origin and development history of the defined subject matter.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Evaluates contributions, attribution, and inventorship questions concerning identified subject matter.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Evaluates applicable legal recognition and territorial requirements.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Evaluates entitlement claims over the identified subject matter.</p>
+<p><strong>JOAS — Joint Ownership &amp; Allocation Standard</strong></p>
+<p>Evaluates shared rights and decision authority where applicable.</p>
+<p><strong>KTS — Know-How &amp; Trade Secret Rights Standard</strong></p>
+<p>Evaluates confidential know-how and trade secret qualification.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Evaluates authorized use and exploitation conditions.</p>
+<p><strong>RTES — Rights Transfer &amp; Encumbrance Standard</strong></p>
+<p>Evaluates transfer subject matter and restrictions.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Evaluates competing claims concerning the defined asset or rights object.</p>
+<p><strong>OCRLS — Ownership Continuity &amp; Rights Lifecycle Standard</strong></p>
+<p>Evaluates rights-related changes and historical continuity.</p>
+<p>ABM provides bounded subject-matter references without assuming these standards&#x27; responsibilities. ------------------------------ 66. GIE™ Compatibility</p>
+<p>ABM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>Potential machine-readable objects include:</p>
+<p><strong>Asset Boundary</strong></p>
+<p><strong>Rights Object Boundary</strong></p>
+<p><strong>Boundary Assessment</strong></p>
+<p><strong>Boundary Criteria</strong></p>
+<p><strong>Included Element</strong></p>
+<p><strong>Excluded Element</strong></p>
+<p><strong>Unresolved Element</strong></p>
+<p><strong>Component Boundary Relationship</strong></p>
+<p><strong>External Dependency</strong></p>
+<p><strong>Shared Component</strong></p>
+<p><strong>Overlapping Boundary</strong></p>
+<p><strong>Boundary Evidence</strong></p>
+<p><strong>Boundary Completeness Finding</strong></p>
+<p><strong>Boundary Conflict</strong></p>
+<p><strong>Boundary Uncertainty</strong></p>
+<p><strong>Boundary Correction</strong></p>
+<p><strong>Historical Boundary State</strong></p>
+<p><strong>Verification Finding</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A compatible implementation may evaluate whether:</p>
+<p>- An ownership claim lacks an identifiable subject-matter boundary. - A whole-product claim improperly includes external services. - A component is classified as included without supporting evidence. - A rights object boundary extends beyond documented subject matter. - A dataset boundary conceals independently relevant components. - A declared complete boundary contains unresolved material elements. - Overlapping rights object boundaries are incorrectly merged. - Historical boundaries are overwritten by later corrections. - A historical as-of assessment uses future boundary evidence. - Boundary verification is incorrectly represented as legal entitlement verification.</p>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed production integration, validated software behavior, independent certification, or regulatory approval. ------------------------------ 67. Implementation Verification &amp; Acceptance</p>
+<p>ABM implementation acceptance requires evidence appropriate to the implemented functionality.</p>
+<p>Verification should include:</p>
+<p><strong>Positive Boundary Cases</strong></p>
+<p>Correct identification of supported included and excluded elements.</p>
+<p><strong>Negative Boundary Cases</strong></p>
+<p>Rejection or qualification of unsupported boundary assertions.</p>
+<p><strong>Composite Asset Cases</strong></p>
+<p>Correct treatment of component-level and whole-asset boundaries.</p>
+<p><strong>External Dependency Cases</strong></p>
+<p>Correct distinction between dependency and inclusion.</p>
+<p><strong>Overlapping Boundary Cases</strong></p>
+<p>Preservation of distinct but overlapping subject matter.</p>
+<p><strong>Unresolved Element Cases</strong></p>
+<p>Correct preservation of boundary uncertainty.</p>
+<p><strong>Boundary Overreach Cases</strong></p>
+<p>Detection of claims extending beyond supported subject matter.</p>
+<p><strong>Historical Cases</strong></p>
+<p>Preservation of original boundaries and later corrections.</p>
+<p><strong>Cross-Module Cases</strong></p>
+<p>Correct interaction with AIDM, ARCM, ACM, and AVM.</p>
+<p><strong>Adversarial Cases</strong></p>
+<p>Resistance to misleading scope declarations, hidden external dependencies, unsupported whole-product claims, and false rights clearance.</p>
+<p><strong>Regression Cases</strong></p>
+<p>Preservation of previously verified behavior after changes.</p>
+<p>Test outcomes must distinguish:</p>
+<p><strong>PASS</strong></p>
+<p><strong>CONDITIONAL</strong></p>
+<p><strong>FAIL</strong></p>
+<p><strong>NOT EXECUTED</strong></p>
+<p>A design scenario is not an executed software test.</p>
+<p>A successful unit test does not establish operational verification.</p>
+<p>Production authorization requires separate applicable evidence and approval. ------------------------------ 68. Canonical Boundary</p>
+<p><strong>ABM — Asset Boundary Module governs the evidence-supported delimitation of identifiable assets and candidate rights objects by establishing included, excluded, and unresolved subject matter, material component relationships, overlapping boundaries, and historical boundary integrity.</strong></p>
+<p>Its responsibility begins with identifiable asset and candidate rights object references, together with applicable classification and composition evidence.</p>
+<p>Its responsibility ends with an appropriately qualified Asset &amp; Rights Object Boundary Record.</p>
+<p>ABM does not independently establish:</p>
+<p><strong>Persistent Asset Identity</strong></p>
+<p><strong>Final Asset Classification</strong></p>
+<p><strong>Complete Component Composition</strong></p>
+<p><strong>Full Asset Version Governance</strong></p>
+<p><strong>Origin or Development Provenance</strong></p>
+<p><strong>Authorship or Inventorship</strong></p>
+<p><strong>Legal Protection</strong></p>
+<p><strong>Ownership Entitlement</strong></p>
+<p><strong>Licensing Validity</strong></p>
+<p><strong>Transfer Authority</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with the applicable AIROS modules, other OIGA™ Parent Standards, or competent external authorities. ------------------------------ 69. Canonical Closing Statement</p>
+<p><strong>An ownership-related assessment cannot be reliable when the subject matter of the claim is broader, narrower, or less certain than the evidence allows.</strong></p>
+<p>A software platform may depend on external services without owning them.</p>
+<p>A technical invention may concern a specific documented solution rather than every possible application of a general principle.</p>
+<p>A dataset may contain externally supplied records that remain independently relevant.</p>
+<p>A manufactured product may incorporate embedded software governed by separate rights.</p>
+<p>A creative work may contain third-party materials.</p>
+<p>A composite asset may contain multiple overlapping rights objects.</p>
+<p>And a historical boundary may be corrected without changing what the original assessment actually established.</p>
+<p>ABM establishes the methodological structure required to preserve these distinctions.</p>
+<p>It connects asset identity, rights object classification, component composition, inclusion, exclusion, unresolved subject matter, overlapping boundaries, evidence, verification, uncertainty, and historical continuity into one coherent boundary governance framework.</p>
+<p>It ensures that claims are assessed against identifiable subject matter rather than assumed product-wide ownership or unsupported scope declarations.</p>
+<p>Within AIROS, ABM provides the boundary foundation upon which asset version governance, provenance, legal recognition, entitlement, licensing, transfer, and ownership claims assessment can depend.</p>
+<p><strong>ABM ensures that every asset and candidate rights object boundary remains identifiable, evidence-supported, appropriately limited, and historically reconstructable—without confusing the scope of an object with the existence, ownership, or enforceability of rights over it.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

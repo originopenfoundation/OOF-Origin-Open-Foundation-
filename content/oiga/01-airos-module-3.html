@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>ACM — Asset Composition Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="ACM — Asset Composition Module | OOF®. OIGA overview Standards &amp; modules index ACM — Asset Composition Module ACM — Asset Composition Module Architecture." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/01-airos-module-3.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/01-airos-module-3.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/01-airos-module-3.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="ACM — Asset Composition Module | OOF®" />
+<meta property="og:description" content="ACM — Asset Composition Module | OOF®. OIGA overview Standards &amp; modules index ACM — Asset Composition Module ACM — Asset Composition Module Architecture." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/01-airos-module-3.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — ACM — Asset Composition Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ACM — Asset Composition Module | OOF®" />
+<meta name="twitter:description" content="ACM — Asset Composition Module | OOF®. OIGA overview Standards &amp; modules index ACM — Asset Composition Module ACM — Asset Composition Module Architecture." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — ACM — Asset Composition Module | OOF®" />
+<meta name="DC.title" content="ACM — Asset Composition Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/01-airos-module-3.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-3.html#webpage","url":"https://originopenfoundation.org/content/oiga/01-airos-module-3.html","name":"ACM — Asset Composition Module | OOF®","description":"ACM — Asset Composition Module | OOF®. OIGA overview Standards & modules index ACM — Asset Composition Module ACM — Asset Composition Module Architecture.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-3.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"ACM — Asset Composition Module | OOF®","item":"https://originopenfoundation.org/content/oiga/01-airos-module-3.html"}]},"headline":"ACM — Asset Composition Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/01-airos-module-3.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty & Historical Composition Continuity Type: Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Governed Space: Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Governed Space","value":"Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical & Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification & Cross-Module Traceability Module ID: OIGA-PS01-M03 Origin ID: OOF-OIGA-AIROS-ACM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="acm-asset-composition-module" data-oof-section-id="true" role="heading" aria-level="1">ACM — Asset Composition Module</h1><p>ACM — Asset Composition Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> AIROS — Asset Identity &amp; Rights Object Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Asset Composition Governance, Component Identification, Structural Relationships, Composite Asset Integrity, Dependency Mapping, Component Provenance References, Composition Evidence, Uncertainty &amp; Historical Composition Continuity <strong>Type:</strong> Core Module <strong>Governed Space:</strong> Composite Asset Identification, Component Identity, Asset Composition Structures, Parent–Component Relationships, Nested Components, Physical &amp; Intangible Components, Embedded Software, Digital Dependencies, External Components, Shared Components, Component Inclusion, Component Substitution, Composition Completeness, Composition Evidence, Composition Conflicts, Component-Level Rights Object References, Historical Composition States, Verification &amp; Cross-Module Traceability <strong>Module ID:</strong> OIGA-PS01-M03 <strong>Origin ID:</strong> OOF-OIGA-AIROS-ACM <strong>Version:</strong> 1.0 Draft <strong>Status:</strong> Core Module Draft · Pending Canonical Validation <strong>Effective Date:</strong> 14.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> (MIP) Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>ACM — Asset Composition Module</strong> establishes the methodological requirements for identifying, documenting, verifying, and governing the composition of assets whose structure includes multiple identifiable components, elements, materials, dependencies, or embedded subject matter.</p>
+<p>ACM governs the relationship between a primary asset and its constituent components, including the structural, functional, informational, and dependency relationships necessary to understand what the asset consists of.</p>
+<p>An asset may function as one product, system, design, document, dataset, or other identifiable object while containing multiple independently relevant components.</p>
+<p>A software application may combine original code, third-party libraries, datasets, configuration files, and documentation.</p>
+<p>An industrial machine may incorporate manufactured components, embedded software, control systems, technical designs, and externally supplied equipment.</p>
+<p>A technical project may combine independently developed drawings, engineering methods, calculations, specifications, and supporting information.</p>
+<p>A digital product may contain creative elements, software, licensed materials, and independently sourced data.</p>
+<p>These components may have different identities, origins, versions, dependencies, and potential rights relationships.</p>
+<p>ACM establishes a structured composition model that preserves these distinctions without presuming that all components share the same ownership, provenance, legal protection, or licensing conditions.</p>
+<p>It distinguishes:</p>
+<p><strong>Primary Asset Identity</strong></p>
+<p><strong>Component Identity</strong></p>
+<p><strong>Composition Relationship</strong></p>
+<p><strong>Functional Dependency</strong></p>
+<p><strong>Structural Inclusion</strong></p>
+<p><strong>External Reference</strong></p>
+<p><strong>Component-Level Rights Object Reference</strong></p>
+<p><strong>Composition Evidence</strong></p>
+<p><strong>Composition Completeness</strong></p>
+<p><strong>Historical Composition State</strong></p>
+<p>These concepts must not be silently treated as equivalent.</p>
+<p>A component may be required for the operation of an asset without forming part of the transferred or claimed asset.</p>
+<p>A component may be physically embedded while remaining independently relevant to a rights assessment.</p>
+<p>A component may be referenced by a product without being incorporated into that product.</p>
+<p>A complete technical product may contain components whose identities or provenance remain unresolved.</p>
+<p>ACM therefore establishes the composition foundation required for defensible asset boundary, version, provenance, licensing, and entitlement assessments.</p>
+<p>Its principal governance sequence is:</p>
+<p><strong>Identified Asset → Composition Scope → Component Identification → Relationship Mapping → Dependency Assessment → Evidence &amp; Completeness Review → Conflict &amp; Uncertainty Assessment → Composition Verification → Asset Composition Record</strong></p>
+<p>Its principal output is the <strong>Asset Composition Record</strong>. ------------------------------ 2. Operational Role</p>
+<p>ACM establishes the asset composition layer of AIROS.</p>
+<p>It governs:</p>
+<ul><li>Composite asset identification.</li><li>Component registration and identification.</li><li>Parent–component relationships.</li><li>Nested component structures.</li><li>Physical and intangible component relationships.</li><li>Embedded and integrated components.</li><li>External and shared dependencies.</li><li>Structural and functional composition.</li><li>Component-level rights object references.</li><li>Composition evidence.</li><li>Composition completeness.</li><li>Missing or unidentified components.</li><li>Composition conflicts.</li><li>Component substitution indicators.</li><li>Composition uncertainty.</li><li>Historical composition continuity.</li><li>Cross-module composition traceability.</li></ul>
+<p>ACM does not independently establish persistent asset identity, final asset or rights object boundaries, complete version governance, origin, ownership, or legal entitlement.</p>
+<p>It provides the structured composition evidence required by the applicable AIROS modules and other OIGA™ Parent Standards. ------------------------------ 3. Operational Question</p>
+<p><strong>How can the material components, structural relationships, embedded elements, and external dependencies of an identifiable asset be mapped and verified without confusing functional integration with ownership, dependency with inclusion, or the identity of a complete product with the identity and rights conditions of its constituent parts?</strong> ------------------------------ 4. Position Within AIROS</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p>AIDM — Asset Identification Module</p>
+<p>↓</p>
+<p>ARCM — Asset &amp; Rights Object Classification Module</p>
+<p>↓</p>
+<p><strong>ACM — Asset Composition Module</strong></p>
+<p>↓</p>
+<p>ABM — Asset Boundary Module</p>
+<p>↓</p>
+<p>AVM — Asset Version Module</p>
+<p>AIDM provides persistent asset identity references.</p>
+<p>ARCM provides asset and candidate rights object classifications.</p>
+<p>ACM establishes the composition structure and material component relationships.</p>
+<p>ABM determines the applicable inclusion, exclusion, and unresolved boundaries.</p>
+<p>AVM governs composition changes across material asset versions.</p>
+<p>The modules may operate iteratively where new evidence requires reassessment of identity, classification, composition, boundaries, or versions. ------------------------------ 5. Governed Space</p>
+<p>ACM governs:</p>
+<p><strong>Composite Asset Identity</strong></p>
+<p><strong>Component Identification</strong></p>
+<p><strong>Parent–Component Relationships</strong></p>
+<p><strong>Nested Composition Structures</strong></p>
+<p><strong>Physical Components</strong></p>
+<p><strong>Digital Components</strong></p>
+<p><strong>Intangible Components</strong></p>
+<p><strong>Embedded Components</strong></p>
+<p><strong>External Dependencies</strong></p>
+<p><strong>Shared Components</strong></p>
+<p><strong>Structural Relationships</strong></p>
+<p><strong>Functional Relationships</strong></p>
+<p><strong>Component-Level Rights Object References</strong></p>
+<p><strong>Composition Evidence</strong></p>
+<p><strong>Composition Completeness</strong></p>
+<p><strong>Composition Conflicts</strong></p>
+<p><strong>Composition Uncertainty</strong></p>
+<p><strong>Historical Composition Continuity</strong> ------------------------------ 6. Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>An evidence-supported composition structure linking an identifiable primary asset to its material components, nested elements, and relevant dependencies, including the nature of each relationship, its supporting evidence, applicable scope, uncertainty, and historical state.</strong></p>
+<p>Relevant fields include:</p>
+<p><strong>Composition Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Composition Assessment ID</strong></p>
+<p><strong>Component ID</strong></p>
+<p><strong>Component Description</strong></p>
+<p><strong>Component Classification Reference</strong></p>
+<p><strong>Parent Asset or Parent Component ID</strong></p>
+<p><strong>Relationship Type</strong></p>
+<p><strong>Relationship Direction</strong></p>
+<p><strong>Relationship Scope</strong></p>
+<p><strong>Inclusion or Dependency Indicator</strong></p>
+<p><strong>Component Evidence References</strong></p>
+<p><strong>Component Identity Status</strong></p>
+<p><strong>Composition Completeness Status</strong></p>
+<p><strong>Material Composition Conflicts</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Composition References</strong></p>
+<p>A component relationship does not independently establish component ownership. ------------------------------ 7. Scope</p>
+<p>ACM applies to identifiable assets containing or depending on multiple material elements.</p>
+<p>These may include:</p>
+<p><strong>Industrial Equipment</strong></p>
+<p><strong>Manufactured Products</strong></p>
+<p><strong>Engineering Assemblies</strong></p>
+<p><strong>Software Systems</strong></p>
+<p><strong>Digital Platforms</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Technical Documentation Packages</strong></p>
+<p><strong>Creative and Multimedia Products</strong></p>
+<p><strong>Research Outputs</strong></p>
+<p><strong>Composite Designs</strong></p>
+<p><strong>Mixed Physical and Digital Systems</strong></p>
+<p><strong>Other Multi-Component Assets</strong></p>
+<p>ACM also applies to an apparently simple asset where material evidence reveals independently relevant components.</p>
+<p>The required composition granularity must be proportionate to the assessment purpose and material rights-related risks. ------------------------------ 8. Foundational Principle</p>
+<p><strong>Asset Integration ≠ Component Ownership.</strong></p>
+<p>A complete asset may incorporate, reference, or depend upon components without establishing uniform ownership or unrestricted rights over those components.</p>
+<p>Additional distinctions apply:</p>
+<p><strong>Whole Asset Identity ≠ Complete Component Identity.</strong></p>
+<p><strong>Component Inclusion ≠ Component Entitlement.</strong></p>
+<p><strong>Functional Dependency ≠ Asset Inclusion.</strong></p>
+<p><strong>Physical Integration ≠ Legal Rights Transfer.</strong></p>
+<p><strong>Shared Component ≠ Shared Ownership.</strong></p>
+<p><strong>Component Similarity ≠ Common Origin.</strong></p>
+<p><strong>Composition Completeness ≠ Rights Clearance.</strong></p>
+<p><strong>Verified Composition ≠ Authorized Use.</strong> ------------------------------ 9. Composite Asset Identification</p>
+<p>ACM identifies whether an asset contains multiple material components.</p>
+<p>A composite asset may consist of:</p>
+<p><strong>Physical Assemblies</strong></p>
+<p><strong>Software Components</strong></p>
+<p><strong>Information Collections</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p><strong>Embedded Systems</strong></p>
+<p><strong>Creative Elements</strong></p>
+<p><strong>Mixed Physical and Intangible Elements</strong></p>
+<p>An asset must not be treated as indivisible merely because it is marketed, delivered, or operated as one product.</p>
+<p>Conversely, ACM must not create artificial component divisions without a relevant structural, functional, evidentiary, or governance basis. ------------------------------ 10. Composition Assessment Scope</p>
+<p>Every material composition assessment must establish its scope.</p>
+<p>Relevant elements include:</p>
+<p><strong>Primary Asset Reference</strong></p>
+<p><strong>Assessment Purpose</strong></p>
+<p><strong>Applicable Composition Boundary</strong></p>
+<p><strong>Required Component Granularity</strong></p>
+<p><strong>Relevant Dependency Categories</strong></p>
+<p><strong>Evidence Availability</strong></p>
+<p><strong>Known Exclusions</strong></p>
+<p><strong>Material Uncertainty</strong></p>
+<p>Composition scope determines the level of detail necessary for the assessment.</p>
+<p>A high-level inventory may be sufficient for one purpose but inadequate for component-specific ownership or licensing analysis.</p>
+<p>ACM records the proposed scope and its limitations.</p>
+<p>ABM governs the final asset and rights object boundary determination. ------------------------------ 11. Component Identification</p>
+<p>Each material component must possess an identifiable reference appropriate to its nature.</p>
+<p>Relevant fields include:</p>
+<p><strong>Component ID</strong></p>
+<p><strong>Component Description</strong></p>
+<p><strong>Component Type</strong></p>
+<p><strong>Parent Asset Reference</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p><strong>Relevant External Identifiers</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Identity Resolution Status</strong></p>
+<p>A component may require separate identification through AIDM.</p>
+<p>ACM must not invent a verified component identity where evidence is insufficient.</p>
+<p>A provisional component reference may be retained with explicit uncertainty. ------------------------------ 12. Parent–Component Relationship</p>
+<p>ACM establishes the relationship between a primary asset and its components.</p>
+<p>The relationship must identify:</p>
+<p><strong>Parent Object</strong></p>
+<p><strong>Component Object</strong></p>
+<p><strong>Relationship Type</strong></p>
+<p><strong>Applicable Scope</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p><strong>Verification Status</strong></p>
+<p>A parent–component relationship may be structural, physical, logical, informational, or functional.</p>
+<p>Its meaning must remain explicit.</p>
+<p>A component relationship must not automatically be interpreted as ownership or legal control. ------------------------------ 13. Nested Component Structures</p>
+<p>Components may contain further components.</p>
+<p>For example:</p>
+<p><strong>Industrial Machine</strong></p>
+<p>↓</p>
+<p><strong>Control System</strong></p>
+<p>↓</p>
+<p><strong>Embedded Software</strong></p>
+<p>↓</p>
+<p><strong>Software Library</strong></p>
+<p>ACM supports nested composition relationships.</p>
+<p>Each material relationship must remain traceable.</p>
+<p>Nested composition must not silently conceal components that are relevant to ownership, licensing, provenance, or other rights assessments.</p>
+<p>A component&#x27;s position in a hierarchy does not independently establish entitlement. ------------------------------ 14. Composition Graph Integrity</p>
+<p>Complex assets may require graph-based composition models.</p>
+<p>Relevant relationships include:</p>
+<p><strong>Contains</strong></p>
+<p><strong>Embedded In</strong></p>
+<p><strong>Part Of</strong></p>
+<p><strong>Depends On</strong></p>
+<p><strong>References</strong></p>
+<p><strong>Shares Component With</strong></p>
+<p><strong>Derived From — Where Independently Established</strong></p>
+<p><strong>Supersedes — Where Supported by Version Evidence</strong></p>
+<p>Relationship types must be defined and consistently interpreted.</p>
+<p>A structural composition graph must not be confused with a provenance graph, ownership graph, or legal rights graph.</p>
+<p>Where a relationship belongs primarily to another standard, ACM records the appropriate reference rather than claiming to determine it independently. ------------------------------ 15. Structural Composition</p>
+<p>Structural composition describes how identifiable components form an asset.</p>
+<p>Examples include:</p>
+<p><strong>Mechanical Assemblies</strong></p>
+<p><strong>Electronic Subsystems</strong></p>
+<p><strong>Software Packages</strong></p>
+<p><strong>Document Sections</strong></p>
+<p><strong>Dataset Structures</strong></p>
+<p><strong>Digital Media Layers</strong></p>
+<p><strong>Engineering Subassemblies</strong></p>
+<p>Structural composition must remain distinguishable from functional dependency.</p>
+<p>A component may be structurally included without being essential to every function. ------------------------------ 16. Functional Composition</p>
+<p>Functional composition describes how components contribute to the operation or purpose of an asset.</p>
+<p>Relevant relationships may include:</p>
+<p><strong>Provides Function</strong></p>
+<p><strong>Supports Function</strong></p>
+<p><strong>Requires Component</strong></p>
+<p><strong>Interacts With</strong></p>
+<p><strong>Controls</strong></p>
+<p><strong>Processes Data For</strong></p>
+<p>Functional relationships may be relevant to composition assessment.</p>
+<p>However, functional necessity does not automatically establish that the component is included in the asset&#x27;s legal, contractual, or transfer boundary. ------------------------------ 17. Physical Component Composition</p>
+<p>Physical assets may contain:</p>
+<p><strong>Manufactured Parts</strong></p>
+<p><strong>Mechanical Assemblies</strong></p>
+<p><strong>Electrical Components</strong></p>
+<p><strong>Electronic Components</strong></p>
+<p><strong>Materials</strong></p>
+<p><strong>Replaceable Components</strong></p>
+<p><strong>Integrated Subsystems</strong></p>
+<p>ACM records material physical component relationships.</p>
+<p>A physical component may possess a separate serial number, manufacturer identity, or technical documentation.</p>
+<p>These references must remain distinguishable from the primary asset identity. ------------------------------ 18. Digital Component Composition</p>
+<p>Digital assets may contain:</p>
+<p><strong>Source-Code Modules</strong></p>
+<p><strong>Executable Components</strong></p>
+<p><strong>Libraries</strong></p>
+<p><strong>Configuration Files</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Interface Elements</strong></p>
+<p><strong>Digital Documentation</strong></p>
+<p><strong>Media Assets</strong></p>
+<p>ACM identifies material digital components and their relationships.</p>
+<p>A single software release may contain independently developed or externally supplied components.</p>
+<p>Composition identification does not establish the legal status or licensing validity of those components. ------------------------------ 19. Intangible Component Composition</p>
+<p>Intangible assets may involve identifiable constituent subject matter.</p>
+<p>Examples include:</p>
+<p><strong>Technical Concepts</strong></p>
+<p><strong>Documented Methods</strong></p>
+<p><strong>Creative Expressions</strong></p>
+<p><strong>Design Elements</strong></p>
+<p><strong>Information Structures</strong></p>
+<p><strong>Defined Know-How Elements</strong></p>
+<p>ACM may record material relationships between these elements where they can be identified with sufficient evidence.</p>
+<p>It must not assume that every conceptual element is independently protectable or legally transferable. ------------------------------ 20. Embedded Components</p>
+<p>Embedded components are integrated into a larger asset.</p>
+<p>Examples include:</p>
+<p><strong>Embedded Software in Industrial Equipment</strong></p>
+<p><strong>Firmware in Electronic Devices</strong></p>
+<p><strong>Integrated Technical Designs</strong></p>
+<p><strong>Embedded Digital Media</strong></p>
+<p><strong>Integrated Third-Party Components</strong></p>
+<p>ACM records the embedded relationship.</p>
+<p>Embedding does not independently establish transfer of intellectual property rights.</p>
+<p><strong>Physical or Technical Integration ≠ Legal Entitlement.</strong> ------------------------------ 21. External Dependencies</p>
+<p>An asset may depend on objects or services that are not included in its composition boundary.</p>
+<p>Examples include:</p>
+<p><strong>External Software Services</strong></p>
+<p><strong>Remote Databases</strong></p>
+<p><strong>Cloud Infrastructure</strong></p>
+<p><strong>Third-Party APIs</strong></p>
+<p><strong>External Technical Documentation</strong></p>
+<p><strong>Required Operational Services</strong></p>
+<p>ACM distinguishes:</p>
+<p><strong>Included Component</strong></p>
+<p>from:</p>
+<p><strong>External Dependency</strong></p>
+<p>The distinction must remain explicit.</p>
+<p>A dependency must not automatically be treated as a transferred or owned component. ------------------------------ 22. Shared Components</p>
+<p>One component may be associated with multiple assets.</p>
+<p>Examples include:</p>
+<p><strong>Shared Software Libraries</strong></p>
+<p><strong>Common Technical Modules</strong></p>
+<p><strong>Reusable Design Elements</strong></p>
+<p><strong>Shared Data Resources</strong></p>
+<p><strong>Standardized Physical Components</strong></p>
+<p>ACM preserves shared component identity where supported.</p>
+<p>It must not create false independent component identities merely because the component appears in multiple asset structures.</p>
+<p>A shared component relationship does not establish shared ownership. ------------------------------ 23. Component Reuse</p>
+<p>Components may be reused across products, versions, or projects.</p>
+<p>ACM distinguishes:</p>
+<p><strong>Same Component Instance</strong></p>
+<p><strong>Separate Component Instance</strong></p>
+<p><strong>Copied Component</strong></p>
+<p><strong>Modified Component</strong></p>
+<p><strong>Common Reference Component</strong></p>
+<p><strong>Unresolved Relationship</strong></p>
+<p>The classification must be supported by evidence.</p>
+<p>ACM does not independently determine whether reuse was authorized.</p>
+<p>That question belongs to the applicable licensing, entitlement, and operational authority assessments. ------------------------------ 24. Component Inclusion Versus Component Reference</p>
+<p>A component may be included in an asset or merely referenced by it.</p>
+<p>For example:</p>
+<p>A software application may contain a library.</p>
+<p>It may alternatively call an external service without containing that service.</p>
+<p>A technical report may include a drawing.</p>
+<p>It may alternatively reference a drawing stored elsewhere.</p>
+<p>ACM records the distinction.</p>
+<p><strong>Referenced Object ≠ Included Component.</strong></p>
+<p>This distinction is essential for subsequent boundary and rights assessments. ------------------------------ 25. Component Ownership Non-Equivalence</p>
+<p>ACM must preserve the separation between composition and ownership.</p>
+<p>An organization may own a physical product without owning the intellectual property embodied in every component.</p>
+<p>A software provider may distribute a complete application without owning all included libraries.</p>
+<p>A research organization may combine externally supplied data with internally generated results.</p>
+<p>ACM identifies the relevant composition relationships.</p>
+<p>It does not determine ownership or entitlement. ------------------------------ 26. Component-Level Rights Object References</p>
+<p>Components may correspond to independently relevant rights objects.</p>
+<p>ACM records references to the applicable ARCM classifications.</p>
+<p>Examples include:</p>
+<p><strong>Software Component → Software Rights Object Reference</strong></p>
+<p><strong>Technical Drawing → Design Subject-Matter Reference</strong></p>
+<p><strong>Dataset → Information Collection Reference</strong></p>
+<p><strong>Embedded Firmware → Digital Technical Subject-Matter Reference</strong></p>
+<p><strong>Confidential Procedure → Know-How Subject-Matter Reference</strong></p>
+<p>These references support downstream rights assessments.</p>
+<p>They do not establish that the corresponding rights are legally recognized or owned by a particular party. ------------------------------ 27. Composition Evidence</p>
+<p>Composition evidence may include:</p>
+<p><strong>Bills of Materials</strong></p>
+<p><strong>Software Dependency Manifests</strong></p>
+<p><strong>Technical Drawings</strong></p>
+<p><strong>Assembly Records</strong></p>
+<p><strong>Repository Structures</strong></p>
+<p><strong>Configuration Manifests</strong></p>
+<p><strong>Dataset Schemas</strong></p>
+<p><strong>Document Inventories</strong></p>
+<p><strong>Physical Inspection Records</strong></p>
+<p><strong>Component Specifications</strong></p>
+<p><strong>Other Relevant Evidence</strong></p>
+<p>Evidence must support the specific composition relationship.</p>
+<p>A component listed in a document is not automatically proven to be physically or digitally present in the assessed asset. ------------------------------ 28. Declared Versus Observed Composition</p>
+<p>ACM distinguishes:</p>
+<p><strong>Declared Composition</strong></p>
+<p>The components represented as belonging to the asset.</p>
+<p><strong>Observed Composition</strong></p>
+<p>The components established through relevant observation or inspection.</p>
+<p><strong>Evidence-Supported Composition</strong></p>
+<p>The composition supported by applicable records and verification.</p>
+<p><strong>Unresolved Composition</strong></p>
+<p>Material component relationships that remain uncertain.</p>
+<p>These states must not be silently treated as equivalent.</p>
+<p>A manufacturer&#x27;s declared bill of materials may differ from the actual installed configuration.</p>
+<p>A software dependency manifest may omit dynamically loaded components. ------------------------------ 29. Composition Completeness</p>
+<p>Composition completeness concerns whether the material components and relationships required by the assessment have been sufficiently identified.</p>
+<p>ACM distinguishes:</p>
+<p><strong>Declared Complete Composition</strong></p>
+<p><strong>Evidence-Supported Complete Composition</strong></p>
+<p><strong>Partial Composition</strong></p>
+<p><strong>Unverified Composition</strong></p>
+<p><strong>Conflicted Composition</strong></p>
+<p><strong>Unknown Completeness</strong></p>
+<p>Completeness is relative to the defined assessment scope.</p>
+<p>A complete component inventory does not establish complete rights clearance. ------------------------------ 30. Missing Components</p>
+<p>Missing components may arise when:</p>
+<p><strong>A Declared Component Is Absent</strong></p>
+<p><strong>A Required Component Is Unidentified</strong></p>
+<p><strong>A Dependency Is Undocumented</strong></p>
+<p><strong>A Component Record Is Incomplete</strong></p>
+<p><strong>A Referenced Component Cannot Be Located</strong></p>
+<p>ACM must preserve material missing-component findings.</p>
+<p>It must not silently substitute an assumed component for an unidentified one.</p>
+<p>The significance of a missing component must be assessed according to the relevant composition scope. ------------------------------ 31. Unidentified Components</p>
+<p>An asset may contain a component whose identity is not established.</p>
+<p>ACM may record a provisional component reference.</p>
+<p>The record must identify:</p>
+<p><strong>Observed or Declared Component</strong></p>
+<p><strong>Available Characteristics</strong></p>
+<p><strong>Parent Asset Relationship</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Unknown Identity Elements</strong></p>
+<p><strong>Material Risks</strong></p>
+<p><strong>Resolution Status</strong></p>
+<p>An unidentified component must not be treated as verified merely because it is physically or digitally present. ------------------------------ 32. Component Substitution</p>
+<p>Component substitution occurs when one component is replaced by another.</p>
+<p>ACM distinguishes:</p>
+<p><strong>Declared Substitution</strong></p>
+<p><strong>Observed Substitution</strong></p>
+<p><strong>Verified Substitution</strong></p>
+<p><strong>Unresolved Substitution</strong></p>
+<p>Relevant records include:</p>
+<p><strong>Previous Component Reference</strong></p>
+<p><strong>Replacement Component Reference</strong></p>
+<p><strong>Affected Parent Asset</strong></p>
+<p><strong>Relationship Change</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p>Detailed version continuity is governed by AVM.</p>
+<p>ACM preserves the composition relationship necessary for that assessment. ------------------------------ 33. Composition Conflicts</p>
+<p>Composition conflicts may arise when:</p>
+<p>- A bill of materials differs from the observed assembly. - A software manifest omits a material dependency. - Two records assign different components to the same parent asset. - A component reference points to an unidentified object. - A declared component version differs from the observed component. - A component is represented as included when it is only externally referenced.</p>
+<p>Material conflicts must remain visible.</p>
+<p>ACM must not resolve them solely by accepting the preferred declaration of one participant. ------------------------------ 34. Composition Conflict Resolution</p>
+<p>Conflict resolution requires:</p>
+<p><strong>Conflict Identification</strong></p>
+<p><strong>Affected Asset and Component References</strong></p>
+<p><strong>Contradictory Composition Records</strong></p>
+<p><strong>Source Evidence Evaluation</strong></p>
+<p><strong>Alternative Composition Explanations</strong></p>
+<p><strong>Resolution Evidence</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p><strong>Recorded Outcome</strong></p>
+<p>Where evidence remains insufficient, the conflict must remain unresolved.</p>
+<p>A forced complete composition finding is prohibited. ------------------------------ 35. Composition Uncertainty</p>
+<p>Composition uncertainty may arise from:</p>
+<p><strong>Incomplete Component Inventories</strong></p>
+<p><strong>Unavailable Inspection Evidence</strong></p>
+<p><strong>Unknown External Dependencies</strong></p>
+<p><strong>Ambiguous Component Relationships</strong></p>
+<p><strong>Conflicting Technical Documentation</strong></p>
+<p><strong>Unidentified Embedded Components</strong></p>
+<p><strong>Uncertain Historical Configurations</strong></p>
+<p>Material uncertainty must remain explicit.</p>
+<p>A downstream ownership or licensing assessment must not receive an unresolved component relationship as if it were verified. ------------------------------ 36. Composition Status</p>
+<p>ACM applies:</p>
+<p><strong>RESOLVED</strong></p>
+<p>The material composition is sufficiently established for the specified assessment.</p>
+<p><strong>PARTIALLY RESOLVED</strong></p>
+<p>Some material components or relationships remain unresolved.</p>
+<p><strong>CONFLICTED</strong></p>
+<p>Material evidence supports incompatible composition conclusions.</p>
+<p><strong>UNRESOLVED</strong></p>
+<p>Available evidence is insufficient to establish the required composition.</p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>The composition requirement does not apply.</p>
+<p>Composition status does not establish ownership or rights clearance. ------------------------------ 37. Confidence Classification</p>
+<p>ACM applies:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable evidence supports the composition finding.</p>
+<p><strong>Reconciled</strong> — The finding is supported through documented reconciliation.</p>
+<p><strong>Estimated</strong> — The finding depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence supports incompatible composition conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence must refer to the specific composition finding.</p>
+<p>It must not be presented as unrestricted assurance concerning the asset. ------------------------------ 38. Composition Change</p>
+<p>Composition may change through:</p>
+<p><strong>Component Addition</strong></p>
+<p><strong>Component Removal</strong></p>
+<p><strong>Component Replacement</strong></p>
+<p><strong>Component Reconfiguration</strong></p>
+<p><strong>Dependency Change</strong></p>
+<p><strong>Component Integration</strong></p>
+<p><strong>Component Separation</strong></p>
+<p><strong>Corrected Component Identification</strong></p>
+<p>ACM records the affected relationships and evidence.</p>
+<p>AVM governs the resulting version and historical continuity implications. ------------------------------ 39. Historical Composition Continuity</p>
+<p>A material composition state must remain reconstructable.</p>
+<p>Relevant references include:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Composition Record Version</strong></p>
+<p><strong>Component Inventory</strong></p>
+<p><strong>Component Relationships</strong></p>
+<p><strong>External Dependencies</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Known Conflicts</strong></p>
+<p><strong>Composition Status</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>Later composition corrections must not silently erase the original record. ------------------------------ 40. Temporal Integrity</p>
+<p>ACM distinguishes:</p>
+<p><strong>Composition Valid Time</strong></p>
+<p>When the relevant component relationship or composition state applied.</p>
+<p><strong>Evidence Availability Time</strong></p>
+<p>When supporting composition evidence became available.</p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p>When the composition assessment was issued.</p>
+<p>A historical as-of assessment must not silently incorporate evidence unavailable at the applicable cutoff.</p>
+<p>A retrospective reassessment may use later evidence but must remain distinguishable from the original assessment. ------------------------------ 41. Composition Verification</p>
+<p>ACM verifies whether:</p>
+<p><strong>The Primary Asset Is Identifiable</strong></p>
+<p><strong>Material Components Are Identified</strong></p>
+<p><strong>Parent–Component Relationships Are Supported</strong></p>
+<p><strong>Nested Structures Are Traceable</strong></p>
+<p><strong>External Dependencies Are Distinguished</strong></p>
+<p><strong>Shared Components Are Appropriately Referenced</strong></p>
+<p><strong>Declared and Observed Composition Are Reconciled Where Required</strong></p>
+<p><strong>Material Missing Components Are Identified</strong></p>
+<p><strong>Composition Conflicts Are Preserved</strong></p>
+<p><strong>Composition Completeness Is Appropriately Qualified</strong></p>
+<p><strong>Historical Composition References Are Maintained</strong></p>
+<p>Verification must remain bounded by the assessment scope and available evidence. ------------------------------ 42. Composition Verification Versus Rights Verification</p>
+<p>ACM verifies composition integrity.</p>
+<p>It does not establish ownership, licensing validity, or entitlement.</p>
+<p>A complete software dependency inventory may identify third-party libraries.</p>
+<p>It does not establish that their use is licensed.</p>
+<p>A physical component inventory may identify embedded technology.</p>
+<p>It does not establish ownership of the associated intellectual property.</p>
+<p><strong>Verified Composition ≠ Verified Rights Clearance.</strong> ------------------------------ 43. Composition Verification Versus Operational Authorization</p>
+<p>A verified composition record does not authorize:</p>
+<p><strong>Use</strong></p>
+<p><strong>Manufacture</strong></p>
+<p><strong>Reproduction</strong></p>
+<p><strong>Modification</strong></p>
+<p><strong>Distribution</strong></p>
+<p><strong>Commercial Exploitation</strong></p>
+<p><strong>Licensing</strong></p>
+<p><strong>Transfer</strong></p>
+<p>Such operations require separate applicable rights and authority assessments.</p>
+<p>ACM must not convert a composition verification result into operational permission. ------------------------------ 44. Governance Determination</p>
+<p>ACM applies:</p>
+<p><strong>PASS</strong> — Applicable composition requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The composition assessment is supportable only under explicit conditions.</p>
+<p><strong>FAIL</strong> — A material composition requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Evidence is insufficient for a defensible determination.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>A methodological PASS does not establish legal ownership, licensing compliance, technical correctness, or operational authorization. ------------------------------ 45. Fifty Governance Requirements</p>
+<p>A conforming ACM implementation must satisfy the following applicable requirements. Composition Identity and Scope</p>
+<p>1. Require an identifiable primary asset. 2. Establish the applicable composition assessment scope. 3. Identify the required composition granularity. 4. Identify material components. 5. Preserve component identity references. 6. Identify material component classifications. 7. Preserve parent–component relationships. 8. Identify nested component structures. 9. Distinguish structural and functional relationships. 10. Preserve material composition evidence references.</p>
+<p>Component and Dependency Integrity</p>
+<p>11. Identify material physical components. 12. Identify material digital components. 13. Identify material intangible components. 14. Identify embedded components where relevant. 15. Identify material external dependencies. 16. Distinguish inclusion from external reference. 17. Identify shared components where relevant. 18. Preserve component reuse relationships. 19. Identify component-level rights object references. 20. Avoid inferring ownership from composition.</p>
+<p>Evidence and Completeness</p>
+<p>21. Preserve composition evidence provenance. 22. Evaluate composition evidence relevance. 23. Distinguish declared from observed composition. 24. Identify missing material components. 25. Identify unidentified material components. 26. Evaluate composition completeness. 27. Identify material dependency omissions. 28. Preserve component substitution evidence. 29. Avoid unsupported completeness claims. 30. Preserve unresolved composition limitations.</p>
+<p>Conflicts and Uncertainty</p>
+<p>31. Identify material composition conflicts. 32. Preserve contradictory component records. 33. Evaluate alternative composition explanations. 34. Identify material composition uncertainty. 35. Apply an appropriate composition status. 36. Apply evidence-supported confidence classification. 37. Prevent unsupported composition clearance. 38. Preserve unresolved component relationships. 39. Distinguish composition from legal rights assessment. 40. Distinguish composition verification from operational authorization.</p>
+<p>Verification and Continuity</p>
+<p>41. Verify material component identity references. 42. Verify material parent–component relationships. 43. Verify material nested composition structures. 44. Verify relevant external dependency relationships. 45. Verify applicable composition completeness. 46. Preserve original records when corrections occur. 47. Preserve historical composition references. 48. Preserve applicable temporal integrity. 49. Apply an appropriate governance determination. 50. Produce an Asset Composition Record.</p>
+<p>------------------------------ 46. Governance Logic</p>
+<p><strong>Primary Asset → Composition Scope → Component Identification → Relationship Mapping → Dependency Assessment → Evidence Review → Completeness Assessment → Conflict &amp; Uncertainty Review → Verification → Asset Composition Record</strong></p>
+<p>For nested composition:</p>
+<p><strong>Primary Asset → Component → Subcomponent → Material Relationship → Evidence Reference</strong></p>
+<p>For external dependencies:</p>
+<p><strong>Primary Asset → Functional Dependency → External Object → Inclusion Boundary Reference</strong></p>
+<p>For component substitution:</p>
+<p><strong>Original Component → Replacement Event → New Component → Revised Composition Relationship → Historical Preservation</strong></p>
+<p>For unresolved composition:</p>
+<p><strong>Missing or Conflicting Evidence → Explicit Uncertainty → Bounded Finding → No Unsupported Composition Clearance</strong> ------------------------------ 47. Governance Outputs</p>
+<p>The principal output is:</p>
+<p><strong>Asset Composition Record</strong></p>
+<p>Supporting outputs may include:</p>
+<p><strong>Composite Asset Profile</strong></p>
+<p><strong>Component Register</strong></p>
+<p><strong>Parent–Component Relationship Record</strong></p>
+<p><strong>Nested Composition Structure</strong></p>
+<p><strong>Structural Composition Map</strong></p>
+<p><strong>Functional Relationship Map</strong></p>
+<p><strong>External Dependency Register</strong></p>
+<p><strong>Shared Component Register</strong></p>
+<p><strong>Component Reuse Record</strong></p>
+<p><strong>Component-Level Rights Object Reference Register</strong></p>
+<p><strong>Composition Evidence Register</strong></p>
+<p><strong>Composition Completeness Assessment</strong></p>
+<p><strong>Missing Component Record</strong></p>
+<p><strong>Unidentified Component Record</strong></p>
+<p><strong>Component Substitution Record</strong></p>
+<p><strong>Composition Conflict Record</strong></p>
+<p><strong>Composition Uncertainty Record</strong></p>
+<p><strong>Historical Composition Record</strong></p>
+<p><strong>Composition Verification Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>Outputs must remain linked to the relevant asset, component, and assessment identifiers. ------------------------------ 48. Asset Composition Record</p>
+<p>The principal record must contain sufficient information to reconstruct the composition assessment.</p>
+<p>Minimum fields include:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Composition Assessment ID</strong></p>
+<p><strong>Assessment Scope</strong></p>
+<p><strong>Composition Granularity</strong></p>
+<p><strong>Component IDs</strong></p>
+<p><strong>Component Descriptions</strong></p>
+<p><strong>Component Classification References</strong></p>
+<p><strong>Parent–Component Relationships</strong></p>
+<p><strong>Relationship Types</strong></p>
+<p><strong>Nested Component References</strong></p>
+<p><strong>External Dependency References</strong></p>
+<p><strong>Shared Component References</strong></p>
+<p><strong>Component-Level Rights Object References</strong></p>
+<p><strong>Composition Evidence References</strong></p>
+<p><strong>Declared Composition</strong></p>
+<p><strong>Observed Composition, Where Available</strong></p>
+<p><strong>Missing or Unidentified Components</strong></p>
+<p><strong>Material Composition Conflicts</strong></p>
+<p><strong>Composition Completeness Status</strong></p>
+<p><strong>Composition Resolution Status</strong></p>
+<p><strong>Uncertainty</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Composition References</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values must remain distinguishable from values that are not applicable. ------------------------------ 49. Minimum Implementation Framework</p>
+<p>A minimum ACM implementation establishes eight governance layers. Layer 1 — Primary Asset Intake</p>
+<p>Receive the identifiable primary asset and relevant classification references. Layer 2 — Composition Scope</p>
+<p>Establish the assessment purpose, materiality criteria, and required component granularity. Layer 3 — Component Identification</p>
+<p>Identify material components and their applicable identity references. Layer 4 — Relationship Mapping</p>
+<p>Establish parent–component, nested, structural, functional, and relevant external dependency relationships. Layer 5 — Composition Evidence</p>
+<p>Bind component and relationship assertions to applicable supporting evidence. Layer 6 — Completeness and Conflict Assessment</p>
+<p>Evaluate missing components, contradictory records, unresolved dependencies, and composition sufficiency. Layer 7 — Verification and Governance Determination</p>
+<p>Verify applicable requirements and issue a bounded methodological determination. Layer 8 — Historical Continuity and Interoperability</p>
+<p>Preserve original composition states, corrections, historical references, and machine-readable relationships.</p>
+<p>No proprietary bill-of-materials platform, software composition analysis tool, database, or graph engine is mandatory. ------------------------------ 50. Practical Use Case 1 — A Software Platform Contains an Undocumented Third-Party LibrarySituation</p>
+<p>A hypothetical company develops a commercial software platform.</p>
+<p>The documented composition includes:</p>
+<p><strong>Original Application Code</strong></p>
+<p><strong>User Interface Components</strong></p>
+<p><strong>Configuration Files</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p>During a later technical review, an additional third-party software library is discovered.</p>
+<p>The library is present in the deployed application but absent from the original component inventory.</p>
+<p>Management previously declared:</p>
+<p><strong>&quot;The platform consists entirely of internally developed components.&quot;</strong> ACM Assessment</p>
+<p>ACM identifies a discrepancy between declared and observed composition.</p>
+<p>The third-party library is a material component requiring an identifiable reference and supported relationship to the complete application.</p>
+<p>The original composition declaration is incomplete.</p>
+<p>ACM records the discrepancy and preserves the original inventory.</p>
+<p>It does not independently determine whether the library&#x27;s use is licensed or whether the company infringed any rights.</p>
+<p>Those questions require the applicable licensing and entitlement assessments. Governance Determination</p>
+<p><strong>FAIL — The Declared Composition Omits a Material Component Present in the Assessed Software Asset.</strong> Methodological Lesson</p>
+<p><strong>A Functioning Software Product May Contain Material Components That Are Absent From Its Declared Composition.</strong> ------------------------------ 51. Practical Use Case 2 — An Industrial Machine Contains Externally Licensed Control SoftwareSituation</p>
+<p>A hypothetical manufacturer sells an industrial machine.</p>
+<p>The machine contains:</p>
+<p><strong>Mechanical Assemblies</strong></p>
+<p><strong>Electrical Equipment</strong></p>
+<p><strong>A Control Unit</strong></p>
+<p><strong>Embedded Software</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p>The manufacturer owns the physical machine components but uses externally licensed control software.</p>
+<p>The sales documentation describes the machine as a complete proprietary product. ACM Assessment</p>
+<p>ACM identifies the machine as a composite physical and digital asset.</p>
+<p>It records the embedded software as a distinct component.</p>
+<p>The software&#x27;s technical integration into the machine does not establish ownership of its intellectual property.</p>
+<p>ACM preserves the component relationship and relevant rights object reference.</p>
+<p>It does not determine the legal scope of the software license. Governance Determination</p>
+<p><strong>PASS — The Composite Asset Structure Can Be Established While Preserving the Distinction Between Physical Component Inclusion and Software Rights.</strong> Methodological Lesson</p>
+<p><strong>Physical Integration of Software Into a Product Does Not Automatically Transfer Ownership of the Software&#x27;s Intellectual Property.</strong> ------------------------------ 52. Practical Use Case 3 — A Technical Project Depends on an External DatasetSituation</p>
+<p>A hypothetical engineering organization develops a technical optimization system.</p>
+<p>The system contains:</p>
+<p><strong>An Internally Developed Algorithm</strong></p>
+<p><strong>A User Interface</strong></p>
+<p><strong>Technical Documentation</strong></p>
+<p>The system also depends on a dataset accessed through an external service.</p>
+<p>The organization includes the dataset in a list of assets it claims to own.</p>
+<p>However, the dataset is not stored within the system and remains controlled by an external provider. ACM Assessment</p>
+<p>ACM distinguishes the system&#x27;s included components from its external dependency.</p>
+<p>The dataset is relevant to the system&#x27;s operation.</p>
+<p>However, functional dependency does not establish that the dataset is included in the system&#x27;s asset boundary or owned by the organization.</p>
+<p>ACM records the external dependency relationship.</p>
+<p>The applicable rights and access conditions require separate assessment. Governance Determination</p>
+<p><strong>CONDITIONAL — The System Composition Is Identifiable, but the Dataset Must Be Correctly Classified as an External Dependency Rather Than an Automatically Included Owned Component.</strong> Methodological Lesson</p>
+<p><strong>An Asset May Depend on an External Object Without Containing or Owning That Object.</strong> ------------------------------ 53. Verification Framework</p>
+<p>ACM supports:</p>
+<p><strong>Composite Asset Identification Verification</strong></p>
+<p><strong>Composition Scope Verification</strong></p>
+<p><strong>Component Identification Verification</strong></p>
+<p><strong>Parent–Component Relationship Verification</strong></p>
+<p><strong>Nested Composition Verification</strong></p>
+<p><strong>Structural Relationship Verification</strong></p>
+<p><strong>Functional Relationship Verification</strong></p>
+<p><strong>Physical Component Verification</strong></p>
+<p><strong>Digital Component Verification</strong></p>
+<p><strong>Intangible Component Verification</strong></p>
+<p><strong>Embedded Component Verification</strong></p>
+<p><strong>External Dependency Verification</strong></p>
+<p><strong>Shared Component Verification</strong></p>
+<p><strong>Component Reuse Verification</strong></p>
+<p><strong>Composition Evidence Verification</strong></p>
+<p><strong>Composition Completeness Verification</strong></p>
+<p><strong>Missing Component Verification</strong></p>
+<p><strong>Component Substitution Verification</strong></p>
+<p><strong>Composition Conflict Verification</strong></p>
+<p><strong>Historical Composition Verification</strong></p>
+<p><strong>Temporal Integrity Verification</strong></p>
+<p><strong>Governance Determination Verification</strong></p>
+<p>Verification findings must identify the relevant assessment scope, applicable criteria, supporting evidence, and unresolved limitations. ------------------------------ 54. Non-Conformity Classification</p>
+<p>ACM recognizes:</p>
+<p><strong>Composite Asset Identification Non-Conformity</strong></p>
+<p><strong>Composition Scope Non-Conformity</strong></p>
+<p><strong>Component Identification Non-Conformity</strong></p>
+<p><strong>Parent–Component Relationship Non-Conformity</strong></p>
+<p><strong>Nested Composition Non-Conformity</strong></p>
+<p><strong>Structural Relationship Non-Conformity</strong></p>
+<p><strong>Functional Relationship Non-Conformity</strong></p>
+<p><strong>External Dependency Non-Conformity</strong></p>
+<p><strong>Shared Component Non-Conformity</strong></p>
+<p><strong>Component Reuse Non-Conformity</strong></p>
+<p><strong>Component-Level Rights Object Reference Non-Conformity</strong></p>
+<p><strong>Composition Evidence Non-Conformity</strong></p>
+<p><strong>Composition Completeness Non-Conformity</strong></p>
+<p><strong>Missing Component Non-Conformity</strong></p>
+<p><strong>Unidentified Component Non-Conformity</strong></p>
+<p><strong>Component Substitution Non-Conformity</strong></p>
+<p><strong>Composition Conflict Non-Conformity</strong></p>
+<p><strong>Composition Uncertainty Non-Conformity</strong></p>
+<p><strong>Historical Composition Continuity Non-Conformity</strong></p>
+<p><strong>Temporal Integrity Non-Conformity</strong></p>
+<p><strong>Composition Verification Non-Conformity</strong></p>
+<p>A methodological composition non-conformity does not independently establish invalid ownership, infringement, fraud, contractual breach, or legal liability. ------------------------------ 55. Historical Composition Reconstruction</p>
+<p>A historical composition assessment must remain reconstructable from:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Composition Assessment ID</strong></p>
+<p><strong>Original Composition Scope</strong></p>
+<p><strong>Original Component Inventory</strong></p>
+<p><strong>Original Component Relationships</strong></p>
+<p><strong>Original External Dependencies</strong></p>
+<p><strong>Original Composition Evidence</strong></p>
+<p><strong>Known Missing Components</strong></p>
+<p><strong>Known Composition Conflicts</strong></p>
+<p><strong>Original Composition Status</strong></p>
+<p><strong>Original Confidence Classification</strong></p>
+<p><strong>Original Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p>Later composition corrections must remain distinguishable from the original assessment.</p>
+<p>A historical as-of assessment must not silently incorporate evidence unavailable at the applicable cutoff. ------------------------------ 56. Cross-Module Boundary</p>
+<p><strong>AIDM — Asset Identification Module</strong></p>
+<p>Provides persistent asset and component identity references.</p>
+<p><strong>ARCM — Asset &amp; Rights Object Classification Module</strong></p>
+<p>Provides asset and candidate rights object classifications.</p>
+<p><strong>ABM — Asset Boundary Module</strong></p>
+<p>Determines which identified components and relationships fall within, outside, or remain unresolved in the applicable asset or rights object boundary.</p>
+<p><strong>AVM — Asset Version Module</strong></p>
+<p>Governs material composition changes across versions and historical asset states.</p>
+<p>ACM provides composition relationships without replacing these specialized responsibilities.</p>
+<p>Where later findings reveal missing or incorrectly identified components, ACM supports reassessment. ------------------------------ 57. Cross-Standard Boundary</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Evaluates component origin and development history.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Evaluates contributor relationships and attribution.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Evaluates applicable legal recognition requirements.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Evaluates component-level and whole-asset entitlement claims.</p>
+<p><strong>JOAS — Joint Ownership &amp; Allocation Standard</strong></p>
+<p>Evaluates shared rights and decision authority where applicable.</p>
+<p><strong>KTS — Know-How &amp; Trade Secret Rights Standard</strong></p>
+<p>Evaluates confidential information and know-how rights.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Evaluates component licensing and exploitation conditions.</p>
+<p><strong>RTES — Rights Transfer &amp; Encumbrance Standard</strong></p>
+<p>Evaluates transfer conditions and restrictions.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Evaluates competing claims concerning the asset or its components.</p>
+<p>ACM provides composition evidence without assuming these standards&#x27; responsibilities. ------------------------------ 58. GIE™ Compatibility</p>
+<p>ACM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>Potential machine-readable objects include:</p>
+<p><strong>Primary Asset</strong></p>
+<p><strong>Component</strong></p>
+<p><strong>Component Identity</strong></p>
+<p><strong>Component Classification</strong></p>
+<p><strong>Parent–Component Relationship</strong></p>
+<p><strong>Nested Component Relationship</strong></p>
+<p><strong>Structural Relationship</strong></p>
+<p><strong>Functional Relationship</strong></p>
+<p><strong>Embedded Component</strong></p>
+<p><strong>External Dependency</strong></p>
+<p><strong>Shared Component</strong></p>
+<p><strong>Component Reuse Relationship</strong></p>
+<p><strong>Component-Level Rights Object Reference</strong></p>
+<p><strong>Composition Evidence</strong></p>
+<p><strong>Composition Completeness Finding</strong></p>
+<p><strong>Missing Component</strong></p>
+<p><strong>Unidentified Component</strong></p>
+<p><strong>Component Substitution</strong></p>
+<p><strong>Composition Conflict</strong></p>
+<p><strong>Composition Uncertainty</strong></p>
+<p><strong>Historical Composition State</strong></p>
+<p><strong>Verification Finding</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A compatible implementation may evaluate whether:</p>
+<p>- A composite asset lacks a material component inventory. - A declared component is absent from the observed asset. - A software dependency is omitted from the composition record. - An external dependency is incorrectly treated as an included asset. - A shared component is incorrectly represented as independently owned. - An embedded component is omitted from a rights-related assessment. - A component relationship lacks supporting evidence. - A complete composition claim is unsupported. - Historical composition states are overwritten. - A historical as-of assessment uses future composition evidence. - A composition verification result is incorrectly represented as rights clearance.</p>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed production integration, validated software behavior, independent certification, or regulatory approval. ------------------------------ 59. Implementation Verification and Acceptance</p>
+<p>ACM implementation acceptance requires evidence appropriate to the implemented functionality.</p>
+<p>Verification should include:</p>
+<p><strong>Positive Composition Cases</strong></p>
+<p>Correct identification of material components and relationships.</p>
+<p><strong>Negative Composition Cases</strong></p>
+<p>Rejection or qualification of unsupported component assertions.</p>
+<p><strong>Nested Composition Cases</strong></p>
+<p>Correct handling of multi-level component structures.</p>
+<p><strong>External Dependency Cases</strong></p>
+<p>Correct distinction between included components and external dependencies.</p>
+<p><strong>Shared Component Cases</strong></p>
+<p>Preservation of shared component identity across multiple assets.</p>
+<p><strong>Missing Component Cases</strong></p>
+<p>Detection of material omissions.</p>
+<p><strong>Conflict Cases</strong></p>
+<p>Preservation of contradictory composition records.</p>
+<p><strong>Historical Cases</strong></p>
+<p>Preservation of original composition states and later corrections.</p>
+<p><strong>Cross-Module Cases</strong></p>
+<p>Correct interaction with AIDM, ARCM, ABM, and AVM.</p>
+<p><strong>Adversarial Cases</strong></p>
+<p>Resistance to misleading component declarations, concealed dependencies, unsupported completeness claims, and false rights clearance.</p>
+<p><strong>Regression Cases</strong></p>
+<p>Preservation of previously verified behavior after changes.</p>
+<p>Test outcomes must distinguish:</p>
+<p><strong>PASS</strong></p>
+<p><strong>CONDITIONAL</strong></p>
+<p><strong>FAIL</strong></p>
+<p><strong>NOT EXECUTED</strong></p>
+<p>A design scenario is not an executed software test.</p>
+<p>A successful unit test does not establish operational verification.</p>
+<p>Production authorization requires separate applicable evidence and approval. ------------------------------ 60. Canonical Boundary</p>
+<p><strong>ACM — Asset Composition Module governs the identification, documentation, verification, and historical traceability of material components and their structural, functional, embedded, shared, and external dependency relationships within identifiable assets.</strong></p>
+<p>Its responsibility begins with an identifiable primary asset and an applicable composition assessment scope.</p>
+<p>Its responsibility ends with an appropriately qualified Asset Composition Record.</p>
+<p>ACM does not independently establish:</p>
+<p><strong>Persistent Asset Identity</strong></p>
+<p><strong>Final Asset or Rights Object Classification</strong></p>
+<p><strong>Final Asset Boundary Determination</strong></p>
+<p><strong>Full Asset Version Governance</strong></p>
+<p><strong>Component Origin</strong></p>
+<p><strong>Authorship or Inventorship</strong></p>
+<p><strong>Legal Protection</strong></p>
+<p><strong>Component Ownership</strong></p>
+<p><strong>Whole-Asset Entitlement</strong></p>
+<p><strong>Licensing Validity</strong></p>
+<p><strong>Transfer Authority</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with the applicable AIROS modules, other OIGA™ Parent Standards, or competent external authorities. ------------------------------ 61. Canonical Closing Statement</p>
+<p><strong>A complete product is not necessarily a single rights object, and the integration of components does not establish uniform ownership of everything inside it.</strong></p>
+<p>A software platform may contain third-party libraries that are absent from its declared inventory.</p>
+<p>An industrial machine may incorporate externally licensed control software.</p>
+<p>A technical project may depend on datasets that are not included in the delivered asset.</p>
+<p>A digital product may combine independently created materials.</p>
+<p>A physical assembly may contain components supplied by different manufacturers.</p>
+<p>And a component may be shared across several products without transferring its underlying rights to every product owner.</p>
+<p>ACM establishes the methodological structure required to make these relationships visible.</p>
+<p>It connects primary asset identity, component identification, nested composition, structural relationships, functional dependencies, embedded elements, shared components, external references, composition evidence, completeness, uncertainty, verification, and historical continuity into one coherent composition framework.</p>
+<p>It ensures that the existence of an integrated product does not conceal the independently relevant identities and relationships of its constituent parts.</p>
+<p>Within AIROS, ACM provides the composition foundation upon which asset boundary definition, version governance, provenance, entitlement, licensing, and rights transfer assessments can depend.</p>
+<p><strong>ACM ensures that the composition of an asset is identifiable, evidence-supported, and historically traceable—without confusing technical integration, functional dependency, or component inclusion with ownership, legal entitlement, or authorized use.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

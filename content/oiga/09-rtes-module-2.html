@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>TAVM — Transfer Authority Verification Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="TAVM — Transfer Authority Verification Module | OOF®. OIGA overview Standards &amp; modules index TAVM — Transfer Authority Verification Module TAVM — Transfer." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/09-rtes-module-2.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/09-rtes-module-2.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/09-rtes-module-2.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="TAVM — Transfer Authority Verification Module | OOF®" />
+<meta property="og:description" content="TAVM — Transfer Authority Verification Module | OOF®. OIGA overview Standards &amp; modules index TAVM — Transfer Authority Verification Module TAVM — Transfer." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/09-rtes-module-2.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — TAVM — Transfer Authority Verification Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TAVM — Transfer Authority Verification Module | OOF®" />
+<meta name="twitter:description" content="TAVM — Transfer Authority Verification Module | OOF®. OIGA overview Standards &amp; modules index TAVM — Transfer Authority Verification Module TAVM — Transfer." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — TAVM — Transfer Authority Verification Module | OOF®" />
+<meta name="DC.title" content="TAVM — Transfer Authority Verification Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/09-rtes-module-2.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/09-rtes-module-2.html#webpage","url":"https://originopenfoundation.org/content/oiga/09-rtes-module-2.html","name":"TAVM — Transfer Authority Verification Module | OOF®","description":"TAVM — Transfer Authority Verification Module | OOF®. OIGA overview Standards & modules index TAVM — Transfer Authority Verification Module TAVM — Transfer.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/09-rtes-module-2.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"TAVM — Transfer Authority Verification Module | OOF®","item":"https://originopenfoundation.org/content/oiga/09-rtes-module-2.html"}]},"headline":"TAVM — Transfer Authority Verification Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/09-rtes-module-2.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"RTES — Rights Transfer & Encumbrance Standard Category: Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative & Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance & Independent Governance Type: Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Module ID: OIGA-PS09-M02 Origin ID: OOF-OIGA-RTES-TAVM Version: 1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Status: Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Canonical Open Effective Date: 20.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="tavm-transfer-authority-verification-module" data-oof-section-id="true" role="heading" aria-level="1">TAVM — Transfer Authority Verification Module</h1><p>TAVM — Transfer Authority Verification Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> RTES — Rights Transfer &amp; Encumbrance Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Transferor Entitlement Verification, Legal Transfer Capacity, Assignment Authority, Representative &amp; Delegated Authority, Joint Ownership Consent, Corporate Authorization, Statutory Transfer Powers, Transfer Restrictions, Authority Chain Integrity, Temporal Authority Verification, Evidence Assurance &amp; Independent Governance <strong>Type:</strong> Core Module <strong>Module ID:</strong> OIGA-PS09-M02 <strong>Origin ID:</strong> OOF-OIGA-RTES-TAVM <strong>Version:</strong> 1.0 <strong>Status:</strong> Canonical Open <strong>Effective Date:</strong> 20.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> MIP® — Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>TAVM — Transfer Authority Verification Module</strong> establishes the methodological requirements for identifying, evaluating, verifying, reconciling, and historically preserving the legal and organizational authority of a person, entity, representative, rights holder, or other legally recognized actor to transfer an identifiable right or interest.</p>
+<p>TAVM evaluates whether the asserted transferor possessed the relevant entitlement, legal capacity, decision-making authority, representative power, required consent, and legally supported permission to execute the identified transfer within its actual scope and at the relevant time.</p>
+<p>The module distinguishes the existence of a transfer proposition from the authority necessary to perform the transfer.</p>
+<p>It distinguishes ownership from unrestricted transfer authority.</p>
+<p>It distinguishes possession from legal entitlement.</p>
+<p>It distinguishes exploitation authority from assignment authority.</p>
+<p>It distinguishes licensing authority from ownership transfer authority.</p>
+<p>It distinguishes organizational position from legally established representative authority.</p>
+<p>It distinguishes a signature from verified authorization.</p>
+<p>It distinguishes internal corporate approval from legal effectiveness of a transfer.</p>
+<p>It distinguishes delegated authority from original entitlement.</p>
+<p>It distinguishes authority to negotiate from authority to execute.</p>
+<p>It distinguishes authority to execute an agreement from authority to convey every right described in it.</p>
+<p>It distinguishes individual ownership authority from joint ownership decision requirements.</p>
+<p>It distinguishes consent requirements from evidence that consent was obtained.</p>
+<p>It distinguishes authority existing at one time from authority existing at another.</p>
+<p>It distinguishes an asserted chain of authority from a verified chain.</p>
+<p>It distinguishes authority verification from transfer validity and legal effect.</p>
+<p>It distinguishes methodological conformance from binding legal determination.</p>
+<p>TAVM does not independently establish original authorship or inventorship.</p>
+<p>It does not replace the ownership assessment performed by OBES.</p>
+<p>It does not determine every encumbrance or competing priority.</p>
+<p>It does not independently determine the complete legal validity of a transfer.</p>
+<p>It does not execute transfers or grant missing authority.</p>
+<p>Its principal output is the <strong>Transfer Authority Verification Record</strong>. ------------------------------ 2. Purpose</p>
+<p>The purpose of TAVM is to establish a defensible framework for determining whether the actor purporting to transfer rights was legally and organizationally authorized to transfer the particular interest identified by RTIM.</p>
+<p>A transaction may be documented without being properly authorized.</p>
+<p>An employee may sign an agreement without sufficient delegated authority.</p>
+<p>A company may possess a license but not ownership of the licensed technology.</p>
+<p>A joint owner may attempt to transfer interests beyond their legally permitted share.</p>
+<p>A representative may exceed a power of attorney.</p>
+<p>A corporate officer may have authority for ordinary transactions but not for disposal of a major intellectual property portfolio.</p>
+<p>A purported successor may rely on an incomplete entitlement chain.</p>
+<p>A transfer may require consent from another party.</p>
+<p>An actor may have possessed authority when negotiations began but lost that authority before execution.</p>
+<p>TAVM addresses these situations by requiring explicit verification of the authority basis, scope, limitations, dependencies, and relevant time.</p>
+<p>The module establishes requirements for determining:</p>
+<p>1. Who asserts the power to transfer. 2. Which rights or interests are involved. 3. What entitlement supports the transfer. 4. Whether the asserted right is transferable. 5. Whether the actor has legal capacity. 6. Whether the actor acts personally or as a representative. 7. Whether a valid delegation exists. 8. Whether the delegation covers the proposed transaction. 9. Whether corporate approval is required. 10. Whether relevant approval was obtained. 11. Whether joint ownership conditions apply. 12. Whether third-party consent is required. 13. Whether contractual restrictions affect authority. 14. Whether statutory restrictions affect authority. 15. Whether authority existed at the relevant time. 16. Whether the asserted authority chain is complete. 17. Whether conflicting authority claims exist. 18. Whether evidence supports the authority proposition. 19. Whether material uncertainty remains. 20. Whether the transfer requires further legal or independent review.</p>
+<p>------------------------------ 3. Foundational Principle</p>
+<p><strong>Ownership ≠ Transferability ≠ Transfer Authority ≠ Representative Authority ≠ Consent ≠ Effective Transfer.</strong></p>
+<p>Supporting principles:</p>
+<p><strong>Possession ≠ Ownership.</strong></p>
+<p><strong>License ≠ Assignment Authority.</strong></p>
+<p><strong>Exploitation Permission ≠ Ownership Transfer Authority.</strong></p>
+<p><strong>Corporate Position ≠ Unlimited Transaction Authority.</strong></p>
+<p><strong>Signature ≠ Verified Authorization.</strong></p>
+<p><strong>Negotiation Authority ≠ Execution Authority.</strong></p>
+<p><strong>Execution Authority ≠ Unlimited Conveyance Authority.</strong></p>
+<p><strong>Delegation ≠ Original Entitlement.</strong></p>
+<p><strong>Joint Ownership ≠ Unrestricted Individual Transfer Power.</strong></p>
+<p><strong>Consent Requirement ≠ Consent Satisfaction.</strong></p>
+<p><strong>Historical Authority ≠ Current Authority.</strong></p>
+<p><strong>Authority Verification ≠ Transfer Validity.</strong></p>
+<p><strong>Methodological PASS ≠ Binding Legal Authorization.</strong></p>
+<p><strong>Test Passed ≠ Authorized for Reality.</strong> ------------------------------ 4. Normative Language</p>
+<p>The terms <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong>, and <strong>MAY</strong> express methodological requirements.</p>
+<p><strong>MUST</strong> indicates a mandatory methodological requirement.</p>
+<p><strong>MUST NOT</strong> indicates a prohibited methodological behavior.</p>
+<p><strong>SHOULD</strong> indicates a recommended requirement permitting documented exceptions where justified.</p>
+<p><strong>SHOULD NOT</strong> indicates a discouraged practice requiring justification if adopted.</p>
+<p><strong>MAY</strong> indicates a permitted implementation option.</p>
+<p>These terms establish methodological conformance requirements.</p>
+<p>They do not independently create ownership, legal capacity, transferability, contractual permission, delegated authority, or regulatory approval.</p>
+<p>Applicable law and legally effective agreements remain controlling. ------------------------------ 5. Scope</p>
+<p>TAVM applies to transfer authority propositions involving:</p>
+<p><strong>Copyright Assignments</strong></p>
+<p><strong>Patent Transfers</strong></p>
+<p><strong>Trademark Transfers</strong></p>
+<p><strong>Industrial Design Transfers</strong></p>
+<p><strong>Database Rights Transfers</strong></p>
+<p><strong>Software Rights Transfers</strong></p>
+<p><strong>AI Model Rights Transfers</strong></p>
+<p><strong>Dataset Rights Transfers</strong></p>
+<p><strong>Technical Know-How Transfers</strong></p>
+<p><strong>Trade Secret-Related Transactions</strong></p>
+<p><strong>Research Rights Transfers</strong></p>
+<p><strong>Manufacturing Technology Transfers</strong></p>
+<p><strong>Contractual Rights Assignments</strong></p>
+<p><strong>Joint Ownership Interest Transfers</strong></p>
+<p><strong>Corporate Asset Transfers</strong></p>
+<p><strong>Succession-Based Transfers</strong></p>
+<p><strong>Statutory Transfers</strong></p>
+<p><strong>Court-Ordered Transfers</strong></p>
+<p><strong>Other Legally Recognized Rights Transfers</strong></p>
+<p>Inclusion within scope does not establish that a particular right is transferable or that an actor possesses authority. ------------------------------ 6. Governed Space</p>
+<p>TAVM governs:</p>
+<p><strong>Transferor Entitlement References</strong></p>
+<p><strong>Legal Transfer Capacity</strong></p>
+<p><strong>Rights Transferability Dependencies</strong></p>
+<p><strong>Original Transfer Authority</strong></p>
+<p><strong>Representative Authority</strong></p>
+<p><strong>Delegated Authority</strong></p>
+<p><strong>Corporate Authorization</strong></p>
+<p><strong>Board &amp; Shareholder Approval Dependencies</strong></p>
+<p><strong>Joint Ownership Consent</strong></p>
+<p><strong>Third-Party Consent</strong></p>
+<p><strong>Statutory Transfer Powers</strong></p>
+<p><strong>Court-Appointed Authority</strong></p>
+<p><strong>Authority Scope</strong></p>
+<p><strong>Authority Restrictions</strong></p>
+<p><strong>Authority Effective Dates</strong></p>
+<p><strong>Authority Expiration</strong></p>
+<p><strong>Authority Revocation</strong></p>
+<p><strong>Authority Chains</strong></p>
+<p><strong>Authority Conflicts</strong></p>
+<p><strong>Historical Authority Integrity</strong></p>
+<p><strong>Evidence Verification</strong></p>
+<p><strong>Independent Review</strong> ------------------------------ 7. Position Within RTES</p>
+<p>TAVM is the second Core Module of RTES.</p>
+<p>The canonical module structure is:</p>
+<p><strong>M01 — RTIM — Rights Transfer Identification Module</strong></p>
+<p>↓</p>
+<p><strong>M02 — TAVM — Transfer Authority Verification Module</strong></p>
+<p>↓</p>
+<p><strong>M03 — ECIM — Encumbrance &amp; Constraint Identification Module</strong></p>
+<p>↓</p>
+<p><strong>M04 — TEVM — Transfer Effect &amp; Validity Module</strong></p>
+<p>↓</p>
+<p><strong>M05 — TCHM — Transfer Chain History Module</strong></p>
+<p>RTIM identifies the asserted transfer.</p>
+<p>TAVM evaluates the transferor&#x27;s authority.</p>
+<p>ECIM identifies encumbrances and constraints.</p>
+<p>TEVM evaluates validity and legal effect.</p>
+<p>TCHM preserves historical transfer-chain integrity.</p>
+<p>TAVM MUST preserve these responsibility boundaries. ------------------------------ 8. Operational Question</p>
+<p><strong>Did the identified transferor or authorized representative possess the legally supported entitlement, capacity, decision-making power, consent, and authority necessary to transfer the specific right or interest, within the asserted scope and at the relevant time, without exceeding applicable restrictions or relying on unsupported authority assumptions?</strong> ------------------------------ 9. Primary Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>A transfer authority proposition connecting an identifiable transfer, rights object, asserted transferor, relevant entitlement basis, authority source, authorized scope, legal capacity, consent requirements, temporal conditions, restrictions, and supporting evidence.</strong></p>
+<p>Minimum elements include:</p>
+<p><strong>Transfer Authority Proposition ID</strong></p>
+<p><strong>Transfer Proposition ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Transferred Interest</strong></p>
+<p><strong>Asserted Transferor ID</strong></p>
+<p><strong>Entitlement Basis Reference</strong></p>
+<p><strong>Authority Source</strong></p>
+<p><strong>Authority Scope</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p><strong>Consent Requirements</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Evidence References</strong></p>
+<p><strong>Authority Finding</strong></p>
+<p><strong>Unresolved Conditions</strong> ------------------------------ 10. Transfer Authority Proposition Identity</p>
+<p>Every material transfer authority proposition MUST possess a stable identifier.</p>
+<p>It MUST remain distinguishable from the transfer proposition and ownership entitlement record. ------------------------------ 11. Transfer Proposition Reference</p>
+<p>Every material authority assessment MUST reference an identifiable transfer proposition.</p>
+<p>RTIM provides the primary transfer identification record. ------------------------------ 12. Rights Object Reference</p>
+<p>Every material authority assessment MUST reference an identifiable rights object.</p>
+<p>AIROS provides the primary rights object identity framework. ------------------------------ 13. Rights Object Version</p>
+<p>Material rights object versions MUST remain distinguishable.</p>
+<p>Authority concerning one version MUST NOT automatically establish authority concerning every other version. ------------------------------ 14. Transferred Interest Reference</p>
+<p>The specific interest proposed for transfer MUST remain identifiable.</p>
+<p>Authority MUST be assessed against that interest. ------------------------------ 15. Transferor Identity</p>
+<p>The asserted transferor MUST remain identifiable.</p>
+<p>Identity does not independently establish entitlement or authority. ------------------------------ 16. Transferor Legal Status</p>
+<p>Where material, TAVM SHOULD identify the transferor&#x27;s legal status.</p>
+<p>Relevant categories MAY include:</p>
+<p><strong>Natural Person</strong></p>
+<p><strong>Legal Entity</strong></p>
+<p><strong>Joint Rights Holder</strong></p>
+<p><strong>Trustee or Fiduciary Where Applicable</strong></p>
+<p><strong>Legal Representative</strong></p>
+<p><strong>Court-Appointed Actor</strong></p>
+<p><strong>Other Legally Recognized Actor</strong> ------------------------------ 17. Transferor Entitlement Basis</p>
+<p>Every material authority assessment MUST identify the relevant entitlement basis.</p>
+<p>OBES provides specialized ownership and entitlement assessments. ------------------------------ 18. Entitlement Verification Dependency</p>
+<p>An asserted entitlement MUST NOT automatically be treated as verified.</p>
+<p>TAVM MUST preserve the relevant OBES finding and uncertainty. ------------------------------ 19. Ownership Versus Authority</p>
+<p>Ownership MUST remain distinguishable from unrestricted transfer authority.</p>
+<p>Applicable law, contracts, and third-party interests MAY limit a rights holder&#x27;s transfer powers. ------------------------------ 20. Transferability Dependency</p>
+<p>TAVM MUST identify whether the relevant right or interest is transferable under applicable conditions.</p>
+<p>Complete transferability and legal-effect determinations remain subject to TEVM. ------------------------------ 21. Legal Capacity</p>
+<p>The actor&#x27;s relevant legal capacity MUST be evaluated where material. ------------------------------ 22. Natural Person Capacity</p>
+<p>Capacity requirements MAY depend on applicable law and transaction circumstances.</p>
+<p>TAVM MUST preserve relevant legal dependencies. ------------------------------ 23. Legal Entity Capacity</p>
+<p>A legal entity&#x27;s authority MAY depend on its legal status, governing documents, and applicable law.</p>
+<p>TAVM MUST evaluate material dependencies. ------------------------------ 24. Entity Existence</p>
+<p>Where material, TAVM SHOULD verify the legal existence of the relevant entity at the transaction time. ------------------------------ 25. Entity Identity Continuity</p>
+<p>Historical name changes, reorganizations, or entity transformations MUST remain distinguishable from changes in legal identity. ------------------------------ 26. Corporate Authority</p>
+<p>Corporate authority MUST remain connected to the relevant governance and legal framework. ------------------------------ 27. Corporate Officer Authority</p>
+<p>A corporate officer MAY possess authority to execute certain transactions.</p>
+<p>TAVM MUST evaluate the actual scope of that authority. ------------------------------ 28. Director Authority</p>
+<p>A director&#x27;s position does not automatically establish unlimited authority to transfer organizational intellectual property. ------------------------------ 29. Board Approval</p>
+<p>Certain transactions MAY require board approval.</p>
+<p>TAVM MUST evaluate relevant approval requirements. ------------------------------ 30. Shareholder Approval</p>
+<p>Certain transactions MAY require shareholder approval.</p>
+<p>TAVM MUST evaluate applicable legal and organizational conditions. ------------------------------ 31. Reserved Corporate Matters</p>
+<p>Corporate governance documents MAY reserve certain transactions for specified decision-making bodies.</p>
+<p>TAVM MUST preserve material restrictions. ------------------------------ 32. Corporate Approval Scope</p>
+<p>Approval for one transaction MUST NOT automatically establish authority for materially different transactions. ------------------------------ 33. Corporate Approval Timing</p>
+<p>Required approvals MUST be evaluated against the relevant transaction time. ------------------------------ 34. Corporate Approval Evidence</p>
+<p>Material corporate approvals MUST remain connected to supporting evidence. ------------------------------ 35. Representative Authority</p>
+<p>A representative MAY act on behalf of another party.</p>
+<p>TAVM MUST distinguish the representative from the rights holder. ------------------------------ 36. Power of Attorney</p>
+<p>A power of attorney MAY establish representative authority.</p>
+<p>TAVM MUST evaluate the relevant instrument and scope. ------------------------------ 37. Power of Attorney Validity Dependency</p>
+<p>The existence of a power of attorney document does not automatically establish its legal effectiveness.</p>
+<p>TAVM MUST preserve relevant legal conditions. ------------------------------ 38. Delegated Authority</p>
+<p>Delegated authority MUST remain connected to a defensible authority source. ------------------------------ 39. Delegation Chain</p>
+<p>Material delegation chains MUST remain traceable. ------------------------------ 40. Delegation Scope</p>
+<p>Delegated authority MUST remain bounded by the relevant instrument or legal basis. ------------------------------ 41. Subdelegation</p>
+<p>Subdelegation MAY require specific authorization.</p>
+<p>TAVM MUST evaluate material subdelegation conditions. ------------------------------ 42. Delegation Expiration</p>
+<p>Delegated authority MAY expire.</p>
+<p>TAVM MUST preserve relevant temporal conditions. ------------------------------ 43. Delegation Revocation</p>
+<p>Delegated authority MAY be revoked.</p>
+<p>TAVM MUST evaluate relevant revocation evidence and legal effects. ------------------------------ 44. Delegation Suspension</p>
+<p>Delegated authority MAY be suspended.</p>
+<p>TAVM MUST preserve relevant conditions. ------------------------------ 45. Delegation Replacement</p>
+<p>A later delegation MAY replace an earlier authority instrument.</p>
+<p>TAVM MUST preserve the relationship. ------------------------------ 46. Negotiation Authority</p>
+<p>Authority to negotiate MUST remain distinguishable from authority to execute a transfer. ------------------------------ 47. Signature Authority</p>
+<p>Authority to sign MUST remain distinguishable from authority to convey every right described in an instrument. ------------------------------ 48. Execution Authority</p>
+<p>Execution authority MUST remain distinguishable from underlying rights entitlement. ------------------------------ 49. Conveyance Authority</p>
+<p>Authority to convey the specific transferred interest MUST be evaluated independently. ------------------------------ 50. Licensing Authority Versus Assignment Authority</p>
+<p>Authority to grant licenses MUST NOT automatically establish authority to assign ownership. ------------------------------ 51. Exploitation Authority Versus Transfer Authority</p>
+<p>Commercial exploitation permission MUST NOT automatically establish ownership transfer authority. ------------------------------ 52. Sublicensing Authority Versus Transfer Authority</p>
+<p>Authority to sublicense MUST remain distinguishable from authority to transfer legal title. ------------------------------ 53. Asset Management Authority</p>
+<p>Authority to manage an asset MUST NOT automatically establish authority to dispose of its intellectual property rights. ------------------------------ 54. Custodial Authority</p>
+<p>Custody or possession MUST NOT automatically establish authority to transfer ownership. ------------------------------ 55. Technical Administrator Authority</p>
+<p>Technical administrator access MUST NOT automatically establish legal transfer authority. ------------------------------ 56. Joint Ownership Authority</p>
+<p>Joint ownership MAY involve distinct rights and decision requirements.</p>
+<p>TAVM MUST preserve relevant JOAS dependencies. ------------------------------ 57. Individual Joint Owner Authority</p>
+<p>An individual joint owner MAY possess limited transfer powers.</p>
+<p>TAVM MUST evaluate the applicable legal and contractual conditions. ------------------------------ 58. Joint Consent Requirements</p>
+<p>Certain transfers MAY require consent from other rights holders.</p>
+<p>TAVM MUST preserve material consent requirements. ------------------------------ 59. Consent Thresholds</p>
+<p>Consent MAY depend on unanimity, majority, designated approval, or other legally supported arrangements.</p>
+<p>TAVM MUST NOT presume a universal threshold. ------------------------------ 60. Consent Identity</p>
+<p>Material consent records MUST identify the relevant consenting actor. ------------------------------ 61. Consent Scope</p>
+<p>Consent MUST remain bounded by the relevant transaction or authority. ------------------------------ 62. Consent Timing</p>
+<p>Consent timing MAY affect authority.</p>
+<p>TAVM MUST preserve relevant legal conditions. ------------------------------ 63. Consent Withdrawal</p>
+<p>Consent MAY be withdrawn under applicable conditions.</p>
+<p>TAVM MUST preserve relevant evidence and legal dependencies. ------------------------------ 64. Consent Authenticity</p>
+<p>Material consent evidence MUST be evaluated for authenticity. ------------------------------ 65. Consent Satisfaction</p>
+<p>A consent requirement MUST remain distinguishable from evidence that consent was obtained. ------------------------------ 66. Third-Party Consent</p>
+<p>Third-party consent MAY be required by contract or law.</p>
+<p>TAVM MUST identify material dependencies. ------------------------------ 67. Existing Licensee Consent</p>
+<p>Certain transactions MAY require consent from licensees or other contractual counterparties.</p>
+<p>TAVM MUST preserve relevant LERS dependencies. ------------------------------ 68. Security Interest Holder Consent</p>
+<p>Certain encumbrances MAY impose consent requirements.</p>
+<p>TAVM MUST preserve relevant ECIM dependencies. ------------------------------ 69. Contractual Approval Rights</p>
+<p>Contractual approval rights MAY affect transfer authority.</p>
+<p>TAVM MUST identify material restrictions. ------------------------------ 70. Regulatory Approval Dependencies</p>
+<p>Certain transactions MAY require regulatory approval.</p>
+<p>TAVM MUST preserve relevant requirements without treating methodological assessment as regulatory authorization. ------------------------------ 71. Statutory Transfer Authority</p>
+<p>Applicable law MAY establish or limit transfer powers.</p>
+<p>TAVM MUST preserve the relevant legal basis. ------------------------------ 72. Court-Appointed Authority</p>
+<p>A court-appointed actor MAY possess defined transfer powers.</p>
+<p>TAVM MUST evaluate the relevant appointment and scope. ------------------------------ 73. Insolvency-Related Authority</p>
+<p>Insolvency proceedings MAY affect control and transfer powers.</p>
+<p>TAVM MUST preserve applicable jurisdiction-specific conditions. ------------------------------ 74. Trustee or Fiduciary Authority</p>
+<p>Trustees or fiduciaries MAY possess defined powers.</p>
+<p>TAVM MUST evaluate the applicable legal framework. ------------------------------ 75. Executor or Administrator Authority</p>
+<p>Succession-related representatives MAY possess transfer powers.</p>
+<p>TAVM MUST preserve relevant legal conditions. ------------------------------ 76. Governmental Authority</p>
+<p>A public authority MAY possess transfer powers under applicable law.</p>
+<p>TAVM MUST preserve the relevant statutory or legal basis. ------------------------------ 77. Judicial Transfer Orders</p>
+<p>Judicial orders MAY establish or affect transfer authority.</p>
+<p>TAVM MUST preserve the relevant decision and scope. ------------------------------ 78. Statutory Restrictions</p>
+<p>Applicable law MAY restrict the transfer of particular rights.</p>
+<p>TAVM MUST identify material restrictions. ------------------------------ 79. Contractual Restrictions</p>
+<p>Contracts MAY limit transfer authority.</p>
+<p>TAVM MUST preserve material contractual conditions. ------------------------------ 80. Anti-Assignment Clauses</p>
+<p>Anti-assignment provisions MAY affect transfer authority or legal effect.</p>
+<p>TAVM MUST evaluate the applicable legal context. ------------------------------ 81. Non-Transferability Conditions</p>
+<p>Certain interests MAY be non-transferable.</p>
+<p>TAVM MUST preserve the relevant legal or contractual basis. ------------------------------ 82. Conditional Transfer Authority</p>
+<p>Transfer authority MAY depend on specified conditions.</p>
+<p>TAVM MUST preserve material conditions. ------------------------------ 83. Conditions Precedent</p>
+<p>Authority MAY depend on satisfaction of conditions precedent.</p>
+<p>TAVM MUST evaluate material requirements. ------------------------------ 84. Approval Conditions</p>
+<p>Authority MAY depend on organizational or third-party approval.</p>
+<p>TAVM MUST preserve relevant conditions. ------------------------------ 85. Payment-Related Authority Conditions</p>
+<p>Certain agreements MAY condition transfer powers on payment or other performance.</p>
+<p>TAVM MUST evaluate the relevant contractual basis. ------------------------------ 86. Performance-Related Conditions</p>
+<p>Authority MAY depend on contractual performance.</p>
+<p>TAVM MUST preserve material requirements. ------------------------------ 87. Authority Scope</p>
+<p>Every material authority proposition MUST identify the relevant scope. ------------------------------ 88. Rights Category Scope</p>
+<p>Authority to transfer one rights category MUST NOT automatically establish authority over another. ------------------------------ 89. Rights Object Scope</p>
+<p>Authority concerning one rights object MUST NOT automatically establish authority concerning unrelated objects. ------------------------------ 90. Portfolio Scope</p>
+<p>Authority to transfer a portfolio MUST preserve the relevant portfolio boundaries. ------------------------------ 91. Component Scope</p>
+<p>Authority concerning a composite asset MUST preserve component-level limitations. ------------------------------ 92. Territorial Scope</p>
+<p>Transfer authority MAY be territorially limited.</p>
+<p>TAVM MUST preserve relevant boundaries. ------------------------------ 93. Temporal Scope</p>
+<p>Transfer authority MAY be time-limited.</p>
+<p>TAVM MUST preserve relevant conditions. ------------------------------ 94. Transaction Value Limits</p>
+<p>Delegated or corporate authority MAY be subject to transaction value thresholds.</p>
+<p>TAVM MUST evaluate relevant limitations. ------------------------------ 95. Transaction Type Limits</p>
+<p>Authority MAY be restricted to specified transaction categories.</p>
+<p>TAVM MUST preserve relevant limitations. ------------------------------ 96. Counterparty Restrictions</p>
+<p>Authority MAY be limited by the identity or characteristics of the transferee.</p>
+<p>TAVM MUST preserve relevant conditions. ------------------------------ 97. Purpose Restrictions</p>
+<p>Authority MAY depend on the purpose of the transaction.</p>
+<p>TAVM MUST evaluate material conditions. ------------------------------ 98. Authority Effective Date</p>
+<p>The effective date of authority MUST remain identifiable. ------------------------------ 99. Authority Expiration Date</p>
+<p>Material authority expiration dates MUST remain identifiable. ------------------------------ 100. Authority Revocation Date</p>
+<p>Material authority revocation dates MUST remain identifiable. ------------------------------ 101. Authority Suspension Period</p>
+<p>Material authority suspension periods MUST remain reconstructable. ------------------------------ 102. Authority at Negotiation</p>
+<p>Authority at negotiation time MAY differ from authority at execution.</p>
+<p>TAVM MUST preserve the distinction where material. ------------------------------ 103. Authority at Execution</p>
+<p>Authority MUST be evaluated at the relevant execution time. ------------------------------ 104. Authority at Legal Effectiveness</p>
+<p>Where applicable, authority conditions at the legally relevant effective time MUST be evaluated. ------------------------------ 105. Retroactive Authority Assertions</p>
+<p>A later authority instrument MAY be asserted to validate an earlier transaction.</p>
+<p>TAVM MUST preserve the relevant legal basis and temporal conditions.</p>
+<p>Retroactive authority MUST NOT be presumed. ------------------------------ 106. Ratification</p>
+<p>An unauthorized or disputed act MAY be ratified under applicable law.</p>
+<p>TAVM MUST distinguish ratification from original authority. ------------------------------ 107. Ratification Authority</p>
+<p>Ratification MUST possess a legally supported authority basis. ------------------------------ 108. Ratification Scope</p>
+<p>Ratification MAY concern only defined acts or interests.</p>
+<p>TAVM MUST preserve the relevant scope. ------------------------------ 109. Ratification Effective Date</p>
+<p>The legal effect of ratification MUST remain connected to applicable law. ------------------------------ 110. Apparent or Ostensible Authority</p>
+<p>Applicable law MAY recognize apparent or ostensible authority.</p>
+<p>TAVM MUST preserve the jurisdiction-specific basis and relevant evidence. ------------------------------ 111. Reliance-Based Authority Claims</p>
+<p>Reliance by a counterparty MAY be relevant under applicable law.</p>
+<p>TAVM MUST NOT presume that reliance universally establishes transfer authority. ------------------------------ 112. Authority Chain Identity</p>
+<p>Material authority chains MUST remain identifiable. ------------------------------ 113. Authority Chain Origin</p>
+<p>The relevant authority chain SHOULD identify the earliest defensible authority source within the assessment scope. ------------------------------ 114. Authority Chain Links</p>
+<p>Each material delegation or authorization link MUST remain distinguishable. ------------------------------ 115. Authority Chain Direction</p>
+<p>Downstream authority MUST NOT exceed upstream authority without a separate legally supported basis. ------------------------------ 116. Authority Chain Scope</p>
+<p>Each material authority link MUST preserve its applicable scope. ------------------------------ 117. Authority Chain Temporal Integrity</p>
+<p>Each authority link MUST be evaluated at the relevant time. ------------------------------ 118. Authority Chain Completeness</p>
+<p>Missing material authority links MUST remain explicit. ------------------------------ 119. Authority Chain Conflicts</p>
+<p>Conflicting authority instruments MUST remain visible until defensibly reconciled. ------------------------------ 120. Authority Chain Revocation</p>
+<p>Revocation of an upstream authority MAY affect downstream delegations.</p>
+<p>TAVM MUST evaluate the applicable legal and contractual consequences. ------------------------------ 121. Authority Chain Replacement</p>
+<p>Replacement authority instruments MUST remain distinguishable from earlier instruments. ------------------------------ 122. Authority Chain Historical Integrity</p>
+<p>Historical authority chains MUST remain reconstructable. ------------------------------ 123. Authority Evidence Categories</p>
+<p>Relevant evidence MAY include:</p>
+<p><strong>Ownership Records</strong></p>
+<p><strong>Entitlement Assessments</strong></p>
+<p><strong>Corporate Governance Documents</strong></p>
+<p><strong>Board Resolutions</strong></p>
+<p><strong>Shareholder Resolutions</strong></p>
+<p><strong>Powers of Attorney</strong></p>
+<p><strong>Delegation Instruments</strong></p>
+<p><strong>Consent Records</strong></p>
+<p><strong>Court Orders</strong></p>
+<p><strong>Statutory Instruments</strong></p>
+<p><strong>Appointment Records</strong></p>
+<p><strong>Contractual Restrictions</strong></p>
+<p><strong>Authority Revocation Notices</strong></p>
+<p><strong>Authority Ratification Records</strong></p>
+<p><strong>Historical Authority Records</strong></p>
+<p><strong>Other Relevant Sources</strong></p>
+<p>Evidence MUST support the specific authority proposition. ------------------------------ 124. Evidence Source Identity</p>
+<p>Material evidence sources MUST remain identifiable. ------------------------------ 125. Evidence Authenticity</p>
+<p>TAVM MUST evaluate authenticity of material authority evidence. ------------------------------ 126. Evidence Relevance</p>
+<p>Evidence MUST support the specific authority proposition. ------------------------------ 127. Evidence Sufficiency</p>
+<p>TAVM MUST evaluate whether evidence sufficiently supports the asserted authority. ------------------------------ 128. Evidence Provenance</p>
+<p>Material authority evidence SHOULD preserve source and acquisition references. ------------------------------ 129. Evidence Integrity</p>
+<p>Material authority evidence SHOULD preserve integrity information where technically appropriate. ------------------------------ 130. Independent Corroboration</p>
+<p>Independent corroboration SHOULD be used where material and available.</p>
+<p>Multiple records derived from the same unsupported assertion MUST NOT automatically be treated as independent confirmation. ------------------------------ 131. Missing Evidence</p>
+<p>Material missing evidence MUST remain explicit.</p>
+<p>Potential gaps include:</p>
+<p><strong>Unknown Entitlement Basis</strong></p>
+<p><strong>Missing Delegation Instrument</strong></p>
+<p><strong>Unverified Corporate Approval</strong></p>
+<p><strong>Unknown Consent Requirement</strong></p>
+<p><strong>Missing Consent Record</strong></p>
+<p><strong>Unknown Authority Scope</strong></p>
+<p><strong>Missing Revocation Evidence</strong></p>
+<p><strong>Incomplete Authority Chain</strong></p>
+<p><strong>Unknown Historical Authority</strong> ------------------------------ 132. Contradictory Evidence</p>
+<p>Material contradictions MUST remain visible until defensibly reconciled.</p>
+<p>Contradictions MAY concern:</p>
+<p><strong>Transferor Entitlement</strong></p>
+<p><strong>Representative Authority</strong></p>
+<p><strong>Corporate Approval</strong></p>
+<p><strong>Delegation Scope</strong></p>
+<p><strong>Consent Satisfaction</strong></p>
+<p><strong>Authority Effective Date</strong></p>
+<p><strong>Authority Revocation</strong></p>
+<p><strong>Authority Chain Continuity</strong> ------------------------------ 133. Compromised Evidence</p>
+<p>Evidence MAY be compromised through:</p>
+<p><strong>Forged Powers of Attorney</strong></p>
+<p><strong>Fabricated Corporate Resolutions</strong></p>
+<p><strong>False Consent Records</strong></p>
+<p><strong>Backdated Delegations</strong></p>
+<p><strong>Manipulated Authority Registers</strong></p>
+<p><strong>Concealed Revocations</strong></p>
+<p><strong>Altered Historical Authority Records</strong></p>
+<p>Material compromise MUST trigger reassessment. ------------------------------ 134. Historical Authority Identity</p>
+<p>TAVM MUST support reconstruction of historical transfer authority propositions. ------------------------------ 135. Historical Entitlement Basis</p>
+<p>Historical entitlement references MUST remain reconstructable. ------------------------------ 136. Historical Representative Identity</p>
+<p>Historical representatives MUST remain identifiable where material. ------------------------------ 137. Historical Delegation Scope</p>
+<p>Historical delegation scope MUST remain reconstructable. ------------------------------ 138. Historical Corporate Approval</p>
+<p>Historical corporate approval conditions MUST remain reconstructable where material. ------------------------------ 139. Historical Consent Status</p>
+<p>Historical consent requirements and satisfaction evidence MUST remain identifiable. ------------------------------ 140. Historical Authority Effective Dates</p>
+<p>Historical authority effective dates MUST remain distinguishable from later evidence discovery and assessment dates. ------------------------------ 141. Historical Authority Revocation</p>
+<p>Historical revocations MUST remain reconstructable. ------------------------------ 142. Historical Authority Chain</p>
+<p>Historical authority chains MUST remain reconstructable. ------------------------------ 143. Future Information Contamination</p>
+<p>TAVM MUST prevent later information from silently replacing historical authority conditions.</p>
+<p>Examples include:</p>
+<p><strong>Later Corporate Approvals</strong></p>
+<p><strong>Later Powers of Attorney</strong></p>
+<p><strong>Later Delegations</strong></p>
+<p><strong>Later Revocations</strong></p>
+<p><strong>Later Ratifications</strong></p>
+<p><strong>Later Ownership Decisions</strong></p>
+<p><strong>Later Evidence Discoveries</strong></p>
+<p>Such information MAY support retrospective reassessment where properly distinguished. ------------------------------ 144. Bitemporal Integrity</p>
+<p>Where material, TAVM SHOULD distinguish:</p>
+<p><strong>Valid Time</strong> — When authority, consent, restriction, or delegation legally applied.</p>
+<p><strong>Record Time</strong> — When evidence of that condition became available to the assessment system.</p>
+<p>These dimensions MUST NOT be silently merged where doing so would distort historical authority findings. ------------------------------ 145. Historical Evidence Cutoff</p>
+<p>Historical assessments MUST preserve the evidence cutoff applied to the original assessment.</p>
+<p>Evidence first available after the cutoff MUST NOT be silently represented as originally known. ------------------------------ 146. Retrospective Reassessment</p>
+<p>TAVM MUST support reassessment when material new evidence emerges.</p>
+<p>A reassessment MUST preserve:</p>
+<p><strong>Original Assessment</strong></p>
+<p><strong>Original Evidence Cutoff</strong></p>
+<p><strong>New Evidence</strong></p>
+<p><strong>Discovery Time</strong></p>
+<p><strong>Reassessment Time</strong></p>
+<p><strong>Revised Authority Finding</strong></p>
+<p>The original assessment MUST remain reconstructable. ------------------------------ 147. Reassessment Triggers</p>
+<p>Material triggers MAY include:</p>
+<p><strong>New Ownership Evidence</strong></p>
+<p><strong>New Corporate Authorization</strong></p>
+<p><strong>New Delegation Evidence</strong></p>
+<p><strong>New Consent Evidence</strong></p>
+<p><strong>New Revocation Evidence</strong></p>
+<p><strong>New Ratification Evidence</strong></p>
+<p><strong>New Legal Decisions</strong></p>
+<p><strong>Historical Evidence Corrections</strong></p>
+<p><strong>Cross-Module Conflicts</strong></p>
+<p>Each trigger MUST be evaluated for relevance and materiality. ------------------------------ 148. Authority Uncertainty</p>
+<p>TAVM MUST preserve material uncertainty.</p>
+<p>Uncertainty MAY concern:</p>
+<p><strong>Transferor Entitlement</strong></p>
+<p><strong>Legal Capacity</strong></p>
+<p><strong>Transferability</strong></p>
+<p><strong>Corporate Authority</strong></p>
+<p><strong>Representative Authority</strong></p>
+<p><strong>Delegation Scope</strong></p>
+<p><strong>Joint Consent</strong></p>
+<p><strong>Third-Party Consent</strong></p>
+<p><strong>Statutory Restrictions</strong></p>
+<p><strong>Authority Effective Date</strong></p>
+<p><strong>Authority Revocation</strong></p>
+<p><strong>Ratification</strong></p>
+<p><strong>Historical Authority</strong></p>
+<p><strong>Evidence Sufficiency</strong> ------------------------------ 149. No Forced Ownership</p>
+<p>TAVM MUST NOT infer ownership solely from possession, payment, access, or contractual assertion. ------------------------------ 150. No Forced Transfer Authority</p>
+<p>TAVM MUST NOT infer transfer authority solely from ownership without evaluating applicable restrictions. ------------------------------ 151. No Forced Corporate Authority</p>
+<p>TAVM MUST NOT infer unlimited authority solely from organizational title. ------------------------------ 152. No Forced Representative Authority</p>
+<p>TAVM MUST NOT infer representative authority solely from a signature. ------------------------------ 153. No Forced Delegation</p>
+<p>TAVM MUST NOT infer delegated authority solely from technical access or administrative responsibility. ------------------------------ 154. No Forced Joint Consent</p>
+<p>TAVM MUST NOT infer joint consent solely from the participation of one rights holder. ------------------------------ 155. No Forced Third-Party Consent</p>
+<p>TAVM MUST NOT infer third-party consent solely from the absence of objection. ------------------------------ 156. No Forced Retroactive Authority</p>
+<p>TAVM MUST NOT infer retroactive authority solely from a later authorization document. ------------------------------ 157. No Forced Ratification</p>
+<p>TAVM MUST NOT infer ratification solely from continued business activity. ------------------------------ 158. No Forced Legal Effect</p>
+<p>TAVM MUST NOT treat authority verification as proof that the transfer became legally effective. ------------------------------ 159. No Forced Legal Violation</p>
+<p>TAVM MUST NOT infer fraud, unlawful transfer, or liability solely from incomplete authority evidence. ------------------------------ 160. Claimant Neutrality</p>
+<p>TAVM MUST evaluate transfer authority propositions independently of institutional prestige, financial resources, commercial influence, or claimant identity.</p>
+<p><strong>Organizational Position ≠ Verified Transfer Authority.</strong> ------------------------------ 161. Symmetric Assessment</p>
+<p>Competing authority propositions MUST be evaluated using consistent methodological criteria.</p>
+<p>Differences in treatment MUST possess a defensible legal or evidentiary basis. ------------------------------ 162. Confidence Classification</p>
+<p>TAVM MAY apply:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable authority and evidence support the defined finding.</p>
+<p><strong>Reconciled</strong> — The finding is supported through documented reconciliation.</p>
+<p><strong>Estimated</strong> — The finding depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence supports incompatible conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence MUST remain separate from legal authority status and governance determination. ------------------------------ 163. Transfer Authority Outcomes</p>
+<p>TAVM MAY record:</p>
+<p><strong>TRANSFER AUTHORITY SUPPORTED</strong></p>
+<p><strong>TRANSFER AUTHORITY CONDITIONALLY SUPPORTED</strong></p>
+<p><strong>TRANSFER AUTHORITY NOT SUPPORTED</strong></p>
+<p><strong>TRANSFER AUTHORITY DISPUTED</strong></p>
+<p><strong>INDETERMINATE</strong></p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>These outcomes represent qualified methodological findings rather than binding legal determinations. ------------------------------ 164. Authority Chain Outcomes</p>
+<p>TAVM MAY record:</p>
+<p><strong>AUTHORITY CHAIN SUPPORTED</strong></p>
+<p><strong>AUTHORITY CHAIN CONDITIONALLY SUPPORTED</strong></p>
+<p><strong>AUTHORITY CHAIN NOT SUPPORTED</strong></p>
+<p><strong>AUTHORITY CHAIN DISPUTED</strong></p>
+<p><strong>INDETERMINATE</strong></p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>Authority chain findings MUST remain separate from overall transfer authority findings. ------------------------------ 165. Consent Outcomes</p>
+<p>TAVM MAY record:</p>
+<p><strong>CONSENT SATISFIED</strong></p>
+<p><strong>CONSENT CONDITIONALLY SATISFIED</strong></p>
+<p><strong>CONSENT NOT SATISFIED</strong></p>
+<p><strong>CONSENT DISPUTED</strong></p>
+<p><strong>INDETERMINATE</strong></p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>Consent findings MUST remain connected to the applicable legal and contractual requirements. ------------------------------ 166. Governance Determination</p>
+<p>TAVM applies:</p>
+<p><strong>PASS</strong> — Applicable methodological transfer authority governance requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The assessment is supportable only under explicit conditions.</p>
+<p><strong>FAIL</strong> — A material governance requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Available evidence is insufficient.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>A methodological PASS MAY correctly establish that asserted transfer authority is unsupported.</p>
+<p>PASS MUST NOT independently authorize a transfer. ------------------------------ 167. Governance Determination Separation</p>
+<p>TAVM MUST distinguish:</p>
+<p><strong>Rights Object Identity</strong></p>
+<p><strong>Transfer Proposition Identity</strong></p>
+<p><strong>Transferor Entitlement</strong></p>
+<p><strong>Legal Capacity</strong></p>
+<p><strong>Transferability</strong></p>
+<p><strong>Original Authority</strong></p>
+<p><strong>Representative Authority</strong></p>
+<p><strong>Delegated Authority</strong></p>
+<p><strong>Corporate Approval</strong></p>
+<p><strong>Joint Consent</strong></p>
+<p><strong>Third-Party Consent</strong></p>
+<p><strong>Authority Chain</strong></p>
+<p><strong>Authority Scope</strong></p>
+<p><strong>Authority Effective Time</strong></p>
+<p><strong>Encumbrance Status</strong></p>
+<p><strong>Transfer Validity</strong></p>
+<p><strong>Transfer Effect</strong></p>
+<p><strong>Methodological Governance Determination</strong></p>
+<p><strong>Binding Legal Determination</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These outcomes MUST NOT be silently merged. ------------------------------ 168. Principal Output</p>
+<p>The principal output is:</p>
+<p><strong>Transfer Authority Verification Record</strong></p>
+<p>The record MUST preserve sufficient information to reconstruct the relevant transfer proposition, asserted transferor, entitlement basis, authority source, legal capacity, delegation, consent, restrictions, authority scope, effective time, evidence, and unresolved conditions. ------------------------------ 169. Transfer Authority Verification Record</p>
+<p>The principal record MUST contain, where applicable:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Transfer Authority Proposition ID</strong></p>
+<p><strong>Transfer Proposition ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Rights Object Version</strong></p>
+<p><strong>Transferred Interest</strong></p>
+<p><strong>Asserted Transferor ID</strong></p>
+<p><strong>Transferor Legal Status</strong></p>
+<p><strong>Entitlement Basis References</strong></p>
+<p><strong>Ownership Assessment References</strong></p>
+<p><strong>Transferability Dependencies</strong></p>
+<p><strong>Legal Capacity Findings</strong></p>
+<p><strong>Corporate Entity References</strong></p>
+<p><strong>Corporate Governance References</strong></p>
+<p><strong>Corporate Officer References</strong></p>
+<p><strong>Director Authority References</strong></p>
+<p><strong>Board Approval Requirements</strong></p>
+<p><strong>Board Approval Evidence</strong></p>
+<p><strong>Shareholder Approval Requirements</strong></p>
+<p><strong>Shareholder Approval Evidence</strong></p>
+<p><strong>Reserved Corporate Matter References</strong></p>
+<p><strong>Representative ID</strong></p>
+<p><strong>Represented Party ID</strong></p>
+<p><strong>Power of Attorney References</strong></p>
+<p><strong>Delegation Instrument References</strong></p>
+<p><strong>Delegation Chain</strong></p>
+<p><strong>Subdelegation Conditions</strong></p>
+<p><strong>Delegation Scope</strong></p>
+<p><strong>Delegation Effective Date</strong></p>
+<p><strong>Delegation Expiration Date</strong></p>
+<p><strong>Delegation Revocation References</strong></p>
+<p><strong>Delegation Suspension References</strong></p>
+<p><strong>Negotiation Authority Findings</strong></p>
+<p><strong>Signature Authority Findings</strong></p>
+<p><strong>Execution Authority Findings</strong></p>
+<p><strong>Conveyance Authority Findings</strong></p>
+<p><strong>Licensing Authority Dependencies</strong></p>
+<p><strong>Exploitation Authority Dependencies</strong></p>
+<p><strong>Sublicensing Authority Dependencies</strong></p>
+<p><strong>Joint Ownership References</strong></p>
+<p><strong>Joint Consent Requirements</strong></p>
+<p><strong>Joint Consent Evidence</strong></p>
+<p><strong>Third-Party Consent Requirements</strong></p>
+<p><strong>Third-Party Consent Evidence</strong></p>
+<p><strong>Security Interest Holder Consent Dependencies</strong></p>
+<p><strong>Contractual Approval Rights</strong></p>
+<p><strong>Regulatory Approval Dependencies</strong></p>
+<p><strong>Statutory Authority References</strong></p>
+<p><strong>Court-Appointed Authority References</strong></p>
+<p><strong>Insolvency Authority Dependencies</strong></p>
+<p><strong>Trustee or Fiduciary Authority References</strong></p>
+<p><strong>Executor or Administrator Authority References</strong></p>
+<p><strong>Contractual Restrictions</strong></p>
+<p><strong>Statutory Restrictions</strong></p>
+<p><strong>Anti-Assignment Clause References</strong></p>
+<p><strong>Conditional Authority Requirements</strong></p>
+<p><strong>Conditions Precedent</strong></p>
+<p><strong>Authority Scope</strong></p>
+<p><strong>Rights Category Scope</strong></p>
+<p><strong>Rights Object Scope</strong></p>
+<p><strong>Portfolio Scope</strong></p>
+<p><strong>Component Scope</strong></p>
+<p><strong>Territorial Scope</strong></p>
+<p><strong>Temporal Scope</strong></p>
+<p><strong>Transaction Value Limits</strong></p>
+<p><strong>Transaction Type Limits</strong></p>
+<p><strong>Counterparty Restrictions</strong></p>
+<p><strong>Purpose Restrictions</strong></p>
+<p><strong>Authority Effective Date</strong></p>
+<p><strong>Authority Expiration Date</strong></p>
+<p><strong>Authority Revocation Date</strong></p>
+<p><strong>Authority Suspension Period</strong></p>
+<p><strong>Authority at Negotiation</strong></p>
+<p><strong>Authority at Execution</strong></p>
+<p><strong>Authority at Legal Effectiveness</strong></p>
+<p><strong>Retroactive Authority Claims</strong></p>
+<p><strong>Ratification References</strong></p>
+<p><strong>Apparent Authority Dependencies</strong></p>
+<p><strong>Authority Chain References</strong></p>
+<p><strong>Authority Chain Completeness</strong></p>
+<p><strong>Authority Chain Conflicts</strong></p>
+<p><strong>Historical Entitlement Basis</strong></p>
+<p><strong>Historical Representative Identity</strong></p>
+<p><strong>Historical Delegation Scope</strong></p>
+<p><strong>Historical Corporate Approval</strong></p>
+<p><strong>Historical Consent Status</strong></p>
+<p><strong>Historical Authority Effective Dates</strong></p>
+<p><strong>Historical Revocations</strong></p>
+<p><strong>Historical Authority Chain</strong></p>
+<p><strong>Applicable Legal Framework</strong></p>
+<p><strong>Evidence References</strong></p>
+<p><strong>Evidence Source Identity</strong></p>
+<p><strong>Evidence Authenticity Findings</strong></p>
+<p><strong>Evidence Relevance Findings</strong></p>
+<p><strong>Evidence Sufficiency Findings</strong></p>
+<p><strong>Material Contradictions</strong></p>
+<p><strong>Missing Evidence</strong></p>
+<p><strong>Compromised Evidence</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Transfer Authority Outcome</strong></p>
+<p><strong>Authority Chain Outcome</strong></p>
+<p><strong>Consent Outcome</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Historical Evidence Cutoff</strong></p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Original Assessment References</strong></p>
+<p><strong>Correction References</strong></p>
+<p><strong>Reassessment References</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values MUST remain distinguishable from values that are not applicable. ------------------------------ 170. Supporting Outputs</p>
+<p>TAVM MAY produce:</p>
+<p><strong>Transfer Authority Register</strong></p>
+<p><strong>Transferor Entitlement Reference Record</strong></p>
+<p><strong>Corporate Authorization Record</strong></p>
+<p><strong>Representative Authority Record</strong></p>
+<p><strong>Delegation Chain Record</strong></p>
+<p><strong>Joint Consent Assessment</strong></p>
+<p><strong>Third-Party Consent Assessment</strong></p>
+<p><strong>Authority Scope Assessment</strong></p>
+<p><strong>Authority Temporal Integrity Record</strong></p>
+<p><strong>Historical Transfer Authority Record</strong></p>
+<p><strong>Transfer Authority Evidence Verification Record</strong></p>
+<p><strong>Independent Authority Review Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>All outputs MUST remain linked to the relevant rights objects, transfer propositions, actors, authority instruments, and historical states. ------------------------------ 171. Machine-Readable Objects</p>
+<p>TAVM SHOULD support structured representations of:</p>
+<p><strong>TransferAuthorityProposition</strong></p>
+<p><strong>TransferPropositionReference</strong></p>
+<p><strong>RightsObjectReference</strong></p>
+<p><strong>TransferredInterest</strong></p>
+<p><strong>Transferor</strong></p>
+<p><strong>EntitlementBasis</strong></p>
+<p><strong>LegalCapacity</strong></p>
+<p><strong>CorporateAuthority</strong></p>
+<p><strong>RepresentativeAuthority</strong></p>
+<p><strong>DelegationInstrument</strong></p>
+<p><strong>DelegationChain</strong></p>
+<p><strong>ConsentRequirement</strong></p>
+<p><strong>ConsentEvidence</strong></p>
+<p><strong>AuthorityRestriction</strong></p>
+<p><strong>AuthorityScope</strong></p>
+<p><strong>AuthorityEffectiveTime</strong></p>
+<p><strong>AuthorityRevocation</strong></p>
+<p><strong>Ratification</strong></p>
+<p><strong>HistoricalAuthorityState</strong></p>
+<p><strong>EvidenceReference</strong></p>
+<p><strong>AuthorityFinding</strong></p>
+<p><strong>GovernanceDetermination</strong></p>
+<p>Structured representations MUST preserve entitlement, authority, consent, scope, evidence, and temporal relationships. ------------------------------ 172. GIE™ Compatibility</p>
+<p>TAVM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>A compatible implementation MAY evaluate whether:</p>
+<ul><li>A transferor&#x27;s entitlement is unsupported.</li><li>Possession is treated as ownership.</li><li>Licensing authority is treated as assignment authority.</li><li>An employee&#x27;s title is treated as unlimited corporate authority.</li><li>A signature is treated as sufficient representative authorization.</li><li>A delegation exceeds its upstream authority.</li><li>A corporate approval does not cover the relevant transaction.</li><li>Joint-owner consent requirements are omitted.</li><li>Third-party consent requirements are ignored.</li><li>A revoked power of attorney is treated as currently effective.</li><li>A later authorization is silently applied to an earlier transaction.</li><li>Ratification is assumed without supporting legal conditions.</li><li>An authority chain contains unsupported links.</li><li>Authority verification is treated as completed legal transfer.</li><li>A methodological PASS is represented as binding legal authorization.</li></ul>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed software integration, independently verified production behavior, or regulatory certification. ------------------------------ 173. Cross-Module Compatibility</p>
+<p><strong>RTIM — Rights Transfer Identification Module</strong></p>
+<p>Provides the transfer proposition, rights object, transferred interest, parties, mechanism, and transaction scope.</p>
+<p><strong>ECIM — Encumbrance &amp; Constraint Identification Module</strong></p>
+<p>Provides encumbrance and restriction findings that may affect transfer authority.</p>
+<p><strong>TEVM — Transfer Effect &amp; Validity Module</strong></p>
+<p>Receives authority findings for assessment of transfer validity and legal effect.</p>
+<p><strong>TCHM — Transfer Chain History Module</strong></p>
+<p>Receives historical authority references and temporal findings for transfer-chain reconstruction.</p>
+<p>TAVM MUST preserve these module boundaries. ------------------------------ 174. Cross-Standard Compatibility</p>
+<p>TAVM MUST preserve relevant compatibility with:</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p>Provides rights object identity, boundaries, composition, and versions.</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Provides origin and development evidence.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Provides contributor and attribution evidence.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Provides applicable legal and territorial context.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Provides ownership and entitlement assessments.</p>
+<p><strong>JOAS — Joint Ownership &amp; Allocation Standard</strong></p>
+<p>Provides joint decision authority and allocation dependencies.</p>
+<p><strong>KTS — Know-How &amp; Trade Secret Rights Standard</strong></p>
+<p>Provides confidential information and know-how rights dependencies.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Provides licensing, exploitation, sublicensing, and license continuity dependencies.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Receives contested authority and entitlement findings.</p>
+<p><strong>OCRLS — Ownership Continuity &amp; Rights Lifecycle Standard</strong></p>
+<p>Receives relevant historical authority and rights continuity references.</p>
+<p>TAVM MUST NOT independently replace specialized ownership, licensing, encumbrance, legal effect, claim determination, or lifecycle assessments. ------------------------------ 175. Cross-Architecture Compatibility</p>
+<p>TAVM MAY interact with:</p>
+<p><strong>GOA™ — Governance Operating Architecture</strong></p>
+<p>Provides constitutional governance references for authority, delegation, and accountability.</p>
+<p><strong>LiGA™ — Legal Governance Architecture</strong></p>
+<p>Provides broader legal governance dependencies.</p>
+<p><strong>AIG® — AI Governance Architecture</strong></p>
+<p>Provides relevant AI governance requirements.</p>
+<p><strong>ASGA™ — Autonomous Systems Governance Architecture</strong></p>
+<p>Provides autonomous agent authority and execution boundaries.</p>
+<p>Cross-architecture integration MUST preserve the distinction between legal transfer authority, organizational delegation, technical execution, and operational authorization. ------------------------------ 176. Implementation Independence</p>
+<p>TAVM MUST remain implementation-neutral.</p>
+<p>A conforming implementation MAY use:</p>
+<p><strong>Rights Management Systems</strong></p>
+<p><strong>Corporate Authorization Registers</strong></p>
+<p><strong>Delegation Registers</strong></p>
+<p><strong>Consent Management Systems</strong></p>
+<p><strong>Contract Repositories</strong></p>
+<p><strong>Legal Entity Registers</strong></p>
+<p><strong>Relational Databases</strong></p>
+<p><strong>Knowledge Graphs</strong></p>
+<p><strong>Evidence Repositories</strong></p>
+<p><strong>Versioned Audit Records</strong></p>
+<p><strong>Other Appropriate Technologies</strong></p>
+<p>No specific commercial registry provider, proprietary AI platform, paid legal database, or mandatory vendor dependency is required by the methodology. ------------------------------ 177. Practical Application — Unauthorized Employee Assignment</p>
+<p>An employee signs an agreement transferring company-owned software rights.</p>
+<p>The employee has technical access to the source code but no clearly established authority to dispose of the company&#x27;s intellectual property.</p>
+<p>TAVM evaluates the employee&#x27;s legal role, corporate authorization, delegated powers, and transaction scope.</p>
+<p><strong>Result:</strong> A Transfer Authority Verification Record preserving the unsupported or unresolved authority proposition. ------------------------------ 178. Practical Application — Joint Patent Ownership</p>
+<p>Two parties jointly own a patent.</p>
+<p>One party attempts to assign the entire patent to a third party.</p>
+<p>TAVM evaluates the relevant ownership allocation, applicable law, joint decision rules, and consent requirements.</p>
+<p><strong>Result:</strong> An authority assessment distinguishing the transferring party&#x27;s own interest from authority over the complete jointly owned right. ------------------------------ 179. Practical Application — Expired Power of Attorney</p>
+<p>A representative signs an intellectual property assignment.</p>
+<p>The representative relies on a power of attorney that expired before the transaction.</p>
+<p>TAVM evaluates the instrument&#x27;s temporal validity and any legally relevant extension or ratification.</p>
+<p><strong>Result:</strong> An authority assessment preserving the temporal defect or unresolved legal conditions. ------------------------------ 180. Practical Application — Corporate Board Approval</p>
+<p>A company executive executes a transaction involving a major technology portfolio.</p>
+<p>The company&#x27;s governance documents require board approval for transactions exceeding a defined threshold.</p>
+<p>TAVM evaluates the relevant approval requirement, transaction value, and supporting corporate records.</p>
+<p><strong>Result:</strong> A transfer authority assessment distinguishing executive position from sufficient transaction-specific authorization. ------------------------------ 181. Practical Application — Licensing Authority Misused as Assignment Authority</p>
+<p>A technology distributor possesses broad sublicensing rights.</p>
+<p>The distributor attempts to assign ownership of the underlying technology.</p>
+<p>TAVM distinguishes sublicensing authority from ownership transfer authority.</p>
+<p><strong>Result:</strong> An authority assessment preventing the conversion of licensing permission into unsupported legal title. ------------------------------ 182. Practical Application — Historical Ratification</p>
+<p>A representative executed a transfer without clearly established original authority.</p>
+<p>A later corporate resolution purports to ratify the transaction.</p>
+<p>TAVM evaluates the relevant ratification basis, scope, timing, and applicable law.</p>
+<p><strong>Result:</strong> A historical authority record preserving the original authority question and the separate ratification event. ------------------------------ 183. Non-Conformity Classification</p>
+<p>TAVM recognizes:</p>
+<p><strong>Transferor Entitlement Non-Conformity</strong></p>
+<p><strong>Legal Capacity Non-Conformity</strong></p>
+<p><strong>Transferability Dependency Non-Conformity</strong></p>
+<p><strong>Corporate Authority Non-Conformity</strong></p>
+<p><strong>Representative Authority Non-Conformity</strong></p>
+<p><strong>Delegation Non-Conformity</strong></p>
+<p><strong>Subdelegation Non-Conformity</strong></p>
+<p><strong>Joint Consent Non-Conformity</strong></p>
+<p><strong>Third-Party Consent Non-Conformity</strong></p>
+<p><strong>Statutory Authority Non-Conformity</strong></p>
+<p><strong>Contractual Restriction Non-Conformity</strong></p>
+<p><strong>Authority Scope Non-Conformity</strong></p>
+<p><strong>Authority Temporal Integrity Non-Conformity</strong></p>
+<p><strong>Authority Chain Non-Conformity</strong></p>
+<p><strong>Ratification Non-Conformity</strong></p>
+<p><strong>Historical Authority Non-Conformity</strong></p>
+<p><strong>Evidence Authenticity Non-Conformity</strong></p>
+<p><strong>Evidence Sufficiency Non-Conformity</strong></p>
+<p><strong>Uncertainty Preservation Non-Conformity</strong></p>
+<p><strong>Independent Verification Non-Conformity</strong></p>
+<p><strong>Governance Determination Non-Conformity</strong></p>
+<p>A methodological non-conformity does not independently establish unlawful conduct or legal liability. ------------------------------ 184. Fifty Normative Governance RequirementsEntitlement, Capacity &amp; Authority</p>
+<p>1. Every material authority assessment MUST reference an identifiable transfer proposition. 2. Every material authority assessment MUST reference an identifiable rights object. 3. The specific transferred interest MUST remain identifiable. 4. The asserted transferor MUST remain identifiable. 5. Transferor entitlement MUST possess a defensible basis. 6. Ownership MUST remain distinguishable from unrestricted transfer authority. 7. Material legal capacity requirements MUST be evaluated. 8. Material transferability restrictions MUST remain explicit. 9. Transfer authority MUST remain connected to an applicable legal or organizational basis. 10. Transfer authority MUST be evaluated against the specific transaction scope.</p>
+<p>Corporate, Representative &amp; Delegated Authority</p>
+<p>11. Material corporate authorization requirements MUST be evaluated. 12. Organizational title MUST NOT automatically establish unlimited transfer authority. 13. Material representative authority MUST possess a defensible basis. 14. Material delegation instruments MUST remain identifiable. 15. Delegated authority MUST remain bounded by its source. 16. Material subdelegation requirements MUST be evaluated. 17. Negotiation authority MUST remain distinguishable from execution authority. 18. Signature authority MUST remain distinguishable from conveyance authority. 19. Licensing authority MUST NOT automatically establish assignment authority. 20. Exploitation authority MUST NOT automatically establish ownership transfer authority.</p>
+<p>Consent, Restrictions &amp; Temporal Integrity</p>
+<p>21. Material joint ownership consent requirements MUST remain explicit. 22. Material third-party consent requirements MUST remain explicit. 23. Consent requirements MUST remain distinguishable from consent satisfaction. 24. Material contractual restrictions MUST be evaluated. 25. Material statutory restrictions MUST be evaluated. 26. Material authority scope boundaries MUST remain explicit. 27. Material authority effective dates MUST remain identifiable. 28. Material authority expiration dates MUST remain identifiable. 29. Material authority revocations MUST remain traceable. 30. Retroactive authority MUST NOT be presumed without a defensible legal basis.</p>
+<p>Authority Chain, History &amp; Evidence</p>
+<p>31. Material authority chains MUST remain traceable. 32. Material authority chain gaps MUST remain explicit. 33. Downstream delegated authority MUST NOT exceed upstream authority without a separate legally supported basis. 34. Historical authority states MUST remain reconstructable. 35. Future information contamination MUST be prevented. 36. Material authority evidence authenticity MUST be evaluated. 37. Material authority evidence relevance MUST be evaluated. 38. Material authority evidence sufficiency MUST be evaluated. 39. Missing evidence MUST remain explicit. 40. Material contradictions MUST remain visible.</p>
+<p>Governance &amp; Verification</p>
+<p>41. Compromised evidence MUST trigger reassessment. 42. Material authority uncertainty MUST remain explicit. 43. Possession MUST NOT automatically establish ownership. 44. Technical access MUST NOT automatically establish transfer authority. 45. A signature MUST NOT automatically establish representative authorization. 46. Ratification MUST NOT be presumed solely from continued business activity. 47. Authority verification MUST NOT automatically establish transfer validity or legal effect. 48. Independent verification MUST be supported. 49. A methodological PASS MUST NOT be represented as binding legal authorization. 50. A Transfer Authority Verification Record MUST be produced for material completed assessments.</p>
+<p>------------------------------ 185. Development and Verification Lifecycle</p>
+<p>Where TAVM is implemented in software, development and verification MUST follow the applicable <strong>OOF-GDR-LOOP-001 v1.0</strong> process:</p>
+<p><strong>DEFINE → PLAN → AUTHORIZE → EXECUTE → OBSERVE → VERIFY → DIAGNOSE → REPAIR → RETEST → REGRESSION → DECIDE → RECORD</strong></p>
+<p>Implementation verification SHOULD include:</p>
+<p><strong>Positive Authority Cases</strong></p>
+<p><strong>Negative Authority Cases</strong></p>
+<p><strong>Conditional Authority Cases</strong></p>
+<p><strong>Corporate Approval Cases</strong></p>
+<p><strong>Board Authorization Cases</strong></p>
+<p><strong>Shareholder Approval Cases</strong></p>
+<p><strong>Representative Authority Cases</strong></p>
+<p><strong>Power of Attorney Cases</strong></p>
+<p><strong>Delegation Chain Cases</strong></p>
+<p><strong>Subdelegation Cases</strong></p>
+<p><strong>Joint Ownership Consent Cases</strong></p>
+<p><strong>Third-Party Consent Cases</strong></p>
+<p><strong>Licensing Versus Assignment Authority Cases</strong></p>
+<p><strong>Expired Authority Cases</strong></p>
+<p><strong>Revoked Authority Cases</strong></p>
+<p><strong>Ratification Cases</strong></p>
+<p><strong>Apparent Authority Cases</strong></p>
+<p><strong>Historical Authority Cases</strong></p>
+<p><strong>Future Information Contamination Cases</strong></p>
+<p><strong>Contradictory Evidence Cases</strong></p>
+<p><strong>Adversarial Authority Cases</strong></p>
+<p><strong>Regression Cases</strong></p>
+<p>Executed tests MUST remain distinguishable from designed scenarios.</p>
+<p>Mocked success MUST NOT be represented as verified real-world functionality. ------------------------------ 186. Module Boundary</p>
+<p><strong>TAVM — Transfer Authority Verification Module governs the identification, evaluation, verification, reconciliation, and historical preservation of transferor entitlement, legal capacity, corporate authorization, representative authority, delegated authority, consent requirements, authority scope, restrictions, temporal validity, authority chains, and supporting evidence.</strong></p>
+<p>Its responsibility begins with an identifiable rights transfer proposition, asserted transferor, transferred interest, relevant entitlement basis, authority source, and applicable legal context.</p>
+<p>Its responsibility ends with an appropriately qualified <strong>Transfer Authority Verification Record</strong>.</p>
+<p>TAVM does not independently establish:</p>
+<p><strong>Original Legal Ownership</strong></p>
+<p><strong>Original Authorship</strong></p>
+<p><strong>Inventorship</strong></p>
+<p><strong>Complete Transferability</strong></p>
+<p><strong>Transfer Instrument Authenticity Beyond the Authority Evidence Assessment</strong></p>
+<p><strong>Encumbrance Priority</strong></p>
+<p><strong>Transfer Validity</strong></p>
+<p><strong>Transfer Effect</strong></p>
+<p><strong>Complete Transfer Chain Continuity</strong></p>
+<p><strong>Binding Judicial Determination</strong></p>
+<p><strong>Regulatory Certification</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with applicable law, competent authorities, and the relevant specialized governance standards and modules. ------------------------------ 187. Canonical Closing Statement</p>
+<p>Ownership does not automatically establish unrestricted transfer authority.</p>
+<p>Possession does not establish ownership.</p>
+<p>A license does not establish assignment authority.</p>
+<p>Commercial exploitation permission does not establish ownership transfer authority.</p>
+<p>An organizational title does not establish unlimited corporate authority.</p>
+<p>A signature does not establish verified authorization.</p>
+<p>Authority to negotiate does not establish authority to execute.</p>
+<p>Authority to execute does not necessarily establish authority to convey every right described in a transaction.</p>
+<p>Delegated authority does not establish original entitlement.</p>
+<p>Joint ownership does not automatically permit unilateral transfer of every jointly held interest.</p>
+<p>A consent requirement does not establish that consent was obtained.</p>
+<p>Historical authority does not establish current authority.</p>
+<p>A later authorization does not automatically validate an earlier transaction.</p>
+<p>Ratification does not automatically arise from continued commercial activity.</p>
+<p>And verified transfer authority does not independently establish a legally effective transfer.</p>
+<p>TAVM establishes the methodological structure required to preserve these distinctions.</p>
+<p>It connects transferor identity, entitlement, legal capacity, corporate authorization, representative authority, delegation, joint consent, third-party consent, statutory powers, contractual restrictions, authority scope, effective time, authority chains, historical integrity, evidence, uncertainty, and independent verification into one reconstructable governance framework.</p>
+<p>It prevents organizational positions from becoming unsupported transfer authority.</p>
+<p>It prevents technical access and signatures from being treated as legal authorization.</p>
+<p>It prevents licensing and exploitation permissions from being converted into ownership transfer powers.</p>
+<p>It preserves the distinction between original authority, delegated authority, consent, ratification, and legal transfer effect.</p>
+<p>It prevents later authorization records from contaminating historical assessments.</p>
+<p>It supports independent verification without manufacturing legal title or transaction validity.</p>
+<p>Within RTES, TAVM establishes the specialized transfer authority verification layer required before encumbrances, legal effects, and historical transfer-chain continuity can be assessed.</p>
+<p><strong>TAVM ensures that every material transfer authority proposition remains anchored to an identifiable rights transfer, defined transferred interest, verified transferor identity, defensible entitlement basis, legally supported authority source, applicable corporate and representative powers, required consent, bounded authority scope, relevant temporal conditions, historically reconstructable authority chains, independently verifiable evidence, and explicit uncertainty—without converting ownership assertions, organizational titles, signatures, licenses, technical access, later approvals, or methodological verification into unsupported transfer authority, completed rights transfer, unrestricted legal title, or operational authorization.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

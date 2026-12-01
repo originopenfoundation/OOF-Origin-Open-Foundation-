@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>AIDM — Asset Identification Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="AIDM — Asset Identification Module | OOF®. OIGA overview Standards &amp; modules index AIDM — Asset Identification Module AIDM — Asset Identification Module." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/01-airos-module-1.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/01-airos-module-1.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/01-airos-module-1.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="AIDM — Asset Identification Module | OOF®" />
+<meta property="og:description" content="AIDM — Asset Identification Module | OOF®. OIGA overview Standards &amp; modules index AIDM — Asset Identification Module AIDM — Asset Identification Module." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/01-airos-module-1.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — AIDM — Asset Identification Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AIDM — Asset Identification Module | OOF®" />
+<meta name="twitter:description" content="AIDM — Asset Identification Module | OOF®. OIGA overview Standards &amp; modules index AIDM — Asset Identification Module AIDM — Asset Identification Module." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — AIDM — Asset Identification Module | OOF®" />
+<meta name="DC.title" content="AIDM — Asset Identification Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/01-airos-module-1.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-1.html#webpage","url":"https://originopenfoundation.org/content/oiga/01-airos-module-1.html","name":"AIDM — Asset Identification Module | OOF®","description":"AIDM — Asset Identification Module | OOF®. OIGA overview Standards & modules index AIDM — Asset Identification Module AIDM — Asset Identification Module.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/01-airos-module-1.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"AIDM — Asset Identification Module | OOF®","item":"https://originopenfoundation.org/content/oiga/01-airos-module-1.html"}]},"headline":"AIDM — Asset Identification Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/01-airos-module-1.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"AIROS — Asset Identity & Rights Object Standard Category: Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution & Historical Traceability Type: Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Governed Space: Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Governed Space","value":"Asset Identification, Physical & Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification & Historical Asset Identity Continuity Module ID: OIGA-PS01-M01 Origin ID: OOF-OIGA-AIROS-AIDM Version: 1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Draft Status: Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Core Module Draft · Pending Canonical Validation Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: (MIP) Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="aidm-asset-identification-module" data-oof-section-id="true" role="heading" aria-level="1">AIDM — Asset Identification Module</h1><p>AIDM — Asset Identification Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> AIROS — Asset Identity &amp; Rights Object Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Asset Identification, Object Distinguishability, Persistent Identity, Identity Evidence, Duplicate Detection, Identity Resolution &amp; Historical Traceability <strong>Type:</strong> Core Module <strong>Governed Space:</strong> Asset Identification, Physical &amp; Intangible Asset Identity, Persistent Asset Identifiers, Distinguishing Characteristics, Asset Reference Integrity, Source Record Binding, Identity Evidence, Identifier Collisions, Duplicate Records, Asset Substitution Risks, Identity Conflicts, Evidence Sufficiency, Identity Uncertainty, Identity Verification &amp; Historical Asset Identity Continuity <strong>Module ID:</strong> OIGA-PS01-M01 <strong>Origin ID:</strong> OOF-OIGA-AIROS-AIDM <strong>Version:</strong> 1.0 Draft <strong>Status:</strong> Core Module Draft · Pending Canonical Validation <strong>Effective Date:</strong> 14.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> (MIP) Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>AIDM — Asset Identification Module</strong> establishes the methodological requirements for identifying, distinguishing, recording, verifying, and maintaining the identity of assets subject to ownership-related or rights-related assessments.</p>
+<p>AIDM governs the relationship between an identifiable asset, its distinguishing characteristics, assigned identifiers, source records, supporting evidence, and historical identity references.</p>
+<p>Its purpose is to establish whether the object referenced in an assessment can be reliably distinguished from other objects and whether the available evidence supports that identification.</p>
+<p>An asset may possess a name, serial number, file identifier, repository reference, document title, or digital fingerprint without those identifiers independently establishing its complete or correct identity.</p>
+<p>Different assets may share similar descriptions.</p>
+<p>One asset may be represented by several identifiers.</p>
+<p>A copied digital object may possess identical content to another object while remaining a distinct instance.</p>
+<p>A physical object may retain its serial number despite material configuration changes.</p>
+<p>An organization may also assign an identifier to an object that has not yet been independently verified.</p>
+<p>AIDM therefore distinguishes:</p>
+<p><strong>Identifier Assignment</strong></p>
+<p><strong>Asset Identification</strong></p>
+<p><strong>Asset Distinguishability</strong></p>
+<p><strong>Identity Evidence</strong></p>
+<p><strong>Identity Verification</strong></p>
+<p><strong>Identity Resolution</strong></p>
+<p><strong>Historical Identity Continuity</strong></p>
+<p>These functions must not be treated as interchangeable.</p>
+<p>AIDM establishes the identity of the object being assessed without determining its ownership, origin, authorship, legal protection, or authorized use.</p>
+<p>Its principal governance sequence is:</p>
+<p><strong>Candidate Asset → Identity Evidence → Distinguishing Characteristics → Identifier Binding → Duplicate &amp; Conflict Assessment → Identity Verification → Asset Identification Record</strong></p>
+<p>Its principal output is the <strong>Asset Identification Record</strong>. ------------------------------ 2. Operational Role</p>
+<p>AIDM establishes the asset identification layer of AIROS.</p>
+<p>It governs:</p>
+<ul><li>Candidate asset registration.</li><li>Persistent asset identification.</li><li>Physical and intangible asset identification.</li><li>Distinguishing characteristic identification.</li><li>Internal and external identifier relationships.</li><li>Asset reference integrity.</li><li>Identity evidence binding.</li><li>Duplicate identity detection.</li><li>Identifier collision detection.</li><li>Asset substitution indicators.</li><li>Identity conflicts.</li><li>Identity sufficiency.</li><li>Identity uncertainty.</li><li>Identity resolution.</li><li>Historical identity references.</li></ul>
+<p>AIDM does not independently classify legal rights objects, determine detailed asset composition, establish complete asset boundaries, or govern the full asset version lifecycle.</p>
+<p>These responsibilities belong to the other AIROS Core Modules.</p>
+<p>AIDM supplies their common asset identity reference. ------------------------------ 3. Operational Question</p>
+<p><strong>How can an asset be reliably identified and distinguished from other objects through persistent identifiers, relevant characteristics, and verifiable evidence without confusing an assigned identifier, a matching description, or a technical fingerprint with proof of the asset&#x27;s origin, ownership, legal status, or authorized use?</strong> ------------------------------ 4. Position Within AIROS</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p><strong>AIDM — Asset Identification Module</strong></p>
+<p>↓</p>
+<p>ARCM — Asset &amp; Rights Object Classification Module</p>
+<p>↓</p>
+<p>ACM — Asset Composition Module</p>
+<p>↓</p>
+<p>ABM — Asset Boundary Module</p>
+<p>↓</p>
+<p>AVM — Asset Version Module</p>
+<p>AIDM provides the initial identity reference for the remaining modules.</p>
+<p>ARCM classifies the identified object.</p>
+<p>ACM establishes its material composition.</p>
+<p>ABM defines the applicable asset and rights object boundaries.</p>
+<p>AVM governs material versions and historical identity continuity.</p>
+<p>The process is iterative where later findings reveal that the original identification was incomplete or incorrect. ------------------------------ 5. Governed Space</p>
+<p>AIDM governs:</p>
+<p><strong>Candidate Asset Identity</strong></p>
+<p><strong>Persistent Asset Identifiers</strong></p>
+<p><strong>Physical Asset Identification</strong></p>
+<p><strong>Digital Asset Identification</strong></p>
+<p><strong>Intangible Asset Identification</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p><strong>Identifier Relationships</strong></p>
+<p><strong>Source Record Binding</strong></p>
+<p><strong>Identity Evidence</strong></p>
+<p><strong>Identity Verification</strong></p>
+<p><strong>Duplicate Identity Detection</strong></p>
+<p><strong>Identifier Collisions</strong></p>
+<p><strong>Asset Substitution Indicators</strong></p>
+<p><strong>Identity Conflicts</strong></p>
+<p><strong>Identity Uncertainty</strong></p>
+<p><strong>Identity Resolution</strong></p>
+<p><strong>Historical Identity References</strong> ------------------------------ 6. Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>An identifiable asset represented by a persistent identity reference, sufficient distinguishing characteristics, supporting evidence, and an explicitly qualified identity resolution state.</strong></p>
+<p>The minimum record includes:</p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Asset Description</strong></p>
+<p><strong>Asset Type Reference</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p><strong>Source Identifiers</strong></p>
+<p><strong>External Identifiers, Where Applicable</strong></p>
+<p><strong>Identity Evidence References</strong></p>
+<p><strong>Identity Resolution Status</strong></p>
+<p><strong>Material Identity Conflicts</strong></p>
+<p><strong>Identity Confidence</strong></p>
+<p><strong>Assessment Reference</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Identity References</strong></p>
+<p>Detailed asset classification, component composition, boundaries, and version governance remain responsibilities of the corresponding AIROS modules. ------------------------------ 7. Scope</p>
+<p>AIDM applies to identifiable assets relevant to ownership-related assessments.</p>
+<p>These may include:</p>
+<p><strong>Physical Equipment</strong></p>
+<p><strong>Manufactured Products</strong></p>
+<p><strong>Technical Drawings</strong></p>
+<p><strong>Engineering Designs</strong></p>
+<p><strong>Software Artifacts</strong></p>
+<p><strong>Digital Documents</strong></p>
+<p><strong>Creative Works</strong></p>
+<p><strong>Datasets</strong></p>
+<p><strong>Documented Technical Inventions</strong></p>
+<p><strong>Confidential Information Objects</strong></p>
+<p><strong>Composite Products</strong></p>
+<p><strong>Other Identifiable Physical or Intangible Objects</strong></p>
+<p>The identification method must be appropriate to the nature of the asset.</p>
+<p>AIDM does not presume that every identifiable object constitutes legally protected property or a legally recognized rights object. ------------------------------ 8. Foundational Principle</p>
+<p><strong>An assigned identifier is a reference to an asset, not independent proof that the referenced object has been correctly identified.</strong></p>
+<p>The following distinctions apply:</p>
+<p><strong>Asset Identifier ≠ Verified Asset Identity.</strong></p>
+<p><strong>Matching Description ≠ Same Asset.</strong></p>
+<p><strong>Identical Digital Content ≠ Identical Asset Instance.</strong></p>
+<p><strong>Physical Possession ≠ Ownership.</strong></p>
+<p><strong>Evidence Authenticity ≠ Identity Claim Truth.</strong></p>
+<p><strong>Asset Identification ≠ Origin Verification.</strong></p>
+<p><strong>Asset Identification ≠ Legal Entitlement.</strong></p>
+<p><strong>Identity Verification ≠ Operational Authorization.</strong> ------------------------------ 9. Candidate Asset Registration</p>
+<p>AIDM begins with a candidate asset.</p>
+<p>A candidate asset is an object presented for identification before sufficient identity evidence has been assessed.</p>
+<p>Candidate registration may include:</p>
+<p><strong>Provisional Asset ID</strong></p>
+<p><strong>Submitted Asset Description</strong></p>
+<p><strong>Declared Asset Type</strong></p>
+<p><strong>Submitted Identifiers</strong></p>
+<p><strong>Submitting Source</strong></p>
+<p><strong>Available Evidence</strong></p>
+<p><strong>Registration Timestamp</strong></p>
+<p><strong>Known Uncertainty</strong></p>
+<p>Registration must not automatically establish verified identity.</p>
+<p>A provisional identity may be retained while the evidence is incomplete. ------------------------------ 10. Persistent Asset Identity</p>
+<p>Each material asset must receive a persistent internal identity reference.</p>
+<p>The reference must be unique within the applicable governed registry.</p>
+<p>A persistent Asset ID must not be silently reassigned to an unrelated asset.</p>
+<p>Where an identity was created incorrectly, the record must preserve the correction and historical reference.</p>
+<p>Persistence concerns the continuity of the identity record.</p>
+<p>It does not imply that the physical or intangible object remains unchanged. ------------------------------ 11. Identifier Assignment and Identifier Evidence</p>
+<p>AIDM distinguishes two different functions.</p>
+<p><strong>Identifier Assignment</strong></p>
+<p>Creates or records a reference for an asset.</p>
+<p><strong>Identifier Evidence</strong></p>
+<p>Supports the relationship between that reference and the actual object.</p>
+<p>An organization may assign an Asset ID to a machine, file, design, or dataset.</p>
+<p>The assigned identifier becomes a governed reference.</p>
+<p>However, its assignment does not independently verify the object description or the accuracy of associated claims.</p>
+<p>Verification requires evidence appropriate to the identity assertion. ------------------------------ 12. Internal and External Identifiers</p>
+<p>An asset may possess multiple identifiers.</p>
+<p>Examples include:</p>
+<p><strong>Internal Asset ID</strong></p>
+<p><strong>Manufacturer Serial Number</strong></p>
+<p><strong>Product Identifier</strong></p>
+<p><strong>Document Number</strong></p>
+<p><strong>Drawing Number</strong></p>
+<p><strong>Repository Reference</strong></p>
+<p><strong>File Identifier</strong></p>
+<p><strong>Content Digest</strong></p>
+<p><strong>External Registry Reference</strong></p>
+<p>AIDM records the relationship between these identifiers.</p>
+<p>An external identifier must preserve its source and relevant scope.</p>
+<p>Two records sharing an external identifier must not automatically be merged without sufficient evidence that they refer to the same object. ------------------------------ 13. Physical Asset Identification</p>
+<p>Physical asset identification may use:</p>
+<p><strong>Serial Numbers</strong></p>
+<p><strong>Manufacturer References</strong></p>
+<p><strong>Physical Characteristics</strong></p>
+<p><strong>Technical Specifications</strong></p>
+<p><strong>Manufacturing Records</strong></p>
+<p><strong>Inspection Records</strong></p>
+<p><strong>Asset Tags</strong></p>
+<p><strong>Configuration References</strong></p>
+<p><strong>Documented Location</strong></p>
+<p><strong>Other Relevant Evidence</strong></p>
+<p>The evidence must be sufficient for the particular identification purpose.</p>
+<p>A location reference may support identification but does not establish permanent identity.</p>
+<p>A serial number may support identification but may also be incorrectly recorded, duplicated, altered, or attached to a different object. ------------------------------ 14. Digital Asset Identification</p>
+<p>Digital asset identification may use:</p>
+<p><strong>File References</strong></p>
+<p><strong>Repository Identifiers</strong></p>
+<p><strong>Content Digests</strong></p>
+<p><strong>Artifact Identifiers</strong></p>
+<p><strong>Document Identifiers</strong></p>
+<p><strong>Technical Metadata</strong></p>
+<p><strong>Creation or Modification Records</strong></p>
+<p><strong>Release References</strong></p>
+<p><strong>Other Relevant Evidence</strong></p>
+<p>A digital asset may exist as multiple copies.</p>
+<p>A content digest may demonstrate that two digital representations contain identical data under the applicable hashing method.</p>
+<p>It does not independently establish that the files share the same provenance, custody history, authorship, or ownership. ------------------------------ 15. Intangible Asset Identification</p>
+<p>Intangible assets may not possess a unique physical embodiment.</p>
+<p>Identification may therefore depend on:</p>
+<p><strong>Defined Subject Matter</strong></p>
+<p><strong>Documented Description</strong></p>
+<p><strong>Technical Specification</strong></p>
+<p><strong>Recorded Expression</strong></p>
+<p><strong>Dataset Definition</strong></p>
+<p><strong>Design Representation</strong></p>
+<p><strong>Relevant Reference Materials</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p>AIDM must distinguish the identified subject matter from the documents or storage media used to represent it where that distinction is material.</p>
+<p>The legal qualification of the subject matter remains outside AIDM. ------------------------------ 16. Distinguishing Characteristics</p>
+<p>Distinguishing characteristics are attributes used to differentiate an asset from other potentially similar objects.</p>
+<p>They may include:</p>
+<p><strong>Physical Characteristics</strong></p>
+<p><strong>Technical Characteristics</strong></p>
+<p><strong>Content Characteristics</strong></p>
+<p><strong>Structural Characteristics</strong></p>
+<p><strong>Documented Configuration</strong></p>
+<p><strong>Unique Markings</strong></p>
+<p><strong>Relevant Reference Relationships</strong></p>
+<p>A distinguishing characteristic must be evaluated for its actual discriminating value.</p>
+<p>A generic product name may identify an asset class without identifying an individual asset.</p>
+<p>A common document title may be insufficient to distinguish two different documents. ------------------------------ 17. Identity Granularity</p>
+<p>Identification must be sufficiently precise for the relevant assessment.</p>
+<p>Possible levels include:</p>
+<p><strong>Asset Class</strong></p>
+<p><strong>Individual Asset</strong></p>
+<p><strong>Asset Instance</strong></p>
+<p><strong>Specific Artifact</strong></p>
+<p><strong>Specific Component</strong></p>
+<p><strong>Specific Representation</strong></p>
+<p><strong>Specific Version</strong></p>
+<p>These levels must not be silently substituted for one another.</p>
+<p>For example, identifying a software product by name may be insufficient when the claim concerns a particular source-code artifact.</p>
+<p>Detailed component and version governance remains with ACM and AVM.</p>
+<p>AIDM establishes the required identification granularity and records whether it has been achieved. ------------------------------ 18. Asset Identity Versus Asset Description</p>
+<p>An asset description explains characteristics of an object.</p>
+<p>An asset identity distinguishes the particular object being referenced.</p>
+<p>Descriptions may be:</p>
+<p><strong>Generic</strong></p>
+<p><strong>Incomplete</strong></p>
+<p><strong>Outdated</strong></p>
+<p><strong>Incorrect</strong></p>
+<p><strong>Ambiguous</strong></p>
+<p><strong>Sufficiently Distinguishing</strong></p>
+<p>AIDM must not treat a description as conclusive identity evidence merely because it appears in a formal document.</p>
+<p>The description must be evaluated against the available object-specific evidence. ------------------------------ 19. Identity Reference Binding</p>
+<p>Identity reference binding establishes a supported relationship between:</p>
+<p><strong>The Asset ID</strong></p>
+<p><strong>The Referenced Object</strong></p>
+<p><strong>Its Distinguishing Characteristics</strong></p>
+<p><strong>The Supporting Evidence</strong></p>
+<p>A binding must identify what evidence supports the relationship.</p>
+<p>An unsupported binding must remain provisional or unresolved.</p>
+<p>AIDM must not infer a valid identity relationship solely because two systems use the same name. ------------------------------ 20. Source Record Integrity</p>
+<p>An identity record may originate from:</p>
+<p><strong>An Internal Registry</strong></p>
+<p><strong>A Manufacturer</strong></p>
+<p><strong>A Technical Repository</strong></p>
+<p><strong>An Asset Inventory</strong></p>
+<p><strong>A Contractual Document</strong></p>
+<p><strong>An External Registry</strong></p>
+<p><strong>A Physical Inspection</strong></p>
+<p><strong>A Digital Evidence Source</strong></p>
+<p>AIDM preserves the source of material identity assertions.</p>
+<p>Source reliability must be evaluated according to the relevant claim.</p>
+<p>An authoritative-looking document is not automatically accurate.</p>
+<p>An internally generated record is not automatically independently verified. ------------------------------ 21. Asset Identity Evidence</p>
+<p>Identity evidence may support different claims.</p>
+<p>For example:</p>
+<p><strong>A Serial Number Record</strong> may support a relationship between a physical identifier and a manufactured object.</p>
+<p><strong>A Content Digest</strong> may support digital content integrity.</p>
+<p><strong>A Repository Record</strong> may support a particular artifact reference.</p>
+<p><strong>A Physical Inspection</strong> may support observed distinguishing characteristics.</p>
+<p><strong>A Technical Drawing</strong> may support a documented object description.</p>
+<p>Evidence must not be used to support conclusions beyond its demonstrated scope. ------------------------------ 22. Evidence Authenticity and Identity Accuracy</p>
+<p>AIDM distinguishes:</p>
+<p><strong>Evidence Authenticity</strong></p>
+<p>Whether the evidence is genuine or sufficiently authenticated.</p>
+<p><strong>Evidence Integrity</strong></p>
+<p>Whether the evidence has been altered or corrupted.</p>
+<p><strong>Identity Accuracy</strong></p>
+<p>Whether the evidence correctly identifies the object.</p>
+<p><strong>Identity Sufficiency</strong></p>
+<p>Whether the evidence is adequate for the relevant identification purpose.</p>
+<p>An authentic record may contain an incorrect identifier.</p>
+<p>An intact file may describe the wrong physical object.</p>
+<p>A cryptographically signed statement may contain an unsupported identity assertion.</p>
+<p>These conditions must remain distinguishable. ------------------------------ 23. Multiple Identifiers for One Asset</p>
+<p>One asset may be represented by multiple identifiers.</p>
+<p>AIDM may establish an identity association when supported by evidence.</p>
+<p>The association record should preserve:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Associated Identifier</strong></p>
+<p><strong>Identifier Source</strong></p>
+<p><strong>Association Evidence</strong></p>
+<p><strong>Applicable Scope</strong></p>
+<p><strong>Verification Status</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p>Identifier association does not automatically establish that every record connected to those identifiers is accurate. ------------------------------ 24. Duplicate Asset Records</p>
+<p>Duplicate records arise when the same asset is represented by multiple records without a recognized relationship.</p>
+<p>AIDM must identify material duplication risks.</p>
+<p>Possible conditions include:</p>
+<p><strong>One Asset, Multiple Internal Records</strong></p>
+<p><strong>One Asset, Multiple External References</strong></p>
+<p><strong>Duplicate Registration</strong></p>
+<p><strong>Unrecognized Historical Identifier</strong></p>
+<p><strong>Incorrect Record Separation</strong></p>
+<p>A duplicate finding must be supported by relevant evidence.</p>
+<p>Records must not be merged solely because their descriptions are similar. ------------------------------ 25. Identifier Collision</p>
+<p>An identifier collision occurs when the same identifier is associated with multiple potentially distinct objects.</p>
+<p>AIDM must detect and preserve material collisions.</p>
+<p>Possible causes include:</p>
+<p><strong>Identifier Reuse</strong></p>
+<p><strong>Data Entry Error</strong></p>
+<p><strong>Registry Migration Error</strong></p>
+<p><strong>Manufacturing Record Error</strong></p>
+<p><strong>Intentional Misrepresentation</strong></p>
+<p><strong>Insufficient Identifier Scope</strong></p>
+<p>A collision does not independently establish fraud or deliberate substitution.</p>
+<p>It establishes an identity conflict requiring investigation. ------------------------------ 26. Asset Similarity and Identity</p>
+<p>Two assets may possess similar characteristics without being the same asset.</p>
+<p>Similarity may result from:</p>
+<p><strong>Standardized Design</strong></p>
+<p><strong>Common Technical Requirements</strong></p>
+<p><strong>Shared Components</strong></p>
+<p><strong>Common Source Material</strong></p>
+<p><strong>Independent Development</strong></p>
+<p><strong>Copying</strong></p>
+<p><strong>Other Causes</strong></p>
+<p>AIDM must not infer asset identity solely from similarity.</p>
+<p>Determining origin, copying, or contribution relationships belongs to the applicable OIGA™ standards. ------------------------------ 27. Digital Content Identity Versus Instance Identity</p>
+<p>Two digital files may contain identical data.</p>
+<p>They may nevertheless represent different stored instances with different custody, access, provenance, or transaction histories.</p>
+<p>AIDM must distinguish content identity from instance identity where the assessment requires that distinction.</p>
+<p><strong>Identical Content ≠ Identical Instance History.</strong></p>
+<p>The legal significance of these differences remains outside AIDM. ------------------------------ 28. Asset Substitution Risk</p>
+<p>Asset substitution risk arises when an identifier or record may be associated with an object different from the one originally referenced.</p>
+<p>Potential indicators include:</p>
+<p><strong>Conflicting Physical Characteristics</strong></p>
+<p><strong>Unexpected Content Differences</strong></p>
+<p><strong>Inconsistent Serial Number Records</strong></p>
+<p><strong>Unexplained Artifact Replacement</strong></p>
+<p><strong>Contradictory Source Records</strong></p>
+<p><strong>Unverified Identifier Reassignment</strong></p>
+<p>AIDM records identity substitution indicators.</p>
+<p>It does not automatically determine intentional deception, contractual breach, or legal liability. ------------------------------ 29. Identity Conflicts</p>
+<p>Identity conflicts may arise when:</p>
+<p>- Two records describe incompatible characteristics for the same Asset ID. - One identifier refers to multiple objects. - Different evidence sources identify different assets. - A physical object differs materially from its registered description. - A digital artifact does not match its recorded content reference. - Historical identity records contradict current assertions.</p>
+<p>Material conflicts must remain visible until appropriately resolved. ------------------------------ 30. Identity Conflict Resolution</p>
+<p>Identity conflict resolution requires:</p>
+<p><strong>Conflict Identification</strong></p>
+<p><strong>Affected Asset References</strong></p>
+<p><strong>Contradictory Evidence</strong></p>
+<p><strong>Source Evaluation</strong></p>
+<p><strong>Alternative Identity Explanations</strong></p>
+<p><strong>Resolution Evidence</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p><strong>Recorded Outcome</strong></p>
+<p>AIDM must not select an identity solely because one claimant or source has greater organizational authority.</p>
+<p>Where evidence remains insufficient, the conflict must remain unresolved. ------------------------------ 31. Identity Sufficiency</p>
+<p>Identity sufficiency concerns whether an asset can be distinguished at the level required by the assessment.</p>
+<p>The required level depends on the object and the claim.</p>
+<p>A general asset inventory may require less detail than a component-specific ownership assessment.</p>
+<p>AIDM must identify the required granularity and evaluate whether the available evidence meets it.</p>
+<p><strong>Identification Sufficiency Is Assessment-Specific.</strong> ------------------------------ 32. Identity Uncertainty</p>
+<p>Identity uncertainty may arise from:</p>
+<p><strong>Missing Identifiers</strong></p>
+<p><strong>Incomplete Descriptions</strong></p>
+<p><strong>Conflicting Records</strong></p>
+<p><strong>Unavailable Physical Inspection</strong></p>
+<p><strong>Unverified Digital References</strong></p>
+<p><strong>Unknown Historical Identifiers</strong></p>
+<p><strong>Uncertain Object Distinction</strong></p>
+<p>Material uncertainty must remain explicit.</p>
+<p>AIDM must not create false certainty to enable downstream processing. ------------------------------ 33. Identity Resolution Status</p>
+<p>AIDM applies:</p>
+<p><strong>RESOLVED</strong></p>
+<p>The asset is sufficiently identified for the specified assessment, with material identity conflicts addressed.</p>
+<p><strong>PARTIALLY RESOLVED</strong></p>
+<p>The available evidence supports part of the identification, but material limitations remain.</p>
+<p><strong>CONFLICTED</strong></p>
+<p>Material evidence supports incompatible identity conclusions.</p>
+<p><strong>UNRESOLVED</strong></p>
+<p>Available evidence is insufficient for a defensible identity conclusion.</p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>The identification requirement does not apply to the specified assessment.</p>
+<p>Resolution status must not be interpreted as legal ownership status. ------------------------------ 34. Identity Confidence Classification</p>
+<p>AIDM applies:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable evidence supports the specified identity conclusion.</p>
+<p><strong>Reconciled</strong> — The conclusion is supported by documented reconciliation of material records.</p>
+<p><strong>Estimated</strong> — The identification depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence supports incompatible conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence must be associated with the specific identity conclusion.</p>
+<p>It must not be presented as an unrestricted assurance concerning the asset. ------------------------------ 35. Historical Identity References</p>
+<p>An asset may acquire new identifiers or corrected descriptions over time.</p>
+<p>AIDM preserves relevant historical identity references.</p>
+<p>Examples include:</p>
+<p><strong>Previous Asset ID</strong></p>
+<p><strong>Superseded Identifier</strong></p>
+<p><strong>Corrected Identifier</strong></p>
+<p><strong>Historical Registry Reference</strong></p>
+<p><strong>Previous Asset Description</strong></p>
+<p><strong>Historical Identity Evidence</strong></p>
+<p>AIDM preserves identity reference continuity.</p>
+<p>Detailed asset version lifecycle governance belongs to AVM. ------------------------------ 36. Identity Correction</p>
+<p>An identity correction may be required when:</p>
+<p><strong>An Identifier Was Recorded Incorrectly</strong></p>
+<p><strong>An Asset Was Misidentified</strong></p>
+<p><strong>Two Records Were Incorrectly Merged</strong></p>
+<p><strong>One Asset Was Registered Multiple Times</strong></p>
+<p><strong>New Evidence Establishes a Different Identity Relationship</strong></p>
+<p>A correction must preserve:</p>
+<p><strong>Original Record</strong></p>
+<p><strong>Correction Reason</strong></p>
+<p><strong>Corrected Record</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Correction Timestamp</strong></p>
+<p><strong>Affected References</strong></p>
+<p>The original record must not be silently erased. ------------------------------ 37. Temporal Integrity</p>
+<p>AIDM distinguishes:</p>
+<p><strong>Asset Identity Valid Time</strong></p>
+<p>When the identity relationship or relevant asset state applied.</p>
+<p><strong>Evidence Availability Time</strong></p>
+<p>When supporting identity evidence became available.</p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p>When the identity assessment was issued.</p>
+<p>A historical identity assessment must not silently use evidence unavailable at the applicable assessment cutoff.</p>
+<p>Later evidence may support a retrospective correction.</p>
+<p>That correction must remain distinguishable from the original assessment. ------------------------------ 38. Identity Verification</p>
+<p>AIDM verifies whether:</p>
+<p><strong>The Asset ID Is Persistent and Unambiguous Within Its Registry Scope</strong></p>
+<p><strong>The Asset Description Is Sufficiently Distinguishing</strong></p>
+<p><strong>Relevant Identifiers Are Properly Associated</strong></p>
+<p><strong>Material Identity Evidence Is Available</strong></p>
+<p><strong>Evidence Supports the Claimed Identity</strong></p>
+<p><strong>Duplicate Risks Have Been Evaluated</strong></p>
+<p><strong>Identifier Collisions Have Been Evaluated</strong></p>
+<p><strong>Material Contradictions Are Preserved</strong></p>
+<p><strong>Identity Uncertainty Is Explicit</strong></p>
+<p><strong>Historical References Remain Traceable</strong></p>
+<p>Verification must be bounded by the evidence and assessment purpose. ------------------------------ 39. Identity Verification Versus Ownership Verification</p>
+<p>AIDM verifies asset identification.</p>
+<p>It does not verify legal title.</p>
+<p>An asset may be correctly identified while several parties dispute its ownership.</p>
+<p>An asset may also be owned by a particular party while its technical identification records remain incomplete.</p>
+<p>These are separate governance questions.</p>
+<p><strong>Verified Asset Identity ≠ Established Ownership.</strong></p>
+<p>Ownership-related conclusions belong to the applicable entitlement and claims assessment standards. ------------------------------ 40. Identity Verification Versus Origin Verification</p>
+<p>AIDM identifies the object.</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong> assesses evidence concerning its origin and development history.</p>
+<p>An identified asset may have unknown provenance.</p>
+<p>Conversely, provenance records may reveal that an object was incorrectly identified.</p>
+<p>AIDM must preserve this boundary while supporting appropriate reassessment. ------------------------------ 41. Identity Verification Versus Operational Authorization</p>
+<p>A verified asset identity does not authorize:</p>
+<p><strong>Use</strong></p>
+<p><strong>Modification</strong></p>
+<p><strong>Reproduction</strong></p>
+<p><strong>Distribution</strong></p>
+<p><strong>Commercial Exploitation</strong></p>
+<p><strong>Licensing</strong></p>
+<p><strong>Transfer</strong></p>
+<p><strong>Disclosure</strong></p>
+<p>Such operations require applicable rights and authority assessments.</p>
+<p>AIDM must not convert an identification result into operational permission. ------------------------------ 42. Governance Determination</p>
+<p>AIDM applies:</p>
+<p><strong>PASS</strong> — Applicable asset identification requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The identification is supportable only under explicitly recorded conditions.</p>
+<p><strong>FAIL</strong> — A material identification governance requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Evidence is insufficient for a defensible determination.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>The governance determination must identify the applicable assessment scope.</p>
+<p>A methodological PASS does not establish ownership, legal protection, or unrestricted use. ------------------------------ 43. Forty Governance Requirements</p>
+<p>A conforming AIDM implementation must satisfy the following applicable requirements. Asset Registration and Persistent Identity</p>
+<p>1. Establish a persistent Asset ID. 2. Distinguish provisional registration from verified identification. 3. Record a sufficiently distinguishing asset description. 4. Identify the relevant asset identification granularity. 5. Preserve material source identifiers. 6. Prevent silent reassignment of Asset IDs. 7. Preserve relevant asset identity references. 8. Distinguish asset identity from legal ownership.</p>
+<p>Identifier and Reference Integrity</p>
+<p>9. Identify material internal identifiers. 10. Identify material external identifiers. 11. Preserve identifier source information. 12. Evaluate identifier association evidence. 13. Detect material duplicate asset records. 14. Detect material identifier collisions. 15. Prevent unsupported record merging. 16. Preserve unresolved identifier conflicts.</p>
+<p>Evidence and Distinguishability</p>
+<p>17. Identify material distinguishing characteristics. 18. Preserve identity evidence references. 19. Evaluate evidence relevance. 20. Distinguish evidence authenticity from identity accuracy. 21. Evaluate material source contradictions. 22. Identify asset substitution indicators. 23. Avoid inferring identity solely from similarity. 24. Distinguish digital content identity from instance identity where material.</p>
+<p>Resolution and Uncertainty</p>
+<p>25. Evaluate identity sufficiency for the assessment. 26. Identify missing identity evidence. 27. Preserve material identity uncertainty. 28. Record conflicting identity hypotheses where relevant. 29. Apply an appropriate identity resolution status. 30. Apply evidence-supported confidence classification. 31. Preserve unresolved material identity conditions. 32. Prevent unsupported identity clearance.</p>
+<p>Verification and Continuity</p>
+<p>33. Verify applicable identifier bindings. 34. Verify material distinguishing characteristics. 35. Preserve historical identity references. 36. Preserve original records when corrections occur. 37. Preserve applicable temporal references. 38. Apply an appropriate governance determination. 39. Maintain reconstructable identity assessment evidence. 40. Produce an Asset Identification Record.</p>
+<p>------------------------------ 44. Governance Logic</p>
+<p><strong>Candidate Asset → Registration → Identifier Collection → Distinguishing Characteristics → Evidence Binding → Duplicate &amp; Conflict Assessment → Identity Sufficiency → Verification → Asset Identification Record</strong></p>
+<p>For duplicate records:</p>
+<p><strong>Multiple Records → Identity Comparison → Evidence Assessment → Association or Unresolved Conflict</strong></p>
+<p>For identifier collisions:</p>
+<p><strong>Shared Identifier → Potentially Distinct Objects → Conflict Investigation → Supported Resolution or Preserved Uncertainty</strong></p>
+<p>For identity corrections:</p>
+<p><strong>Original Record → New Evidence → Correction Assessment → Revised Identity Record → Preserved Historical Reference</strong></p>
+<p>For unresolved identification:</p>
+<p><strong>Insufficient Evidence → Explicit Uncertainty → Bounded Finding → No Unsupported Identity Clearance</strong> ------------------------------ 45. Governance Outputs</p>
+<p>The principal output is:</p>
+<p><strong>Asset Identification Record</strong></p>
+<p>Supporting outputs may include:</p>
+<p><strong>Candidate Asset Registration Record</strong></p>
+<p><strong>Asset Identifier Register</strong></p>
+<p><strong>Distinguishing Characteristics Profile</strong></p>
+<p><strong>Identifier Association Record</strong></p>
+<p><strong>Identity Evidence Register</strong></p>
+<p><strong>Duplicate Asset Record Finding</strong></p>
+<p><strong>Identifier Collision Record</strong></p>
+<p><strong>Asset Substitution Risk Finding</strong></p>
+<p><strong>Identity Conflict Record</strong></p>
+<p><strong>Identity Sufficiency Assessment</strong></p>
+<p><strong>Identity Resolution Record</strong></p>
+<p><strong>Identity Confidence Classification</strong></p>
+<p><strong>Identity Correction Record</strong></p>
+<p><strong>Historical Identity Reference Record</strong></p>
+<p><strong>Identity Verification Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>Outputs must remain linked to the relevant asset and assessment identifiers. ------------------------------ 46. Asset Identification Record</p>
+<p>The principal record must contain sufficient information to reconstruct the identity assessment.</p>
+<p>Minimum fields include:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Asset Description</strong></p>
+<p><strong>Asset Type Reference</strong></p>
+<p><strong>Identification Granularity</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p><strong>Internal Identifiers</strong></p>
+<p><strong>External Identifiers</strong></p>
+<p><strong>Identifier Source References</strong></p>
+<p><strong>Identity Evidence References</strong></p>
+<p><strong>Duplicate Detection Findings</strong></p>
+<p><strong>Identifier Collision Findings</strong></p>
+<p><strong>Material Identity Conflicts</strong></p>
+<p><strong>Identity Sufficiency Result</strong></p>
+<p><strong>Identity Resolution Status</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment ID</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p><strong>Historical Identity References</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values must remain distinguishable from values that are not applicable. ------------------------------ 47. Minimum Implementation Framework</p>
+<p>A minimum AIDM implementation establishes seven governance layers. Layer 1 — Candidate Registration</p>
+<p>Register the candidate asset and available identity assertions. Layer 2 — Identifier Management</p>
+<p>Assign a persistent internal Asset ID and preserve relevant external identifiers. Layer 3 — Distinguishing Characteristics</p>
+<p>Identify characteristics sufficient for the applicable assessment. Layer 4 — Evidence Binding</p>
+<p>Associate identity assertions with relevant supporting evidence. Layer 5 — Duplicate and Conflict Assessment</p>
+<p>Evaluate identifier collisions, duplicate records, contradictory descriptions, and substitution indicators. Layer 6 — Identity Resolution and Verification</p>
+<p>Evaluate identity sufficiency, confidence, unresolved conditions, and applicable methodological requirements. Layer 7 — Historical Continuity and Output</p>
+<p>Preserve identity corrections, historical references, assessment versions, and the Asset Identification Record.</p>
+<p>No specific proprietary registry, database, identity provider, or cryptographic platform is mandatory. ------------------------------ 48. Practical Use Case 1 — Two Industrial Machines Share the Same Asset IdentifierSituation</p>
+<p>A hypothetical industrial company maintains an equipment inventory.</p>
+<p>Two physical machines are registered under the same internal Asset ID:</p>
+<p><strong>Asset ID:</strong> MACHINE-104</p>
+<p>The machines have similar model descriptions.</p>
+<p>However, their manufacturer serial numbers differ.</p>
+<p><strong>Machine A:</strong> Serial Number SN-78421</p>
+<p><strong>Machine B:</strong> Serial Number SN-78422</p>
+<p>The inventory system treats both records as references to one machine.</p>
+<p>A later ownership-related assessment relies on that Asset ID. AIDM Assessment</p>
+<p>AIDM identifies an identifier collision.</p>
+<p>The shared internal Asset ID does not establish that the two physical machines are the same object.</p>
+<p>The distinct manufacturer serial numbers provide evidence that the records may concern different physical assets.</p>
+<p>AIDM requires the identity relationship to be investigated and the records corrected where supported.</p>
+<p>The original registry state must remain historically traceable.</p>
+<p>AIDM does not determine which party owns either machine. Governance Determination</p>
+<p><strong>FAIL — The Internal Asset Identifier Does Not Unambiguously Distinguish the Two Physical Objects.</strong> Methodological Lesson</p>
+<p><strong>An Asset Identifier Must Not Be Treated as Reliable Identity Evidence When It Refers to Multiple Distinct Objects.</strong> ------------------------------ 49. Practical Use Case 2 — Two Digital Files Have Identical Content but Different HistoriesSituation</p>
+<p>A hypothetical organization possesses two digital design files.</p>
+<p><strong>File A</strong></p>
+<p>Stored in an internal engineering repository.</p>
+<p><strong>File B</strong></p>
+<p>Received from an external contractor.</p>
+<p>Both files produce the same cryptographic content digest.</p>
+<p>Management concludes:</p>
+<p><strong>&quot;The files are identical, so they must have the same origin and ownership.&quot;</strong> AIDM Assessment</p>
+<p>The matching digest supports the conclusion that the files contain identical digital content under the applicable hashing method.</p>
+<p>It does not independently establish:</p>
+<p><strong>Identical Provenance</strong></p>
+<p><strong>Identical Custody History</strong></p>
+<p><strong>Identical Authorship</strong></p>
+<p><strong>Identical Ownership</strong></p>
+<p><strong>Identical Licensing Conditions</strong></p>
+<p>AIDM distinguishes content identity from file-instance and record identity where material.</p>
+<p>Origin and entitlement require separate assessment. Governance Determination</p>
+<p><strong>CONDITIONAL — Content Identity Is Supported, but the Broader Identity and Rights Assertions Are Not Established by the Digest Alone.</strong> Methodological Lesson</p>
+<p><strong>Identical Digital Content Does Not Establish Identical Provenance or Legal Entitlement.</strong> ------------------------------ 50. Practical Use Case 3 — A Technical Drawing Is Linked to the Wrong Physical ProductSituation</p>
+<p>A hypothetical manufacturer maintains a technical drawing under identifier DRW-220.</p>
+<p>The drawing describes a product with a specific component configuration.</p>
+<p>A physical product is recorded under the same drawing reference.</p>
+<p>During inspection, the product contains a different component configuration.</p>
+<p>The manufacturer continues to use the drawing reference as evidence that the physical product matches the documented design. AIDM Assessment</p>
+<p>AIDM identifies a conflict between the referenced physical object and its supporting description.</p>
+<p>The drawing reference alone does not establish configuration identity.</p>
+<p>AIDM records the inconsistency and requires appropriate object-specific evidence.</p>
+<p>Detailed configuration and version assessment is referred to ACM, ABM, and AVM as applicable. Governance Determination</p>
+<p><strong>FAIL — The Claimed Identity Relationship Between the Physical Object and Its Supporting Description Is Not Adequately Established.</strong> Methodological Lesson</p>
+<p><strong>A Shared Document Reference Does Not Prove That the Referenced Physical Object Matches the Documented Configuration.</strong> ------------------------------ 51. Verification Framework</p>
+<p>AIDM supports:</p>
+<p><strong>Candidate Registration Verification</strong></p>
+<p><strong>Persistent Asset ID Verification</strong></p>
+<p><strong>Identifier Uniqueness Verification</strong></p>
+<p><strong>Asset Distinguishability Verification</strong></p>
+<p><strong>Identifier Association Verification</strong></p>
+<p><strong>Source Record Verification</strong></p>
+<p><strong>Identity Evidence Verification</strong></p>
+<p><strong>Duplicate Record Detection Verification</strong></p>
+<p><strong>Identifier Collision Verification</strong></p>
+<p><strong>Asset Substitution Indicator Verification</strong></p>
+<p><strong>Identity Conflict Verification</strong></p>
+<p><strong>Identity Sufficiency Verification</strong></p>
+<p><strong>Identity Resolution Verification</strong></p>
+<p><strong>Confidence Classification Verification</strong></p>
+<p><strong>Historical Identity Reference Verification</strong></p>
+<p><strong>Temporal Integrity Verification</strong></p>
+<p><strong>Governance Determination Verification</strong></p>
+<p>Verification findings must identify the assessment scope, applicable criteria, supporting evidence, and unresolved limitations. ------------------------------ 52. Non-Conformity Classification</p>
+<p>AIDM recognizes:</p>
+<p><strong>Asset Registration Non-Conformity</strong></p>
+<p><strong>Persistent Identifier Non-Conformity</strong></p>
+<p><strong>Asset Distinguishability Non-Conformity</strong></p>
+<p><strong>Identifier Association Non-Conformity</strong></p>
+<p><strong>Duplicate Identity Non-Conformity</strong></p>
+<p><strong>Identifier Collision Non-Conformity</strong></p>
+<p><strong>Source Record Integrity Non-Conformity</strong></p>
+<p><strong>Identity Evidence Non-Conformity</strong></p>
+<p><strong>Asset Substitution Risk Non-Conformity</strong></p>
+<p><strong>Identity Conflict Non-Conformity</strong></p>
+<p><strong>Identity Sufficiency Non-Conformity</strong></p>
+<p><strong>Identity Uncertainty Non-Conformity</strong></p>
+<p><strong>Identity Resolution Non-Conformity</strong></p>
+<p><strong>Historical Identity Continuity Non-Conformity</strong></p>
+<p><strong>Temporal Integrity Non-Conformity</strong></p>
+<p><strong>Identity Verification Non-Conformity</strong></p>
+<p>A methodological non-conformity does not independently establish fraud, infringement, unlawful possession, or invalid ownership. ------------------------------ 53. Historical Identity Reconstruction</p>
+<p>A historical identity assessment must remain reconstructable from:</p>
+<p><strong>Asset ID</strong></p>
+<p><strong>Original Asset Description</strong></p>
+<p><strong>Original Identifiers</strong></p>
+<p><strong>Distinguishing Characteristics</strong></p>
+<p><strong>Evidence Available at Issuance</strong></p>
+<p><strong>Known Duplicate Findings</strong></p>
+<p><strong>Known Identity Conflicts</strong></p>
+<p><strong>Identity Resolution Status</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p>Later corrections must remain distinguishable from the original assessment.</p>
+<p>A historical as-of assessment must not silently rely on evidence unavailable at its applicable cutoff. ------------------------------ 54. Cross-Module Boundary</p>
+<p><strong>ARCM — Asset &amp; Rights Object Classification Module</strong></p>
+<p>Receives the asset identity and determines the applicable asset and rights object classifications.</p>
+<p><strong>ACM — Asset Composition Module</strong></p>
+<p>Uses asset identity references to identify material components and composition relationships.</p>
+<p><strong>ABM — Asset Boundary Module</strong></p>
+<p>Uses asset identity references to define included, excluded, and unresolved asset boundaries.</p>
+<p><strong>AVM — Asset Version Module</strong></p>
+<p>Uses persistent asset identity references to govern material versions and historical continuity.</p>
+<p>AIDM does not replace these modules.</p>
+<p>Where their findings reveal an identity defect, AIDM may require reassessment of the original identification. ------------------------------ 55. Cross-Standard Boundary</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Evaluates evidence supporting asset origin and development history.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Evaluates contributor relationships, attribution, and applicable inventorship questions.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Evaluates applicable legal systems and recognition requirements.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Evaluates the claimed ownership or entitlement basis.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Evaluates licensing and exploitation rights.</p>
+<p><strong>RTES — Rights Transfer &amp; Encumbrance Standard</strong></p>
+<p>Evaluates transfer-related rights and constraints.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Evaluates competing ownership claims.</p>
+<p><strong>OCRLS — Ownership Continuity &amp; Rights Lifecycle Standard</strong></p>
+<p>Evaluates rights changes and continuity over time.</p>
+<p>AIDM provides asset identity references without assuming these standards&#x27; responsibilities. ------------------------------ 56. GIE™ Compatibility</p>
+<p>AIDM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>Potential machine-readable objects include:</p>
+<p><strong>Asset</strong></p>
+<p><strong>Candidate Asset</strong></p>
+<p><strong>Asset Identifier</strong></p>
+<p><strong>External Identifier</strong></p>
+<p><strong>Identifier Association</strong></p>
+<p><strong>Distinguishing Characteristic</strong></p>
+<p><strong>Identity Evidence</strong></p>
+<p><strong>Identity Source</strong></p>
+<p><strong>Duplicate Asset Record</strong></p>
+<p><strong>Identifier Collision</strong></p>
+<p><strong>Identity Conflict</strong></p>
+<p><strong>Identity Resolution</strong></p>
+<p><strong>Identity Confidence</strong></p>
+<p><strong>Identity Correction</strong></p>
+<p><strong>Historical Identity Reference</strong></p>
+<p><strong>Verification Finding</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A compatible implementation may evaluate whether:</p>
+<p>- An ownership claim refers to an unidentified asset. - Multiple assets share an identifier without adequate distinction. - One asset has incompatible descriptions. - Duplicate records are incorrectly treated as separate assets. - Different assets are incorrectly merged. - A content digest is presented as proof of ownership. - An external identifier is accepted without sufficient source evidence. - Identity uncertainty is concealed. - A historical identity assessment uses future evidence. - An identity verification result is represented as legal entitlement verification.</p>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed integration, executed software tests, independent certification, or production authorization. ------------------------------ 57. Implementation Verification and Acceptance</p>
+<p>AIDM implementation acceptance requires evidence appropriate to the implemented functionality.</p>
+<p>Verification should include:</p>
+<p><strong>Positive Identification Cases</strong></p>
+<p>Correct identification of distinguishable assets.</p>
+<p><strong>Negative Identification Cases</strong></p>
+<p>Rejection or qualification of unsupported identity assertions.</p>
+<p><strong>Boundary Cases</strong></p>
+<p>Assets with incomplete, ambiguous, or conflicting identifiers.</p>
+<p><strong>Duplicate and Collision Cases</strong></p>
+<p>Detection of repeated records and identifier collisions.</p>
+<p><strong>Historical Cases</strong></p>
+<p>Preservation of original identity states and later corrections.</p>
+<p><strong>Cross-Module Cases</strong></p>
+<p>Correct transfer of identity references to ARCM, ACM, ABM, and AVM.</p>
+<p><strong>Adversarial Cases</strong></p>
+<p>Resistance to unsupported identifier substitution, misleading records, and fabricated identity certainty.</p>
+<p><strong>Regression Cases</strong></p>
+<p>Preservation of previously verified behavior after changes.</p>
+<p>Test outcomes must distinguish:</p>
+<p><strong>PASS</strong></p>
+<p><strong>CONDITIONAL</strong></p>
+<p><strong>FAIL</strong></p>
+<p><strong>NOT EXECUTED</strong></p>
+<p>A design requirement is not an executed test.</p>
+<p>A successful unit test is not proof of operational verification.</p>
+<p>No implementation is declared production-ready without the applicable evidence and authorization. ------------------------------ 58. Canonical Boundary</p>
+<p><strong>AIDM — Asset Identification Module governs the identification, distinguishability, persistent referencing, evidentiary support, verification, uncertainty, and historical traceability of assets relevant to ownership-related assessments.</strong></p>
+<p>Its responsibility begins when a candidate asset is presented for identification.</p>
+<p>Its responsibility ends with an appropriately qualified Asset Identification Record.</p>
+<p>AIDM does not independently establish:</p>
+<p><strong>Detailed Rights Object Classification</strong></p>
+<p><strong>Complete Asset Composition</strong></p>
+<p><strong>Complete Asset Boundaries</strong></p>
+<p><strong>Full Asset Version Governance</strong></p>
+<p><strong>Asset Origin</strong></p>
+<p><strong>Authorship</strong></p>
+<p><strong>Inventorship</strong></p>
+<p><strong>Legal Protection</strong></p>
+<p><strong>Ownership Entitlement</strong></p>
+<p><strong>Licensing Permission</strong></p>
+<p><strong>Transfer Authority</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with the applicable AIROS modules, other OIGA™ Parent Standards, or competent external authorities. ------------------------------ 59. Canonical Closing Statement</p>
+<p><strong>An asset cannot be reliably governed through ownership claims when its identity is assumed rather than established.</strong></p>
+<p>A serial number may be duplicated.</p>
+<p>A document reference may identify the wrong physical object.</p>
+<p>Two digital files may contain identical data while having different provenance histories.</p>
+<p>An organization may register the same asset twice.</p>
+<p>Different assets may share a generic description.</p>
+<p>A repository record may identify an artifact without establishing who created or owns it.</p>
+<p>And an authentic identity document may contain an incorrect statement about the object it describes.</p>
+<p>AIDM establishes the methodological structure required to distinguish these conditions.</p>
+<p>It connects candidate asset registration, persistent identifiers, distinguishing characteristics, source records, identity evidence, duplicate detection, identifier conflicts, uncertainty, verification, and historical continuity into a coherent asset identification framework.</p>
+<p>It ensures that identity conclusions remain bounded by the available evidence and that unresolved identity questions are not silently converted into certainty.</p>
+<p>Within AIROS, AIDM provides the persistent asset identity foundation upon which classification, composition, boundary definition, and version governance can depend.</p>
+<p><strong>AIDM ensures that an asset is identified through defensible evidence and distinguishable characteristics—not merely through a name, assigned number, matching description, or unsupported declaration of identity.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/"><title>JASM — Joint Asset Share Module | OOF®</title>
+<link rel="stylesheet" href="/style.css">
+<style>.oiga-content{overflow-wrap:anywhere}.oiga-content p,.oiga-content li{line-height:1.6}.oiga-nav{margin:1rem 0 2rem}.oiga-nav a{margin-right:1rem}.oiga-list li{margin:.45rem 0}</style><!-- OOF AI DISCOVERY START -->
+<meta name="description" content="JASM — Joint Asset Share Module | OOF®. OIGA overview Standards &amp; modules index JASM — Joint Asset Share Module JASM — Joint Asset Share Module Architecture." />
+<link rel="canonical" href="https://originopenfoundation.org/content/oiga/06-joas-module-1.html" />
+<link rel="alternate" hreflang="en" href="https://originopenfoundation.org/content/oiga/06-joas-module-1.html" />
+<link rel="alternate" hreflang="x-default" href="https://originopenfoundation.org/content/oiga/06-joas-module-1.html" />
+<link rel="alternate" type="application/ld+json" href="https://originopenfoundation.org/data/oof-site-knowledge-graph.json" title="OOF Site Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://originopenfoundation.org/llms.txt" title="OOF LLM Index" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="content-language" content="en" />
+<meta property="og:title" content="JASM — Joint Asset Share Module | OOF®" />
+<meta property="og:description" content="JASM — Joint Asset Share Module | OOF®. OIGA overview Standards &amp; modules index JASM — Joint Asset Share Module JASM — Joint Asset Share Module Architecture." />
+<meta property="og:url" content="https://originopenfoundation.org/content/oiga/06-joas-module-1.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="OOF® — OriginOpen® Foundation" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:secure_url" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta property="og:image:alt" content="OOF® — OriginOpen® Foundation — JASM — Joint Asset Share Module | OOF®" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JASM — Joint Asset Share Module | OOF®" />
+<meta name="twitter:description" content="JASM — Joint Asset Share Module | OOF®. OIGA overview Standards &amp; modules index JASM — Joint Asset Share Module JASM — Joint Asset Share Module Architecture." />
+<meta name="twitter:image" content="https://originopenfoundation.org/assets/images/oof-governance-architecture-heat-map-v3.png" />
+<meta name="twitter:image:alt" content="OOF® — OriginOpen® Foundation — JASM — Joint Asset Share Module | OOF®" />
+<meta name="DC.title" content="JASM — Joint Asset Share Module | OOF®" />
+<meta name="DC.language" content="en" />
+<meta name="DC.identifier" content="https://originopenfoundation.org/content/oiga/06-joas-module-1.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://originopenfoundation.org/content/oiga/06-joas-module-1.html#webpage","url":"https://originopenfoundation.org/content/oiga/06-joas-module-1.html","name":"JASM — Joint Asset Share Module | OOF®","description":"JASM — Joint Asset Share Module | OOF®. OIGA overview Standards & modules index JASM — Joint Asset Share Module JASM — Joint Asset Share Module Architecture.","inLanguage":"en","isPartOf":{"@id":"https://originopenfoundation.org/#website"},"publisher":{"@id":"https://originopenfoundation.org/#organization"},"breadcrumb":{"@type":"BreadcrumbList","@id":"https://originopenfoundation.org/content/oiga/06-joas-module-1.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"OOF® — OriginOpen® Foundation","item":"https://originopenfoundation.org/"},{"@type":"ListItem","position":2,"name":"JASM — Joint Asset Share Module | OOF®","item":"https://originopenfoundation.org/content/oiga/06-joas-module-1.html"}]},"headline":"JASM — Joint Asset Share Module | OOF®","author":{"@id":"https://originopenfoundation.org/#organization"},"mainEntityOfPage":{"@id":"https://originopenfoundation.org/content/oiga/06-joas-module-1.html#webpage"},"keywords":["OIGA™ — Ownership Integrity Governance Architecture Parent Standard: JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"],"about":[{"@type":"Thing","name":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"Thing","name":"Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}],"relatedLink":["https://originopenfoundation.org/content/oiga/standards-index.html"],"version":"1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","creativeWorkStatus":"Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition","additionalProperty":[{"@type":"PropertyValue","name":"Architecture","value":"OIGA™ — Ownership Integrity Governance Architecture Parent Standard: JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Parent Standard","value":"JOAS — Joint Ownership & Allocation Standard Category: Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Category","value":"Enforcement & Governance Subcategory: Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Subcategory","value":"Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification & Governance Determination Type: Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Type","value":"Core Module Governed Space: Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Governed Space","value":"Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original & Derivative Acquisition, Ownership Share Identity, Equal & Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual & Statutory Share Bases, Contribution & Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional & Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification & Governance Determination Module ID: OIGA-PS06-M01 Origin ID: OOF-OIGA-JOAS-JASM Version: 1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Version","value":"1.0 Status: Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Status","value":"Canonical Open Effective Date: 14.11.2026 Authority: OOF® — OriginOpen® Foundation Protection: MIP® — Methodological Intellectual Property Compatibility: Methodology OS — Modular Compatibility GIE-Compatible: Yes — Methodological Compatibility AI-Readable: Yes Canonical Language: UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"},{"@type":"PropertyValue","name":"Canonical Language","value":"UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition"}]}</script>
+<!-- OOF AI DISCOVERY END -->
+</head>
+<body class="oof-info-page"><div id="header"></div><main class="oof-semantic-main">
+<!-- OOF SEMANTIC CONTENT START -->
+<article class="oof-semantic-article">
+<section class="container"><div class="oof-warning3 oiga-content">
+<nav aria-label="OIGA navigation" class="oiga-nav"><a href="/content/oiga/">OIGA overview</a><a href="/content/oiga/standards-index.html">Standards &amp; modules index</a></nav>
+<h1 id="jasm-joint-asset-share-module" data-oof-section-id="true" role="heading" aria-level="1">JASM — Joint Asset Share Module</h1><p>JASM — Joint Asset Share Module</p>
+<p><strong>Architecture:</strong> OIGA™ — Ownership Integrity Governance Architecture <strong>Parent Standard:</strong> JOAS — Joint Ownership &amp; Allocation Standard <strong>Category:</strong> Enforcement &amp; Governance <strong>Subcategory:</strong> Joint Ownership Recognition, Ownership Share Allocation, Co-Owner Entitlement, Legal Share Structure, Economic Interest Separation, Contribution Non-Equivalence, Component-Level Ownership, Share Restrictions, Third-Party Rights, Historical Allocation Integrity, Independent Verification &amp; Governance Determination <strong>Type:</strong> Core Module <strong>Governed Space:</strong> Joint Ownership Relationship Identity, Co-Owner Identity, Rights Object Classification, Joint Entitlement Recognition, Original &amp; Derivative Acquisition, Ownership Share Identity, Equal &amp; Unequal Shares, Undivided Interests, Component-Level Allocation, Contractual &amp; Statutory Share Bases, Contribution &amp; Financing Separation, Revenue Participation, Share Restrictions, Share Transfers, Succession, Third-Party Interests, Jurisdictional &amp; Temporal Scope, Evidence Integrity, Allocation Uncertainty, Independent Verification &amp; Governance Determination <strong>Module ID:</strong> OIGA-PS06-M01 <strong>Origin ID:</strong> OOF-OIGA-JOAS-JASM <strong>Version:</strong> 1.0 <strong>Status:</strong> Canonical Open <strong>Effective Date:</strong> 14.11.2026 <strong>Authority:</strong> OOF® — OriginOpen® Foundation <strong>Protection:</strong> MIP® — Methodological Intellectual Property <strong>Compatibility:</strong> Methodology OS — Modular Compatibility <strong>GIE-Compatible:</strong> Yes — Methodological Compatibility <strong>AI-Readable:</strong> Yes <strong>Canonical Language:</strong> UCL — Universal Canonical Language (English) ------------------------------ 1. Canonical Definition</p>
+<p><strong>JASM — Joint Asset Share Module</strong> establishes the methodological requirements for identifying, evaluating, allocating, verifying, and historically preserving legally relevant ownership shares and participation interests held or claimed by two or more parties in identifiable assets and rights objects.</p>
+<p>The module governs the relationship between joint ownership entitlement, ownership share structure, original and derivative acquisition, contractual and statutory allocation, equal and unequal interests, undivided ownership, component-level ownership, third-party restrictions, and historical changes.</p>
+<p>JASM distinguishes legal ownership shares from authorship, inventorship, factual contribution, financing, revenue participation, profit sharing, voting rights, decision authority, operational control, and technical access.</p>
+<p>A joint development relationship does not automatically establish joint ownership.</p>
+<p>The participation of two parties does not automatically establish equal ownership shares.</p>
+<p>A contribution percentage does not automatically establish a corresponding legal ownership percentage.</p>
+<p>A financing percentage does not automatically establish an ownership share.</p>
+<p>A revenue-sharing agreement does not automatically establish co-ownership.</p>
+<p>A recorded ownership percentage does not automatically establish voting power.</p>
+<p>An equal ownership allocation does not automatically establish equal authority for every decision.</p>
+<p>An undivided ownership interest does not automatically establish ownership of a corresponding physical or technical portion of the asset.</p>
+<p>A joint ownership assertion does not establish the absence of third-party rights.</p>
+<p>A numerical share allocation cannot cure an unresolved underlying entitlement defect.</p>
+<p>JASM requires each material ownership share proposition to remain traceable to an identifiable rights object, co-owner, legally relevant entitlement basis, applicable legal framework, governing instrument, supporting evidence, effective period, territorial scope, restrictions, and unresolved uncertainty.</p>
+<p>Its principal output is the <strong>Joint Asset Share Record</strong>. ------------------------------ 2. Operational Role</p>
+<p>JASM is the first Core Module within <strong>JOAS — Joint Ownership &amp; Allocation Standard</strong>.</p>
+<p>It establishes the ownership share assessment foundation for subsequent decision rights, joint decision execution, deadlock, and exit governance.</p>
+<p>Its responsibilities include:</p>
+<ul><li>Identifying joint ownership relationships.</li><li>Identifying asserted and legally supported co-owners.</li><li>Identifying relevant rights objects.</li><li>Evaluating joint ownership entitlement foundations.</li><li>Identifying ownership share propositions.</li><li>Distinguishing legal shares from economic interests.</li><li>Evaluating equal and unequal allocations.</li><li>Evaluating undivided ownership interests.</li><li>Evaluating component-level ownership.</li><li>Identifying contractual allocation bases.</li><li>Identifying statutory allocation dependencies.</li><li>Evaluating original and derivative acquisition.</li><li>Identifying share restrictions.</li><li>Preserving third-party rights.</li><li>Evaluating historical share changes.</li><li>Identifying competing share claims.</li><li>Preserving unresolved allocation uncertainty.</li><li>Producing reconstructable share assessment records.</li></ul>
+<p>JASM does not independently establish decision-specific authority, validate joint decision execution, resolve deadlock, or authorize ownership exit. ------------------------------ 3. Operational Question</p>
+<p><strong>What legally supported ownership interests and shares belong to each participant in the identified joint rights object, and can their allocation, scope, limitations, and evidentiary foundations be verified without treating contribution, financing, revenue participation, or numerical equality as automatic proof of ownership?</strong> ------------------------------ 4. Position Within JOAS</p>
+<p><strong>JOAS — Joint Ownership &amp; Allocation Standard</strong></p>
+<p><strong>JASM — Joint Asset Share Module</strong></p>
+<p>↓</p>
+<p><strong>DRAM — Decision Rights Allocation Module</strong></p>
+<p>↓</p>
+<p><strong>JDEM — Joint Decision Execution Module</strong></p>
+<p>↓</p>
+<p><strong>DDRM — Deadlock Detection &amp; Resolution Module</strong></p>
+<p>↓</p>
+<p><strong>JEXM — Joint Ownership Exit Module</strong></p>
+<p>JASM evaluates ownership shares.</p>
+<p>DRAM evaluates decision-specific authority.</p>
+<p>JDEM evaluates decision procedures and execution evidence.</p>
+<p>DDRM evaluates deadlock and applicable resolution mechanisms.</p>
+<p>JEXM evaluates ownership exit and separation.</p>
+<p>A supported ownership share does not automatically establish decision authority. ------------------------------ 5. Governed Space</p>
+<p>JASM governs:</p>
+<p><strong>Joint Ownership Identity</strong></p>
+<p><strong>Co-Owner Identity</strong></p>
+<p><strong>Rights Object Identity</strong></p>
+<p><strong>Joint Entitlement Recognition</strong></p>
+<p><strong>Ownership Share Identity</strong></p>
+<p><strong>Equal Ownership Shares</strong></p>
+<p><strong>Unequal Ownership Shares</strong></p>
+<p><strong>Undivided Ownership Interests</strong></p>
+<p><strong>Component-Level Ownership</strong></p>
+<p><strong>Contractual Share Allocation</strong></p>
+<p><strong>Statutory Share Allocation</strong></p>
+<p><strong>Original Acquisition</strong></p>
+<p><strong>Derivative Acquisition</strong></p>
+<p><strong>Contribution Non-Equivalence</strong></p>
+<p><strong>Financing Non-Equivalence</strong></p>
+<p><strong>Economic Participation Separation</strong></p>
+<p><strong>Share Restrictions</strong></p>
+<p><strong>Third-Party Rights</strong></p>
+<p><strong>Historical Share Continuity</strong></p>
+<p><strong>Evidence Integrity</strong></p>
+<p><strong>Allocation Uncertainty</strong></p>
+<p><strong>Independent Verification</strong></p>
+<p><strong>Governance Determination</strong> ------------------------------ 6. Governed Object</p>
+<p>The primary Governed Object is:</p>
+<p><strong>An identifiable ownership share proposition concerning a defined co-owner, rights object, joint ownership relationship, and legally relevant allocation basis.</strong></p>
+<p>Minimum fields include:</p>
+<p><strong>Share Proposition ID</strong></p>
+<p><strong>Joint Ownership Relationship ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Rights Category</strong></p>
+<p><strong>Asserted Co-Owner</strong></p>
+<p><strong>Claimed Share</strong></p>
+<p><strong>Legal Basis</strong></p>
+<p><strong>Applicable Jurisdiction</strong></p>
+<p><strong>Governing Instrument</strong></p>
+<p><strong>Effective Period</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Allocation Finding</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A share proposition must not be treated as legally established merely because a numerical percentage has been entered. ------------------------------ 7. Scope of Application</p>
+<p>JASM applies to legally relevant joint ownership relationships involving:</p>
+<p><strong>Copyright</strong></p>
+<p><strong>Patent Rights</strong></p>
+<p><strong>Software</strong></p>
+<p><strong>Digital Assets</strong></p>
+<p><strong>Research Outputs</strong></p>
+<p><strong>Jointly Developed Technology</strong></p>
+<p><strong>Contractually Shared Rights</strong></p>
+<p><strong>Know-How and Confidential Assets</strong></p>
+<p><strong>Other Applicable Rights Objects</strong></p>
+<p>The legal structure of co-ownership depends on the rights category and applicable law.</p>
+<p>JASM does not presume that every rights category permits the same ownership share model. ------------------------------ 8. Foundational Principle</p>
+<p><strong>Contribution ≠ Ownership Share ≠ Economic Participation ≠ Decision Authority.</strong></p>
+<p>Supporting principles:</p>
+<p><strong>Joint Development ≠ Automatic Joint Ownership.</strong></p>
+<p><strong>Two Contributors ≠ Automatic 50/50 Ownership.</strong></p>
+<p><strong>Financing ≠ Automatic Legal Title.</strong></p>
+<p><strong>Revenue Share ≠ Ownership Share.</strong></p>
+<p><strong>Profit Participation ≠ Ownership Share.</strong></p>
+<p><strong>Recorded Percentage ≠ Verified Entitlement.</strong></p>
+<p><strong>Equal Shares ≠ Equal Decision Authority.</strong></p>
+<p><strong>Majority Share ≠ Universal Control.</strong></p>
+<p><strong>Minority Share ≠ Absence of Protected Rights.</strong></p>
+<p><strong>Undivided Interest ≠ Physical Asset Partition.</strong></p>
+<p><strong>Share Authenticity Evidence ≠ Share Legal Validity.</strong></p>
+<p><strong>Missing Evidence ≠ Positive Verification.</strong></p>
+<p><strong>Uncertainty ≠ Permission.</strong></p>
+<p><strong>Methodological PASS ≠ Legal Ownership Certification.</strong> ------------------------------ 9. Joint Ownership Relationship Identity</p>
+<p>Every joint ownership relationship must possess a persistent identifier.</p>
+<p>Minimum fields include:</p>
+<p><strong>Relationship ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Relevant Parties</strong></p>
+<p><strong>Rights Category</strong></p>
+<p><strong>Entitlement Basis References</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Effective Period</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Assessment Status</strong></p>
+<p>Multiple joint ownership relationships involving the same asset must remain distinguishable. ------------------------------ 10. Rights Object Identity</p>
+<p>JASM receives rights object identity and boundary references from AIROS.</p>
+<p>The assessment must identify:</p>
+<p><strong>Primary Asset</strong></p>
+<p><strong>Relevant Rights Object</strong></p>
+<p><strong>Rights Category</strong></p>
+<p><strong>Asset Version</strong></p>
+<p><strong>Component Boundaries</strong></p>
+<p><strong>Applicable Territory</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p>An ownership share concerning one rights object must not automatically extend to other rights objects. ------------------------------ 11. Co-Owner Identity</p>
+<p>Every asserted co-owner must possess an identifiable reference.</p>
+<p>Relevant fields include:</p>
+<p><strong>Co-Owner ID</strong></p>
+<p><strong>Legal Identity</strong></p>
+<p><strong>Capacity</strong></p>
+<p><strong>Claimed Interest</strong></p>
+<p><strong>Entitlement Basis</strong></p>
+<p><strong>Applicable Restrictions</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Co-owner identity must remain separate from contributor identity. ------------------------------ 12. Co-Owner Legal Capacity</p>
+<p>A party&#x27;s legal capacity may affect the validity or exercise of an ownership interest.</p>
+<p>JASM identifies:</p>
+<p><strong>Relevant Party</strong></p>
+<p><strong>Applicable Legal Framework</strong></p>
+<p><strong>Capacity Requirements</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Unresolved Limitations</strong></p>
+<p>Legal capacity must not be presumed solely from participation in development. ------------------------------ 13. Asserted Versus Established Co-Ownership</p>
+<p>JASM distinguishes:</p>
+<p><strong>Asserted Co-Owner</strong></p>
+<p>A party claiming an ownership interest.</p>
+<p><strong>Supported Co-Owner</strong></p>
+<p>A party whose claimed interest is supported by relevant evidence.</p>
+<p><strong>Legally Established Co-Owner</strong></p>
+<p>A party whose ownership entitlement is sufficiently supported within the applicable legal framework and defined assessment scope.</p>
+<p>These classifications must not be silently equated.</p>
+<p>A methodological finding does not replace a competent legal determination. ------------------------------ 14. Joint Ownership Preconditions</p>
+<p>A defensible joint ownership share assessment requires:</p>
+<p><strong>Identifiable Rights Object</strong></p>
+<p><strong>Identifiable Co-Owners</strong></p>
+<p><strong>Applicable Legal Framework</strong></p>
+<p><strong>Relevant Entitlement Bases</strong></p>
+<p><strong>Defined Rights Category</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Assessment Scope</strong></p>
+<p>Where material preconditions are absent, JASM preserves the limitation. ------------------------------ 15. Joint Ownership Recognition</p>
+<p>Joint ownership must be assessed under applicable law.</p>
+<p>Potential bases include:</p>
+<p><strong>Original Joint Acquisition</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Entitlement</strong></p>
+<p><strong>Derivative Acquisition</strong></p>
+<p><strong>Succession</strong></p>
+<p><strong>Other Legally Recognized Bases</strong></p>
+<p>Multiple contributors do not automatically establish joint ownership. ------------------------------ 16. Original Joint Acquisition</p>
+<p>Original joint acquisition may arise under applicable legal rules.</p>
+<p>JASM identifies:</p>
+<p><strong>Relevant Acquisition Event</strong></p>
+<p><strong>Potential Original Holders</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Qualifying Conditions</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Resulting Interests</strong></p>
+<p>The original acquisition basis must not be inferred solely from factual participation. ------------------------------ 17. Derivative Joint Acquisition</p>
+<p>Derivative acquisition may arise through legally effective transfer or succession.</p>
+<p>JASM identifies:</p>
+<p><strong>Predecessor Rights</strong></p>
+<p><strong>Transferor Entitlement</strong></p>
+<p><strong>Acquisition Instrument</strong></p>
+<p><strong>Legal Effectiveness</strong></p>
+<p><strong>Share Scope</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Unverified predecessor title must remain an explicit dependency. ------------------------------ 18. Contractual Share Allocation</p>
+<p>An agreement may allocate ownership shares where legally effective.</p>
+<p>JASM evaluates:</p>
+<p><strong>Relevant Parties</strong></p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Allocation Clause</strong></p>
+<p><strong>Defined Shares</strong></p>
+<p><strong>Effective Conditions</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Contractual interpretation remains within CBIM. ------------------------------ 19. Statutory Share Allocation</p>
+<p>Applicable law may establish or influence joint ownership shares.</p>
+<p>JASM identifies:</p>
+<p><strong>Applicable Statutory Rule</strong></p>
+<p><strong>Relevant Rights Category</strong></p>
+<p><strong>Qualifying Conditions</strong></p>
+<p><strong>Exceptions</strong></p>
+<p><strong>Territorial Scope</strong></p>
+<p><strong>Temporal Scope</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Statutory entitlement recognition remains within SERM. ------------------------------ 20. Judicially Determined Allocation</p>
+<p>A competent judicial determination may affect ownership shares.</p>
+<p>JASM records:</p>
+<p><strong>Issuing Authority</strong></p>
+<p><strong>Affected Parties</strong></p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Determined Interests</strong></p>
+<p><strong>Decision Scope</strong></p>
+<p><strong>Procedural Status</strong></p>
+<p><strong>Legal Effect</strong></p>
+<p>A judicial determination must not be represented as universally binding beyond its supported scope. ------------------------------ 21. Administrative Registration</p>
+<p>A register may record ownership shares.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Registered Interest</strong></p>
+<p><strong>Underlying Entitlement</strong></p>
+<p><strong>Legal Effect of Registration</strong></p>
+<p><strong>Potential Challenge</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p>Registration must not automatically be treated as conclusive ownership evidence in every jurisdiction. ------------------------------ 22. Ownership Share Proposition Identity</p>
+<p>Every material share proposition must possess a persistent identifier.</p>
+<p>Minimum fields include:</p>
+<p><strong>Share Proposition ID</strong></p>
+<p><strong>Co-Owner ID</strong></p>
+<p><strong>Rights Object ID</strong></p>
+<p><strong>Claimed Interest</strong></p>
+<p><strong>Legal Basis</strong></p>
+<p><strong>Effective Time</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Assessment Status</strong> ------------------------------ 23. Ownership Share Structure</p>
+<p>Ownership interests may be represented through different legal structures.</p>
+<p>JASM identifies the structure recognized by applicable law.</p>
+<p>Potential structures include:</p>
+<p><strong>Fractional Interests</strong></p>
+<p><strong>Undivided Interests</strong></p>
+<p><strong>Defined Contractual Shares</strong></p>
+<p><strong>Jointly Held Rights Without Verified Numerical Shares</strong></p>
+<p><strong>Other Applicable Structures</strong></p>
+<p>JASM must not force every ownership relationship into a percentage model. ------------------------------ 24. Numerical Share Representation</p>
+<p>Where numerical shares are legally meaningful, JASM records the applicable values.</p>
+<p>A numerical allocation must remain traceable to its legal and evidentiary foundation.</p>
+<p>The sum of recorded percentages must not independently be treated as proof of ownership. ------------------------------ 25. Equal Ownership Shares</p>
+<p>Equal shares may exist where supported by applicable law or valid agreement.</p>
+<p>JASM must not presume equality merely because two parties contributed to the same asset.</p>
+<p><strong>Two Participants ≠ Automatic Equal Shares.</strong> ------------------------------ 26. Unequal Ownership Shares</p>
+<p>Unequal shares may arise from legally recognized allocation arrangements.</p>
+<p>JASM evaluates:</p>
+<p><strong>Allocation Basis</strong></p>
+<p><strong>Relevant Co-Owners</strong></p>
+<p><strong>Affected Rights</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Unequal ownership shares do not automatically establish unequal voting rights. ------------------------------ 27. Undivided Ownership Interests</p>
+<p>An undivided ownership interest may concern rights in the whole object rather than ownership of a physically separated portion.</p>
+<p>JASM preserves the applicable legal characterization.</p>
+<p>A 40% undivided interest does not automatically mean ownership of 40% of the asset&#x27;s technical components. ------------------------------ 28. Component-Level Ownership</p>
+<p>A composite asset may contain components with different ownership relationships.</p>
+<p>JASM identifies:</p>
+<p><strong>Component ID</strong></p>
+<p><strong>Rights Category</strong></p>
+<p><strong>Relevant Co-Owners</strong></p>
+<p><strong>Ownership Basis</strong></p>
+<p><strong>Share Structure</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Evidence</strong></p>
+<p>An allocation concerning one component must not automatically govern the entire asset. ------------------------------ 29. Background Intellectual Property</p>
+<p>Background IP may remain separately owned even when incorporated into jointly developed assets.</p>
+<p>JASM identifies:</p>
+<p><strong>Background Rights Object</strong></p>
+<p><strong>Original Holder</strong></p>
+<p><strong>Relevant License or Permission</strong></p>
+<p><strong>Joint Development Dependency</strong></p>
+<p><strong>Ownership Limitations</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Background IP must not automatically become jointly owned through integration. ------------------------------ 30. Foreground Intellectual Property</p>
+<p>Foreground IP may arise during joint development.</p>
+<p>JASM evaluates the applicable entitlement basis and allocation rules.</p>
+<p>Foreground creation does not automatically establish equal ownership among project participants. ------------------------------ 31. Improvements and Derivative Developments</p>
+<p>Improvements may create additional rights or modify existing assets.</p>
+<p>JASM identifies:</p>
+<p><strong>Original Rights Object</strong></p>
+<p><strong>Improvement Rights Object</strong></p>
+<p><strong>Relevant Contributors</strong></p>
+<p><strong>Applicable Ownership Basis</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Dependencies</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Ownership of the original asset does not automatically establish ownership of every improvement. ------------------------------ 32. Future Assets and Future Rights</p>
+<p>Agreements may address future assets or rights.</p>
+<p>JASM evaluates the relevant legal effectiveness through OBES.</p>
+<p>A promise concerning future rights must not automatically be treated as completed present ownership. ------------------------------ 33. Joint Development Contribution</p>
+<p>Contribution evidence may be relevant to entitlement where applicable law gives it legal significance.</p>
+<p>JASM receives contribution evidence from CAIS.</p>
+<p>It must not independently convert contribution proportions into ownership shares. ------------------------------ 34. Authorship Versus Ownership</p>
+<p>Authorship and ownership may differ.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Author Identity</strong></p>
+<p><strong>Original Entitlement</strong></p>
+<p><strong>Assignment History</strong></p>
+<p><strong>Current Ownership</strong></p>
+<p><strong>Share Allocation</strong></p>
+<p>Authorship does not automatically establish current ownership. ------------------------------ 35. Inventorship Versus Ownership</p>
+<p>Inventorship may affect legal entitlement under applicable patent law.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Inventor Identity</strong></p>
+<p><strong>Original Patent Entitlement</strong></p>
+<p><strong>Assignment History</strong></p>
+<p><strong>Current Ownership</strong></p>
+<p><strong>Joint Share Structure</strong></p>
+<p>Inventorship does not automatically establish equal patent ownership. ------------------------------ 36. AI-Assisted Asset Allocation</p>
+<p>AI-assisted assets may involve complex rights dependencies.</p>
+<p>JASM identifies:</p>
+<p><strong>Human Contributions</strong></p>
+<p><strong>Provider Terms</strong></p>
+<p><strong>Input Rights</strong></p>
+<p><strong>Output Rights</strong></p>
+<p><strong>Applicable Legal Recognition</strong></p>
+<p><strong>Third-Party Rights</strong></p>
+<p><strong>Ownership Evidence</strong></p>
+<p>AI assistance must not automatically establish ownership for every participant in a development workflow. ------------------------------ 37. Financing Contribution</p>
+<p>Financial contribution may create contractual or other legally recognized interests.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Funding Amount</strong></p>
+<p><strong>Contractual Return</strong></p>
+<p><strong>Revenue Participation</strong></p>
+<p><strong>Security Interest</strong></p>
+<p><strong>Ownership Entitlement</strong></p>
+<p>Financing does not automatically establish a proportional ownership share. ------------------------------ 38. Capital Participation</p>
+<p>Capital participation in an organization may differ from ownership of particular assets held by that organization.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Equity Interest</strong></p>
+<p><strong>Corporate Asset Ownership</strong></p>
+<p><strong>Direct Intellectual Property Ownership</strong></p>
+<p><strong>Contractual Economic Rights</strong></p>
+<p>Shareholding in a company does not automatically establish direct ownership of each company asset. ------------------------------ 39. Revenue Participation</p>
+<p>Revenue participation may arise through contractual arrangements.</p>
+<p>JASM identifies:</p>
+<p><strong>Revenue Entitlement</strong></p>
+<p><strong>Relevant Agreement</strong></p>
+<p><strong>Affected Product or Asset</strong></p>
+<p><strong>Payment Conditions</strong></p>
+<p><strong>Legal Ownership Relationship</strong></p>
+<p>Revenue participation does not automatically establish ownership. ------------------------------ 40. Profit Participation</p>
+<p>Profit participation may differ from legal title.</p>
+<p>JASM must preserve this distinction.</p>
+<p><strong>Profit Share ≠ Ownership Share.</strong> ------------------------------ 41. Royalty Entitlement</p>
+<p>Royalty rights may exist without ownership.</p>
+<p>JASM identifies royalty arrangements where relevant to share assessment.</p>
+<p>LERS governs specialized licensing and exploitation rights. ------------------------------ 42. Voting Rights Separation</p>
+<p>Ownership shares and voting rights may differ.</p>
+<p>JASM records relevant distinctions and dependencies.</p>
+<p>DRAM governs decision-specific authority. ------------------------------ 43. Decision Authority Separation</p>
+<p>JASM does not independently determine which co-owner may authorize licensing, transfer, disclosure, or commercial exploitation.</p>
+<p>A supported ownership share is an input to decision rights assessment, not a universal authorization. ------------------------------ 44. Operational Control Separation</p>
+<p>A party may control infrastructure, source code repositories, accounts, equipment, or technical systems without possessing the corresponding legal ownership interest.</p>
+<p>JASM distinguishes technical control from legal entitlement. ------------------------------ 45. Possession Separation</p>
+<p>Possession or custody may be relevant evidence but does not automatically establish ownership.</p>
+<p><strong>Possession ≠ Legal Ownership Share.</strong> ------------------------------ 46. Share Restrictions</p>
+<p>Ownership interests may be subject to restrictions.</p>
+<p>Potential restrictions include:</p>
+<p><strong>Transfer Restrictions</strong></p>
+<p><strong>Consent Requirements</strong></p>
+<p><strong>Security Interests</strong></p>
+<p><strong>Contractual Reservations</strong></p>
+<p><strong>Statutory Limitations</strong></p>
+<p><strong>Third-Party Rights</strong></p>
+<p><strong>Other Applicable Encumbrances</strong></p>
+<p>JASM identifies the restrictions without replacing RTES. ------------------------------ 47. Transferability of Ownership Shares</p>
+<p>A co-owner&#x27;s interest may be transferable subject to applicable law.</p>
+<p>JASM identifies:</p>
+<p><strong>Relevant Interest</strong></p>
+<p><strong>Applicable Transfer Rule</strong></p>
+<p><strong>Required Consent</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Third-Party Rights</strong></p>
+<p><strong>Evidence</strong></p>
+<p>RTES governs transfer validity. ------------------------------ 48. Pre-Emption and Similar Rights</p>
+<p>Applicable law or agreement may establish rights affecting proposed share transfers.</p>
+<p>JASM records the relevant dependency.</p>
+<p>It must not presume that all joint ownership relationships contain pre-emption rights. ------------------------------ 49. Security Interests</p>
+<p>An ownership share may be subject to legally relevant security interests.</p>
+<p>JASM identifies the affected share and relevant restriction.</p>
+<p>It must not presume that a security interest automatically transfers ownership. ------------------------------ 50. Third-Party Rights</p>
+<p>Third parties may possess rights affecting jointly held assets.</p>
+<p>JASM identifies:</p>
+<p><strong>Third-Party Identity</strong></p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Claimed or Established Interest</strong></p>
+<p><strong>Legal Basis</strong></p>
+<p><strong>Scope</strong></p>
+<p><strong>Restrictions</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Unknown third-party rights must not be treated as confirmed absent. ------------------------------ 51. Licensing Dependencies</p>
+<p>A license may affect the practical exploitation of jointly held rights without transferring ownership.</p>
+<p>JASM records the dependency.</p>
+<p>LERS governs licensing assessment. ------------------------------ 52. Confidentiality Dependencies</p>
+<p>Jointly developed know-how may remain subject to confidentiality or trade secret restrictions.</p>
+<p>JASM identifies relevant ownership dependencies.</p>
+<p>KTS governs specialized confidentiality and trade secret rights. ------------------------------ 53. Joint Ownership Share Succession</p>
+<p>Ownership interests may change through succession.</p>
+<p>JASM identifies:</p>
+<p><strong>Predecessor</strong></p>
+<p><strong>Successor</strong></p>
+<p><strong>Relevant Event</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Affected Share</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Succession must not be presumed without verifying applicable conditions. ------------------------------ 54. Corporate Reorganization</p>
+<p>Corporate restructuring may affect ownership interests.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Corporate Identity Change</strong></p>
+<p><strong>Legal Succession</strong></p>
+<p><strong>Asset Transfer</strong></p>
+<p><strong>Share Transfer</strong></p>
+<p><strong>Continuing Rights</strong></p>
+<p>A change in corporate structure does not automatically establish transfer of every relevant rights object. ------------------------------ 55. Inheritance</p>
+<p>Inheritance may affect ownership shares under applicable law.</p>
+<p>JASM identifies the relevant legal and evidentiary dependencies.</p>
+<p>It does not independently determine inheritance rights. ------------------------------ 56. Share Change Events</p>
+<p>Material changes may arise through:</p>
+<p><strong>Assignment</strong></p>
+<p><strong>Succession</strong></p>
+<p><strong>Contractual Amendment</strong></p>
+<p><strong>Judicial Determination</strong></p>
+<p><strong>Statutory Event</strong></p>
+<p><strong>Other Legally Recognized Mechanism</strong></p>
+<p>Each change must preserve its legal basis and effective time. ------------------------------ 57. Share Allocation Versioning</p>
+<p>Every material share allocation must remain versioned.</p>
+<p>Minimum fields include:</p>
+<p><strong>Allocation Version</strong></p>
+<p><strong>Relevant Co-Owners</strong></p>
+<p><strong>Affected Rights</strong></p>
+<p><strong>Legal Basis</strong></p>
+<p><strong>Effective Time</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Previous Version Reference</strong></p>
+<p><strong>Assessment Status</strong> ------------------------------ 58. Historical Share Continuity</p>
+<p>JASM preserves the relationship between historical and current ownership shares.</p>
+<p>A later allocation must not silently replace an earlier legally relevant arrangement. ------------------------------ 59. Historical Evidence Cutoff</p>
+<p>Historical assessments must define the relevant evidence cutoff.</p>
+<p>Later-discovered evidence may support retrospective reassessment.</p>
+<p>It must not be represented as available to the original assessment. ------------------------------ 60. Historical Legal Version Integrity</p>
+<p>Ownership share allocation may depend on historical legal provisions.</p>
+<p>JASM preserves:</p>
+<p><strong>Applicable Legal Source</strong></p>
+<p><strong>Relevant Version</strong></p>
+<p><strong>Effective Period</strong></p>
+<p><strong>Transitional Rules</strong></p>
+<p><strong>Affected Rights</strong></p>
+<p><strong>Evidence</strong></p>
+<p>Current legal rules must not automatically replace historically applicable rules. ------------------------------ 61. Future Information Contamination</p>
+<p>Future information contamination may occur where an earlier assessment silently incorporates:</p>
+<p><strong>Later Assignments</strong></p>
+<p><strong>Later Agreements</strong></p>
+<p><strong>Later Judicial Decisions</strong></p>
+<p><strong>Later Share Registrations</strong></p>
+<p><strong>Later-Discovered Evidence</strong></p>
+<p><strong>Later Legal Amendments</strong></p>
+<p>JASM must preserve the original historical assessment basis. ------------------------------ 62. Retrospective Reassessment</p>
+<p>A historical share allocation may require reassessment after new material evidence emerges.</p>
+<p>JASM distinguishes:</p>
+<p><strong>Original Allocation</strong></p>
+<p><strong>Original Evidence Cutoff</strong></p>
+<p><strong>New Evidence</strong></p>
+<p><strong>Discovery Time</strong></p>
+<p><strong>Reassessment Time</strong></p>
+<p><strong>Revised Finding</strong></p>
+<p>The original assessment must remain preserved. ------------------------------ 63. Versioned Corrections</p>
+<p>Corrections must preserve:</p>
+<p><strong>Original Record</strong></p>
+<p><strong>Correction Reason</strong></p>
+<p><strong>Supporting Evidence</strong></p>
+<p><strong>Corrected Record</strong></p>
+<p><strong>Correction Timestamp</strong></p>
+<p><strong>Affected Assessments</strong></p>
+<p>Corrections must not erase historical findings. ------------------------------ 64. Evidence Categories</p>
+<p>Relevant evidence may include:</p>
+<p><strong>Ownership Agreements</strong></p>
+<p><strong>Assignment Instruments</strong></p>
+<p><strong>Statutory Records</strong></p>
+<p><strong>Judicial Decisions</strong></p>
+<p><strong>Succession Documents</strong></p>
+<p><strong>Authenticated Registers</strong></p>
+<p><strong>Corporate Records</strong></p>
+<p><strong>Creation Evidence</strong></p>
+<p><strong>Contribution Records</strong></p>
+<p><strong>Other Legally Relevant Evidence</strong></p>
+<p>Evidence must be assessed according to its relevance to the specific ownership proposition. ------------------------------ 65. Evidence Authenticity</p>
+<p>JASM evaluates:</p>
+<p><strong>Source Identity</strong></p>
+<p><strong>Document Integrity</strong></p>
+<p><strong>Signature Authenticity</strong></p>
+<p><strong>Relevant Time</strong></p>
+<p><strong>Chain of Custody</strong></p>
+<p><strong>Independent Corroboration</strong></p>
+<p>Authenticity does not independently establish legal ownership. ------------------------------ 66. Evidence Relevance</p>
+<p>Evidence must support the specific share proposition being assessed.</p>
+<p>A contribution record may establish participation without establishing ownership allocation.</p>
+<p>A financing record may establish payment without establishing legal title. ------------------------------ 67. Evidence Sufficiency</p>
+<p>Evidence sufficiency depends on:</p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Entitlement Basis</strong></p>
+<p><strong>Allocation Structure</strong></p>
+<p><strong>Legal Validity</strong></p>
+<p><strong>Contradictory Evidence</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p>No universal document count establishes joint ownership shares. ------------------------------ 68. Independent Corroboration</p>
+<p>Independent corroboration may include:</p>
+<p><strong>Official Records</strong></p>
+<p><strong>Authenticated Third-Party Documents</strong></p>
+<p><strong>Independent Historical Archives</strong></p>
+<p><strong>Separate Transaction Evidence</strong></p>
+<p><strong>Competent Authority Records</strong></p>
+<p><strong>Other Relevant Sources</strong></p>
+<p>Multiple records derived from the same unsupported assertion must not be treated as independent confirmation. ------------------------------ 69. Missing Evidence</p>
+<p>Missing evidence may include:</p>
+<p><strong>Original Acquisition Records</strong></p>
+<p><strong>Ownership Agreement</strong></p>
+<p><strong>Assignment Instrument</strong></p>
+<p><strong>Statutory Entitlement Evidence</strong></p>
+<p><strong>Succession Documents</strong></p>
+<p><strong>Historical Allocation Records</strong></p>
+<p>Missing evidence must not be converted into positive verification. ------------------------------ 70. Contradictory Evidence</p>
+<p>Contradictions may concern:</p>
+<p><strong>Co-Owner Identity</strong></p>
+<p><strong>Ownership Percentages</strong></p>
+<p><strong>Acquisition Dates</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Entitlement</strong></p>
+<p><strong>Share Restrictions</strong></p>
+<p><strong>Historical Changes</strong></p>
+<p>Material contradictions must remain visible until defensibly reconciled. ------------------------------ 71. Compromised Evidence</p>
+<p>Evidence may be compromised through:</p>
+<p><strong>Fabrication</strong></p>
+<p><strong>Forgery</strong></p>
+<p><strong>Alteration</strong></p>
+<p><strong>Backdating</strong></p>
+<p><strong>False Registration</strong></p>
+<p><strong>Unauthorized Modification</strong></p>
+<p><strong>Misrepresented Legal Sources</strong></p>
+<p>Material compromise must trigger reassessment. ------------------------------ 72. Evidence Dependency</p>
+<p>Multiple ownership assertions may derive from the same unsupported source.</p>
+<p>For example:</p>
+<p><strong>Unverified Internal Allocation → Share Register → Commercial Declaration → External Ownership Claim</strong></p>
+<p>Repeated assertions do not establish independent corroboration. ------------------------------ 73. Claimant Neutrality</p>
+<p>JASM must evaluate ownership shares independently of participant prestige, financial resources, institutional position, or commercial influence.</p>
+<p><strong>Institutional Status ≠ Ownership Entitlement.</strong> ------------------------------ 74. Symmetric Allocation Assessment</p>
+<p>Competing share propositions must be evaluated using consistent methodological criteria.</p>
+<p>Differences in treatment require a defensible legal or evidentiary basis. ------------------------------ 75. No Forced Equal Allocation</p>
+<p>Where ownership shares remain materially unresolved, JASM must not assign equal percentages merely because two or more participants exist. ------------------------------ 76. No Forced Unequal Allocation</p>
+<p>JASM must not assign unequal shares solely from differences in contribution, financing, or operational participation. ------------------------------ 77. No Forced Numerical Allocation</p>
+<p>Some joint ownership structures may not support a defensible numerical allocation.</p>
+<p>JASM must preserve the legally relevant structure rather than manufacturing percentages. ------------------------------ 78. No Forced Ownership Winner</p>
+<p>Where competing entitlement propositions remain unresolved, JASM must preserve the conflict.</p>
+<p>It must not select the commercially preferred claimant without a defensible legal basis. ------------------------------ 79. Ownership Share Uncertainty</p>
+<p>JASM may identify uncertainty concerning:</p>
+<p><strong>Co-Owner Identity</strong></p>
+<p><strong>Original Acquisition</strong></p>
+<p><strong>Derivative Acquisition</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Allocation</strong></p>
+<p><strong>Share Structure</strong></p>
+<p><strong>Numerical Allocation</strong></p>
+<p><strong>Third-Party Rights</strong></p>
+<p><strong>Historical Changes</strong></p>
+<p>Each material uncertainty must remain traceable. ------------------------------ 80. Uncertainty Classification</p>
+<p>JASM may classify uncertainty as:</p>
+<p><strong>JOINT OWNERSHIP IDENTITY UNCERTAINTY</strong></p>
+<p><strong>CO-OWNER ENTITLEMENT UNCERTAINTY</strong></p>
+<p><strong>ORIGINAL ACQUISITION UNCERTAINTY</strong></p>
+<p><strong>DERIVATIVE ACQUISITION UNCERTAINTY</strong></p>
+<p><strong>CONTRACTUAL ALLOCATION UNCERTAINTY</strong></p>
+<p><strong>STATUTORY ALLOCATION UNCERTAINTY</strong></p>
+<p><strong>SHARE STRUCTURE UNCERTAINTY</strong></p>
+<p><strong>NUMERICAL SHARE UNCERTAINTY</strong></p>
+<p><strong>THIRD-PARTY RIGHTS UNCERTAINTY</strong></p>
+<p><strong>JURISDICTIONAL UNCERTAINTY</strong></p>
+<p><strong>HISTORICAL ALLOCATION UNCERTAINTY</strong></p>
+<p>Classification does not independently establish a binding legal conclusion. ------------------------------ 81. Confidence Classification</p>
+<p>JASM applies:</p>
+<p><strong>Confirmed</strong> — Sufficient applicable legal authority and evidence support the defined finding.</p>
+<p><strong>Reconciled</strong> — The finding is supported through documented reconciliation.</p>
+<p><strong>Estimated</strong> — The finding depends materially on assumptions or incomplete evidence.</p>
+<p><strong>Conflicted</strong> — Material evidence or legal authority supports incompatible conclusions.</p>
+<p><strong>Unknown</strong> — Available evidence is insufficient.</p>
+<p>Confidence must remain separate from legal ownership and governance determination. ------------------------------ 82. Joint Ownership Recognition Outcomes</p>
+<p>JASM may record:</p>
+<p><strong>JOINT OWNERSHIP ESTABLISHED</strong></p>
+<p><strong>JOINT OWNERSHIP PARTIALLY ESTABLISHED</strong></p>
+<p><strong>JOINT OWNERSHIP DISPUTED</strong></p>
+<p><strong>JOINT OWNERSHIP NOT ESTABLISHED</strong></p>
+<p><strong>INDETERMINATE</strong></p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>These are qualified methodological findings rather than binding judicial determinations. ------------------------------ 83. Share Allocation Outcomes</p>
+<p>JASM may record:</p>
+<p><strong>ALLOCATION ESTABLISHED</strong></p>
+<p><strong>ALLOCATION PARTIALLY ESTABLISHED</strong></p>
+<p><strong>ALLOCATION DISPUTED</strong></p>
+<p><strong>ALLOCATION NOT ESTABLISHED</strong></p>
+<p><strong>INDETERMINATE</strong></p>
+<p><strong>NOT APPLICABLE</strong></p>
+<p>An established allocation does not automatically establish voting or decision authority. ------------------------------ 84. Conditional Share Findings</p>
+<p>A conditional finding must identify:</p>
+<p><strong>Condition ID</strong></p>
+<p><strong>Affected Share Proposition</strong></p>
+<p><strong>Missing Evidence</strong></p>
+<p><strong>Applicable Legal Dependency</strong></p>
+<p><strong>Required Verification</strong></p>
+<p><strong>Responsible Function</strong></p>
+<p><strong>Residual Uncertainty</strong></p>
+<p>Conditions must not be represented as satisfied before verification. ------------------------------ 85. Governance Determination</p>
+<p>JASM applies:</p>
+<p><strong>PASS</strong> — Applicable ownership share assessment governance requirements are satisfied.</p>
+<p><strong>CONDITIONAL</strong> — The assessment is supportable only under explicit conditions.</p>
+<p><strong>FAIL</strong> — A material governance requirement is not satisfied or is contradicted.</p>
+<p><strong>INDETERMINATE</strong> — Evidence is insufficient for a defensible methodological determination.</p>
+<p><strong>NOT APPLICABLE</strong> — The requirement does not apply.</p>
+<p>A methodological PASS does not establish unrestricted ownership or operational authorization. ------------------------------ 86. Governance Determination Separation</p>
+<p>JASM distinguishes:</p>
+<p><strong>Joint Ownership Recognition</strong></p>
+<p><strong>Ownership Share Allocation</strong></p>
+<p><strong>Economic Participation</strong></p>
+<p><strong>Decision Authority</strong></p>
+<p><strong>Methodological Governance Determination</strong></p>
+<p><strong>Binding Legal Determination</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These outcomes must not be silently merged. ------------------------------ 87. Downstream Decision Rights Dependency</p>
+<p>JASM provides ownership share findings to DRAM.</p>
+<p>DRAM evaluates decision-specific authority independently.</p>
+<p><strong>Verified Ownership Share ≠ Universal Decision Authority.</strong> ------------------------------ 88. Downstream Joint Execution Dependency</p>
+<p>JASM may provide share-related context to JDEM.</p>
+<p>JDEM evaluates decision procedures and execution evidence.</p>
+<p>A supported share does not automatically establish valid consent or authorized execution. ------------------------------ 89. Downstream Deadlock Dependency</p>
+<p>Share allocation may affect deadlock governance where legally relevant.</p>
+<p>JASM provides the supported allocation context.</p>
+<p>DDRM evaluates deadlock conditions and resolution mechanisms. ------------------------------ 90. Downstream Exit Dependency</p>
+<p>Share allocation may affect ownership exit, valuation, and separation.</p>
+<p>JASM provides the supported share context.</p>
+<p>JEXM evaluates legally supported exit mechanisms. ------------------------------ 91. Reassessment Triggers</p>
+<p>Material reassessment triggers may include:</p>
+<p><strong>New Ownership Agreement</strong></p>
+<p><strong>Corrected Assignment</strong></p>
+<p><strong>New Statutory Finding</strong></p>
+<p><strong>New Judicial Decision</strong></p>
+<p><strong>Previously Unknown Co-Owner</strong></p>
+<p><strong>Corrected Share Register</strong></p>
+<p><strong>New Third-Party Right</strong></p>
+<p><strong>Succession Evidence</strong></p>
+<p><strong>Historical Evidence Correction</strong></p>
+<p><strong>Cross-Module Conflict</strong></p>
+<p>Each trigger must be evaluated for relevance and materiality. ------------------------------ 92. Reassessment Decision</p>
+<p>JASM records:</p>
+<p><strong>Trigger</strong></p>
+<p><strong>Affected Share Proposition</strong></p>
+<p><strong>Materiality</strong></p>
+<p><strong>Required Reassessment</strong></p>
+<p><strong>Responsible Function</strong></p>
+<p><strong>Evidence</strong></p>
+<p><strong>Decision</strong></p>
+<p><strong>Timestamp</strong></p>
+<p>A decision not to reassess must remain reasoned and traceable. ------------------------------ 93. Fifty Governance Requirements</p>
+<p>A conforming JASM implementation must satisfy the following applicable requirements. Rights Object &amp; Joint Ownership Identity</p>
+<p>1. Require an identifiable rights object. 2. Require identifiable co-owner propositions. 3. Establish persistent joint ownership relationship identifiers. 4. Preserve rights category specificity. 5. Identify applicable legal context. 6. Preserve entitlement basis references. 7. Distinguish joint development from joint ownership. 8. Distinguish authorship from ownership. 9. Distinguish inventorship from ownership. 10. Preserve third-party rights dependencies.</p>
+<p>Share Allocation Integrity</p>
+<p>11. Establish persistent share proposition identifiers. 12. Identify legally relevant share structures. 13. Evaluate original acquisition. 14. Evaluate derivative acquisition. 15. Evaluate contractual allocation dependencies. 16. Evaluate statutory allocation dependencies. 17. Preserve equal allocations where supported. 18. Preserve unequal allocations where supported. 19. Avoid unsupported numerical allocation. 20. Preserve component-level ownership boundaries.</p>
+<p>Ownership–Economic Separation</p>
+<p>21. Distinguish contribution from ownership. 22. Distinguish financing from ownership. 23. Distinguish capital participation from direct asset ownership. 24. Distinguish revenue participation from ownership. 25. Distinguish profit participation from ownership. 26. Distinguish royalty rights from ownership. 27. Distinguish possession from ownership. 28. Distinguish operational control from ownership. 29. Distinguish ownership shares from voting rights. 30. Distinguish ownership shares from decision authority.</p>
+<p>Restrictions &amp; Historical Integrity</p>
+<p>31. Identify applicable share restrictions. 32. Preserve third-party rights. 33. Preserve transferability dependencies. 34. Preserve succession dependencies. 35. Preserve historical share allocation versions. 36. Preserve historical legal source versions. 37. Preserve historical evidence cutoffs. 38. Prevent silent future information contamination. 39. Preserve corrections and reassessments. 40. Preserve unresolved allocation uncertainty.</p>
+<p>Evidence &amp; Governance</p>
+<p>41. Evaluate evidence authenticity. 42. Evaluate evidence relevance. 43. Evaluate evidence sufficiency. 44. Preserve material contradictions. 45. Preserve missing evidence. 46. Identify compromised evidence. 47. Apply claimant-neutral assessment. 48. Avoid forced equal or unequal allocations. 49. Apply an appropriate governance determination. 50. Produce a Joint Asset Share Record.</p>
+<p>------------------------------ 94. Governance Logic</p>
+<p><strong>Rights Object Identification → Joint Ownership Proposition → Co-Owner Identity → Applicable Legal Context → Entitlement Basis → Share Structure → Allocation Evidence → Ownership–Economic Separation → Restrictions → Third-Party Rights → Historical Integrity → Uncertainty Assessment → Qualified Allocation Finding → Governance Determination → Joint Asset Share Record</strong></p>
+<p>For original acquisition:</p>
+<p><strong>Rights Object → Relevant Acquisition Event → Applicable Law → Qualifying Conditions → Evidence → Qualified Ownership Finding</strong></p>
+<p>For derivative acquisition:</p>
+<p><strong>Predecessor Entitlement → Transfer or Succession Basis → Legal Effectiveness → Share Scope → Evidence → Qualified Ownership Finding</strong></p>
+<p>For contractual allocation:</p>
+<p><strong>Governing Instrument → Relevant Allocation Clause → Applicable Law → Effective Conditions → Evidence → Qualified Share Finding</strong></p>
+<p>For statutory allocation:</p>
+<p><strong>Applicable Legal Rule → Rights Category → Qualifying Conditions → Evidence → Qualified Share Finding</strong></p>
+<p>For economic separation:</p>
+<p><strong>Economic Participation → Relevant Agreement → Legal Ownership Dependency → Classification → Qualified Finding</strong></p>
+<p>For historical reassessment:</p>
+<p><strong>Original Allocation Record → New Evidence or Legal Development → Reassessment → Revised Finding → Preserved Historical Record</strong></p>
+<p>For governance separation:</p>
+<p><strong>Ownership Share ≠ Economic Participation ≠ Decision Authority ≠ Operational Authorization.</strong> ------------------------------ 95. Governance Outputs</p>
+<p>The principal output is:</p>
+<p><strong>Joint Asset Share Record</strong></p>
+<p>Supporting outputs may include:</p>
+<p><strong>Joint Ownership Relationship Register</strong></p>
+<p><strong>Co-Owner Identity Record</strong></p>
+<p><strong>Joint Entitlement Basis Record</strong></p>
+<p><strong>Ownership Share Proposition Record</strong></p>
+<p><strong>Share Structure Assessment</strong></p>
+<p><strong>Contractual Allocation Record</strong></p>
+<p><strong>Statutory Allocation Record</strong></p>
+<p><strong>Original Acquisition Record</strong></p>
+<p><strong>Derivative Acquisition Record</strong></p>
+<p><strong>Component-Level Ownership Record</strong></p>
+<p><strong>Economic Participation Separation Record</strong></p>
+<p><strong>Share Restrictions Register</strong></p>
+<p><strong>Third-Party Rights Dependency Record</strong></p>
+<p><strong>Historical Share Allocation Record</strong></p>
+<p><strong>Allocation Uncertainty Register</strong></p>
+<p><strong>Evidence Verification Record</strong></p>
+<p><strong>Retrospective Reassessment Record</strong></p>
+<p><strong>Independent Review Record</strong></p>
+<p><strong>Governance Determination Record</strong></p>
+<p>All outputs must remain linked to relevant rights objects, entitlement bases, legal rules, evidence, and historical identifiers. ------------------------------ 96. Joint Asset Share Record</p>
+<p>The principal record must contain sufficient information to reconstruct the ownership share assessment.</p>
+<p>Minimum fields include:</p>
+<p><strong>Record ID</strong></p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID</strong></p>
+<p><strong>Rights Category</strong></p>
+<p><strong>Joint Ownership Relationship ID</strong></p>
+<p><strong>Co-Owner IDs</strong></p>
+<p><strong>Co-Owner Capacity References</strong></p>
+<p><strong>Entitlement Basis References</strong></p>
+<p><strong>Ownership Share Proposition IDs</strong></p>
+<p><strong>Share Structure</strong></p>
+<p><strong>Asserted Shares</strong></p>
+<p><strong>Supported Shares</strong></p>
+<p><strong>Economic Interest References</strong></p>
+<p><strong>Applicable Jurisdiction</strong></p>
+<p><strong>Applicable Legal Sources</strong></p>
+<p><strong>Governing Agreement References</strong></p>
+<p><strong>Original Acquisition References</strong></p>
+<p><strong>Derivative Acquisition References</strong></p>
+<p><strong>Contractual Allocation References</strong></p>
+<p><strong>Statutory Allocation References</strong></p>
+<p><strong>Component-Level Ownership References</strong></p>
+<p><strong>Background IP Dependencies</strong></p>
+<p><strong>Foreground IP Dependencies</strong></p>
+<p><strong>Share Restrictions</strong></p>
+<p><strong>Transferability Dependencies</strong></p>
+<p><strong>Succession Dependencies</strong></p>
+<p><strong>Third-Party Rights Dependencies</strong></p>
+<p><strong>Territorial Scope</strong></p>
+<p><strong>Temporal Scope</strong></p>
+<p><strong>Historical Legal References</strong></p>
+<p><strong>Evidence References</strong></p>
+<p><strong>Evidence Verification Findings</strong></p>
+<p><strong>Material Contradictions</strong></p>
+<p><strong>Missing Evidence</strong></p>
+<p><strong>Compromised Evidence</strong></p>
+<p><strong>Confidence Classification</strong></p>
+<p><strong>Joint Ownership Recognition Outcome</strong></p>
+<p><strong>Share Allocation Outcome</strong></p>
+<p><strong>Methodological Governance Determination</strong></p>
+<p><strong>Historical Evidence Cutoff</strong></p>
+<p><strong>Assessment Issuance Time</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Original Assessment References</strong></p>
+<p><strong>Correction References</strong></p>
+<p><strong>Reassessment References</strong></p>
+<p><strong>Downstream Decision Rights Dependencies</strong></p>
+<p><strong>Unresolved Conditions</strong></p>
+<p>Unknown values must remain distinguishable from values that are not applicable. ------------------------------ 97. Minimum Implementation Framework</p>
+<p>A minimum JASM implementation establishes eight governance layers. Layer 1 — Rights Object &amp; Relationship Intake</p>
+<p>Receive identifiable rights objects, asserted co-owners, entitlement bases, and relevant legal context. Layer 2 — Joint Ownership Recognition</p>
+<p>Evaluate legally relevant co-ownership foundations. Layer 3 — Share Structure Identification</p>
+<p>Identify the legally relevant share model, including numerical, undivided, component-level, or other supported structures. Layer 4 — Allocation Basis Assessment</p>
+<p>Evaluate contractual, statutory, original acquisition, derivative acquisition, and succession dependencies. Layer 5 — Ownership–Economic Separation</p>
+<p>Distinguish ownership from contribution, financing, capital participation, revenue sharing, profit participation, royalties, and operational control. Layer 6 — Restrictions &amp; Third-Party Rights</p>
+<p>Identify transfer restrictions, third-party interests, and other legally relevant limitations. Layer 7 — Evidence &amp; Historical Integrity</p>
+<p>Preserve supporting evidence, contradictions, historical legal sources, original assessments, corrections, and reassessments. Layer 8 — Independent Verification &amp; Interoperability</p>
+<p>Produce reconstructable allocation findings, governance determinations, and machine-readable records.</p>
+<p>No proprietary legal research platform, AI provider, commercial intellectual property database, or mandatory paid rights registry is required by the methodology. ------------------------------ 98. Practical Use Case 1 — Two Software DevelopersSituation</p>
+<p>Two hypothetical developers create a software application.</p>
+<p>One writes most of the code.</p>
+<p>The other designs the architecture and contributes selected components.</p>
+<p>They have no clear ownership allocation agreement. JASM Assessment</p>
+<p>JASM identifies:</p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Relevant Contributors</strong></p>
+<p><strong>Authorship Evidence</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Entitlement</strong></p>
+<p><strong>Ownership Share Uncertainty</strong> Illustrative Allocation Outcome</p>
+<p><strong>ALLOCATION NOT ESTABLISHED</strong> Illustrative Governance Determination</p>
+<p><strong>INDETERMINATE — INSUFFICIENT LEGAL AND EVIDENTIARY BASIS FOR A DEFENSIBLE SHARE ALLOCATION.</strong> Methodological Lesson</p>
+<p><strong>Different Contribution Percentages Do Not Automatically Establish Corresponding Ownership Percentages.</strong> ------------------------------ 99. Practical Use Case 2 — Financing Versus OwnershipSituation</p>
+<p>A hypothetical investor finances 70% of a technology development project.</p>
+<p>The developers provide the technical work.</p>
+<p>The financing agreement does not establish a clear transfer or allocation of intellectual property ownership. JASM Assessment</p>
+<p>JASM distinguishes:</p>
+<p><strong>Financial Contribution</strong></p>
+<p><strong>Contractual Economic Rights</strong></p>
+<p><strong>Original Entitlement</strong></p>
+<p><strong>Potential Ownership Transfer</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Evidence</strong> Illustrative Allocation Outcome</p>
+<p><strong>ALLOCATION NOT ESTABLISHED</strong> Illustrative Governance Determination</p>
+<p><strong>CONDITIONAL — SUBJECT TO VERIFICATION OF THE APPLICABLE OWNERSHIP ENTITLEMENT BASES.</strong> Methodological Lesson</p>
+<p><strong>Financing 70% of Development Does Not Automatically Establish 70% Legal Ownership.</strong> ------------------------------ 100. Practical Use Case 3 — Equal Ownership AgreementSituation</p>
+<p>Two hypothetical companies execute an ownership agreement allocating equal interests in a defined rights object.</p>
+<p>The agreement is authenticated.</p>
+<p>The relevant entitlement and legal validity conditions are supported. JASM Assessment</p>
+<p>JASM identifies:</p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Co-Owners</strong></p>
+<p><strong>Ownership Agreement</strong></p>
+<p><strong>Equal Share Allocation</strong></p>
+<p><strong>Applicable Law</strong></p>
+<p><strong>Relevant Conditions</strong></p>
+<p><strong>Evidence</strong> Illustrative Allocation Outcome</p>
+<p><strong>ALLOCATION ESTABLISHED</strong> Illustrative Governance Determination</p>
+<p><strong>PASS — WITHIN THE VERIFIED SHARE ALLOCATION SCOPE.</strong> Methodological Lesson</p>
+<p><strong>Equal Ownership May Be Established Through a Valid Legal Basis, but It Does Not Automatically Establish Equal Authority for Every Decision.</strong> ------------------------------ 101. Practical Use Case 4 — Composite TechnologySituation</p>
+<p>Two hypothetical organizations jointly develop a technology platform.</p>
+<p>One organization contributes pre-existing software.</p>
+<p>Both organizations develop a new integration component.</p>
+<p>The parties later describe the entire platform as jointly owned. JASM Assessment</p>
+<p>JASM distinguishes:</p>
+<p><strong>Background Software</strong></p>
+<p><strong>Foreground Integration Component</strong></p>
+<p><strong>Component-Level Rights</strong></p>
+<p><strong>Original Ownership</strong></p>
+<p><strong>Joint Development Evidence</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Licensing Dependencies</strong> Illustrative Allocation Outcome</p>
+<p><strong>ALLOCATION PARTIALLY ESTABLISHED</strong> Illustrative Governance Determination</p>
+<p><strong>CONDITIONAL — SUBJECT TO COMPONENT-LEVEL ENTITLEMENT VERIFICATION.</strong> Methodological Lesson</p>
+<p><strong>Joint Ownership of One Component Does Not Automatically Establish Joint Ownership of Every Component in a Composite Asset.</strong> ------------------------------ 102. Practical Use Case 5 — Historical Share ChangeSituation</p>
+<p>A hypothetical joint ownership relationship originally allocates 60% to Party A and 40% to Party B.</p>
+<p>A later legally effective transfer changes the supported allocation to 50/50.</p>
+<p>A historical assessment concerns a date before the transfer. JASM Assessment</p>
+<p>JASM distinguishes:</p>
+<p><strong>Original Allocation</strong></p>
+<p><strong>Transfer Instrument</strong></p>
+<p><strong>Transfer Effective Time</strong></p>
+<p><strong>Historical Evidence Cutoff</strong></p>
+<p><strong>Current Allocation</strong></p>
+<p><strong>Reassessment Requirements</strong> Illustrative Allocation Outcome</p>
+<p><strong>ALLOCATION ESTABLISHED — SUBJECT TO THE RELEVANT HISTORICAL REFERENCE TIME.</strong> Illustrative Governance Determination</p>
+<p><strong>PASS — IF THE HISTORICAL AND CURRENT ALLOCATIONS ARE CORRECTLY SEPARATED AND SUPPORTED.</strong> Methodological Lesson</p>
+<p><strong>A Later Ownership Share Change Must Not Be Retroactively Applied to an Earlier Assessment Without a Valid Legal Basis.</strong> ------------------------------ 103. Verification Framework</p>
+<p>JASM supports:</p>
+<p><strong>Rights Object Identity Verification</strong></p>
+<p><strong>Joint Ownership Relationship Verification</strong></p>
+<p><strong>Co-Owner Identity Verification</strong></p>
+<p><strong>Legal Capacity Verification</strong></p>
+<p><strong>Entitlement Basis Verification</strong></p>
+<p><strong>Original Acquisition Verification</strong></p>
+<p><strong>Derivative Acquisition Verification</strong></p>
+<p><strong>Contractual Allocation Verification</strong></p>
+<p><strong>Statutory Allocation Verification</strong></p>
+<p><strong>Share Structure Verification</strong></p>
+<p><strong>Numerical Allocation Verification</strong></p>
+<p><strong>Equal Share Verification</strong></p>
+<p><strong>Unequal Share Verification</strong></p>
+<p><strong>Undivided Interest Verification</strong></p>
+<p><strong>Component-Level Ownership Verification</strong></p>
+<p><strong>Background IP Separation Verification</strong></p>
+<p><strong>Contribution Non-Equivalence Verification</strong></p>
+<p><strong>Financing Non-Equivalence Verification</strong></p>
+<p><strong>Economic Participation Separation Verification</strong></p>
+<p><strong>Share Restriction Verification</strong></p>
+<p><strong>Third-Party Rights Verification</strong></p>
+<p><strong>Historical Allocation Reconstruction</strong></p>
+<p><strong>Future Information Contamination Detection</strong></p>
+<p><strong>Allocation Uncertainty Verification</strong></p>
+<p><strong>Governance Determination Verification</strong></p>
+<p>Verification findings must identify the relevant share proposition, applicable legal basis, evidence, scope, and unresolved limitations. ------------------------------ 104. Non-Conformity Classification</p>
+<p>JASM recognizes:</p>
+<p><strong>Rights Object Identity Non-Conformity</strong></p>
+<p><strong>Joint Ownership Relationship Non-Conformity</strong></p>
+<p><strong>Co-Owner Identity Non-Conformity</strong></p>
+<p><strong>Entitlement Basis Non-Conformity</strong></p>
+<p><strong>Original Acquisition Non-Conformity</strong></p>
+<p><strong>Derivative Acquisition Non-Conformity</strong></p>
+<p><strong>Contractual Allocation Non-Conformity</strong></p>
+<p><strong>Statutory Allocation Non-Conformity</strong></p>
+<p><strong>Share Structure Non-Conformity</strong></p>
+<p><strong>Numerical Allocation Non-Conformity</strong></p>
+<p><strong>Equal Share Assumption Non-Conformity</strong></p>
+<p><strong>Unequal Share Assumption Non-Conformity</strong></p>
+<p><strong>Component-Level Ownership Non-Conformity</strong></p>
+<p><strong>Background IP Separation Non-Conformity</strong></p>
+<p><strong>Contribution–Ownership Separation Non-Conformity</strong></p>
+<p><strong>Financing–Ownership Separation Non-Conformity</strong></p>
+<p><strong>Economic Participation Separation Non-Conformity</strong></p>
+<p><strong>Decision Authority Separation Non-Conformity</strong></p>
+<p><strong>Share Restriction Non-Conformity</strong></p>
+<p><strong>Third-Party Rights Non-Conformity</strong></p>
+<p><strong>Jurisdictional Non-Conformity</strong></p>
+<p><strong>Territorial Scope Non-Conformity</strong></p>
+<p><strong>Temporal Scope Non-Conformity</strong></p>
+<p><strong>Evidence Authenticity Non-Conformity</strong></p>
+<p><strong>Evidence Sufficiency Non-Conformity</strong></p>
+<p><strong>Historical Integrity Non-Conformity</strong></p>
+<p><strong>Future Information Contamination Non-Conformity</strong></p>
+<p><strong>Verification Non-Conformity</strong></p>
+<p><strong>Governance Determination Non-Conformity</strong></p>
+<p>A methodological non-conformity does not independently establish that a share allocation is legally invalid or that legal liability exists. ------------------------------ 105. Historical Share Allocation Reconstruction</p>
+<p>A historical JASM assessment must remain reconstructable from:</p>
+<p><strong>Primary Asset ID</strong></p>
+<p><strong>Candidate Rights Object ID</strong></p>
+<p><strong>Original Joint Ownership Relationship</strong></p>
+<p><strong>Original Co-Owners</strong></p>
+<p><strong>Original Entitlement Bases</strong></p>
+<p><strong>Original Share Propositions</strong></p>
+<p><strong>Original Share Structure</strong></p>
+<p><strong>Original Numerical Allocations</strong></p>
+<p><strong>Original Contractual Allocation</strong></p>
+<p><strong>Original Statutory Allocation</strong></p>
+<p><strong>Original Acquisition Evidence</strong></p>
+<p><strong>Original Transfer Evidence</strong></p>
+<p><strong>Original Component Boundaries</strong></p>
+<p><strong>Original Background IP Dependencies</strong></p>
+<p><strong>Original Economic Interest Separation</strong></p>
+<p><strong>Original Restrictions</strong></p>
+<p><strong>Original Third-Party Rights</strong></p>
+<p><strong>Original Applicable Jurisdiction</strong></p>
+<p><strong>Original Legal Source Versions</strong></p>
+<p><strong>Original Territorial Scope</strong></p>
+<p><strong>Original Temporal Scope</strong></p>
+<p><strong>Original Evidence</strong></p>
+<p><strong>Original Contradictions</strong></p>
+<p><strong>Original Missing Evidence</strong></p>
+<p><strong>Original Uncertainty</strong></p>
+<p><strong>Original Allocation Outcome</strong></p>
+<p><strong>Original Governance Determination</strong></p>
+<p><strong>Historical Evidence Cutoff</strong></p>
+<p><strong>Assessment Version</strong></p>
+<p><strong>Assessment Timestamp</strong></p>
+<p>Later agreements, transfers, succession events, judicial decisions, legal developments, and reassessments must remain distinguishable from the original assessment basis. ------------------------------ 106. Cross-Module Boundary</p>
+<p><strong>DRAM — Decision Rights Allocation Module</strong></p>
+<p>Evaluates decision-specific authority, consent requirements, reserved matters, voting arrangements, and delegation.</p>
+<p><strong>JDEM — Joint Decision Execution Module</strong></p>
+<p>Evaluates joint decision procedures, approval evidence, execution boundaries, and accountability.</p>
+<p><strong>DDRM — Deadlock Detection &amp; Resolution Module</strong></p>
+<p>Evaluates deadlock conditions, resolution mechanisms, and essential rights preservation.</p>
+<p><strong>JEXM — Joint Ownership Exit Module</strong></p>
+<p>Evaluates exit, separation, buyout, transfer, valuation dependencies, and continuing obligations.</p>
+<p>JASM provides ownership share findings without assuming these specialized responsibilities. ------------------------------ 107. Cross-Standard Boundary</p>
+<p><strong>AIROS — Asset Identity &amp; Rights Object Standard</strong></p>
+<p>Provides asset identity, composition, boundaries, and version references.</p>
+<p><strong>OCPS — Origin &amp; Creation Provenance Standard</strong></p>
+<p>Provides origin and development evidence.</p>
+<p><strong>CAIS — Contribution &amp; Attribution Integrity Standard</strong></p>
+<p>Provides contributor, authorship, inventorship, and AI contribution evidence.</p>
+<p><strong>JCRS — Jurisdiction &amp; Claim Recognition Standard</strong></p>
+<p>Provides jurisdictional, applicable-law, recognition, territorial, and temporal legal context.</p>
+<p><strong>OBES — Ownership Basis &amp; Entitlement Standard</strong></p>
+<p>Provides title, contractual, statutory, priority, and uncertainty findings.</p>
+<p><strong>KTS — Know-How &amp; Trade Secret Rights Standard</strong></p>
+<p>Provides specialized confidential information and trade secret rights governance.</p>
+<p><strong>LERS — Licensing &amp; Exploitation Rights Standard</strong></p>
+<p>Provides licensing and exploitation rights governance.</p>
+<p><strong>RTES — Rights Transfer &amp; Encumbrance Standard</strong></p>
+<p>Provides transfer authority, restrictions, and transfer validity governance.</p>
+<p><strong>OCCRS — Ownership Claims &amp; Contestability Standard</strong></p>
+<p>Provides competing claim assessment and independent contestability.</p>
+<p><strong>OCRLS — Ownership Continuity &amp; Rights Lifecycle Standard</strong></p>
+<p>Provides rights change, expiry, succession, and continuity governance.</p>
+<p>JASM must not independently replace these specialized assessments. ------------------------------ 108. Cross-Architecture Boundary</p>
+<p><strong>LiGA™ — Legal Governance Architecture</strong></p>
+<p>Provides broader legal governance dependencies where applicable.</p>
+<p><strong>GOA™ — Governance Operating Architecture</strong></p>
+<p>Provides the constitutional governance reference map for authority, delegation, accountability, scope, and governance boundaries.</p>
+<p><strong>AIG® — AI Governance Architecture</strong></p>
+<p>Provides relevant AI governance dependencies where AI-assisted assets are involved.</p>
+<p><strong>OIGA™ — Ownership Integrity Governance Architecture</strong></p>
+<p>Provides the ownership and rights governance framework.</p>
+<p>JASM preserves:</p>
+<p><strong>Ownership Share Assessment ≠ Decision Authority ≠ Operational Authorization.</strong></p>
+<p>GOA™ is not treated as an operational per-transaction authorization engine. ------------------------------ 109. GIE™ Compatibility</p>
+<p>JASM is designed for methodological compatibility with <strong>GIE™ — Governance Intelligence Engine</strong>.</p>
+<p>Potential machine-readable objects include:</p>
+<p><strong>Asset</strong></p>
+<p><strong>Rights Object</strong></p>
+<p><strong>Joint Ownership Relationship</strong></p>
+<p><strong>Co-Owner</strong></p>
+<p><strong>Entitlement Basis</strong></p>
+<p><strong>Share Proposition</strong></p>
+<p><strong>Share Structure</strong></p>
+<p><strong>Numerical Allocation</strong></p>
+<p><strong>Economic Interest</strong></p>
+<p><strong>Contractual Allocation</strong></p>
+<p><strong>Statutory Allocation</strong></p>
+<p><strong>Original Acquisition</strong></p>
+<p><strong>Derivative Acquisition</strong></p>
+<p><strong>Component-Level Ownership</strong></p>
+<p><strong>Share Restriction</strong></p>
+<p><strong>Third-Party Right</strong></p>
+<p><strong>Historical Allocation</strong></p>
+<p><strong>Evidence Item</strong></p>
+<p><strong>Verification Finding</strong></p>
+<p><strong>Governance Determination</strong></p>
+<p>A compatible implementation may evaluate whether:</p>
+<p>- Joint ownership is asserted without an identifiable rights object. - Co-owner identity is incomplete. - Ownership shares lack a defensible entitlement basis. - Contribution percentages are automatically converted into ownership. - Financing is treated as proportional legal title. - Revenue participation is treated as ownership. - Corporate equity is confused with direct asset ownership. - Equal shares are presumed without legal support. - Unequal shares are assigned without an allocation basis. - Numerical shares are forced onto an unsupported legal structure. - Background IP is incorrectly classified as jointly owned. - Component-level ownership boundaries are ignored. - Ownership percentages are represented as universal voting rights. - Third-party interests are omitted. - Historical allocations incorporate future evidence. - A methodological PASS is represented as unrestricted ownership or operational authorization.</p>
+<p><strong>GIE-Compatible: Yes</strong> establishes methodological compatibility.</p>
+<p>It does not establish completed production integration, validated software behavior, independent legal certification, or regulatory approval. ------------------------------ 110. Implementation Verification &amp; Acceptance</p>
+<p>JASM implementation acceptance requires evidence appropriate to the implemented functionality.</p>
+<p>Verification should include:</p>
+<p><strong>Joint Ownership Identity Cases</strong></p>
+<p>Correct identification of relevant ownership relationships.</p>
+<p><strong>Co-Owner Identity Cases</strong></p>
+<p>Correct identification of asserted and supported co-owners.</p>
+<p><strong>Original Acquisition Cases</strong></p>
+<p>Correct assessment of original joint entitlement foundations.</p>
+<p><strong>Derivative Acquisition Cases</strong></p>
+<p>Correct treatment of transfer and succession dependencies.</p>
+<p><strong>Contractual Allocation Cases</strong></p>
+<p>Correct interpretation of supported allocation findings from OBES.</p>
+<p><strong>Statutory Allocation Cases</strong></p>
+<p>Correct treatment of applicable statutory entitlement findings.</p>
+<p><strong>Equal Share Cases</strong></p>
+<p>Correct recognition of legally supported equal allocations.</p>
+<p><strong>Unequal Share Cases</strong></p>
+<p>Correct recognition of legally supported unequal allocations.</p>
+<p><strong>Non-Numerical Share Cases</strong></p>
+<p>Correct preservation of legally relevant ownership structures without forced percentages.</p>
+<p><strong>Contribution Separation Cases</strong></p>
+<p>Correct prevention of automatic ownership allocation from contribution.</p>
+<p><strong>Financing Separation Cases</strong></p>
+<p>Correct prevention of automatic ownership allocation from financing.</p>
+<p><strong>Economic Participation Cases</strong></p>
+<p>Correct distinction between royalties, revenue, profit participation, and legal ownership.</p>
+<p><strong>Component-Level Cases</strong></p>
+<p>Correct treatment of background IP, foreground IP, and composite assets.</p>
+<p><strong>Restriction Cases</strong></p>
+<p>Correct identification of transferability and third-party dependencies.</p>
+<p><strong>Historical Cases</strong></p>
+<p>Correct preservation of original legal rules and evidence cutoffs.</p>
+<p><strong>Reassessment Cases</strong></p>
+<p>Correct treatment of later-discovered evidence.</p>
+<p><strong>Cross-Module Cases</strong></p>
+<p>Correct interaction with DRAM, JDEM, DDRM, and JEXM.</p>
+<p><strong>Adversarial Cases</strong></p>
+<p>Resistance to fabricated share registers, forged ownership agreements, unsupported equal-share assumptions, manipulated contribution percentages, false financing-based ownership claims, hidden third-party rights, backdated assignments, and future information contamination.</p>
+<p><strong>Regression Cases</strong></p>
+<p>Preservation of previously verified behavior after changes.</p>
+<p>Executed test outcomes must distinguish:</p>
+<p><strong>PASS</strong></p>
+<p><strong>CONDITIONAL</strong></p>
+<p><strong>FAIL</strong></p>
+<p><strong>NOT EXECUTED</strong></p>
+<p>A design scenario is not an executed software test.</p>
+<p>A successful unit test does not establish operational verification.</p>
+<p>Implementation must follow <strong>OOF-GDR-LOOP-001 v1.0</strong>:</p>
+<p><strong>DEFINE → PLAN → AUTHORIZE → EXECUTE → OBSERVE → VERIFY → DIAGNOSE → REPAIR → RETEST → REGRESSION → DECIDE → RECORD</strong></p>
+<p>Production authorization requires separate applicable evidence and approval. ------------------------------ 111. Canonical Integrity Requirements</p>
+<p>A conforming JASM implementation must preserve:</p>
+<p><strong>Stable Module Identity</strong></p>
+<p><strong>Defined Operational Question</strong></p>
+<p><strong>Identifiable Rights Objects</strong></p>
+<p><strong>Joint Ownership Relationship Identity</strong></p>
+<p><strong>Co-Owner Identity</strong></p>
+<p><strong>Entitlement Basis Integrity</strong></p>
+<p><strong>Original Acquisition Integrity</strong></p>
+<p><strong>Derivative Acquisition Integrity</strong></p>
+<p><strong>Contractual Allocation Integrity</strong></p>
+<p><strong>Statutory Allocation Integrity</strong></p>
+<p><strong>Share Proposition Identity</strong></p>
+<p><strong>Share Structure Integrity</strong></p>
+<p><strong>Equal Share Verification</strong></p>
+<p><strong>Unequal Share Verification</strong></p>
+<p><strong>No Forced Numerical Allocation</strong></p>
+<p><strong>Undivided Interest Integrity</strong></p>
+<p><strong>Component-Level Ownership Integrity</strong></p>
+<p><strong>Background IP Preservation</strong></p>
+<p><strong>Contribution–Ownership Separation</strong></p>
+<p><strong>Financing–Ownership Separation</strong></p>
+<p><strong>Capital–Asset Ownership Separation</strong></p>
+<p><strong>Revenue–Ownership Separation</strong></p>
+<p><strong>Profit–Ownership Separation</strong></p>
+<p><strong>Royalty–Ownership Separation</strong></p>
+<p><strong>Possession–Ownership Separation</strong></p>
+<p><strong>Operational Control Separation</strong></p>
+<p><strong>Decision Authority Separation</strong></p>
+<p><strong>Share Restriction Integrity</strong></p>
+<p><strong>Third-Party Rights Preservation</strong></p>
+<p><strong>Territorial Scope</strong></p>
+<p><strong>Temporal Scope</strong></p>
+<p><strong>Historical Legal Continuity</strong></p>
+<p><strong>Evidence Authenticity</strong></p>
+<p><strong>Evidence Relevance</strong></p>
+<p><strong>Evidence Sufficiency</strong></p>
+<p><strong>Claimant Neutrality</strong></p>
+<p><strong>Symmetric Assessment</strong></p>
+<p><strong>No Forced Allocation</strong></p>
+<p><strong>Uncertainty Preservation</strong></p>
+<p><strong>Independent Verification</strong></p>
+<p><strong>Cross-Module Compatibility</strong></p>
+<p><strong>Implementation-Neutral Methodology</strong></p>
+<p><strong>Reconstructable Governance Outputs</strong></p>
+<p><strong>Separation From Binding Legal Determination</strong></p>
+<p><strong>Separation From Operational Authorization</strong></p>
+<p>These requirements define methodological integrity.</p>
+<p>They do not constitute a claim that any particular software implementation has completed independent operational verification. ------------------------------ 112. Canonical Boundary</p>
+<p><strong>JASM — Joint Asset Share Module governs the identification, evaluation, allocation, verification, and historical preservation of legally relevant ownership shares and participation interests within identifiable joint ownership relationships.</strong></p>
+<p>Its responsibility begins with identifiable rights objects, asserted co-owners, entitlement bases, applicable legal frameworks, governing instruments, and supporting evidence.</p>
+<p>Its responsibility ends with an appropriately qualified <strong>Joint Asset Share Record</strong>.</p>
+<p>JASM does not independently establish:</p>
+<p><strong>Universal Equal Ownership</strong></p>
+<p><strong>Automatic Ownership From Contribution</strong></p>
+<p><strong>Automatic Ownership From Financing</strong></p>
+<p><strong>Ownership From Revenue Participation</strong></p>
+<p><strong>Universal Numerical Share Allocation</strong></p>
+<p><strong>Voting Rights</strong></p>
+<p><strong>Decision-Specific Authority</strong></p>
+<p><strong>Joint Decision Execution Authorization</strong></p>
+<p><strong>Deadlock Resolution Authority</strong></p>
+<p><strong>Ownership Exit Rights</strong></p>
+<p><strong>Final Judicial Determination</strong></p>
+<p><strong>Universal Territorial Rights Clearance</strong></p>
+<p><strong>Operational Authorization</strong></p>
+<p>These responsibilities remain with applicable legal frameworks, other JOAS modules, specialized OIGA™ standards, competent legal authorities, or relevant governance systems. ------------------------------ 113. Canonical Closing Statement</p>
+<p><strong>Joint ownership shares cannot be determined reliably by counting contributors, comparing development hours, measuring financial investment, dividing revenue, or assuming that every participant must receive an equal percentage.</strong></p>
+<p>A joint development relationship may exist without joint ownership.</p>
+<p>An author may not possess current legal title.</p>
+<p>An inventor may not hold the relevant patent ownership interest.</p>
+<p>A financier may possess contractual economic rights without owning the resulting intellectual property.</p>
+<p>A company shareholder may not directly own the company&#x27;s individual assets.</p>
+<p>A royalty recipient may possess an economic entitlement without holding an ownership share.</p>
+<p>An undivided ownership interest may not correspond to a separately identifiable physical component.</p>
+<p>Background intellectual property may remain separately owned after incorporation into a jointly developed product.</p>
+<p>An ownership allocation may be legally supported without establishing voting rights.</p>
+<p>A numerical majority may exist without unrestricted decision authority.</p>
+<p>A third party may possess rights that restrict the practical exercise of jointly held interests.</p>
+<p>A historical share allocation may differ from the current allocation.</p>
+<p>And an apparently complete ownership register may remain insufficient where the underlying entitlement basis is unresolved.</p>
+<p>JASM establishes the methodological structure required to preserve these distinctions.</p>
+<p>It connects rights object identity, co-owner identity, original and derivative acquisition, contractual and statutory allocation, ownership share structure, economic participation, component-level ownership, restrictions, third-party rights, historical continuity, evidence integrity, and independent verification into one reconstructable share governance framework.</p>
+<p>It prevents contribution from being automatically converted into ownership.</p>
+<p>It prevents financing from being treated as proportional legal title.</p>
+<p>It prevents revenue participation from being represented as ownership.</p>
+<p>It prevents unsupported equal-share assumptions.</p>
+<p>It prevents numerical shares from being imposed on legally incompatible ownership structures.</p>
+<p>It preserves background intellectual property and component-level ownership boundaries.</p>
+<p>It preserves material restrictions and third-party interests.</p>
+<p>It distinguishes historical ownership allocations from later changes.</p>
+<p>It preserves uncertainty where the relevant entitlement evidence remains incomplete or contradictory.</p>
+<p>And it separates ownership share assessment from decision authority, binding legal determination, and operational authorization.</p>
+<p>Within JOAS, JASM establishes the share allocation foundation required for subsequent assessment of decision rights, joint execution, deadlock, and ownership exit.</p>
+<p><strong>JASM ensures that every material joint ownership share remains anchored to an identifiable rights object, legally relevant entitlement basis, applicable allocation rules, independently assessable evidence, defined restrictions, territorial and temporal boundaries, preserved third-party rights, and historically reconstructable findings—without converting contribution, financing, economic participation, or numerical allocation into unsupported legal ownership or unrestricted decision authority.</strong></p>
+</div></section></article>
+<!-- OOF SEMANTIC CONTENT END -->
+</main><div id="footer"></div>
+<script src="/header.js"></script><script>fetch('/header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d;initHeaderMenu();});fetch('/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer').innerHTML=d);</script>
+</body></html>

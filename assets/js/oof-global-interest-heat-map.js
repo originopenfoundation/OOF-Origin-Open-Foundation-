@@ -84,9 +84,19 @@
 
   function isTinyFeature(feature) { return Number((feature && feature.properties ? feature.properties : {}).TINY) > 0; }
 
-  function flagFor(iso) {
-    if (!/^[A-Z]{2}$/.test(iso)) return "";
-    return String.fromCodePoint(...iso.split("").map(letter => 127397 + letter.charCodeAt(0)));
+  function flagUrl(iso) {
+    return /^[A-Z]{2}$/.test(iso) ? `/assets/vendor/flag-icons/flags/4x3/${iso.toLowerCase()}.svg` : "";
+  }
+
+  function makeFlag(iso) {
+    const url = flagUrl(iso);
+    if (!url) return document.createTextNode("");
+    const img = document.createElement("img");
+    img.className = "oof-interest-flag";
+    img.src = url;
+    img.alt = "";
+    img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+    return img;
   }
 
   function stateForFeature(feature) { return feature.__oofInterest || { status: "insufficient" }; }
@@ -126,8 +136,7 @@
       countryMomentum.hidden = true;
       return;
     }
-    const flag = flagFor(entry.iso);
-    countryName.textContent = `${flag ? `${flag} ` : ""}${entry.name}`;
+    countryName.replaceChildren(makeFlag(entry.iso), document.createTextNode(` ${entry.name}`));
     if (viewDefinition() && viewDefinition().status !== "available") {
       countryStatus.textContent = "Quality-adjusted classification is unavailable pending sufficient documented evidence.";
       countryMomentum.hidden = true;
@@ -210,7 +219,7 @@
     const state = stateForFeature(feature);
     const icon = L.divIcon({
       className: `oof-country-label-marker${callout ? ` is-tiny-callout is-${state.status}` : ""}`,
-      html: `<span>${escapeHtml(shortCountryLabel(countryLabel(feature), iso))}</span>`,
+      html: `<span>${state.status !== "insufficient" && flagUrl(iso) ? `<img class="oof-interest-flag" src="${flagUrl(iso)}" alt=""> ` : ""}${escapeHtml(shortCountryLabel(countryLabel(feature), iso))}</span>`,
       iconSize: callout ? [140, 32] : null,
       iconAnchor: callout ? [0, 16] : undefined
     });
@@ -280,7 +289,15 @@
     if (!countryList) return;
     const countries = sortedPublicCatalog();
     const fragment = document.createDocumentFragment();
-    countries.forEach(entry => {
+    ["very-high", "high", "moderate", "emerging"].forEach(status => {
+      const heading = document.createElement("li");
+      heading.className = "oof-interest-group-heading";
+      const marker = document.createElement("span");
+      marker.className = `oof-global-interest-country-swatch is-${status}`;
+      marker.setAttribute("aria-hidden", "true");
+      heading.append(marker, document.createTextNode(STATUS_LABELS[status]));
+      fragment.appendChild(heading);
+      countries.filter(entry => entry.state.status === status).forEach(entry => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       const swatch = document.createElement("span");
@@ -294,10 +311,11 @@
       swatch.setAttribute("aria-hidden", "true");
       name.className = "oof-global-interest-country-option-name";
       name.textContent = entry.name;
-      button.append(swatch, name);
+      button.append(swatch, makeFlag(entry.iso), name);
       button.addEventListener("click", () => selectCountry(entry, true));
       item.appendChild(button);
       fragment.appendChild(item);
+      });
     });
     countryList.replaceChildren(fragment);
     countryList.setAttribute("aria-busy", "false");
