@@ -932,11 +932,13 @@ def governance_questions(record: dict, architecture: dict, gaps: list[str]) -> l
     for item in [architecture.get("primaryArchitecture"), *architecture.get("contributingArchitectures", [])]:
         if item and item.get("governanceFocus") and item["governanceFocus"] not in questions:
             questions.append(item["governanceFocus"])
-    if record.get("organization"):
+    # Unidentified actors and systems must not become concrete question subjects.
+    placeholder = r"\b(no|unknown|n a|not specified)\b"
+    if record.get("organization") and not re.search(placeholder, normalized_text(record["organization"])):
         questions.append(f"What operational authority and controls applied to {record['organization']} at the relevant time?")
     else:
         questions.append("Who held operational authority for the reported system or activity at the relevant time?")
-    if record.get("system") and not is_invalid_analytical_value(record["system"]):
+    if record.get("system") and not is_invalid_analytical_value(record["system"]) and not re.search(placeholder, normalized_text(record["system"])):
         questions.append(f"What evidence would establish how {record['system']} produced or enabled the reported outcome?")
     else:
         questions.append("What evidence would establish how the relevant AI system produced or enabled the reported outcome?")

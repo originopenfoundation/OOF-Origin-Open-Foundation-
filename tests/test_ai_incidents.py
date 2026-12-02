@@ -41,6 +41,20 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_questions_use_neutral_subjects_when_source_identity_is_unknown(self):
+        source = {'organization': 'Unknown Operators, Scammers', 'system': 'Unknown Generative AI Systems, Large Language Models'}
+        original = dict(source)
+        questions = engine.governance_questions(source, {'primaryArchitecture': None, 'contributingArchitectures': []}, [])
+        self.assertEqual(source, original)
+        self.assertIn('Who held operational authority for the reported system or activity at the relevant time?', questions)
+        self.assertIn('What evidence would establish how the relevant AI system produced or enabled the reported outcome?', questions)
+        self.assertFalse(any('unknown' in question.lower() for question in questions))
+
+    def test_questions_preserve_known_source_subjects(self):
+        questions = engine.governance_questions({'organization': 'Example Company', 'system': 'Example System'}, {'primaryArchitecture': None, 'contributingArchitectures': []}, [])
+        self.assertTrue(any('Example Company' in question for question in questions))
+        self.assertTrue(any('Example System' in question for question in questions))
+
     def test_incident_requires_traceable_source_before_publication(self):
         item = record()
         item['sources'][0]['url'] = ''
