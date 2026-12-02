@@ -23,6 +23,15 @@ class KnowledgeInfrastructureTests(unittest.TestCase):
         cls.registry = KnowledgeRegistry()
         cls.manifest = json.loads((ROOT / "data" / "knowledge" / "manifest.json").read_text(encoding="utf-8"))
 
+    def test_published_oiga_is_not_implicitly_approved(self):
+        from build_architecture_registry import parse_index
+        oiga = next(item for item in parse_index() if item['acronym'] == 'OIGA')
+        self.assertEqual(oiga['status'], 'published')
+        result = cross_validate_architecture(None, oiga, approved=False)
+        self.assertEqual(result['result'], 'PENDING')
+        self.assertFalse(result['approvalVerified'])
+        self.assertEqual(result['authorityState'], 'SUPPORTING_CITABLE')
+
     def test_exact_id_and_url_lookup_match(self):
         item = self.registry.objects[0]
         self.assertEqual(self.registry.exact(item["id"])["id"], item["id"])
