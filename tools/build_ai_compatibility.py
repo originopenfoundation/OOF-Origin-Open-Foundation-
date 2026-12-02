@@ -56,6 +56,7 @@ LOCALIZED_LANGUAGES = {
     "ar": ("ar", "ar_AR"),
 }
 EXPLICIT_ALIAS_TARGETS = {
+    "content/oiga/architecture-original.html": "content/oiga/architecture-v2.html",
     "content/rsga/rsga-rcss-rcam-1.html": "content/rsga/rsga-rcss-rcasm-1.html",
     "content/uoevr/index.html": "content/u/uoevr-universal-operational-execution-verification-reference-model.html",
 }

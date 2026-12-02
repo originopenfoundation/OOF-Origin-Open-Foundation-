@@ -10,6 +10,7 @@ test('superseded OIGA address redirects to the final version', () => {
   const old = read('content/oiga/architecture-original.html');
   assert.match(old, /http-equiv="refresh"[^>]*\/content\/oiga\/architecture-v2\.html/i);
   assert.match(old, /name="robots" content="noindex, follow"/);
+  assert.match(read('tools/build_ai_compatibility.py'), /"content\/oiga\/architecture-original\.html": "content\/oiga\/architecture-v2\.html"/);
   assert.doesNotMatch(old, /Earlier Version/);
   const current = read('content/oiga/architecture-v2.html');
   assert.match(current, /<h1[^>]*>[^<]*Final 2\.0<\/h1>/);
