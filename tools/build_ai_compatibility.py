@@ -566,14 +566,14 @@ def inject_metadata(record: dict) -> None:
     if re.search(r"<title\b[^>]*>.*?</title>", source, re.I | re.S):
         source = re.sub(
             r"<title\b[^>]*>.*?</title>",
-            f"<title>{escaped_title}</title>",
+            lambda match: f"<title>{escaped_title}</title>",
             source,
             count=1,
             flags=re.I | re.S,
         )
     else:
         source = re.sub(r"<head\b[^>]*>", lambda match: match.group(0) + f"\n<title>{escaped_title}</title>", source, count=1, flags=re.I)
-    source = re.sub(r"</head>", metadata_block(record) + "\n</head>", source, count=1, flags=re.I)
+    source = re.sub(r"</head>", lambda match: metadata_block(record) + "\n</head>", source, count=1, flags=re.I)
     path.write_text(source, encoding="utf-8", newline="\n")
 
 
@@ -626,7 +626,7 @@ def inject_alias_metadata(record: dict, target: dict) -> None:
             END,
         ]
     )
-    source = re.sub(r"</head>", block + "\n</head>", source, count=1, flags=re.I)
+    source = re.sub(r"</head>", lambda match: block + "\n</head>", source, count=1, flags=re.I)
     path.write_text(source, encoding="utf-8", newline="\n")
 
 
