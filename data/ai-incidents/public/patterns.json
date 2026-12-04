@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:08:17Z",
+  "generatedAt": "2026-12-04T11:14:44Z",
   "classificationVersion": "OOF-AII-PAT-1.0",
   "patterns": [
     {
@@ -356,9 +356,32 @@
       "history": []
     },
     {
-      "patternId": "OOF-AII-PAT-ff9edb377415db3c",
+      "patternId": "OOF-AII-PAT-cc6e83dbec7f48e1",
       "version": 1,
-      "updatedAt": "2026-11-03T20:03:57Z",
+      "updatedAt": "2026-12-04T11:14:44Z",
+      "status": "CANDIDATE",
+      "criteria": {
+        "systemDomain": "Decision support",
+        "component": "Training and dataset integrity",
+        "candidateMechanism": "Incorrect classification"
+      },
+      "supportingIncidentIds": [
+        "OOF-AII-042813",
+        "OOF-AII-783159"
+      ],
+      "contradictoryIncidentIds": null,
+      "confidenceRationale": "Shared source-language signals only; technical causes, contradictions, and recurrence are not established.",
+      "relevantArchitectureIds": [
+        "dwaga",
+        "pga",
+        "vfm"
+      ],
+      "history": []
+    },
+    {
+      "patternId": "OOF-AII-PAT-ff9edb377415db3c",
+      "version": 2,
+      "updatedAt": "2026-12-04T11:14:44Z",
       "status": "CANDIDATE",
       "criteria": {
         "systemDomain": "Decision support",
@@ -367,6 +390,7 @@
       },
       "supportingIncidentIds": [
         "OOF-AII-016954",
+        "OOF-AII-380996",
         "OOF-AII-844719"
       ],
       "contradictoryIncidentIds": null,
@@ -374,11 +398,23 @@
       "relevantArchitectureIds": [
         "aig",
         "clia",
+        "dwaga",
         "goa",
         "integros",
-        "pga"
+        "pga",
+        "trega",
+        "vfm"
       ],
-      "history": []
+      "history": [
+        {
+          "version": 1,
+          "supportingIncidentIds": [
+            "OOF-AII-016954",
+            "OOF-AII-844719"
+          ],
+          "recordedAt": "2026-11-03T20:03:57Z"
+        }
+      ]
     }
   ],
   "limitation": "Candidate contexts for review only; counts are not failure rates or proof of a shared cause."
