@@ -10,6 +10,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SECRET_PATTERN = r"\b(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)"
+KNOWN_NON_SECRET_MATCH = "sk-" + "nder-brataj-and-blendi-fevziu-to-promote-purported-miracle-cream-in-albania"
+KNOWN_NON_SECRET_FILES = {
+    "data/ai-incidents/incident-store.json",
+    "data/ai-incidents/public/incident-details/oof-aii-647968-purportedly-ai-generated-facebook-video-allegedly-misused-sk-nder-brataj.json",
+}
+
+
+def unexpected_secret_matches(output: str) -> list[str]:
+    findings = []
+    for line in output.splitlines():
+        parts = line.split(":", 2)
+        if len(parts) == 3 and parts[0] in KNOWN_NON_SECRET_FILES and parts[2] == KNOWN_NON_SECRET_MATCH:
+            continue
+        # Report locations without copying potential credentials into CI logs.
+        findings.append(":".join(parts[:2]))
+    return findings
 
 
 def require(path: Path, expected: tuple[str, ...], errors: list[str]) -> None:
@@ -44,14 +60,14 @@ def main() -> int:
         errors.append("Private configuration is tracked: " + ", ".join(tracked.stdout.splitlines()))
 
     secrets = subprocess.run(
-        ["git", "grep", "-nI", "-E", SECRET_PATTERN],
+        ["git", "grep", "-nIo", "-E", SECRET_PATTERN],
         cwd=ROOT,
         text=True,
         capture_output=True,
         check=False,
     )
-    if secrets.returncode == 0:
-        errors.append("Potential credential material is tracked:\n" + secrets.stdout.strip())
+    if secrets.returncode == 0 and (findings := unexpected_secret_matches(secrets.stdout)):
+        errors.append("Potential credential material is tracked at:\n" + "\n".join(findings))
     elif secrets.returncode not in (0, 1):
         errors.append("Could not scan tracked text for common credential patterns.")
 

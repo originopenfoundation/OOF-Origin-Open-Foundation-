@@ -16,6 +16,8 @@ test('OPGA standards retain all five module IDs and have index links', () => {
     assert.ok(index.includes(file), file);
     for (let n = 1; n <= 5; n++) {
       assert.ok(html.includes(`OPGA-PS${number}-M0${n}`), `${file} M0${n}`);
+      assert.ok(html.includes(`id="opga-module-${n}"`), `${file} anchor M0${n}`);
+      assert.ok(index.includes(`${file}#opga-module-${n}`), `${file} index link M0${n}`);
     }
   }
 });
