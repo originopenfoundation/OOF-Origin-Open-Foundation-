@@ -173,8 +173,7 @@
 
   function applyFreshness(dataset) {
     const retrieved = validDate(dataset.lastSuccessfulCloudflareRetrievalAt || dataset.lastCheckedAt);
-    const verified = validDate(dataset.lastVerifiedProductionAt);
-    if (updated) { updated.dateTime = verified ? verified.toISOString() : ""; updated.textContent = verified ? readableDate(verified) : "Not yet verified"; }
+    if (updated) { updated.dateTime = ""; updated.textContent = "Not yet verified"; }
     const start = validDate(dataset.windowStart);
     const end = validDate(dataset.windowEnd);
     if (dataWindow) {
@@ -190,6 +189,19 @@
         ? "The latest valid dataset is more than 36 hours old. The map remains available while the next verified refresh is pending."
         : "The last successful data retrieval is unavailable, so freshness cannot be verified.";
     }
+  }
+
+  function loadVerifiedPublication(dataset) {
+    if (!updated || !dataset.dataRevision) return;
+    fetch("data/oof-global-interest-publication.json", { cache: "no-store" })
+      .then(response => { if (!response.ok) throw new Error("Publication verification unavailable"); return response.json(); })
+      .then(status => {
+        const verified = validDate(status.verifiedAt);
+        if (status.dataRevision !== dataset.dataRevision || !verified || verified.getTime() > Date.now() + 600000) return;
+        updated.dateTime = verified.toISOString();
+        updated.textContent = readableDate(verified);
+      })
+      .catch(() => {});
   }
 
   function refreshHighlights() { countryLayers.forEach(({ feature, layer }) => layer.setStyle(countryStyle(feature))); }
@@ -335,7 +347,7 @@
     }
   }
 
-  function prepareDataset(dataset) { buildCatalog(dataset, []); populateCountrySelector(); populateCountryList(); applyFreshness(dataset); }
+  function prepareDataset(dataset) { buildCatalog(dataset, []); populateCountrySelector(); populateCountryList(); applyFreshness(dataset); loadVerifiedPublication(dataset); }
 
   function showFallback(message) {
     container.classList.add("is-fallback");

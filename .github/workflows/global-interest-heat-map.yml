@@ -10,9 +10,11 @@ on:
       - "tools/update_global_interest_heat_map.py"
       - "tools/validate_global_interest_heat_map.py"
       - "tools/verify_global_interest_publication.py"
+      - "tools/write_global_interest_publication_status.py"
       - "tools/verify_global_interest_internal.py"
       - "tests/test_global_interest_heat_map.py"
       - "tests/test_verify_global_interest_publication.py"
+      - "tests/test_global_interest_publication_status.py"
       - "tests/test_verify_global_interest_internal.py"
       - "tests/browser/global-interest-heat-map.spec.mjs"
       - "assets/js/oof-global-interest-heat-map.js"
@@ -78,7 +80,7 @@ jobs:
         run: python tools/validate_global_interest_heat_map.py
 
       - name: Run classification tests
-        run: python -m unittest tests.test_global_interest_heat_map tests.test_verify_global_interest_publication tests.test_verify_global_interest_internal
+        run: python -m unittest tests.test_global_interest_heat_map tests.test_verify_global_interest_publication tests.test_verify_global_interest_internal tests.test_global_interest_publication_status
 
       - name: Verify private country aggregation and public coverage
         if: steps.analytics.outputs.configured == 'true'
@@ -108,6 +110,20 @@ jobs:
       - name: Verify live dataset matches the validated refresh
         if: steps.analytics.outputs.configured == 'true' && github.ref == 'refs/heads/main1'
         run: python tools/verify_global_interest_publication.py --max-wait 360
+
+      - name: Record verified live dataset revision
+        if: steps.analytics.outputs.configured == 'true' && github.ref == 'refs/heads/main1'
+        run: |
+          python tools/write_global_interest_publication_status.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/oof-global-interest-publication.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Record verified interest map publication"
+          git pull --rebase origin main1
+          git push origin HEAD:main1
 
       - name: Report refresh failure
         if: failure()

@@ -153,6 +153,28 @@ test("missing retrieval metadata does not imply fresh data", async ({ page }) =>
   await expect(page.locator("#global-interest-stale-warning")).toBeVisible();
 });
 
+test("only a matching verified dataset revision supplies the update time", async ({ page }) => {
+  const revision = "a".repeat(64);
+  await mockDataset(page, { dataRevision: revision });
+  await page.route("**/data/oof-global-interest-publication.json", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ dataRevision: revision, verifiedAt: "2026-09-30T10:00:00Z" })
+  }));
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-updated")).toHaveAttribute("datetime", "2026-09-30T10:00:00.000Z");
+});
+
+test("a different dataset revision cannot supply a verification time", async ({ page }) => {
+  await mockDataset(page, { dataRevision: "a".repeat(64) });
+  await page.route("**/data/oof-global-interest-publication.json", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ dataRevision: "b".repeat(64), verifiedAt: "2026-09-30T10:00:00Z" })
+  }));
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+  await expect(page.locator("#global-interest-updated")).toHaveText("Not yet verified");
+});
+
 test("seven-day dataset presents four distinct categories", async ({ page }) => {
   await mockDataset(page, { algorithmVersion: "4.0", windowStart: "2026-09-23T00:00:00Z", windowEnd: "2026-09-30T00:00:00Z" });
   await page.goto("/global-interest-heat-map.html");
