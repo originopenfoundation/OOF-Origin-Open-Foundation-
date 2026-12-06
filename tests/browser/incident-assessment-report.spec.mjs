@@ -42,6 +42,10 @@ test('real public record produces a printable PDF with its stored test details',
   const record = await response.json();
   await page.goto(`/ai-incidents/assessment-report/?incident=${actual}`);
   await expect(page.getByRole('heading', { name: record.title })).toBeVisible();
+  if (record.automatedAnalysis.evidenceSnapshot?.sources?.some(source => !Object.hasOwn(source, 'independenceState'))) {
+    await expect(page.getByText('Legacy publisher grouping is not proof of independence. The original stored record is available in the JSON export.')).toBeVisible();
+    await expect(page.getByText('Only one independent source group is represented; corroboration is not established.')).toHaveCount(0);
+  }
   await expect(page.getByText(record.automatedAnalysis.preventionGuidance.howCanProtectionBeVerified.positiveTest)).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   const pdf = await page.pdf({ format: 'A4', printBackground: true });

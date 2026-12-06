@@ -60,6 +60,27 @@ function section(title, fields) {
 function renderReport(record) {
   const assessment = record.automatedAnalysis || {};
   const prevention = assessment.preventionGuidance || {};
+  const originalEvidence = assessment.evidenceSnapshot;
+  const legacyIndependence = originalEvidence?.sources?.some(source => !Object.hasOwn(source, 'independenceState'));
+  let reportEvidence = originalEvidence;
+  let reportGaps = assessment.evidenceGaps;
+  if (legacyIndependence) {
+    reportEvidence = structuredClone(originalEvidence);
+    for (const source of reportEvidence.sources) {
+      if (!Object.hasOwn(source, 'independenceState')) {
+        delete source.independenceKey;
+        source.independenceState = 'Not established in this legacy assessment';
+      }
+    }
+    if (reportEvidence.corroboration) {
+      reportEvidence.corroboration.independentSourceCount = null;
+      reportEvidence.corroboration.status = 'Independence and corroboration not established in this legacy assessment';
+    }
+    reportEvidence.displayLimitation = 'Legacy publisher grouping is not proof of independence. The original stored record is available in the JSON export.';
+    reportGaps = (assessment.evidenceGaps || []).map(gap =>
+      typeof gap === 'string' && /independent source group/i.test(gap)
+        ? 'Source independence and corroboration require review.' : gap);
+  }
   document.title = `${record.id} incident assessment | OOF`;
   content.append(node('h2', record.title || 'Untitled incident'), node('p', record.id));
   section('Incident and sources', [
@@ -70,12 +91,12 @@ function renderReport(record) {
     ['Assessment identity', assessment.assessmentIdentity], ['Assessment label', assessment.assessmentLabel],
     ['Analysis status', assessment.analysisStatus], ['Review status', assessment.reviewStatus],
     ['Engine version', assessment.engineVersion], ['Methodology version', assessment.analysisVersion],
-    ['Assessment timestamp', assessment.createdAt], ['Evidence snapshot', assessment.evidenceSnapshot],
+    ['Assessment timestamp', assessment.createdAt], ['Evidence snapshot', reportEvidence],
     ['Evidence and uncertainty', assessment.incidentEvidence], ['Assessment disclosure', assessment.assessmentDisclosure],
   ]);
   section('Analysis and applicability', [
     ['Primary governance problem', assessment.primaryGovernanceProblem], ['System failure classification', assessment.systemFailureClassification],
-    ['Governance findings', assessment.governanceFindings], ['Evidence gaps', assessment.evidenceGaps],
+    ['Governance findings', assessment.governanceFindings], ['Evidence gaps', reportGaps],
     ['Architecture and methodology', assessment.architectureAnalysis], ['Could this happen to your system?', prevention.couldThisHappenToYourSystem],
   ]);
   section('Prevention and verification', [
