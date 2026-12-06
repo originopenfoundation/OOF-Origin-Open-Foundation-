@@ -216,6 +216,11 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
             "candidateKind": candidate_kind,
             "record": record,
         }
+        previous = queued.get(key) or {}
+        if previous.get("fingerprint") == fingerprint:
+            for field in ("sourceEvidence", "sourceEvidenceAttempts", "sourceEvidenceLastError"):
+                if field in previous:
+                    entry[field] = previous[field]
         if key in queued:
             if queued[key].get("fingerprint") != fingerprint:
                 refreshed += 1
@@ -273,6 +278,8 @@ def review_source_candidate(source_id: str, decision: str, reviewer: str, reason
              "candidateFingerprint": entry.get("fingerprint"),
              "sourceSnapshot": json.loads(json.dumps(entry["record"], ensure_ascii=False)),
              "oofApproval": False}
+    if entry.get("sourceEvidence"):
+        event["sourceEvidenceSnapshot"] = json.loads(json.dumps(entry["sourceEvidence"], ensure_ascii=False))
     payload.setdefault("sourceReviewHistory", []).append(event)
     if decision == "reject":
         payload["candidates"].remove(entry)
@@ -1566,6 +1573,19 @@ def sync() -> dict:
             state["sources"][adapter.name] = {
                 **source_state, "lastAttemptedSync": attempted, "syncStatus": "failed", "sourceErrors": [str(error)]
             }
+    try:
+        try:
+            from tools.oecd_source_evidence import enrich_candidates
+        except ModuleNotFoundError:
+            from oecd_source_evidence import enrich_candidates
+        review_queue = read_json(CANDIDATE_QUEUE_PATH, {"schemaVersion": "1.0", "candidates": []})
+        evidence_result = enrich_candidates(review_queue.get("candidates", []), repository.list())
+        if evidence_result["attempted"]:
+            write_atomic_json(CANDIDATE_QUEUE_PATH, {**review_queue, "updatedAt": now_iso()})
+        totals["oecdSourceEvidence"] = evidence_result
+        totals["sourceWarnings"].extend({"source": "OECDSourceEvidence", **failure} for failure in evidence_result["failures"])
+    except Exception as error:
+        totals["sourceWarnings"].append({"source": "OECDSourceEvidence", "error": type(error).__name__})
     attempted = now_iso()
     avid_state = state['sources'].get('AVIDReferenceSource', {})
     try:
