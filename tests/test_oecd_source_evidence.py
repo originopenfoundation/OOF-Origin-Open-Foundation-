@@ -15,7 +15,9 @@ def candidate():
 def detail():
     return {"id": "2026-12-05-0549", "properties": {"harm_levels": ["AI incident"]},
             "aiid_ids": [123], "articles": [{"url": "https://example.org/report", "publisher": "Example", "date": "2026-12-05"},
-                                              {"url": "javascript:alert(1)", "publisher": "Invalid"}]}
+                                              {"url": "javascript:alert(1)", "publisher": "Invalid"},
+                                              {"url": "https://example.org/report?token=private", "publisher": "Query"},
+                                              {"url": "https://127.0.0.1/report", "publisher": "Private"}]}
 
 
 class OECDSourceEvidenceTests(unittest.TestCase):

@@ -6,6 +6,7 @@ and this module never approves or publishes a candidate.
 from __future__ import annotations
 
 import json
+import ipaddress
 import re
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -14,6 +15,22 @@ from urllib.request import Request, urlopen
 SOURCE_ID = re.compile(r"^oecd:(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)$")
 API_ROOT = "https://incidents-server.oecdai.org/api/v1/incidents/"
 MAX_BYTES = 2 * 1024 * 1024
+
+
+def public_article_url(url: str) -> bool:
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+            return False
+        hostname = parsed.hostname.casefold()
+        if hostname == "localhost" or hostname.endswith((".localhost", ".local", ".internal")):
+            return False
+        try:
+            return ipaddress.ip_address(hostname).is_global
+        except ValueError:
+            return True
+    except ValueError:
+        return False
 
 
 def fetch_detail(identifier: str) -> dict:
@@ -42,8 +59,7 @@ def normalize_detail(identifier: str, detail: dict, existing_aiid: dict[str, set
         if not isinstance(article, dict):
             continue
         url = str(article.get("url") or "")
-        parsed = urlparse(url)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or url in seen:
+        if not public_article_url(url) or url in seen:
             continue
         seen.add(url)
         articles.append({"url": url, "publisher": str(article.get("publisher") or "")[:200],
