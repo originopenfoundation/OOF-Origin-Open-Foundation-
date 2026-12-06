@@ -670,7 +670,7 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
                 self.history_cursor = 'complete'
         selected = {int(row["Incident ID"]): row for row in newest + newly_seen + modified + located + historical}
         if rows:
-            self.latest_seen_id = max(int(row["Incident ID"]) for row in rows)
+            self.latest_seen_id = max(int(self.latest_seen_id or 0), max(int(row["Incident ID"]) for row in rows))
         return [{**row, "_snapshotUrl": snapshot_url} for row in selected.values()]
 
     def normalize(self, record: dict) -> dict:

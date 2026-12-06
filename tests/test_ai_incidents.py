@@ -378,6 +378,12 @@ class IncidentDomainTests(unittest.TestCase):
         self.assertTrue(set(range(101, 326)).issubset(selected))
         self.assertIn(1, selected)
         self.assertEqual(adapter.metadata()['latestSeenId'], 325)
+        older_snapshot = incidents.AIIDWeeklyExcelAdapter(
+            workbook_bytes=output.getvalue(), snapshot_url='https://example.test/older.xlsx',
+            history_cursor='complete', latest_seen_id=400,
+        )
+        older_snapshot.fetch_new_records(None)
+        self.assertEqual(older_snapshot.metadata()['latestSeenId'], 400)
 
     def test_country_and_architecture_are_inferred_from_incident_context(self):
         item = record(title="License plate reader misread a plate in New Mexico")
