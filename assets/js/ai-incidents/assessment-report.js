@@ -1,0 +1,105 @@
+const status = document.querySelector('#report-status');
+const content = document.querySelector('#report-content');
+const printButton = document.querySelector('#print-report');
+const slug = new URLSearchParams(location.search).get('incident') || '';
+
+const node = (tag, text) => {
+  const result = document.createElement(tag);
+  if (text !== undefined) result.textContent = String(text);
+  return result;
+};
+const label = key => key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+const isEmpty = value => value == null || value === '' || (Array.isArray(value) && !value.length) ||
+  (typeof value === 'object' && !Array.isArray(value) && !Object.keys(value).length);
+
+function renderValue(value) {
+  if (isEmpty(value)) return node('span', 'Not available in the stored assessment.');
+  if (Array.isArray(value)) {
+    const list = node('ul');
+    value.forEach(item => { const li = node('li'); li.append(renderValue(item)); list.append(li); });
+    return list;
+  }
+  if (typeof value === 'object') {
+    const list = node('dl');
+    list.className = 'report-fields';
+    Object.entries(value).forEach(([key, item]) => {
+      const dt = node('dt', label(key));
+      const dd = node('dd');
+      dd.append(renderValue(item));
+      list.append(dt, dd);
+    });
+    return list;
+  }
+  if (typeof value === 'string' && /^https?:\/\//i.test(value)) {
+    try {
+      const url = new URL(value);
+      if (['http:', 'https:'].includes(url.protocol)) {
+        const link = node('a', value);
+        link.href = url.href;
+        link.rel = 'noopener noreferrer';
+        return link;
+      }
+    } catch { /* Display malformed values as text. */ }
+  }
+  return node('span', typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value);
+}
+
+function section(title, fields) {
+  const wrapper = node('section');
+  wrapper.className = 'report-section';
+  wrapper.append(node('h2', title));
+  for (const [heading, value] of fields) {
+    const entry = node('div');
+    entry.className = 'report-entry';
+    entry.append(node('h3', heading), renderValue(value));
+    wrapper.append(entry);
+  }
+  content.append(wrapper);
+}
+
+function renderReport(record) {
+  const assessment = record.automatedAnalysis || {};
+  const prevention = assessment.preventionGuidance || {};
+  document.title = `${record.id} incident assessment | OOF`;
+  content.append(node('h2', record.title || 'Untitled incident'), node('p', record.id));
+  section('Incident and sources', [
+    ['Source-reported summary', record.summary], ['Event date', record.occurredAt],
+    ['Record timestamp', record.reportedAt], ['Country', record.country], ['Sources', record.sources],
+  ]);
+  section('Assessment identity and evidence', [
+    ['Assessment identity', assessment.assessmentIdentity], ['Assessment label', assessment.assessmentLabel],
+    ['Analysis status', assessment.analysisStatus], ['Review status', assessment.reviewStatus],
+    ['Engine version', assessment.engineVersion], ['Methodology version', assessment.analysisVersion],
+    ['Assessment timestamp', assessment.createdAt], ['Evidence snapshot', assessment.evidenceSnapshot],
+    ['Evidence and uncertainty', assessment.incidentEvidence], ['Assessment disclosure', assessment.assessmentDisclosure],
+  ]);
+  section('Analysis and applicability', [
+    ['Primary governance problem', assessment.primaryGovernanceProblem], ['System failure classification', assessment.systemFailureClassification],
+    ['Governance findings', assessment.governanceFindings], ['Evidence gaps', assessment.evidenceGaps],
+    ['Architecture and methodology', assessment.architectureAnalysis], ['Could this happen to your system?', prevention.couldThisHappenToYourSystem],
+  ]);
+  section('Prevention and verification', [
+    ['What should be implemented?', prevention.whatShouldBeImplemented],
+    ['How can protection be verified?', prevention.howCanProtectionBeVerified],
+    ['Methodological references', prevention.relevantMethodology], ['Evidence limitation', prevention.evidenceLimitation],
+    ['External technical mappings', assessment.externalTechnicalMappings],
+  ]);
+  const json = node('a', 'Download the complete stored case data (JSON)');
+  json.href = `/data/ai-incidents/public/incident-details/${encodeURIComponent(slug)}.json`;
+  json.download = `${slug}.json`;
+  content.append(json);
+}
+
+async function load() {
+  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Choose a valid incident from the incident list.');
+  const response = await fetch(`/data/ai-incidents/public/incident-details/${encodeURIComponent(slug)}.json`, { credentials: 'same-origin' });
+  if (!response.ok) throw new Error('The public assessment could not be loaded. Please try again later.');
+  const record = await response.json();
+  if (!record || typeof record !== 'object' || !/^OOF-AII-\d{6}$/.test(record.id || '')) throw new Error('The public assessment data is invalid.');
+  renderReport(record);
+  status.hidden = true;
+  content.hidden = false;
+  printButton.disabled = false;
+}
+printButton.addEventListener('click', () => window.print());
+load().catch(error => { status.textContent = error.message; });

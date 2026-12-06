@@ -1,0 +1,18 @@
+.assessment-report { max-width: 1000px; margin: 0 auto; padding: 24px; color: #fff; }
+.assessment-report h1 { font-size: 30px; margin: 12px 0; }
+.assessment-report h2 { font-size: 21px; margin: 30px 0 12px; }
+.assessment-report h3 { font-size: 17px; margin: 20px 0 8px; }
+.assessment-report p, .assessment-report li, .assessment-report dd { line-height: 1.5; overflow-wrap: anywhere; }
+.assessment-report a { color: inherit; }
+.report-brand { font-weight: 700; }
+.report-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.report-actions button { padding: 10px 14px; cursor: pointer; color: #fff; background: #555; border: 1px solid #ddd; border-radius: 3px; }
+.report-actions button:disabled { opacity: .6; cursor: not-allowed; }
+.report-notice { border-left: 3px solid #f0c14b; padding-left: 12px; }
+.report-fields { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 8px 18px; }
+.report-fields dt { font-weight: 700; }
+.report-fields dd { margin: 0; }
+.report-section { border-top: 1px solid #aaa; break-inside: auto; }
+.report-entry { break-inside: avoid; }
+@media (max-width: 500px) { .assessment-report { padding: 16px; } .report-fields { grid-template-columns: 1fr; gap: 4px; } .report-fields dd { margin-bottom: 10px; } }
+@media print { body { background: white !important; color: black !important; } .assessment-report { color: black; max-width: none; padding: 0; } .report-actions { display: none; } .report-notice { border-color: #444; } .report-section { border-color: #777; } a { color: black; } }

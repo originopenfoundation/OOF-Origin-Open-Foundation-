@@ -70,6 +70,7 @@ test('verification expands actual evidence requirements without claiming protect
   await expect(card.getByText('Evidence to retain', { exact: true })).toBeVisible();
   await expect(card.getByText('Failure condition', { exact: true })).toBeVisible();
   const exportLink = card.getByRole('link', { name: 'Download case data (JSON)' });
+  await expect(card.getByRole('link', { name: 'Print assessment / Save as PDF' })).toHaveAttribute('href', /^\/ai-incidents\/assessment-report\/\?incident=/);
   await expect(exportLink).toHaveAttribute('href', /^\/data\/ai-incidents\/public\/incident-details\/.*\.json$/);
   const url = await exportLink.getAttribute('href');
   const response = await page.request.get(url);
