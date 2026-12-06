@@ -41,9 +41,11 @@ for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     const prevention = card.getByRole('button', { name: 'Prevention' });
     await prevention.click();
     await expect(analysis).toHaveAttribute('aria-expanded', 'false');
-    await expect(card.getByText('Preventive control', { exact: true })).toBeVisible();
+    await expect(card.getByText('Could This Happen to Your System?', { exact: true })).toBeVisible();
+    await expect(card.getByText('What Should Be Implemented?', { exact: true })).toBeVisible();
     const verification = card.getByRole('button', { name: 'Verification' });
     await verification.click();
+    await expect(card.getByText('How Can Protection Be Verified?', { exact: true })).toBeVisible();
     await expect(card.getByRole('link', { name: 'Help verify / Submit evidence' })).toBeVisible();
     await verification.click();
     await expect(verification).toHaveAttribute('aria-expanded', 'false');

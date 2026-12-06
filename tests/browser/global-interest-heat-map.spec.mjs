@@ -148,7 +148,7 @@ test("a first-party map script failure remains detectable", async ({ page }) => 
 test("missing retrieval metadata does not imply fresh data", async ({ page }) => {
   await mockDataset(page, {lastSuccessfulCloudflareRetrievalAt: null, lastCheckedAt: null});
   await page.goto("/global-interest-heat-map.html");
-  await expect(page.locator("#global-interest-updated")).toHaveText("Unavailable");
+  await expect(page.locator("#global-interest-updated")).toHaveText("Not yet verified");
   await expect(page.locator("#global-interest-stale-warning")).toContainText("freshness cannot be verified");
   await expect(page.locator("#global-interest-stale-warning")).toBeVisible();
 });
@@ -158,9 +158,10 @@ test("seven-day dataset presents four distinct categories", async ({ page }) => 
   await page.goto("/global-interest-heat-map.html");
   await expect(page.locator("#global-interest-very-high")).toBeVisible();
   const legend = page.locator(".oof-global-interest-map-panel .oof-global-interest-legend");
-  for (const name of ["Emerging Interest", "Moderate Interest", "High Interest", "Very High Interest", "Insufficient Signal"]) {
+  for (const name of ["Emerging Interest", "Moderate Interest", "High Interest", "Very High Interest"]) {
     await expect(legend.getByText(name, {exact: true})).toBeVisible();
   }
+  await expect(legend.locator(":scope > span")).toHaveCount(4);
   await expect(page.locator(".oof-global-interest-signature a")).toHaveAttribute("href", "https://originopenfoundation.org/");
   await expect(page.locator("#global-interest-window")).toContainText("Rolling 7 days");
   for (const [iso, status] of [["SG", "Very High Interest"], ["SK", "High Interest"], ["US", "Moderate Interest"], ["BR", "Emerging Interest"]]) {
@@ -183,15 +184,26 @@ test("visible country labels do not collide at mobile overview", async ({ page }
   expect(overlaps).toBe(false);
 });
 
-test("quality-adjusted view does not reuse raw country classifications without evidence", async ({ page }) => {
+test("unavailable quality-adjusted view is not exposed as an operational mode", async ({ page }) => {
   await mockDataset(page);
   await page.goto("/global-interest-heat-map.html");
-  await page.getByRole("button", { name: "Quality-Adjusted Traffic Map" }).click();
-  await expect(page.locator("#global-interest-view-notice")).toContainText("Unavailable pending sufficient documented evidence");
-  await expect(page.locator("#global-interest-country-list")).toContainText("Quality-Adjusted View Temporarily Unavailable");
-  await expect(page.locator("#global-interest-country-list")).not.toContainText("No countries have a sufficient public signal");
-  await page.locator("#global-interest-country-select").selectOption("SG");
-  await expect(page.locator("#global-interest-country-status")).toContainText("unavailable pending sufficient documented evidence");
+  await expect(page.locator('[data-interest-view="qualityAdjusted"]')).toBeHidden();
+  await expect(page.getByRole("button", { name: "Observed Activity Map" })).toBeVisible();
+});
+
+test("country flags and names remain aligned on small screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await mockDataset(page, { algorithmVersion: "4.0" });
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+  const row = page.locator(".oof-global-interest-country-option").first();
+  await expect(row).toBeVisible();
+  await expect(row.locator("img")).toBeVisible();
+  const flag = await row.locator("img").boundingBox();
+  const name = await row.locator(".oof-global-interest-country-option-name").boundingBox();
+  expect(flag.x + flag.width).toBeLessThanOrEqual(name.x);
+  expect(Math.abs((flag.y + flag.height / 2) - (name.y + name.height / 2))).toBeLessThan(5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
 test("public country overview groups countries by interest classification and uses concise country names", async ({ page }) => {

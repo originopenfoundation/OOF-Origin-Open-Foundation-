@@ -115,9 +115,11 @@
     const available = definition && definition.status === "available";
     if (mapTitle) mapTitle.textContent = "OOF® Global Interest Heat Map™";
     if (viewNotice) viewNotice.textContent = available
-      ? definition.description
+      ? interestView === "raw" ? "Observed Activity Map" : definition.description
       : definition && definition.reason ? definition.reason : "This traffic quality view is unavailable.";
     if (dataModeControls) dataModeControls.querySelectorAll("button[data-interest-view]").forEach(button => {
+      const option = activeDataset && activeDataset.trafficViews && activeDataset.trafficViews[button.dataset.interestView];
+      button.hidden = button.dataset.interestView !== "raw" && (!option || option.status !== "available");
       button.setAttribute("aria-pressed", String(button.dataset.interestView === interestView));
     });
   }
@@ -171,7 +173,8 @@
 
   function applyFreshness(dataset) {
     const retrieved = validDate(dataset.lastSuccessfulCloudflareRetrievalAt || dataset.lastCheckedAt);
-    if (updated) { updated.dateTime = retrieved ? retrieved.toISOString() : ""; updated.textContent = readableDate(retrieved); }
+    const verified = validDate(dataset.lastVerifiedProductionAt);
+    if (updated) { updated.dateTime = verified ? verified.toISOString() : ""; updated.textContent = verified ? readableDate(verified) : "Not yet verified"; }
     const start = validDate(dataset.windowStart);
     const end = validDate(dataset.windowEnd);
     if (dataWindow) {
@@ -236,7 +239,9 @@
       if (shouldShow && !map.hasLayer(item.layer)) item.layer.addTo(map);
       if (!shouldShow && map.hasLayer(item.layer)) item.layer.removeFrom(map);
     });
-    const occupied = [];
+    const mapBounds = container.getBoundingClientRect();
+    const occupied = [viewControls, document.querySelector(".oof-global-interest-map-title"), container.querySelector(".leaflet-control-attribution")]
+      .filter(Boolean).map(element => element.getBoundingClientRect());
     labelLayers.slice().sort((a, b) => a.priority - b.priority).forEach(item => {
       if (!map.hasLayer(item.layer)) return;
       const element = item.layer.getElement();
@@ -244,7 +249,8 @@
       if (!label) return;
       element.style.visibility = "visible";
       const rect = label.getBoundingClientRect();
-      const overlaps = occupied.some(other => rect.left < other.right + 3 && rect.right + 3 > other.left && rect.top < other.bottom + 3 && rect.bottom + 3 > other.top);
+      const outside = rect.left < mapBounds.left || rect.right > mapBounds.right || rect.top < mapBounds.top || rect.bottom > mapBounds.bottom;
+      const overlaps = outside || occupied.some(other => rect.left < other.right + 3 && rect.right + 3 > other.left && rect.top < other.bottom + 3 && rect.bottom + 3 > other.top);
       if (overlaps) element.style.visibility = "hidden";
       else occupied.push(rect);
     });
@@ -373,7 +379,7 @@
     }).addTo(map);
     updateLabels();
     map.on("zoomend moveend", () => { updateLabels(); refreshHighlights(); });
-    if ("ResizeObserver" in window) new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(container);
+    if ("ResizeObserver" in window) new ResizeObserver(() => { map.invalidateSize({ pan: false }); requestAnimationFrame(updateLabels); }).observe(container);
     else window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
   }
 

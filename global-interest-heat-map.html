@@ -48,16 +48,16 @@
   <header class="oof-global-interest-heading">
     <h1 id="global-interest-title" data-oof-section-id="true" role="heading" aria-level="1">OOF® Global Interest Heat Map™</h1>
     <p>Global Interest in OOF® Methodology &amp; Architectures</p>
-    <p class="oof-global-interest-description">Explore the geographic distribution of interest signals associated with OOF® methodology and its governance architectures.</p>
-    <p class="oof-global-interest-description">Country classifications reflect aggregated activity patterns over a rolling observation period. They do not identify individual visitors or establish public endorsement, institutional adoption, or verified human interest.</p>
+    <p class="oof-global-interest-description">Geographic activity associated with OOF® methodology and architectures, based on a rolling seven-day observation period.</p>
+    <p class="oof-global-interest-description">Classifications do not establish individual visitors, endorsement, or institutional adoption.</p>
   </header>
 
   <div class="oof-global-interest-assistant-dock"></div>
   <div class="oof-global-interest-data-mode" role="group" aria-label="Traffic quality view">
-    <button type="button" data-interest-view="raw" aria-pressed="true">Raw Traffic Map</button>
-    <button type="button" data-interest-view="qualityAdjusted" aria-pressed="false">Quality-Adjusted Traffic Map</button>
+    <button type="button" data-interest-view="raw" aria-pressed="true">Observed Activity Map</button>
+    <button type="button" data-interest-view="qualityAdjusted" aria-pressed="false" hidden>Quality-Adjusted Traffic Map</button>
   </div>
-  <p id="global-interest-view-notice" class="oof-global-interest-view-notice" role="status">Raw Traffic Map includes all recorded aggregate visits, including automated and unknown traffic.</p>
+  <p id="global-interest-view-notice" class="oof-global-interest-view-notice" role="status">Observed Activity Map</p>
 
   <div class="oof-global-interest-globe-shell">
     <div class="oof-global-interest-map-panel">
@@ -88,11 +88,10 @@
         <span><i class="is-moderate" aria-hidden="true"></i>Moderate Interest</span>
         <span><i class="is-high" aria-hidden="true"></i>High Interest</span>
         <span id="global-interest-very-high"><i class="is-very-high" aria-hidden="true"></i>Very High Interest</span>
-        <span><i class="is-insufficient" aria-hidden="true"></i>Insufficient Signal</span>
       </div>
       <div class="oof-global-interest-transparency" aria-label="Dataset methodology and freshness">
-        <span><b>Last successful retrieval:</b> <time id="global-interest-updated">Checking...</time></span>
-        <span><b>Data window:</b> <span id="global-interest-window">Checking...</span></span>
+        <span><b>Last verified update:</b> <time id="global-interest-updated">Checking...</time></span>
+        <span><b>Observation period:</b> <span id="global-interest-window">Checking...</span></span>
         <span><b>Source:</b> <span id="global-interest-source">Cloudflare Web Analytics</span></span>
         <span><b>Methodology:</b> <a href="content/o/about-oof-global-interest-heat-map.html">How classifications are produced</a></span>
       </div>
@@ -139,6 +138,6 @@ fetch("header.html").then(res => res.text()).then(data => { document.getElementB
 fetch("footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; if (window.normalizePageLinks) window.normalizePageLinks(); });
 </script>
 <script defer src="assets/vendor/leaflet-1.9.4/leaflet.js"></script>
-<script defer src="assets/js/oof-global-interest-heat-map.js?v=20261129.1"></script>
+<script defer src="assets/js/oof-global-interest-heat-map.js?v=20261206.1"></script>
 </body>
 </html>

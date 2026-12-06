@@ -1042,13 +1042,15 @@ function createIncidentCard(incident, architectureLinks) {
     },
     Prevention: () => {
       const content = document.createDocumentFragment();
-      addRow(content, "Preventive control", preview.control || "Prevention analysis unavailable.");
-      addRow(content, "Applicability", preview.applicability || "Not established.");
+      addRow(content, "Could This Happen to Your System?", preview.applicability || "Applicability has not been established. Assess the local system and operating conditions before drawing conclusions.");
+      addRow(content, "What Should Be Implemented?", preview.control || "A case-specific preventive control has not been established from the available evidence.");
+      addRow(content, "Limitations", preview.limitation || "These are conditional review ideas, not a confirmed cause or proof of protection.");
       return content;
     },
     Verification: () => {
       const content = document.createDocumentFragment();
-      addRow(content, "Verification", preview.verification && preview.verification !== preview.control ? preview.verification : "Verification procedure not established.");
+      addRow(content, "How Can Protection Be Verified?", preview.verification && preview.verification !== preview.control ? preview.verification : "A case-specific verification procedure has not been established.");
+      addRow(content, "Evidence and uncertainty", preview.limitation || "A proposed control is not evidence that protection is implemented or effective.");
       const verify = element("a", "oof-incident-secondary-action", "Help verify / Submit evidence");
       verify.href = incident.verifyUrl || `/ai-incidents/verify/?incident=${encodeURIComponent(incident.slug)}`;
       content.append(verify);

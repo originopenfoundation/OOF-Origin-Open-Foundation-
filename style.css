@@ -3880,7 +3880,7 @@ padding:10px;
 
 .oof-global-interest-country-option {
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr);
+  grid-template-columns: 12px 1.35em minmax(0, 1fr);
   align-items: center;
   gap: 11px;
   width: 100%;
@@ -3983,8 +3983,9 @@ padding:10px;
 
 .oof-global-interest-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   padding: 12px;
   border-top: 1px solid rgba(255,255,255,0.38);
   border-bottom: 1px solid rgba(255,255,255,0.38);
@@ -3995,11 +3996,13 @@ padding:10px;
   align-items: center;
   gap: 7px;
   font-weight: 650;
+  white-space: nowrap;
 }
 
 .oof-global-interest-legend i {
   width: 12px;
   height: 12px;
+  flex: 0 0 12px;
   border: 1px solid rgba(255,255,255,0.72);
   border-radius: 50%;
 }
@@ -4179,8 +4182,8 @@ padding:10px;
 
   .oof-global-interest-legend {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
 }
 
