@@ -75,6 +75,10 @@
       for (const [label, values] of [['Cloudflare country', countries], ['Independent source', sources], ['Independent content', content]]) {
         for (const [name, count] of [...values].sort((a, b) => b[1] - a[1]).slice(0, 10)) row(label, name, count);
       }
+      if (first.countries?.status === 'AVAILABLE') {
+        for (const item of first.countries.rows || []) row('Independent page views by country', item.country, item.count);
+        row('Country comparison', 'Important', 'Page views are not Cloudflare visits; country geolocation is supplied by Cloudflare.');
+      }
       const totals = first.totals || [];
       if (totals.length) {
         const h = document.createElement('h2'); h.textContent = 'Observed events'; $('#breakdown').append(h);

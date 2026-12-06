@@ -26,6 +26,22 @@ test('analytics proxy forwards only the bounded event and its own authorization'
   assert.equal((await handle(make(), { ...env, ANALYTICS_RATE_LIMIT: undefined })).status, 503);
 });
 
+test('country comes only from trusted Cloudflare metadata, never a browser header', async () => {
+  const { createHandler } = await import('../../workers/analytics-proxy/index.mjs');
+  let headers;
+  const handler = createHandler(async (_, options) => { headers = options.headers; return new Response(null, { status: 202 }); });
+  const env = { OOF_ANALYTICS_PROXY_TOKEN: 'x'.repeat(48), ANALYTICS_RATE_LIMIT: { async limit() { return { success: true }; } } };
+  const request = () => new Request('https://originopenfoundation.org/_oof/analytics/event', {
+    method: 'POST', headers: { origin: 'https://originopenfoundation.org', 'content-type': 'application/json', 'cf-connecting-ip': '192.0.2.1', 'x-oof-country': 'US' }, body: '{}',
+  });
+  const trusted = request();
+  Object.defineProperty(trusted, 'cf', { value: { country: 'SK' } });
+  assert.equal((await handler(trusted, env)).status, 202);
+  assert.equal(headers['X-OOF-Country'], 'SK');
+  assert.equal((await handler(request(), env)).status, 202);
+  assert.equal(headers['X-OOF-Country'], undefined);
+});
+
 test('proxy never forwards its secret through an upstream redirect', async () => {
   const { createHandler } = await import('../../workers/analytics-proxy/index.mjs');
   const handle = createHandler(async () => new Response(null, { status: 302, headers: { Location: 'https://attacker.example/' } }));

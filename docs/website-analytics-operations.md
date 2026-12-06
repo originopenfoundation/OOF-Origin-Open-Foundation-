@@ -1,5 +1,21 @@
 # Website analytics operations
 
+## Country aggregates: staged, not enabled
+
+Country collection is opt-in via `OOF_ANALYTICS_COUNTRY_ENABLED=true` only
+after the country table, RLS, restricted grants and the 90-day cron job in
+`supabase/migrations/20261206_analytics_daily_country_counts.sql` have been
+applied and verified. Deploy the collector and admin functions, then the
+Worker proxy, before enabling the flag. Verify retention execution, denied
+public access, authenticated reporting, an end-to-end event and backup/restore.
+Do not treat the migration or passing unit tests as proof of deployment.
+
+The Worker forwards only a two-letter country from trusted Cloudflare request
+metadata; the collector stores daily page-view counts by country separately
+from content, source and language. The Cloudflare gateway supplies geolocation,
+so this is a separate event collection but not an independently geolocated
+source. Page-view events cannot be equated to Cloudflare visits or people.
+
 ## Release state
 
 The website tracker is enabled in the published configuration. The static website is hosted on GitHub Pages; it cannot execute the LaRA Node server. The existing Render reference configuration uses a free service and does not establish persistent storage, and the owner has no access to that service. The separate Supabase Edge Functions and Cloudflare Worker proxy are deployed; a production HEAD request verified their authenticated database connection without recording an event. The backend is enabled, so disabling the website tracker alone does not prevent direct submissions to the public Worker. Because the domain currently resolves directly to GitHub Pages and is not a Cloudflare zone in the available account, the owner selected a separate workers.dev address instead of changing DNS. This address is cross-origin, not a first-party endpoint. Collection is separate from Cloudflare Web Analytics, although Cloudflare operates the proxy and may process request metadata. The administrator signed in and a website analytics notice was published. Legal review, MFA verification, monitoring, and a complete production event test remain necessary; the notice is not a legal compliance determination.

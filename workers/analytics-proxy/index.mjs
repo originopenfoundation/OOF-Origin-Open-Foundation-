@@ -44,8 +44,12 @@ export function createHandler(fetchImpl = fetch) {
     const body = new Uint8Array(size); let offset = 0;
     for (const part of parts) { body.set(part, offset); offset += part.byteLength; }
     try {
+      // Cloudflare supplies this property; never trust a country header from the browser.
+      const country = typeof request.cf?.country === 'string' && /^[A-Z]{2}$/.test(request.cf.country) && !['XX', 'T1'].includes(request.cf.country)
+        ? request.cf.country : '';
       const upstream = await fetchImpl(TARGET, { method: 'POST', redirect: 'manual',
-        headers: { 'Content-Type': 'application/json', Origin: request.headers.get('origin'), 'X-OOF-Proxy-Token': env.OOF_ANALYTICS_PROXY_TOKEN }, body });
+        headers: { 'Content-Type': 'application/json', Origin: request.headers.get('origin'), 'X-OOF-Proxy-Token': env.OOF_ANALYTICS_PROXY_TOKEN,
+          ...(country ? { 'X-OOF-Country': country } : {}) }, body });
       return reply([202, 400, 403, 413, 415, 429].includes(upstream.status) ? upstream.status : 503);
     } catch { return reply(503); }
   };

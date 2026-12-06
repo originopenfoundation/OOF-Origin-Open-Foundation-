@@ -47,7 +47,9 @@ export function createCollector({ storage, catalog, authorize, originRequired = 
     let allowed = new Map();
     try { allowed = await catalog(); } catch { /* Identity events fail closed. */ }
     if (!validEvent(value, allowed)) return reply(400);
-    try { await storage.record(value); return reply(202); } catch { return reply(503); }
+    const rawCountry = request.headers.get('x-oof-country') || '';
+    const country = /^[A-Z]{2}$/.test(rawCountry) && !['XX', 'T1'].includes(rawCountry) ? rawCountry : null;
+    try { await storage.record(value, country); return reply(202); } catch { return reply(503); }
   };
 }
 

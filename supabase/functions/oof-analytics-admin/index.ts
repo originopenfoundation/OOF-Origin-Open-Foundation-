@@ -43,8 +43,24 @@ async function report(days: number) {
   const grouped = await pool.query(`SELECT event,content,content_id AS "contentId",source,language,SUM(count)::int AS count
     FROM oof_analytics.daily_counts WHERE day >= CURRENT_DATE - ($1::int - 1) AND day <= CURRENT_DATE
     GROUP BY event,content,content_id,source,language ORDER BY count DESC LIMIT 10001`, [days]);
+  let countries: { status: string; rows: unknown; limitation: string } = {
+    status: 'NOT_ENABLED', rows: null, limitation: 'Country-level aggregate collection is not enabled.'
+  };
+  if (env('OOF_ANALYTICS_COUNTRY_ENABLED') === 'true') {
+    const checkCountry = await pool.query(`SELECT (c.relrowsecurity AND pg_get_userbyid(c.relowner)<>current_user
+      AND has_table_privilege(current_user,c.oid,'SELECT') AND NOT has_schema_privilege('anon',n.oid,'USAGE')
+      AND NOT has_schema_privilege('authenticated',n.oid,'USAGE')
+      AND NOT has_table_privilege('anon',c.oid,'SELECT') AND NOT has_table_privilege('authenticated',c.oid,'SELECT')) AS safe
+      FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+      WHERE n.nspname='oof_analytics' AND c.relname='daily_country_counts'`);
+    if (checkCountry.rows.length !== 1 || checkCountry.rows[0].safe !== true) throw new Error('Unsafe country storage');
+    const result = await pool.query(`SELECT country,SUM(count)::int AS count FROM oof_analytics.daily_country_counts
+      WHERE day >= CURRENT_DATE - ($1::int - 1) AND day <= CURRENT_DATE GROUP BY country ORDER BY count DESC`, [days]);
+    countries = { status: 'AVAILABLE', rows: result.rows,
+      limitation: 'Page-view events are not unique visitors or verified humans. Country geolocation is supplied by Cloudflare.' };
+  }
   return { status: 'AVAILABLE', rows: grouped.rows.slice(0, 10000), totals: totals.rows,
-    rowsTruncated: grouped.rows.length > 10000, visits: null,
+    rowsTruncated: grouped.rows.length > 10000, visits: null, countries,
     limitation: 'Aggregate events are not verified human visits.' };
 }
 

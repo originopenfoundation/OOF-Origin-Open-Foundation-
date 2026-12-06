@@ -17,6 +17,22 @@ try {
 } catch { /* Misconfiguration is reported as unavailable. */ }
 
 let permitted: Promise<boolean> | null = null;
+let countryPermitted: Promise<boolean> | null = null;
+async function verifyCountryPermissions(): Promise<boolean> {
+  if (!pool) return false;
+  if (!countryPermitted) countryPermitted = pool.query(`SELECT (c.relrowsecurity AND pg_get_userbyid(c.relowner)<>current_user
+    AND has_table_privilege(current_user,c.oid,'SELECT') AND has_table_privilege(current_user,c.oid,'INSERT')
+    AND has_table_privilege(current_user,c.oid,'UPDATE') AND has_table_privilege(current_user,c.oid,'DELETE')
+    AND NOT has_table_privilege('anon',c.oid,'SELECT') AND NOT has_table_privilege('authenticated',c.oid,'SELECT')
+    AND NOT has_schema_privilege('anon',n.oid,'USAGE') AND NOT has_schema_privilege('authenticated',n.oid,'USAGE')) AS safe
+    FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='oof_analytics' AND c.relname='daily_country_counts'`)
+    .then((result: { rows: { safe: boolean }[] }) => result.rows.length === 1 && result.rows[0].safe === true)
+    .catch(() => false);
+  const result = await countryPermitted;
+  if (!result) countryPermitted = null;
+  return result === true;
+}
 async function verifyPermissions(): Promise<boolean> {
   if (!pool) return false;
   if (!permitted) permitted = pool.query(`SELECT
@@ -57,13 +73,30 @@ async function catalog(): Promise<Map<string, string>> {
 
 const storage = {
   async health() { return await verifyPermissions(); },
-  async record(event: { event: string; content: string; contentId?: string; source: string; language: string }) {
+  async record(event: { event: string; content: string; contentId?: string; source: string; language: string }, country: string | null) {
     if (!pool || !(await verifyPermissions())) throw new Error('Storage unavailable');
-    await pool.query(`INSERT INTO oof_analytics.daily_counts(day,event,content,content_id,source,language,count)
+    const recordCountry = Deno.env.get('OOF_ANALYTICS_COUNTRY_ENABLED') === 'true' && event.event === 'page_view' && !!country;
+    if (recordCountry && !(await verifyCountryPermissions())) throw new Error('Country storage unavailable');
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query(`INSERT INTO oof_analytics.daily_counts(day,event,content,content_id,source,language,count)
       VALUES(CURRENT_DATE,$1,$2,$3,$4,$5,1)
       ON CONFLICT(day,event,content,content_id,source,language)
       DO UPDATE SET count=oof_analytics.daily_counts.count+1`,
-    [event.event, event.content, event.contentId || '', event.source, event.language]);
+      [event.event, event.content, event.contentId || '', event.source, event.language]);
+      if (recordCountry) {
+        await client.query(`INSERT INTO oof_analytics.daily_country_counts(day,country,count)
+        VALUES(CURRENT_DATE,$1,1) ON CONFLICT(day,country)
+        DO UPDATE SET count=oof_analytics.daily_country_counts.count+1`, [country]);
+      }
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
   },
 };
 

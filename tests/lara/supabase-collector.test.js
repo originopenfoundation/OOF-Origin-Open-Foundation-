@@ -30,6 +30,21 @@ test('independent collector only accepts bounded categorical data from allowed o
     body: JSON.stringify({ ...event, contentId: undefined }) }))).status, 503);
 });
 
+test('collector accepts only bounded country codes after authorization', async () => {
+  const { createCollector } = await import('../../supabase/functions/oof-analytics/core.mjs');
+  const countries = [];
+  const collector = createCollector({ storage: { record: async (_, country) => countries.push(country) },
+    catalog: async () => new Map(), authorize: async request => request.headers.get('x-oof-proxy-token') === 'trusted' });
+  const send = (country, token = 'trusted') => collector(new Request('https://example.org/event', { method: 'POST',
+    headers: { origin: 'https://originopenfoundation.org', 'content-type': 'application/json', 'x-oof-country': country, 'x-oof-proxy-token': token },
+    body: JSON.stringify({ event: 'page_view', content: 'home', source: 'direct_or_unknown', language: 'en' }) }));
+  assert.equal((await send('SK')).status, 202);
+  assert.equal((await send('sk')).status, 202);
+  assert.equal((await send('XX')).status, 202);
+  assert.equal((await send('US', 'untrusted')).status, 403);
+  assert.deepEqual(countries, ['SK', null, null]);
+});
+
 test('health check requires proxy authentication and never records an event', async () => {
   const { createCollector } = await import('../../supabase/functions/oof-analytics/core.mjs');
   let records = 0;
