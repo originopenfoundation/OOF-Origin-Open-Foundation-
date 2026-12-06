@@ -451,7 +451,7 @@ def source_authority(source: dict) -> str:
 
 def evidence_snapshot(record: dict) -> dict:
     sources = []
-    independence_keys = set()
+    verified_independence_groups = set()
     for source in record.get("sources") or []:
         host = urlparse(source.get("url") or "").hostname or ""
         is_aiid = str(source.get("sourceId") or "").startswith("aiid:") and source.get("sourceType") == "Official weekly data export"
@@ -461,13 +461,18 @@ def evidence_snapshot(record: dict) -> dict:
         if snapshot and retrieval == snapshot and not source.get("snapshotDate"):
             retrieval = None
         independence_key = normalized_text(source.get("publisher") or host or source.get("sourceId"))
-        independence_keys.add(independence_key)
+        # A distinct publisher alone does not establish an independent report.
+        group = normalized_text(source.get("independenceGroup"))
+        independence_verified = source.get("independenceVerified") is True and bool(group) and bool(source.get("independenceEvidence"))
+        if independence_verified:
+            verified_independence_groups.add(group)
         sources.append({
             "sourceId": source.get("sourceId"),
             "url": source.get("url"),
             "publisher": source.get("publisher"),
             "authority": source_authority(source),
             "independenceKey": independence_key,
+            "independenceState": "Documented" if independence_verified else "Not established",
             "directness": "Secondary catalogue" if "database" in normalized_text(source.get("publisher")) else "Not determined",
             "publicationTime": None if is_aiid else source.get("publicationDate"),
             "retrievalTime": retrieval,
@@ -476,16 +481,11 @@ def evidence_snapshot(record: dict) -> dict:
             "verificationState": source.get("verificationStatus"),
         })
     incident_source_hash = content_hash(immutable_source_view(record))
-    authorities = {item["authority"] for item in sources}
     verification_values = normalized_text(" ".join(str(item.get("verificationState") or "") for item in sources))
     if "disputed" in verification_values or "contradicted" in verification_values:
         public_status = "Contradicted / Disputed"
     elif not sources or not record.get("summary"):
         public_status = "Evidence Insufficient"
-    elif "Official" in authorities:
-        public_status = "Officially Documented"
-    elif len(independence_keys) >= 2:
-        public_status = "Independently Corroborated"
     else:
         public_status = "Source-Reported"
     return {
@@ -494,12 +494,17 @@ def evidence_snapshot(record: dict) -> dict:
         "sources": sources,
         "corroboration": {
             "sourceCount": len(sources),
-            "independentSourceCount": len(independence_keys),
-            "status": "Single-source" if len(independence_keys) < 2 else "Corroborated",
-            "contradictionState": "Not evaluated" if len(independence_keys) < 2 else "No contradiction identified",
+            "independentSourceCount": len(verified_independence_groups),
+            "status": "Independence documented; corroboration not assessed" if len(verified_independence_groups) >= 2 else "Single-source" if len(sources) == 1 else "Independence unverified" if sources else "No sources",
+            "contradictionState": "Not evaluated",
         },
         "publicEvidenceStatus": public_status,
     }
+
+
+def corroboration_established(evidence: dict) -> bool:
+    corroboration = evidence.get("corroboration") or {}
+    return corroboration.get("status") == "Corroborated" and corroboration.get("reviewVerified") is True
 
 
 def original_oof_report(record: dict, evidence: dict) -> dict:
@@ -678,7 +683,7 @@ def prevention_guidance(record: dict, architecture: dict, gaps: list[str], class
     components = classification.get("components") or []
     component_labels = ", ".join(item["label"] for item in components[:3]) or "the relevant AI system components"
     mechanism = (primary or {}).get("governedMechanism") or "the reported governed mechanism"
-    evidence_limited = evidence.get("corroboration", {}).get("independentSourceCount", 0) < 2
+    evidence_limited = not corroboration_established(evidence)
     state = "EVIDENCE_LIMITED" if evidence_limited else "PRELIMINARY"
     limitation = (gaps or ["The recommendation is preliminary and should be adapted after incident-specific evidence review."])[0]
     if evidence.get('publicEvidenceStatus') != 'Contradicted / Disputed':
@@ -779,7 +784,7 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
         dimensions["affectedPopulation"] = 0
     score = sum(dimensions.values())
     evidence_depth = sum(bool(record.get(field)) for field in ("summary", "countryCode", "organization", "system", "impactTypes", "affectedParties"))
-    confidence = min(0.88, 0.35 + evidence_depth * 0.06 + min(evidence["corroboration"]["independentSourceCount"], 2) * 0.08)
+    confidence = min(0.88, 0.35 + evidence_depth * 0.06 + (0.16 if corroboration_established(evidence) else 0))
     if evidence_depth < 2:
         level = "Insufficient Evidence"
     elif score >= 15 and (dimensions.get("actualHarm", 0) >= 2 or dimensions.get("physicalImpact", 0) >= 2):
@@ -842,19 +847,21 @@ def architecture_analysis(record: dict, knowledge: KnowledgeLayer) -> dict:
 def assessment_confidence(record: dict, evidence: dict, architecture: dict) -> str:
     if architecture["status"] == "INSUFFICIENT_EVIDENCE" or not record.get("summary"):
         return "Evidence Insufficient"
-    source_count = evidence["corroboration"]["independentSourceCount"]
+    corroborated = corroboration_established(evidence)
     populated = sum(bool(record.get(field)) for field in ("summary", "countryCode", "organization", "system", "technology", "impactTypes", "affectedParties"))
-    if source_count >= 2 and populated >= 5:
+    if corroborated and populated >= 5:
         return "High"
-    if source_count >= 2 or populated >= 5:
+    if corroborated or populated >= 5:
         return "Moderate"
     return "Limited"
 
 
 def confidence_dimensions(record: dict, evidence: dict, architecture: dict) -> dict:
     source_count = evidence["corroboration"]["independentSourceCount"]
-    source_score = min(1.0, source_count / 2)
-    source_level = "Corroborated" if source_count >= 2 else "Single-source" if source_count == 1 else "No source"
+    corroborated = corroboration_established(evidence)
+    source_score = 1.0 if corroborated else 0.0
+    total_sources = evidence["corroboration"].get("sourceCount", len(evidence.get("sources") or []))
+    source_level = "Corroborated" if corroborated else "Single-source" if total_sources == 1 else "Not established" if total_sources else "No source"
 
     fields = ("summary", "countryCode", "organization", "system", "technology", "industry", "impactTypes", "affectedParties")
     populated = sum(bool(record.get(field)) for field in fields)
@@ -874,7 +881,7 @@ def confidence_dimensions(record: dict, evidence: dict, architecture: dict) -> d
         "sourceCorroboration": {
             "level": source_level, "score": round(source_score, 2),
             "independentSourceCount": source_count,
-            "disclosure": "Measures source-group corroboration only; it does not establish factual truth.",
+            "disclosure": "Corroboration requires a documented review; different publishers alone do not establish it.",
         },
         "extractionCompleteness": {
             "level": extraction_level, "score": round(extraction_score, 2),
@@ -902,7 +909,7 @@ def incident_evidence(record: dict, evidence: dict) -> dict:
     if record.get("country") and record.get("country") != "Location not specified":
         known.append(f"The incident record identifies the location as {record['country']}.")
     unknowns = []
-    if evidence["corroboration"]["independentSourceCount"] < 2:
+    if not corroboration_established(evidence):
         unknowns.append("Independent corroboration is not established in the available incident record.")
     if not record.get("system"):
         unknowns.append("The specific AI system is not established by the available record.")
@@ -1054,8 +1061,8 @@ def methodological_reasoning_chain(record: dict, architecture: dict, questions: 
 
 def uncertainty_notes(record: dict, evidence: dict, architecture: dict) -> list[str]:
     notes = []
-    if evidence["corroboration"]["independentSourceCount"] < 2:
-        notes.append("Only one independent source group is represented; corroboration is not established.")
+    if not corroboration_established(evidence):
+        notes.append("Independent corroboration is not established in the available incident record.")
     if not record.get("countryCode"):
         notes.append("Country could not be resolved from the available evidence.")
     for field, label in (("technology", "AI technology"), ("industry", "industry"), ("aiSystemType", "AI system type")):
@@ -1087,7 +1094,7 @@ def build_assessment(record: dict, knowledge: KnowledgeLayer, version: int, supe
     for item in [primary, *architecture.get("contributingArchitectures", [])]:
         if not item:
             continue
-        finding_status = "Supported" if evidence["corroboration"]["independentSourceCount"] >= 2 else "Indicated"
+        finding_status = "Supported" if corroboration_established(evidence) else "Indicated"
         finding = f"Available evidence {finding_status.casefold()} relevance to {item['label']} for the reported {item.get('governedMechanism') or 'governance problem'}."
         findings.append({
             "type": "Governance Signal",
@@ -1299,13 +1306,13 @@ def build_review_queue(assessments: list[dict], records: list[dict], generated_a
         severity = assessment.get("severityAssessment", {}).get("level")
         methodology = assessment.get("confidenceDimensions", {}).get("methodologicalAssignment", {}).get("level")
         record = records_by_id.get(incident_id, {})
-        source_count = assessment.get("evidenceSnapshot", {}).get("corroboration", {}).get("independentSourceCount", 0)
+        corroborated = corroboration_established(assessment.get("evidenceSnapshot") or {})
         if severity in {"High", "Critical"}:
             reasons.append(f"{severity} automated severity")
         if methodology in {"Limited", "Evidence Insufficient"}:
             reasons.append("weak or unresolved methodological assignment")
-        if source_count < 2 and re.search(r"\b(caused|causing|resulted in|led to)\b", normalized_text(record.get("title"))):
-            reasons.append("causal wording with single-source evidence")
+        if not corroborated and re.search(r"\b(caused|causing|resulted in|led to)\b", normalized_text(record.get("title"))):
+            reasons.append("causal wording without established corroboration")
         if reasons:
             queue.append({
                 "incidentId": incident_id,

@@ -1435,7 +1435,7 @@ def export_public(records: list[dict]) -> None:
             "selectionCriteria": [
                 "High or Critical automated severity",
                 "Weak or unresolved methodological assignment",
-                "Causal wording with single-source evidence",
+                "Causal wording without established corroboration",
             ],
         },
         "architectureCoverageReviewRequired": sum(
