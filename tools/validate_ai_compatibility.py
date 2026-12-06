@@ -53,7 +53,7 @@ def public_pages() -> list[Path]:
     candidates = sorted(ROOT.rglob("*.html"), key=lambda item: item.relative_to(ROOT).as_posix().casefold())
     for path in candidates:
         relative_parts = path.relative_to(ROOT).parts
-        if ".git" in path.parts or (
+        if ".git" in path.parts or relative_parts[:2] == ("ai-incidents", "assessment-report") or (
             relative_parts
             and relative_parts[0] in {"exports", ".tmp", "tmp", "node_modules", "test-results", "analytics-admin"}
         ):

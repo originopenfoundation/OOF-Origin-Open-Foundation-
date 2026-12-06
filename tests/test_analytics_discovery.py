@@ -12,6 +12,11 @@ import validate_ai_compatibility as validate
 
 
 class AnalyticsDiscoveryTests(unittest.TestCase):
+    def test_dynamic_assessment_report_is_not_discovery_content(self):
+        for module in (audit, build, validate):
+            self.assertNotIn(ROOT / 'ai-incidents' / 'assessment-report' / 'index.html', module.public_pages())
+        self.assertIn(ROOT / 'ai-incidents' / 'report' / 'index.html', build.public_pages())
+
     def test_admin_is_not_public_discovery_content(self):
         for module in (audit, build, validate):
             self.assertNotIn(ROOT / 'analytics-admin' / 'index.html', module.public_pages())

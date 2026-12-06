@@ -1,6 +1,8 @@
 import unittest
+import copy
 
 from tools.incident_intelligence_v2 import confidence_dimensions, evidence_snapshot, uncertainty_notes
+from tools.ai_incidents import public_automated_analysis
 
 
 def record(sources):
@@ -8,6 +10,30 @@ def record(sources):
 
 
 class IndependenceEvidenceTests(unittest.TestCase):
+    def test_public_projection_corrects_legacy_publisher_counts_without_changing_history(self):
+        legacy = {"qualityOutcomes": {"publicationEligibility": "PUBLISHABLE"},
+                  "evidenceSnapshot": {"sources": [{"publisher": "A", "independenceKey": "a"}],
+                    "corroboration": {"independentSourceCount": 1, "status": "Single-source"},
+                    "publicEvidenceStatus": "Source-Reported"},
+                  "confidenceDimensions": {"sourceCorroboration": {"independentSourceCount": 1, "score": 0.5}},
+                  "incidentEvidence": {"evidenceState": "Single-source"},
+                  "preventionGuidance": {"evidenceLimitation": "Only one independent source group is represented; corroboration is not established."},
+                  "evidenceGaps": ["Only one independent source group is represented; corroboration is not established."]}
+        original = copy.deepcopy(legacy)
+        result = public_automated_analysis(legacy)
+        self.assertIsNone(result["evidenceSnapshot"]["corroboration"]["independentSourceCount"])
+        self.assertEqual(result["evidenceSnapshot"]["sources"][0]["independenceState"], "Not established")
+        self.assertNotIn("independenceKey", result["evidenceSnapshot"]["sources"][0])
+        self.assertEqual(result["evidenceGaps"], ["Source independence and corroboration require review."])
+        self.assertEqual(result["preventionGuidance"]["evidenceLimitation"], "Source independence and corroboration require review.")
+        self.assertIsNone(result["confidenceDimensions"]["sourceCorroboration"]["score"])
+        self.assertEqual(legacy, original)
+
+    def test_current_documented_independence_is_not_removed(self):
+        snapshot = evidence_snapshot(record([{"sourceId": "one", "independenceGroup": "g", "independenceVerified": True, "independenceEvidence": "Reviewed"}]))
+        output = public_automated_analysis({"evidenceSnapshot": snapshot})
+        self.assertEqual(output["evidenceSnapshot"]["corroboration"]["independentSourceCount"], 1)
+
     def test_different_publishers_do_not_establish_independence(self):
         result = evidence_snapshot(record([
             {"sourceId": "one", "publisher": "First publisher", "url": "https://example.org/a"},

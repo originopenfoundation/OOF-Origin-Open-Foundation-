@@ -989,6 +989,55 @@ def public_automated_analysis(analysis: dict | None) -> dict | None:
     if not analysis:
         return None
     public = dict(analysis)
+    snapshot = public.get("evidenceSnapshot") or {}
+    sources = snapshot.get("sources") or []
+    if any("independenceState" not in source for source in sources):
+        # Older publisher groups were not evidence of source independence.
+        def clarify_legacy_text(value):
+            if isinstance(value, dict):
+                return {key: clarify_legacy_text(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [clarify_legacy_text(item) for item in value]
+            if isinstance(value, str):
+                return value.replace("Only one independent source group is represented; corroboration is not established.",
+                                     "Source independence and corroboration require review.")
+            return value
+        public = clarify_legacy_text(public)
+        snapshot = public.get("evidenceSnapshot") or {}
+        sources = snapshot.get("sources") or []
+        snapshot = dict(snapshot)
+        corrected_sources = []
+        for source in sources:
+            source = dict(source)
+            if "independenceState" not in source:
+                source.pop("independenceKey", None)
+                source["independenceState"] = "Not established"
+            corrected_sources.append(source)
+        snapshot["sources"] = corrected_sources
+        corroboration = dict(snapshot.get("corroboration") or {})
+        corroboration["independentSourceCount"] = None
+        corroboration["status"] = "Single-source" if len(sources) == 1 else "Independence unverified"
+        corroboration["legacyLimitation"] = "Historical publisher grouping is not proof of source independence or corroboration."
+        snapshot["corroboration"] = corroboration
+        if snapshot.get("publicEvidenceStatus") in {"Independently Corroborated", "Officially Documented"}:
+            snapshot["publicEvidenceStatus"] = "Source-Reported"
+        public["evidenceSnapshot"] = snapshot
+        dimensions = dict(public.get("confidenceDimensions") or {})
+        source_confidence = dict(dimensions.get("sourceCorroboration") or {})
+        source_confidence.update({"level": corroboration["status"], "score": None,
+                                  "independentSourceCount": None,
+                                  "disclosure": corroboration["legacyLimitation"]})
+        dimensions["sourceCorroboration"] = source_confidence
+        public["confidenceDimensions"] = dimensions
+        evidence = dict(public.get("incidentEvidence") or {})
+        if evidence:
+            evidence["evidenceState"] = corroboration["status"]
+            public["incidentEvidence"] = evidence
+        public["evidenceGaps"] = [
+            "Source independence and corroboration require review."
+            if isinstance(gap, str) and "independent source group" in gap.casefold() else gap
+            for gap in (public.get("evidenceGaps") or [])
+        ]
     outcomes = public.get("qualityOutcomes") or {}
     eligible = outcomes.get("publicationEligibility") == "PUBLISHABLE"
     public["analysisStatus"] = "AUTOMATED_ANALYSIS_AVAILABLE" if eligible else "GOVERNANCE_ANALYSIS_PENDING"
