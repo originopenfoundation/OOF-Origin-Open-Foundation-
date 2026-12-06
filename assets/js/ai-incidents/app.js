@@ -1054,6 +1054,12 @@ function createIncidentCard(incident, architectureLinks) {
       const verify = element("a", "oof-incident-secondary-action", "Help verify / Submit evidence");
       verify.href = incident.verifyUrl || `/ai-incidents/verify/?incident=${encodeURIComponent(incident.slug)}`;
       content.append(verify);
+      if (/^[a-z0-9-]+$/.test(String(incident.slug || ""))) {
+        const exportLink = element("a", "oof-incident-secondary-action", "Download case data (JSON)");
+        exportLink.href = `/data/ai-incidents/public/incident-details/${incident.slug}.json`;
+        exportLink.download = `${incident.slug}.json`;
+        content.append(exportLink, element("p", "oof-evidence-limitation", "Public case data is not a certificate, independent audit, or compliance approval."));
+      }
       return content;
     },
   };

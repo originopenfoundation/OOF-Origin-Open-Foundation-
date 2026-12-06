@@ -69,6 +69,13 @@ test('verification expands actual evidence requirements without claiming protect
   await expect(card.getByText('Test prerequisites', { exact: true })).toBeVisible();
   await expect(card.getByText('Evidence to retain', { exact: true })).toBeVisible();
   await expect(card.getByText('Failure condition', { exact: true })).toBeVisible();
+  const exportLink = card.getByRole('link', { name: 'Download case data (JSON)' });
+  await expect(exportLink).toHaveAttribute('href', /^\/data\/ai-incidents\/public\/incident-details\/.*\.json$/);
+  const url = await exportLink.getAttribute('href');
+  const response = await page.request.get(url);
+  expect(response.ok()).toBeTruthy();
+  expect((await response.json()).id).toBe('OOF-AII-535353');
+  await expect(card).toContainText('not a certificate');
 });
 
 test('verification shows structured tests only when a detail supplies them', async ({ page }) => {
