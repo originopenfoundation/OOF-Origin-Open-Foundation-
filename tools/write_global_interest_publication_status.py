@@ -19,7 +19,10 @@ def status_for(dataset: dict, verified_at: datetime) -> dict:
         raise ValueError("A valid dataset revision is required")
     if verified_at.tzinfo is None:
         raise ValueError("Verification time must include a time zone")
-    return {"dataRevision": revision, "verifiedAt": verified_at.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
+    keys = ("windowStart", "windowEnd", "generatedAt", "lastSuccessfulCloudflareRetrievalAt")
+    if any(not isinstance(dataset.get(key), str) or not dataset[key] for key in keys):
+        raise ValueError("Dataset window and timestamps are required")
+    return {"dataRevision": revision, **{key: dataset[key] for key in keys}, "verifiedAt": verified_at.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
 
 
 def main() -> None:

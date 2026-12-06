@@ -197,7 +197,9 @@
       .then(response => { if (!response.ok) throw new Error("Publication verification unavailable"); return response.json(); })
       .then(status => {
         const verified = validDate(status.verifiedAt);
-        if (status.dataRevision !== dataset.dataRevision || !verified || verified.getTime() > Date.now() + 600000) return;
+        const sameDataset = ["dataRevision", "windowStart", "windowEnd", "generatedAt", "lastSuccessfulCloudflareRetrievalAt"]
+          .every(key => typeof dataset[key] === "string" && dataset[key] && status[key] === dataset[key]);
+        if (!sameDataset || !verified || verified.getTime() > Date.now() + 600000) return;
         updated.dateTime = verified.toISOString();
         updated.textContent = readableDate(verified);
       })

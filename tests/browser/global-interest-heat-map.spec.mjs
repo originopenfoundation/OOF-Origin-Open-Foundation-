@@ -158,7 +158,7 @@ test("only a matching verified dataset revision supplies the update time", async
   await mockDataset(page, { dataRevision: revision });
   await page.route("**/data/oof-global-interest-publication.json", route => route.fulfill({
     status: 200, contentType: "application/json",
-    body: JSON.stringify({ dataRevision: revision, verifiedAt: "2026-09-30T10:00:00Z" })
+    body: JSON.stringify({ ...dataset, dataRevision: revision, verifiedAt: "2026-09-30T10:00:00Z" })
   }));
   await page.goto("/global-interest-heat-map.html");
   await expect(page.locator("#global-interest-updated")).toHaveAttribute("datetime", "2026-09-30T10:00:00.000Z");
@@ -168,7 +168,19 @@ test("a different dataset revision cannot supply a verification time", async ({ 
   await mockDataset(page, { dataRevision: "a".repeat(64) });
   await page.route("**/data/oof-global-interest-publication.json", route => route.fulfill({
     status: 200, contentType: "application/json",
-    body: JSON.stringify({ dataRevision: "b".repeat(64), verifiedAt: "2026-09-30T10:00:00Z" })
+    body: JSON.stringify({ ...dataset, dataRevision: "b".repeat(64), verifiedAt: "2026-09-30T10:00:00Z" })
+  }));
+  await page.goto("/global-interest-heat-map.html");
+  await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
+  await expect(page.locator("#global-interest-updated")).toHaveText("Not yet verified");
+});
+
+test("the same classifications from another observation window cannot reuse verification", async ({ page }) => {
+  const revision = "a".repeat(64);
+  await mockDataset(page, { dataRevision: revision });
+  await page.route("**/data/oof-global-interest-publication.json", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ ...dataset, dataRevision: revision, windowEnd: "2026-09-29T09:40:24Z", verifiedAt: "2026-09-30T10:00:00Z" })
   }));
   await page.goto("/global-interest-heat-map.html");
   await expect(page.locator("#global-interest-globe.leaflet-container")).toBeVisible();
