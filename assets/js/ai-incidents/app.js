@@ -1085,9 +1085,16 @@ function createIncidentCard(incident, architectureLinks) {
             } else {
               const verification = guidance.howCanProtectionBeVerified || {};
               if (verification.prerequisite) addRow(panel, "Test prerequisites", verification.prerequisite);
+              if (verification.positiveTest) addRow(panel, "Positive test", verification.positiveTest);
+              if (verification.negativeTest) addRow(panel, "Negative test", verification.negativeTest);
+              if (verification.boundaryTest) addRow(panel, "Boundary test", verification.boundaryTest);
+              if (verification.acceptanceCriteria) addRow(panel, "Acceptance criteria", verification.acceptanceCriteria);
               if (verification.expectedSafeBehavior) addRow(panel, "Expected safe behavior", verification.expectedSafeBehavior);
+              if (verification.evidenceOfExistence) addRow(panel, "Evidence of control existence", verification.evidenceOfExistence);
+              if (verification.evidenceOfEffectiveness) addRow(panel, "Evidence of effectiveness", verification.evidenceOfEffectiveness);
               if (verification.evidenceToRetain) addRow(panel, "Evidence to retain", verification.evidenceToRetain);
               if (verification.failureCondition) addRow(panel, "Failure condition", verification.failureCondition);
+              if (verification.residualRisk) addRow(panel, "Residual risk to assess", verification.residualRisk);
             }
           }).catch(() => {
             if (request === panelRequest && !panel.hidden) addRow(panel, "Details", "Additional assessment details are temporarily unavailable.");

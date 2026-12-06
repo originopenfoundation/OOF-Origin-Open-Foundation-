@@ -71,6 +71,23 @@ test('verification expands actual evidence requirements without claiming protect
   await expect(card.getByText('Failure condition', { exact: true })).toBeVisible();
 });
 
+test('verification shows structured tests only when a detail supplies them', async ({ page }) => {
+  await page.route('**/incident-details/oof-aii-535353-*.json', route => route.fulfill({
+    status: 200, contentType: 'application/json', body: JSON.stringify({ automatedAnalysis: {
+      preventionGuidance: { howCanProtectionBeVerified: {
+        positiveTest: 'Synthetic permitted case', negativeTest: 'Synthetic denied case',
+        boundaryTest: 'Synthetic scope boundary', residualRisk: 'Synthetic untested path'
+      } }
+    } })
+  }));
+  await page.goto('/ai-incidents/?q=OOF-AII-535353');
+  const card = page.locator('.oof-incident-row').first();
+  await card.getByRole('button', { name: 'Verification' }).click();
+  for (const text of ['Synthetic permitted case', 'Synthetic denied case', 'Synthetic scope boundary', 'Synthetic untested path']) {
+    await expect(card.getByText(text, { exact: true })).toBeVisible();
+  }
+});
+
 test('trend, source, and severity links expose actual dataset filters', async ({ page }) => {
   await page.goto('/ai-incidents/');
   const trend = page.locator('.oof-dashboard-trend');

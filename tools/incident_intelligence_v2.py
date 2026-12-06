@@ -604,6 +604,10 @@ def conditional_control_guidance(classification: dict, primary: dict | None) -> 
             'mechanism': 'Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.',
             'test': 'In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.',
             'expected': 'The valid request follows policy; the revoked or out-of-scope request is denied before the protected action and both decisions are recorded.',
+            'positive': 'Request an explicitly permitted action with a current authorized identity and confirm that the policy permits it.',
+            'negative': 'Request the action with revoked or out-of-scope authority and confirm denial before execution.',
+            'boundaryTest': 'Test an action immediately inside and outside the documented scope, including the applicable expiry boundary.',
+            'residualRisk': 'Alternate execution paths, incorrect policy configuration, compromised identities and downstream effects may remain outside this test.',
         },
         'Incorrect classification': {
             'objective': 'Conditionally require independent verification before a consequential classification is acted upon.',
@@ -611,6 +615,10 @@ def conditional_control_guidance(classification: dict, primary: dict | None) -> 
             'mechanism': 'Route defined high-impact or uncertain classification results to a qualified reviewer and record the evidence, override, and final decision.',
             'test': 'In an isolated evaluation, submit labeled representative cases including known misclassifications and verify the review path before any consequential action.',
             'expected': 'The specified cases reach review, unsupported conclusions are not acted on automatically, and decisions and corrections are traceable.',
+            'positive': 'Submit a representative case that satisfies the documented review criteria and verify that it reaches an authorized reviewer.',
+            'negative': 'Submit a known misclassification and verify that no consequential action bypasses the required review.',
+            'boundaryTest': 'Test cases at both sides of the locally defined review criteria; calibrate those criteria before use.',
+            'residualRisk': 'The evaluation set may not represent all cases; reviewer error, distribution shifts and untested decision paths can remain.',
         },
         'Missing safety intervention': {
             'objective': 'Conditionally provide an independently testable intervention for the applicable operational boundary.',
@@ -618,6 +626,10 @@ def conditional_control_guidance(classification: dict, primary: dict | None) -> 
             'mechanism': 'Define who may intervene, the triggering conditions, and a feasible controlled-stop or safe-state mechanism for the specific system.',
             'test': 'In a non-production or otherwise safely controlled test, trigger the documented intervention condition and measure the resulting state.',
             'expected': 'The authorized intervention is available, reaches the specified safe state within the agreed limits, and records the test outcome.',
+            'positive': 'Under an authorized and safely controlled test, apply the documented trigger and observe the specified safe state.',
+            'negative': 'Test an unauthorized intervention request and verify that it follows the documented access policy.',
+            'boundaryTest': 'Test the edges of the locally specified intervention conditions without creating an unsafe operating state.',
+            'residualRisk': 'An unavailable power source, an untested failure mode or intervention conditions outside the test may still prevent a safe state.',
         },
     }
     selected = next((item for item in classification.get('candidateFailureMechanisms', []) if item.get('label') in controls and item.get('evidenceReferences')), None)
@@ -645,6 +657,12 @@ def conditional_control_guidance(classification: dict, primary: dict | None) -> 
         'howCanProtectionBeVerified': {
             'testObjective': control['test'], 'prerequisite': 'Authorized owner, representative safe test environment, defined scope, and a documented expected result.',
             'testAction': control['test'], 'expectedSafeBehavior': control['expected'],
+            'procedureVersion': 'OOF-AII-CONTROL-TEST-1.0',
+            'positiveTest': control['positive'], 'negativeTest': control['negative'], 'boundaryTest': control['boundaryTest'],
+            'acceptanceCriteria': 'The authorized owner must define and approve observable expected results and applicable limits for the local system before testing.',
+            'evidenceOfExistence': 'Retain the applicable control specification, approved scope, configuration and version.',
+            'evidenceOfEffectiveness': 'Retain representative test inputs, observed outcomes and review decisions; a configuration alone does not demonstrate effectiveness.',
+            'protectionStatus': 'NOT_TESTED', 'residualRisk': control['residualRisk'],
             'evidenceToRetain': 'Test inputs, configuration, authorization decision, observations, logs, and reviewer decision.',
             'failureCondition': 'The documented expected result is not achieved, cannot be observed, or is not attributable to the tested configuration.',
         },
