@@ -113,3 +113,37 @@ def enrich_candidates(candidates: list, existing: list, fetch=fetch_detail, limi
             item["sourceEvidenceLastError"] = {key: value for key, value in failure.items() if key != "sourceId"}
             failures.append(failure)
     return {"attempted": processed, "enriched": processed - len(failures), "failures": failures}
+
+
+def record_context_leads(candidates: list, leads: list) -> int:
+    """Record attributable leads without approving, merging, or rejecting cases."""
+    by_source = {}
+    for item in candidates:
+        if item.get("candidateKind") != "source-review":
+            continue
+        for source in (item.get("record") or {}).get("sources") or []:
+            source_id = str(source.get("sourceId") or "")
+            if source_id in by_source:
+                raise ValueError("Ambiguous source identifier")
+            by_source[source_id] = item
+    prepared = []
+    seen = set()
+    for lead in leads:
+        source_id = str(lead.get("sourceId") or "")
+        urls = lead.get("urls")
+        note = str(lead.get("note") or "").strip()
+        if source_id in seen or source_id not in by_source or not SOURCE_ID.fullmatch(source_id):
+            raise ValueError("Unknown, invalid, or repeated source identifier")
+        if not isinstance(urls, list) or not urls or any(not isinstance(url, str) or not public_article_url(url) for url in urls):
+            raise ValueError("Context leads must contain safe public HTTPS links without query parameters")
+        if not note or len(note) > 500:
+            raise ValueError("A concise context limitation is required")
+        seen.add(source_id)
+        item = by_source[source_id]
+        prepared.append((item, {"status": "CONTEXT_ONLY_NOT_VERIFIED", "candidateFingerprint": item.get("fingerprint"),
+                                "recordedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                                "urls": list(dict.fromkeys(urls)), "note": note,
+                                "limitation": "Potentially related context only; exact event identity, independence and publication eligibility require review."}))
+    for item, research in prepared:
+        item["sourceResearch"] = research
+    return len(prepared)

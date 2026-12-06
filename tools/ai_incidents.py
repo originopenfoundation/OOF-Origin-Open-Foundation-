@@ -218,7 +218,7 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
         }
         previous = queued.get(key) or {}
         if previous.get("fingerprint") == fingerprint:
-            for field in ("sourceEvidence", "sourceEvidenceAttempts", "sourceEvidenceLastError"):
+            for field in ("sourceEvidence", "sourceEvidenceAttempts", "sourceEvidenceLastError", "sourceResearch"):
                 if field in previous:
                     entry[field] = previous[field]
         if key in queued:
@@ -280,6 +280,8 @@ def review_source_candidate(source_id: str, decision: str, reviewer: str, reason
              "oofApproval": False}
     if entry.get("sourceEvidence"):
         event["sourceEvidenceSnapshot"] = json.loads(json.dumps(entry["sourceEvidence"], ensure_ascii=False))
+    if entry.get("sourceResearch"):
+        event["sourceResearchSnapshot"] = json.loads(json.dumps(entry["sourceResearch"], ensure_ascii=False))
     payload.setdefault("sourceReviewHistory", []).append(event)
     if decision == "reject":
         payload["candidates"].remove(entry)

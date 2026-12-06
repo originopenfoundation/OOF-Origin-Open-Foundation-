@@ -1,9 +1,10 @@
+import copy
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools.ai_incidents import queue_candidates, read_json, review_source_candidate
-from tools.oecd_source_evidence import enrich_candidates, normalize_detail
+from tools.oecd_source_evidence import enrich_candidates, normalize_detail, record_context_leads
 
 
 def candidate():
@@ -21,6 +22,22 @@ def detail():
 
 
 class OECDSourceEvidenceTests(unittest.TestCase):
+    def test_context_is_explicitly_unverified_and_does_not_approve(self):
+        rows = [candidate()]
+        self.assertEqual(record_context_leads(rows, [{"sourceId": "oecd:2026-12-05-0549", "urls": ["https://example.org/report"], "note": "Possible context only."}]), 1)
+        self.assertEqual(rows[0]["sourceResearch"]["status"], "CONTEXT_ONLY_NOT_VERIFIED")
+        self.assertTrue(rows[0]["record"]["sourceReviewRequired"])
+        self.assertEqual(rows[0]["candidateKind"], "source-review")
+
+    def test_invalid_context_batch_does_not_modify_candidates(self):
+        valid = {"sourceId": "oecd:2026-12-05-0549", "urls": ["https://example.org/report"], "note": "Context only."}
+        for invalid in [dict(valid, urls=["https://example.org/report?secret=value"]), dict(valid, sourceId="oecd:unknown"), valid]:
+            rows = [candidate()]
+            original = copy.deepcopy(rows)
+            with self.assertRaises(ValueError):
+                record_context_leads(rows, [valid, invalid])
+            self.assertEqual(rows, original)
+
     def test_metadata_is_review_only_and_matching_is_not_corroboration(self):
         rows = [candidate()]
         existing = [{"id": "OOF-AII-EXISTING", "sources": [{"sourceId": "aiid:123"}]}]
@@ -63,13 +80,16 @@ class OECDSourceEvidenceTests(unittest.TestCase):
             queue_candidates([record], [], path)
             payload = read_json(path, {})
             payload["candidates"][0]["sourceEvidence"] = {"reviewStatus": "PENDING_REVIEW"}
+            payload["candidates"][0]["sourceResearch"] = {"status": "CONTEXT_ONLY_NOT_VERIFIED"}
             from tools.ai_incidents import write_atomic_json
             write_atomic_json(path, payload)
             queue_candidates([record], [], path)
             self.assertIn("sourceEvidence", read_json(path, {})["candidates"][0])
+            self.assertIn("sourceResearch", read_json(path, {})["candidates"][0])
             changed = {**record, "title": "Changed source text"}
             queue_candidates([changed], [], path)
             self.assertNotIn("sourceEvidence", read_json(path, {})["candidates"][0])
+            self.assertNotIn("sourceResearch", read_json(path, {})["candidates"][0])
 
     def test_review_history_keeps_evidence_after_a_decision(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -77,10 +97,12 @@ class OECDSourceEvidenceTests(unittest.TestCase):
             queue_candidates([candidate()["record"]], [], path)
             payload = read_json(path, {})
             payload["candidates"][0]["sourceEvidence"] = {"reviewStatus": "PENDING_REVIEW"}
+            payload["candidates"][0]["sourceResearch"] = {"status": "CONTEXT_ONLY_NOT_VERIFIED"}
             from tools.ai_incidents import write_atomic_json
             write_atomic_json(path, payload)
             event = review_source_candidate("oecd:2026-12-05-0549", "reject", "reviewer", "Insufficient evidence", [], path)
             self.assertEqual(event["sourceEvidenceSnapshot"]["reviewStatus"], "PENDING_REVIEW")
+            self.assertEqual(event["sourceResearchSnapshot"]["status"], "CONTEXT_ONLY_NOT_VERIFIED")
             self.assertEqual(len(read_json(path, {})["sourceReviewHistory"]), 1)
 
 
