@@ -597,10 +597,11 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
 
     name = "AIIDWeeklyExcelAdapter"
 
-    def __init__(self, workbook_bytes: bytes | None = None, snapshot_url: str | None = None, history_cursor=None):
+    def __init__(self, workbook_bytes: bytes | None = None, snapshot_url: str | None = None, history_cursor=None, latest_seen_id=None):
         self.workbook_bytes = workbook_bytes
         self.snapshot_url = snapshot_url
         self.history_cursor = history_cursor
+        self.latest_seen_id = latest_seen_id
 
     @staticmethod
     def _request(url: str) -> bytes:
@@ -635,7 +636,6 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
         return self.snapshot_url
 
     def fetch_new_records(self, since: str | None) -> list[dict]:
-        del since
         snapshot_url = self._latest_snapshot_url()
         workbook_bytes = self.workbook_bytes or self._request(snapshot_url)
         workbook = load_workbook(io.BytesIO(workbook_bytes), read_only=True, data_only=True)
@@ -644,9 +644,17 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
         rows = [dict(zip(headers, values)) for values in sheet.iter_rows(min_row=4, values_only=True)]
         rows = [row for row in rows if row.get("Incident ID") and row.get("title")]
 
-        # Keep the browser payload bounded while retaining recent activity and
-        # every currently classified country needed by the public map.
+        # Preserve a bounded historical batch, but do not cap newly seen IDs.
         newest = sorted(rows, key=lambda row: int(row["Incident ID"]), reverse=True)[:100]
+        newly_seen = [row for row in rows if self.latest_seen_id is not None and int(row["Incident ID"]) > int(self.latest_seen_id)]
+        def as_utc(value):
+            try:
+                parsed = value if isinstance(value, datetime) else datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+            except (TypeError, ValueError):
+                return None
+        checkpoint = as_utc(since) if since else None
+        modified = [row for row in rows if checkpoint and (stamp := as_utc(row.get("Date Modified"))) and stamp > checkpoint]
         located = [row for row in rows if str(row.get("Country Code") or "").strip()]
         historical = []
         if self.history_cursor != 'complete' and newest:
@@ -660,7 +668,9 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
                 self.history_cursor = min(int(row['Incident ID']) for row in historical)
             elif not eligible:
                 self.history_cursor = 'complete'
-        selected = {int(row["Incident ID"]): row for row in newest + located + historical}
+        selected = {int(row["Incident ID"]): row for row in newest + newly_seen + modified + located + historical}
+        if rows:
+            self.latest_seen_id = max(int(row["Incident ID"]) for row in rows)
         return [{**row, "_snapshotUrl": snapshot_url} for row in selected.values()]
 
     def normalize(self, record: dict) -> dict:
@@ -734,7 +744,7 @@ class AIIDWeeklyExcelAdapter(SourceAdapter):
 
     def metadata(self) -> dict:
         return {"name": self.name, "mode": "weekly-snapshot", "snapshotUrl": self.snapshot_url,
-                "historyCursor": self.history_cursor}
+                "historyCursor": self.history_cursor, "latestSeenId": self.latest_seen_id}
 
 
 class _OECDIncidentListParser(HTMLParser):
@@ -1518,6 +1528,11 @@ def sync() -> dict:
         try:
             if isinstance(adapter, AIIDWeeklyExcelAdapter):
                 adapter.history_cursor = source_state.get("historyCursor")
+                known_ids = [int(source_id[5:]) for record in repository.list()
+                             for source in record.get("sources") or []
+                             if (source_id := str(source.get("sourceId") or "")).startswith("aiid:") and source_id[5:].isdigit()]
+                adapter.latest_seen_id = source_state.get("latestSeenId", max(known_ids) if known_ids else None)
+                prior_latest_seen_id = adapter.latest_seen_id
             raw = adapter.fetch_new_records(source_state.get("lastSuccessfulSync"))
             normalized = []
             rejected = 0
@@ -1528,6 +1543,10 @@ def sync() -> dict:
                 except (ValueError, TypeError, KeyError) as error:
                     rejected += 1
                     totals['sourceWarnings'].append({'source': adapter.name, 'error': f'Record rejected: {error}'})
+            if rejected and isinstance(adapter, AIIDWeeklyExcelAdapter):
+                # Retry both ranges on the next run when any record was rejected.
+                adapter.history_cursor = source_state.get("historyCursor")
+                adapter.latest_seen_id = prior_latest_seen_id
             existing = repository.list()
             queue_result = queue_candidates(normalized, existing)
             totals["recordsRetrieved"] += len(raw)
@@ -1536,9 +1555,9 @@ def sync() -> dict:
             totals["changedCandidates"] += queue_result["changedCandidates"]
             totals["duplicatesDetected"] += max(0, len(raw) - queue_result["added"] - queue_result["refreshed"])
             state["sources"][adapter.name] = {
-                "lastAttemptedSync": attempted, "lastSuccessfulSync": now_iso(),
+                "lastAttemptedSync": attempted, "lastSuccessfulSync": source_state.get("lastSuccessfulSync") if rejected and isinstance(adapter, AIIDWeeklyExcelAdapter) else now_iso(),
                 "recordsRetrieved": len(raw), "recordsQueued": queue_result["added"], "recordsRejected": rejected,
-                "duplicatesDetected": max(0, len(raw) - queue_result["added"] - queue_result["refreshed"]), "syncStatus": "success", "sourceErrors": [],
+                "duplicatesDetected": max(0, len(raw) - queue_result["added"] - queue_result["refreshed"]), "syncStatus": "partial" if rejected else "success", "sourceErrors": [],
                 **adapter.metadata(),
             }
         except Exception as error:  # keep source failures isolated

@@ -357,6 +357,28 @@ class IncidentDomainTests(unittest.TestCase):
             self.assertEqual(len(paused.fetch_new_records(None)), 100)
             self.assertEqual(paused.history_cursor, 126)
 
+    def test_aiid_new_records_are_not_capped_at_one_hundred(self):
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = 'Incidents'
+        sheet.append(['AI Incident Database export'])
+        sheet.append(['INCIDENT IDENTITY'])
+        sheet.append(['Incident ID', 'date', 'title', 'Country Code', 'Date Modified'])
+        for number in range(1, 326):
+            modified = datetime(2026, 12, 6) if number == 1 else datetime(2020, 1, 1)
+            sheet.append([number, datetime(2020, 1, 1), f'Incident {number}', None, modified])
+        output = io.BytesIO()
+        workbook.save(output)
+        adapter = incidents.AIIDWeeklyExcelAdapter(
+            workbook_bytes=output.getvalue(), snapshot_url='https://example.test/snapshot.xlsx',
+            history_cursor='complete', latest_seen_id=100,
+        )
+        rows = adapter.fetch_new_records('2026-12-05T00:00:00Z')
+        selected = {row['Incident ID'] for row in rows}
+        self.assertTrue(set(range(101, 326)).issubset(selected))
+        self.assertIn(1, selected)
+        self.assertEqual(adapter.metadata()['latestSeenId'], 325)
+
     def test_country_and_architecture_are_inferred_from_incident_context(self):
         item = record(title="License plate reader misread a plate in New Mexico")
         item["summary"] = "The automated system produced an incorrect match."
