@@ -1058,6 +1058,7 @@ function createIncidentCard(incident, architectureLinks) {
     },
   };
   const buttons = [];
+  let panelRequest = 0;
   Object.entries(sections).forEach(([label, makeContent]) => {
     const button = element("button", "oof-card-panel-button", label);
     button.type = "button";
@@ -1068,9 +1069,30 @@ function createIncidentCard(incident, architectureLinks) {
       buttons.forEach((other) => other.setAttribute("aria-expanded", "false"));
       panel.hidden = !opening;
       panel.replaceChildren();
+      const request = ++panelRequest;
       if (opening) {
         button.setAttribute("aria-expanded", "true");
         panel.append(makeContent());
+        if (label === "Prevention" || label === "Verification") {
+          repository.detail(incident.slug).then((record) => {
+            if (request !== panelRequest || panel.hidden) return;
+            const guidance = record.automatedAnalysis?.preventionGuidance;
+            if (!guidance) return;
+            if (label === "Prevention") {
+              const control = guidance.whatShouldBeImplemented || {};
+              if (control.governanceBoundary) addRow(panel, "Governance boundary", control.governanceBoundary);
+              if (control.expectedBehavior) addRow(panel, "Expected protective behavior", control.expectedBehavior);
+            } else {
+              const verification = guidance.howCanProtectionBeVerified || {};
+              if (verification.prerequisite) addRow(panel, "Test prerequisites", verification.prerequisite);
+              if (verification.expectedSafeBehavior) addRow(panel, "Expected safe behavior", verification.expectedSafeBehavior);
+              if (verification.evidenceToRetain) addRow(panel, "Evidence to retain", verification.evidenceToRetain);
+              if (verification.failureCondition) addRow(panel, "Failure condition", verification.failureCondition);
+            }
+          }).catch(() => {
+            if (request === panelRequest && !panel.hidden) addRow(panel, "Details", "Additional assessment details are temporarily unavailable.");
+          });
+        }
       }
     });
     buttons.push(button);

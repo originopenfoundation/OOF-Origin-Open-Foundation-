@@ -61,6 +61,16 @@ test('an unavailable analysis is neutral and does not claim an architecture', as
   await expect(card).not.toContainText('Candidate applicability');
 });
 
+test('verification expands actual evidence requirements without claiming protection', async ({ page }) => {
+  await page.goto('/ai-incidents/?q=OOF-AII-535353');
+  const card = page.locator('.oof-incident-row').first();
+  await expect(card).toContainText('OOF-AII-535353');
+  await card.getByRole('button', { name: 'Verification' }).click();
+  await expect(card.getByText('Test prerequisites', { exact: true })).toBeVisible();
+  await expect(card.getByText('Evidence to retain', { exact: true })).toBeVisible();
+  await expect(card.getByText('Failure condition', { exact: true })).toBeVisible();
+});
+
 test('trend, source, and severity links expose actual dataset filters', async ({ page }) => {
   await page.goto('/ai-incidents/');
   const trend = page.locator('.oof-dashboard-trend');
