@@ -10,9 +10,12 @@ function rank(index, query, lang, disabled=new Set(), limit=5) {
   if(terms.every(t=>['oof','originopen','foundation'].includes(t)))return (index.resources||[]).filter(r=>!disabled.has(r.resource_id)&&r.provenance?.sourcePath==='index.html').map(resource=>({resource,score:1}));
   const scored=(index.resources||[]).filter(r=>!disabled.has(r.resource_id)).map(r=>{
     const title=(r.title||'').toLocaleLowerCase(), meta=[...(r.keywords||[]),...(r.topics||[]),r.architecture||'',r.parent_standard||'',r.module||''].join(' ').toLocaleLowerCase();
-    // Cache one flat normalized body, not a Set of separately allocated words.
-    if(!tokenCache.has(r))tokenCache.set(r,{title:tokens(title),meta:tokens(meta),body:normalized((r.chunks||[]).map(c=>c.text).join(' '))});
-    let score=0,matched=0,anchors=0;const {title:titleWords,meta:metaWords,body:bodyWords}=tokenCache.get(r);
+    if(!tokenCache.has(r))tokenCache.set(r,{title:tokens(title),meta:tokens(meta)});
+    const cached=tokenCache.get(r),{title:titleWords,meta:metaWords}=cached;
+    // A title or metadata anchor is mandatory; avoid caching irrelevant bodies.
+    if(!terms.some(term=>titleWords.has(term)||metaWords.has(term)))return {resource:r,score:0};
+    if(cached.body===undefined)cached.body=normalized((r.chunks||[]).map(c=>c.text).join(' '));
+    let score=0,matched=0,anchors=0;const bodyWords=cached.body;
     for(const [i,term] of terms.entries()){const direct=titleWords.has(term)||metaWords.has(term),body=boundaries[i].test(bodyWords);if(direct||body)matched++;if(direct){score+=10;anchors++;}else if(body)score+=1;}
     if(!anchors||matched<Math.max(1,Math.ceil(terms.length*0.6)))return {resource:r,score:0};
     const cleanTitle=normalized(r.title).replace(/^oof[®™]?\s*/,'');
