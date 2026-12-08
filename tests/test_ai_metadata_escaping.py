@@ -9,6 +9,18 @@ from tools import build_ai_compatibility as build
 
 
 class MetadataEscapingTest(unittest.TestCase):
+    def test_semantic_wrapper_is_idempotent_for_generated_pages(self):
+        bodies = ('<div id="header"></div>\n  <section>Body</section><div id="footer"></div>',
+                  '<div id="header"></div><main class="content">\n  <section>Body</section></main>')
+        with tempfile.TemporaryDirectory() as directory:
+            for body in bodies:
+                page = Path(directory) / 'page.html'
+                page.write_text('<html><body>' + body + '</body></html>', encoding='utf-8')
+                build.inject_semantic_structure(page)
+                once = page.read_text(encoding='utf-8')
+                build.inject_semantic_structure(page)
+                self.assertEqual(once, page.read_text(encoding='utf-8'))
+
     def test_title_and_json_backslashes_are_not_treated_as_replacement_escapes(self):
         with tempfile.TemporaryDirectory() as directory:
             page = Path(directory) / "incident.html"

@@ -674,7 +674,7 @@ def inject_semantic_structure(path: Path) -> None:
 
     if re.search(r"<main\b", source, re.I):
             source = re.sub(
-                r"(<main\b[^>]*>)",
+                r"(<main\b[^>]*>)\s*",
                 rf'\1\n{SEMANTIC_START}\n<article class="oof-semantic-article">',
                 source,
                 count=1,
@@ -688,7 +688,7 @@ def inject_semantic_structure(path: Path) -> None:
             header = re.search(r'<div\s+id=["\']header["\'][^>]*>\s*</div>', source, re.I)
             if header:
                 opening = f'\n{SEMANTIC_START}\n<main class="oof-semantic-main"><article class="oof-semantic-article">\n'
-                source = source[: header.end()] + opening + source[header.end() :]
+                source = source[: header.end()] + opening + source[header.end() :].lstrip()
                 boundaries = [
                     (re.search(r'<div\s+id=["\']footer["\'][^>]*>', source[header.end() :], re.I), True),
                     (re.search(r"<footer\b", source[header.end() :], re.I), True),
