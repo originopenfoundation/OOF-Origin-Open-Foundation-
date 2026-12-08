@@ -74,6 +74,9 @@ jobs:
       - name: Validate localized access pages
         run: python -m unittest tests.test_localization
 
+      - name: Validate SAGA publication
+        run: python -m unittest tests.test_saga_publication
+
       - name: Verify generated files are current
         shell: bash
         run: |

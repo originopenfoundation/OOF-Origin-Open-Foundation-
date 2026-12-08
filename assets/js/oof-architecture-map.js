@@ -45,13 +45,16 @@
     title.textContent = item.displayName || `${item.acronym} — ${item.name}`;
     selectedStatus.textContent = item.type === "reference-model" ? "Reference Model" : item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture";
     links.replaceChildren();
+    note.textContent = item.acronym === "SAGA"
+      ? "Final draft; canonical adoption is pending."
+      : "Official architecture information will become available upon completion.";
 
-    if (item.status === "development") {
+    if (item.status === "development" && item.acronym !== "SAGA") {
       note.hidden = false;
       frame.hidden = true;
       frame.removeAttribute("src");
     } else {
-      note.hidden = true;
+      note.hidden = item.status !== "development";
       const primary = item.primaryPage || item.pages[0];
       frame.src = primary.url;
       frame.hidden = false;
