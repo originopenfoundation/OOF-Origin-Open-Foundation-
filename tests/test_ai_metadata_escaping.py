@@ -11,15 +11,26 @@ from tools import build_ai_compatibility as build
 class MetadataEscapingTest(unittest.TestCase):
     def test_semantic_wrapper_is_idempotent_for_generated_pages(self):
         bodies = ('<div id="header"></div>\n  <section>Body</section><div id="footer"></div>',
-                  '<div id="header"></div><main class="content">\n  <section>Body</section></main>')
+                  '<div id="header"></div><main class="oof-discovery-shell">\n  <section>Body</section></main>')
         with tempfile.TemporaryDirectory() as directory:
+            localized = Path(directory) / 'de'
+            localized.mkdir()
             for body in bodies:
-                page = Path(directory) / 'page.html'
+                page = localized / 'index.html'
                 page.write_text('<html><body>' + body + '</body></html>', encoding='utf-8')
                 build.inject_semantic_structure(page)
                 once = page.read_text(encoding='utf-8')
                 build.inject_semantic_structure(page)
                 self.assertEqual(once, page.read_text(encoding='utf-8'))
+
+    def test_existing_reference_page_preserves_source_text(self):
+        source = build.ROOT / 'content/rsga/rsga-rpas.html'
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'reference.html'
+            before = source.read_text(encoding='utf-8')
+            page.write_text(before, encoding='utf-8')
+            build.inject_semantic_structure(page)
+            self.assertEqual(before, page.read_text(encoding='utf-8'))
 
     def test_title_and_json_backslashes_are_not_treated_as_replacement_escapes(self):
         with tempfile.TemporaryDirectory() as directory:

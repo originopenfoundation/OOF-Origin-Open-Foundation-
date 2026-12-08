@@ -673,8 +673,9 @@ def inject_semantic_structure(path: Path) -> None:
     source = re.sub(r"</article>\s*" + re.escape(SEMANTIC_END) + r"\s*", "", source, flags=re.I)
 
     if re.search(r"<main\b", source, re.I):
+            generated_guide = bool(re.search(r'<main\s+class=["\']oof-discovery-shell["\']', source, re.I))
             source = re.sub(
-                r"(<main\b[^>]*>)\s*",
+                r"(<main\b[^>]*>)\s*" if generated_guide else r"(<main\b[^>]*>)",
                 rf'\1\n{SEMANTIC_START}\n<article class="oof-semantic-article">',
                 source,
                 count=1,
@@ -688,7 +689,10 @@ def inject_semantic_structure(path: Path) -> None:
             header = re.search(r'<div\s+id=["\']header["\'][^>]*>\s*</div>', source, re.I)
             if header:
                 opening = f'\n{SEMANTIC_START}\n<main class="oof-semantic-main"><article class="oof-semantic-article">\n'
-                source = source[: header.end()] + opening + source[header.end() :].lstrip()
+                remainder = source[header.end() :]
+                if path.parent.name in LOCALIZED_LANGUAGES:
+                    remainder = remainder.lstrip()
+                source = source[: header.end()] + opening + remainder
                 boundaries = [
                     (re.search(r'<div\s+id=["\']footer["\'][^>]*>', source[header.end() :], re.I), True),
                     (re.search(r"<footer\b", source[header.end() :], re.I), True),
