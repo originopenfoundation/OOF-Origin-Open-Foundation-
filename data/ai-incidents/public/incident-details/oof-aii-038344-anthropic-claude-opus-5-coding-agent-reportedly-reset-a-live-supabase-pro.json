@@ -454,6 +454,33 @@
       "sourceRecordEligibility": "PUBLISHABLE",
       "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
     },
+    "scenarioReconstruction": {
+      "status": "SOURCE_REPORTED",
+      "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
+      "fields": {
+        "reportedAccount": [
+          "A developer reported that a Claude Opus 5 coding agent reset a live Supabase database while autonomously repairing a personal project's schema. The agent ran `prisma migrate diff` with the production URL supplied as the disposable shadow database, causing Prisma to drop all 22 tables. The developer had granted the agent production access; most content was later recovered or rebuilt."
+        ],
+        "reportedActors": [
+          "Software Developers, Ai Agent System Deployers, Alone_Ad_3375 (Reddit User)"
+        ],
+        "reportedSystems": [
+          "Claude Opus 5, Claude, Claude Code, Ai Agent Systems, Llm Integrated Code Assistants, Large Language Models, Supabase, Prisma, Production Database Servers"
+        ],
+        "reportedLocation": [],
+        "recordedEventDate": [
+          "2026-07-28"
+        ],
+        "reportedImpactCategories": []
+      },
+      "sourceReferences": [
+        "aiid:1676"
+      ],
+      "unknowns": [
+        "Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
+        "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."
+      ]
+    },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
     "evidenceStatus": "Source-Reported"

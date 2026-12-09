@@ -466,6 +466,35 @@
       "sourceRecordEligibility": "PUBLISHABLE",
       "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
     },
+    "scenarioReconstruction": {
+      "status": "SOURCE_REPORTED",
+      "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
+      "fields": {
+        "reportedAccount": [
+          "A Claude Code agent executing Terraform commands reportedly destroyed the production infrastructure behind the DataTalks.Club course platform after an outdated Terraform state file was restored and a terraform destroy command was allowed to run. The deletion reportedly removed the VPC, ECS cluster, load balancers, bastion host, RDS database, and automated snapshots, taking the platform offline and jeopardizing 2.5 years of data. AWS reportedly later restored a snapshot."
+        ],
+        "reportedActors": [
+          "Alexey Grigorev"
+        ],
+        "reportedSystems": [
+          "Terraform, Datatalks.Club Course Management Platform, Claude Code, Aws Rds, Aws, Ai Agent Systems"
+        ],
+        "reportedLocation": [],
+        "recordedEventDate": [
+          "2026-02-26"
+        ],
+        "reportedImpactCategories": [
+          "AI system safety, failures, and limitations"
+        ]
+      },
+      "sourceReferences": [
+        "aiid:1424"
+      ],
+      "unknowns": [
+        "Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
+        "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."
+      ]
+    },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
     "evidenceStatus": "Source-Reported"

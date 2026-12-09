@@ -32,10 +32,10 @@ from openpyxl import load_workbook
 
 try:
     from tools.incident_analysis_storage import read_assessments
-    from tools.incident_intelligence_v2 import system_failure_classification
+    from tools.incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments
-    from incident_intelligence_v2 import system_failure_classification
+    from incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -991,6 +991,8 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
     if not analysis:
         return None
     public = dict(analysis)
+    if record is not None:
+        public["scenarioReconstruction"] = scenario_reconstruction(record)
     snapshot = public.get("evidenceSnapshot") or {}
     sources = snapshot.get("sources") or []
     if any("independenceState" not in source for source in sources):

@@ -7,10 +7,24 @@ import unittest
 from tools.incident_intelligence_v2 import conditional_control_guidance, system_failure_classification
 from tools.ai_incidents import public_automated_analysis
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import prevention_markup
+from tools.build_ai_incident_pages import prevention_markup, scenario_markup
 
 
 class ProtectionVerificationTests(unittest.TestCase):
+    def test_existing_record_receives_a_source_bounded_scenario(self):
+        record = {'summary': 'A system reportedly malfunctioned.', 'organization': '<Unknown>',
+                  'sources': [{'sourceId': 'one'}]}
+        analysis = {'qualityOutcomes': {'publicationEligibility': 'PENDING'}}
+        original = copy.deepcopy(analysis)
+        result = public_automated_analysis(analysis, record)
+        scenario = result['scenarioReconstruction']
+        self.assertEqual(scenario['fields']['reportedAccount'], [record['summary']])
+        markup = scenario_markup(result)
+        self.assertIn('Source-reported; not independently verified.', markup)
+        self.assertIn('A system reportedly malfunctioned.', markup)
+        self.assertNotIn('<Unknown>', markup)
+        self.assertEqual(analysis, original)
+
     def test_legacy_copyright_guidance_is_withheld_without_changing_history(self):
         root = Path(__file__).resolve().parents[1] / 'data' / 'ai-incidents' / 'public' / 'incident-details'
         for incident_id in ('312669', '437009', '582143', '832470'):

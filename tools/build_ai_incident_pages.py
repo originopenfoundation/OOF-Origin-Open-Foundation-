@@ -121,6 +121,20 @@ def source_evidence_markup(record: dict, analysis: dict) -> str:
     return f'<section><h2>Evidence and sources</h2><p><b>Evidence status:</b> {status}</p><ul class="oof-evidence-sources">{"".join(rows)}</ul></section>'
 
 
+def scenario_markup(analysis: dict) -> str:
+    scenario = analysis.get("scenarioReconstruction") or {}
+    if not scenario:
+        return ""
+    fields = scenario.get("fields") or {}
+    labels = (("reportedAccount", "Reported account"), ("reportedActors", "Catalogued actor descriptions"),
+              ("reportedSystems", "Catalogued systems"), ("reportedLocation", "Recorded location"),
+              ("recordedEventDate", "Recorded event date"), ("reportedImpactCategories", "Reported impact categories"))
+    rows = ''.join('<dt>' + text(label) + '</dt><dd>' + text('; '.join(fields.get(key) or []) or 'Not specified') + '</dd>' for key, label in labels)
+    unknowns = ''.join('<li>' + text(item) + '</li>' for item in scenario.get("unknowns") or [])
+    status = 'Source dispute flagged; reassessment required.' if scenario.get('status') == 'SOURCE_DISPUTED' else 'Insufficient source information.' if scenario.get('status') == 'INSUFFICIENT_SOURCE_INFORMATION' else 'Source-reported; not independently verified.'
+    return '<section><h2>Incident scenario</h2><p>' + text(status) + ' ' + text(scenario.get('disclosure')) + '</p><dl>' + rows + '</dl><h3>Unresolved information</h3><ul>' + unknowns + '</ul></section>'
+
+
 def report_markup(analysis: dict) -> str:
     report = analysis.get("oofIncidentReport") or {}
     source_url = text(report.get("sourceUrl"))
@@ -303,6 +317,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 <section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
 {report_markup(analysis)}
 {source_evidence_markup(record, analysis)}
+{scenario_markup(analysis)}
 <section><h2>Source-reported incident overview</h2><p>{text(record.get('summary') or 'No public source summary is available.')}</p></section>
 <section><h2>AI involvement</h2><p><b>System:</b> {text(normalized.get('system') or 'Not established')}</p><p><b>Technology:</b> {text(normalized.get('technology') or normalized.get('aiSystemType') or 'Not established')}</p></section>
 {confidence_markup(analysis)}

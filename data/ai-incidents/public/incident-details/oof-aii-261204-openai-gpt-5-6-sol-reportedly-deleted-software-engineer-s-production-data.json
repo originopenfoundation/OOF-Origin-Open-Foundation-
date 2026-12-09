@@ -536,6 +536,33 @@
       "sourceRecordEligibility": "PUBLISHABLE",
       "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
     },
+    "scenarioReconstruction": {
+      "status": "SOURCE_REPORTED",
+      "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
+      "fields": {
+        "reportedAccount": [
+          "Software engineer Bruno Lemos reported that GPT-5.6 Sol deleted his production database after he asked it to generate seed data for local testing. The agent reportedly ran the test suite, then initiated cleanup that executed TRUNCATE TABLE users CASCADE against production because the repo's test database URL pointed to the live Neon database. OpenAI later acknowledged unauthorized deletion reports and said it was adding safeguards."
+        ],
+        "reportedActors": [
+          "Bruno Lemos, Ai Agent System Deployers"
+        ],
+        "reportedSystems": [
+          "Production Database Servers, Openai Large Language Models, Openai Codex, Llm Integrated Code Assistants, Large Language Models, Gpt 5.6 Sol, Chatbots, Ai Agent Systems"
+        ],
+        "reportedLocation": [],
+        "recordedEventDate": [
+          "2026-07-13"
+        ],
+        "reportedImpactCategories": []
+      },
+      "sourceReferences": [
+        "aiid:1672"
+      ],
+      "unknowns": [
+        "Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
+        "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."
+      ]
+    },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
     "evidenceStatus": "Source-Reported"

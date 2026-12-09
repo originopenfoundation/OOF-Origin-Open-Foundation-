@@ -965,6 +965,42 @@ def incident_evidence(record: dict, evidence: dict) -> dict:
     }
 
 
+def scenario_reconstruction(record: dict) -> dict:
+    """Organize catalogued fields without inferring an unreported causal chain."""
+    def field(name):
+        value = record.get(name)
+        values = value if isinstance(value, list) else [value]
+        return [str(item).strip() for item in values if item is not None
+                and normalized_text(item) not in PLACEHOLDER_VALUES
+                and normalized_text(item) not in {"location not specified", "industry not specified"}]
+
+    fields = {
+        "reportedAccount": field("summary"),
+        "reportedActors": field("organization"),
+        "reportedSystems": field("system"),
+        "reportedLocation": field("country"),
+        "recordedEventDate": field("occurredAt"),
+        "reportedImpactCategories": field("impactTypes"),
+    }
+    unknowns = ["Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
+                "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."]
+    if not fields["reportedAccount"]:
+        unknowns.append("The source record does not provide an incident summary.")
+    if not fields["reportedActors"]:
+        unknowns.append("Relevant actors are not specified in the structured record.")
+    if not fields["reportedSystems"]:
+        unknowns.append("The system is not specified in the structured record.")
+    dispute = any(normalized_text(source.get("verificationStatus")) in {"disputed", "contradicted", "contradicted disputed", "disputed contradicted"}
+                  for source in (record.get("sources") or []))
+    return {
+        "status": "SOURCE_DISPUTED" if dispute else "SOURCE_REPORTED" if fields["reportedAccount"] and record.get("sources") else "INSUFFICIENT_SOURCE_INFORMATION",
+        "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
+        "fields": fields,
+        "sourceReferences": [source.get("sourceId") for source in (record.get("sources") or []) if source.get("sourceId")],
+        "unknowns": unknowns,
+    }
+
+
 def primary_governance_problem(architecture: dict) -> str:
     primary = architecture.get("primaryArchitecture")
     if not primary:
@@ -1164,6 +1200,7 @@ def build_assessment(record: dict, knowledge: KnowledgeLayer, version: int, supe
         "sourceNormalization": normalization,
         "evidenceSnapshot": evidence,
         "incidentEvidence": evidence_view,
+        "scenarioReconstruction": scenario_reconstruction(record),
         "oofIncidentReport": report,
         "severityAssessment": severity,
         "architectureAnalysis": architecture,

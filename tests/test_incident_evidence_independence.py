@@ -1,7 +1,7 @@
 import unittest
 import copy
 
-from tools.incident_intelligence_v2 import KnowledgeLayer, assessment_confidence, build_assessment, confidence_dimensions, evidence_snapshot, quality_outcomes, severity_assessment, uncertainty_notes
+from tools.incident_intelligence_v2 import KnowledgeLayer, assessment_confidence, build_assessment, confidence_dimensions, evidence_snapshot, quality_outcomes, scenario_reconstruction, severity_assessment, uncertainty_notes
 from tools.ai_incidents import public_automated_analysis
 
 
@@ -10,6 +10,26 @@ def record(sources):
 
 
 class IndependenceEvidenceTests(unittest.TestCase):
+    def test_scenario_reconstruction_preserves_attributed_fields_and_unknowns(self):
+        incident = {'id': 'TEST', 'summary': 'A malfunction was reported.', 'organization': 'Example',
+                    'system': 'AI system', 'country': 'Unknown', 'impactTypes': ['Service disruption'],
+                    'sources': [{'sourceId': 'report-1'}]}
+        original = copy.deepcopy(incident)
+        scenario = scenario_reconstruction(incident)
+        self.assertEqual(scenario['status'], 'SOURCE_REPORTED')
+        self.assertEqual(scenario['fields']['reportedAccount'], [incident['summary']])
+        self.assertEqual(scenario['fields']['reportedLocation'], [])
+        self.assertEqual(scenario['sourceReferences'], ['report-1'])
+        self.assertIn('not independently verified', scenario['disclosure'])
+        self.assertTrue(any('causal mechanism' in value for value in scenario['unknowns']))
+        self.assertEqual(incident, original)
+
+    def test_scenario_without_summary_or_sources_remains_incomplete(self):
+        scenario = scenario_reconstruction({'summary': 'Not specified', 'sources': []})
+        self.assertEqual(scenario['status'], 'INSUFFICIENT_SOURCE_INFORMATION')
+        self.assertEqual(scenario['fields']['reportedAccount'], [])
+        self.assertTrue(any('summary' in value for value in scenario['unknowns']))
+
     def test_severity_does_not_count_negated_harm_or_claim_calibrated_confidence(self):
         incident = {'title': 'Reported AI incident', 'summary': 'There were no deaths and no injury.', 'system': 'AI system'}
         result = severity_assessment(incident, {})
@@ -168,6 +188,7 @@ class IndependenceEvidenceTests(unittest.TestCase):
         incident.update({'title': 'Reported AI incident', 'system': 'AI agent systems',
                          'summary': 'An AI agent reportedly took an unauthorized action.'})
         analysis = build_assessment(incident, KnowledgeLayer(), 1, None, 'test', '2026-12-09T00:00:00Z')
+        self.assertEqual(analysis['scenarioReconstruction']['fields']['reportedAccount'], [incident['summary']])
         result = public_automated_analysis(analysis, incident)
         self.assertEqual(result['evidenceStatus'], 'Contradicted / Disputed')
         self.assertEqual(result['analysisStatus'], 'GOVERNANCE_ANALYSIS_PENDING')
