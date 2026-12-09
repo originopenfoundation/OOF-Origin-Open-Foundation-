@@ -6,8 +6,10 @@ test('report renders the stored assessment and prints without claiming verificat
   const record = {
     id: 'OOF-AII-645253', title: 'Source-reported test case', summary: 'Stored event summary',
     sources: [{ publisher: 'Example publisher', url: 'https://example.org/report' }],
-    automatedAnalysis: { engineVersion: 'test-engine', analysisVersion: 'test-methodology', createdAt: '2026-12-06T12:00:00Z',
+    automatedAnalysis: { engineVersion: 'test-engine', analysisVersion: 'test-analysis', architectureRegistryVersion: 'test-registry', createdAt: '2026-12-06T12:00:00Z',
       analysisStatus: 'AUTOMATED_ANALYSIS_AVAILABLE', reviewStatus: 'Not performed',
+      scenarioReconstruction: { disclosure: 'Stored scenario disclosure' },
+      preventionGuidanceReviewReason: 'Stored guidance review reason',
       preventionGuidance: { howCanProtectionBeVerified: { positiveTest: 'Stored positive test', protectionStatus: 'NOT_TESTED', residualRisk: 'Stored residual risk' } } }
   };
   await page.route(`**/incident-details/${slug}.json`, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(record) }));
@@ -17,6 +19,12 @@ test('report renders the stored assessment and prints without claiming verificat
   await expect(page.getByText('Stored event summary')).toBeVisible();
   await expect(page.getByText('Stored positive test')).toBeVisible();
   await expect(page.getByText('Stored residual risk')).toBeVisible();
+  await expect(page.getByText('test-analysis')).toBeVisible();
+  await expect(page.getByText('test-registry')).toBeVisible();
+  await expect(page.getByText('Stored scenario disclosure')).toBeVisible();
+  await expect(page.getByText('Stored guidance review reason')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Analysis version' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Knowledge registry version' })).toBeVisible();
   await expect(page.getByText('NOT_TESTED')).toBeVisible();
   await expect(page.getByText(/not a certificate/i)).toBeVisible();
   await expect(page.getByText('https://example.org/report')).toHaveAttribute('href', 'https://example.org/report');
@@ -43,7 +51,7 @@ test('real public record produces a printable PDF with its stored test details',
   await page.goto(`/ai-incidents/assessment-report/?incident=${actual}`);
   await expect(page.getByRole('heading', { name: record.title })).toBeVisible();
   if (record.automatedAnalysis.evidenceSnapshot?.sources?.some(source => !Object.hasOwn(source, 'independenceState'))) {
-    await expect(page.getByText('Legacy publisher grouping is not proof of independence. The original stored record is available in the JSON export.')).toBeVisible();
+    await expect(page.getByText('Legacy publisher grouping is not proof of independence. The JSON export contains the public case data, not necessarily the original stored assessment.')).toBeVisible();
     await expect(page.getByText('Only one independent source group is represented; corroboration is not established.')).toHaveCount(0);
   }
   await expect(page.getByText(record.automatedAnalysis.preventionGuidance.howCanProtectionBeVerified.positiveTest)).toBeVisible();

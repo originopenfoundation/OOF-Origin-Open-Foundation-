@@ -13,7 +13,7 @@ const isEmpty = value => value == null || value === '' || (Array.isArray(value) 
   (typeof value === 'object' && !Array.isArray(value) && !Object.keys(value).length);
 
 function renderValue(value) {
-  if (isEmpty(value)) return node('span', 'Not available in the stored assessment.');
+  if (isEmpty(value)) return node('span', 'Not available in the public assessment.');
   if (Array.isArray(value)) {
     const list = node('ul');
     value.forEach(item => { const li = node('li'); li.append(renderValue(item)); list.append(li); });
@@ -76,7 +76,7 @@ function renderReport(record) {
       reportEvidence.corroboration.independentSourceCount = null;
       reportEvidence.corroboration.status = 'Independence and corroboration not established in this legacy assessment';
     }
-    reportEvidence.displayLimitation = 'Legacy publisher grouping is not proof of independence. The original stored record is available in the JSON export.';
+    reportEvidence.displayLimitation = 'Legacy publisher grouping is not proof of independence. The JSON export contains the public case data, not necessarily the original stored assessment.';
     reportGaps = (assessment.evidenceGaps || []).map(gap =>
       typeof gap === 'string' && /independent source group/i.test(gap)
         ? 'Source independence and corroboration require review.' : gap);
@@ -90,11 +90,13 @@ function renderReport(record) {
   section('Assessment identity and evidence', [
     ['Assessment identity', assessment.assessmentIdentity], ['Assessment label', assessment.assessmentLabel],
     ['Analysis status', assessment.analysisStatus], ['Review status', assessment.reviewStatus],
-    ['Engine version', assessment.engineVersion], ['Methodology version', assessment.analysisVersion],
+    ['Engine version', assessment.engineVersion], ['Analysis version', assessment.analysisVersion],
+    ['Knowledge registry version', assessment.architectureRegistryVersion],
     ['Assessment timestamp', assessment.createdAt], ['Evidence snapshot', reportEvidence],
     ['Evidence and uncertainty', assessment.incidentEvidence], ['Assessment disclosure', assessment.assessmentDisclosure],
   ]);
   section('Analysis and applicability', [
+    ['Incident scenario', assessment.scenarioReconstruction], ['Severity assessment', assessment.severityAssessment],
     ['Primary governance problem', assessment.primaryGovernanceProblem], ['System failure classification', assessment.systemFailureClassification],
     ['Governance findings', assessment.governanceFindings], ['Evidence gaps', reportGaps],
     ['Architecture and methodology', assessment.architectureAnalysis], ['Could this happen to your system?', prevention.couldThisHappenToYourSystem],
@@ -103,9 +105,10 @@ function renderReport(record) {
     ['What should be implemented?', prevention.whatShouldBeImplemented],
     ['How can protection be verified?', prevention.howCanProtectionBeVerified],
     ['Methodological references', prevention.relevantMethodology], ['Evidence limitation', prevention.evidenceLimitation],
+    ['Guidance review reason', assessment.preventionGuidanceReviewReason],
     ['External technical mappings', assessment.externalTechnicalMappings],
   ]);
-  const json = node('a', 'Download the complete stored case data (JSON)');
+  const json = node('a', 'Download the public case data (JSON)');
   json.href = `/data/ai-incidents/public/incident-details/${encodeURIComponent(slug)}.json`;
   json.download = `${slug}.json`;
   content.append(json);
