@@ -9,6 +9,7 @@ import re
 
 import ai_incidents
 import build_ai_compatibility as discovery
+from incident_intelligence_v2 import normalized_incident_view
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -266,6 +267,7 @@ def history_markup(history: list[dict]) -> str:
 
 def build_incident_detail(record: dict, related: list[dict] | None = None, history: list[dict] | None = None) -> str:
     analysis = record.get("automatedAnalysis") or {}
+    normalized, _ = normalized_incident_view(record)
     evidence = analysis.get("incidentEvidence") or {}
     severity = (analysis.get("severityAssessment") or {}).get("level") or record.get("severity") or "Insufficient evidence"
     canonical = f"https://originopenfoundation.org/ai-incidents/incidents/{public_slug(record)}/"
@@ -301,7 +303,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 {report_markup(analysis)}
 {source_evidence_markup(record, analysis)}
 <section><h2>Source-reported incident overview</h2><p>{text(record.get('summary') or 'No public source summary is available.')}</p></section>
-<section><h2>AI involvement</h2><p><b>System:</b> {text(record.get('system') or 'Not established')}</p><p><b>Technology:</b> {text(record.get('technology') or record.get('aiSystemType') or 'Not established')}</p></section>
+<section><h2>AI involvement</h2><p><b>System:</b> {text(normalized.get('system') or 'Not established')}</p><p><b>Technology:</b> {text(normalized.get('technology') or normalized.get('aiSystemType') or 'Not established')}</p></section>
 {confidence_markup(analysis)}
 {list_markup('Known facts from the incident record', evidence.get('knownFacts') or [])}
 {list_markup('Reported claims', evidence.get('reportedClaims') or [])}

@@ -1038,6 +1038,22 @@ def public_automated_analysis(analysis: dict | None) -> dict | None:
             if isinstance(gap, str) and "independent source group" in gap.casefold() else gap
             for gap in (public.get("evidenceGaps") or [])
         ]
+    # Historical automated scores were heuristics, not calibrated confidence.
+    # Correct the public view without altering the immutable stored assessment.
+    if public.get("analysisType") == "Automated":
+        if public.get("assessmentConfidence") in {"High", "Moderate"}:
+            public["assessmentConfidence"] = "Limited"
+        dimensions = dict(public.get("confidenceDimensions") or {})
+        methodology = dict(dimensions.get("methodologicalAssignment") or {})
+        if methodology:
+            methodology.update({"level": "Evidence Insufficient" if methodology.get("level") == "Evidence Insufficient" else "Not independently verified", "score": None,
+                "disclosure": "Automated keyword and reference matches do not establish analytical correctness or calibrated confidence; authorized review is required."})
+            dimensions["methodologicalAssignment"] = methodology
+        source_confidence = dict(dimensions.get("sourceCorroboration") or {})
+        if source_confidence:
+            source_confidence["score"] = None
+            dimensions["sourceCorroboration"] = source_confidence
+        public["confidenceDimensions"] = dimensions
     outcomes = public.get("qualityOutcomes") or {}
     eligible = outcomes.get("publicationEligibility") == "PUBLISHABLE"
     public["analysisStatus"] = "AUTOMATED_ANALYSIS_AVAILABLE" if eligible else "GOVERNANCE_ANALYSIS_PENDING"

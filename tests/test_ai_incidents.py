@@ -41,6 +41,20 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_detail_page_uses_normalized_subject_without_mutating_source(self):
+        import copy
+        with mock.patch.object(sys, 'path', [str(ROOT / 'tools'), *sys.path]):
+            spec = importlib.util.spec_from_file_location('incident_detail_builder', ROOT / 'tools' / 'build_ai_incident_pages.py')
+            builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(builder)
+        item = {'id': 'OOF-AII-123456', 'title': 'Reported incident', 'system': 'no',
+                'technology': 'unknown', 'aiSystemType': 'unknown', 'sources': []}
+        original = copy.deepcopy(item)
+        page = builder.build_incident_detail(item)
+        self.assertIn('<b>System:</b> Not established', page)
+        self.assertIn('<b>Technology:</b> Not established', page)
+        self.assertEqual(item, original)
+
     def test_questions_use_neutral_subjects_when_source_identity_is_unknown(self):
         source = {'organization': 'Unknown Operators, Scammers', 'system': 'Unknown Generative AI Systems, Large Language Models'}
         original = dict(source)

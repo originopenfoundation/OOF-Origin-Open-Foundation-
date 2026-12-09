@@ -847,19 +847,13 @@ def architecture_analysis(record: dict, knowledge: KnowledgeLayer) -> dict:
 def assessment_confidence(record: dict, evidence: dict, architecture: dict) -> str:
     if architecture["status"] == "INSUFFICIENT_EVIDENCE" or not record.get("summary"):
         return "Evidence Insufficient"
-    corroborated = corroboration_established(evidence)
-    populated = sum(bool(record.get(field)) for field in ("summary", "countryCode", "organization", "system", "technology", "impactTypes", "affectedParties"))
-    if corroborated and populated >= 5:
-        return "High"
-    if corroborated or populated >= 5:
-        return "Moderate"
+    # Field completeness and corroboration do not validate the analysis itself.
     return "Limited"
 
 
 def confidence_dimensions(record: dict, evidence: dict, architecture: dict) -> dict:
     source_count = evidence["corroboration"]["independentSourceCount"]
     corroborated = corroboration_established(evidence)
-    source_score = 1.0 if corroborated else 0.0
     total_sources = evidence["corroboration"].get("sourceCount", len(evidence.get("sources") or []))
     source_level = "Corroborated" if corroborated else "Single-source" if total_sources == 1 else "Not established" if total_sources else "No source"
 
@@ -870,16 +864,12 @@ def confidence_dimensions(record: dict, evidence: dict, architecture: dict) -> d
 
     primary = architecture.get("primaryArchitecture")
     if not primary:
-        methodology_score = 0.0
         methodology_level = "Evidence Insufficient"
     else:
-        term_count = len(primary.get("matchedTerms") or [])
-        reference_depth = len(primary.get("relevantStandardsModules") or [])
-        methodology_score = min(0.95, 0.35 + term_count * 0.08 + reference_depth * 0.08)
-        methodology_level = "High" if methodology_score >= 0.75 else "Moderate" if methodology_score >= 0.55 else "Limited"
+        methodology_level = "Not independently verified"
     return {
         "sourceCorroboration": {
-            "level": source_level, "score": round(source_score, 2),
+            "level": source_level, "score": None,
             "independentSourceCount": source_count,
             "disclosure": "Corroboration requires a documented review; different publishers alone do not establish it.",
         },
@@ -889,9 +879,9 @@ def confidence_dimensions(record: dict, evidence: dict, architecture: dict) -> d
             "disclosure": "Measures populated source fields after deterministic normalization; it does not measure correctness.",
         },
         "methodologicalAssignment": {
-            "level": methodology_level, "score": round(methodology_score, 2),
+            "level": methodology_level, "score": None,
             "matchedTerms": (primary or {}).get("matchedTerms", []),
-            "disclosure": "Measures automated assignment support; substantive correctness requires authorized human review.",
+            "disclosure": "Automated keyword and reference matches do not establish analytical correctness or calibrated confidence; authorized review is required.",
         },
     }
 

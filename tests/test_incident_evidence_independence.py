@@ -1,7 +1,7 @@
 import unittest
 import copy
 
-from tools.incident_intelligence_v2 import confidence_dimensions, evidence_snapshot, uncertainty_notes
+from tools.incident_intelligence_v2 import assessment_confidence, confidence_dimensions, evidence_snapshot, uncertainty_notes
 from tools.ai_incidents import public_automated_analysis
 
 
@@ -10,6 +10,34 @@ def record(sources):
 
 
 class IndependenceEvidenceTests(unittest.TestCase):
+    def test_completeness_and_keyword_matches_do_not_prove_confidence(self):
+        incident = {"summary": "Reported event", "countryCode": "US", "organization": "Example",
+                    "system": "Example", "technology": "AI", "impactTypes": ["impact"],
+                    "affectedParties": ["users"]}
+        snapshot = evidence_snapshot(record([{"sourceId": "one", "publisher": "A"}]))
+        architecture = {"status": "AUTOMATED_ANALYSIS", "primaryArchitecture": {
+            "matchedTerms": ["one", "two", "three", "four"],
+            "relevantStandardsModules": [{"id": str(n)} for n in range(8)]}}
+        self.assertEqual(assessment_confidence(incident, snapshot, architecture), "Limited")
+        corroborated = {"corroboration": {"status": "Corroborated", "reviewVerified": True}}
+        self.assertEqual(assessment_confidence(incident, corroborated, architecture), "Limited")
+        dimension = confidence_dimensions(incident, snapshot, architecture)["methodologicalAssignment"]
+        self.assertEqual(dimension["level"], "Not independently verified")
+        self.assertIsNone(dimension["score"])
+
+    def test_public_view_limits_uncalibrated_legacy_scores_without_changing_history(self):
+        source = {"analysisType": "Automated", "assessmentConfidence": "High",
+                  "confidenceDimensions": {"methodologicalAssignment": {"level": "High", "score": 0.95},
+                                           "sourceCorroboration": {"level": "Single-source", "score": 1}},
+                  "qualityOutcomes": {"publicationEligibility": "PUBLISHABLE"}}
+        original = copy.deepcopy(source)
+        result = public_automated_analysis(source)
+        self.assertEqual(result["assessmentConfidence"], "Limited")
+        self.assertEqual(result["confidenceDimensions"]["methodologicalAssignment"]["level"], "Not independently verified")
+        self.assertIsNone(result["confidenceDimensions"]["methodologicalAssignment"]["score"])
+        self.assertIsNone(result["confidenceDimensions"]["sourceCorroboration"]["score"])
+        self.assertEqual(source, original)
+
     def test_public_projection_corrects_legacy_publisher_counts_without_changing_history(self):
         legacy = {"qualityOutcomes": {"publicationEligibility": "PUBLISHABLE"},
                   "evidenceSnapshot": {"sources": [{"publisher": "A", "independenceKey": "a"}],
