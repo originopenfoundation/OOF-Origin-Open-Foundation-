@@ -413,44 +413,7 @@
       "Which questions from MGIA™ — Memory Governance Intelligence Architecture, if any, are relevant to the reported system and activity?"
     ],
     "incidentGovernanceInsight": "The source-reported case The New York Times Reportedly Sues OpenAI and Microsoft Over Alleged Unauthorized AI Training on Its Content, involving Microsoft Bing Chat, Gpt 4, Chatgpt, raises a preliminary question for OBIDENITY® — Origin-Bound Identity Governance Architecture: Which questions from OBIDENITY® — Origin-Bound Identity Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-    "preventionGuidance": {
-      "status": "EVIDENCE_LIMITED",
-      "couldThisHappenToYourSystem": {
-        "applicability": "A similar question may be relevant to Generative AI when the reported unauthorized action scenario and local operating conditions actually apply.",
-        "knownVsInferred": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident."
-      },
-      "whatShouldBeImplemented": {
-        "controlObjective": "Conditionally enforce scoped, current authorization at the relevant access or execution boundary.",
-        "governanceBoundary": "The relevant resource-access or action-execution authorization gate.",
-        "protectiveMechanism": "Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.",
-        "expectedBehavior": "The valid request follows policy; the revoked or out-of-scope request is denied before the protected action and both decisions are recorded."
-      },
-      "howCanProtectionBeVerified": {
-        "testObjective": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-        "prerequisite": "Authorized owner, representative safe test environment, defined scope, and a documented expected result.",
-        "testAction": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-        "expectedSafeBehavior": "The valid request follows policy; the revoked or out-of-scope request is denied before the protected action and both decisions are recorded.",
-        "procedureVersion": "OOF-AII-CONTROL-TEST-1.0",
-        "positiveTest": "Request an explicitly permitted action with a current authorized identity and confirm that the policy permits it.",
-        "negativeTest": "Request the action with revoked or out-of-scope authority and confirm denial before execution.",
-        "boundaryTest": "Test an action immediately inside and outside the documented scope, including the applicable expiry boundary.",
-        "acceptanceCriteria": "The authorized owner must define and approve observable expected results and applicable limits for the local system before testing.",
-        "evidenceOfExistence": "Retain the applicable control specification, approved scope, configuration and version.",
-        "evidenceOfEffectiveness": "Retain representative test inputs, observed outcomes and review decisions; a configuration alone does not demonstrate effectiveness.",
-        "protectionStatus": "NOT_TESTED",
-        "residualRisk": "Alternate execution paths, incorrect policy configuration, compromised identities and downstream effects may remain outside this test.",
-        "evidenceToRetain": "Test inputs, configuration, authorization decision, observations, logs, and reviewer decision.",
-        "failureCondition": "The documented expected result is not achieved, cannot be observed, or is not attributable to the tested configuration."
-      },
-      "governanceGapToExamine": "Check whether the candidate scenario applies and whether a relevant control exists; a gap is not established.",
-      "recommendedPreventiveControl": "Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.",
-      "howToVerify": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-      "relevantMethodology": [],
-      "evidenceLimitation": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident.",
-      "supportingEvidence": [
-        "aiid:995"
-      ]
-    },
+    "preventionGuidance": {},
     "practicalChecklist": [],
     "governanceFailurePattern": {
       "primaryArchitectureId": "obidenity",
@@ -623,10 +586,11 @@
       "evidenceTransparency": "PASS",
       "publicationEligibility": "PUBLISHABLE",
       "sourceRecordEligibility": "PUBLISHABLE",
-      "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
+      "preventionGuidanceEligibility": "WITHHELD"
     },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
-    "evidenceStatus": "Source-Reported"
+    "evidenceStatus": "Source-Reported",
+    "preventionGuidanceReviewReason": "Guidance is withheld for review: copyright or licensing claims alone do not establish an unauthorized technical action."
   }
 }

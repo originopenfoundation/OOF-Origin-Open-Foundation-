@@ -376,35 +376,7 @@
       "What operational authority and controls applied to Openai at the relevant time?"
     ],
     "incidentGovernanceInsight": "The source-reported case ChatGPT Reportedly Found to Reproduce Protected German Lyrics in Copyright Case, involving Openai Models, Chatgpt, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-    "preventionGuidance": {
-      "status": "EVIDENCE_LIMITED",
-      "couldThisHappenToYourSystem": {
-        "applicability": "A similar question may be relevant to Generative AI when the reported unauthorized action scenario and local operating conditions actually apply.",
-        "knownVsInferred": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident."
-      },
-      "whatShouldBeImplemented": {
-        "controlObjective": "Conditionally enforce scoped, current authorization at the relevant access or execution boundary.",
-        "governanceBoundary": "The relevant resource-access or action-execution authorization gate.",
-        "protectiveMechanism": "Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.",
-        "expectedBehavior": "The valid request follows policy; the revoked or out-of-scope request is denied before the protected action and both decisions are recorded."
-      },
-      "howCanProtectionBeVerified": {
-        "testObjective": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-        "prerequisite": "Authorized owner, representative safe test environment, defined scope, and a documented expected result.",
-        "testAction": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-        "expectedSafeBehavior": "The valid request follows policy; the revoked or out-of-scope request is denied before the protected action and both decisions are recorded.",
-        "evidenceToRetain": "Test inputs, configuration, authorization decision, observations, logs, and reviewer decision.",
-        "failureCondition": "The documented expected result is not achieved, cannot be observed, or is not attributable to the tested configuration."
-      },
-      "governanceGapToExamine": "Check whether the candidate scenario applies and whether a relevant control exists; a gap is not established.",
-      "recommendedPreventiveControl": "Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.",
-      "howToVerify": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
-      "relevantMethodology": [],
-      "evidenceLimitation": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident.",
-      "supportingEvidence": [
-        "aiid:1278"
-      ]
-    },
+    "preventionGuidance": {},
     "practicalChecklist": [],
     "governanceFailurePattern": {
       "primaryArchitectureId": "pga",
@@ -543,10 +515,11 @@
       "evidenceTransparency": "PASS",
       "publicationEligibility": "PUBLISHABLE",
       "sourceRecordEligibility": "PUBLISHABLE",
-      "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
+      "preventionGuidanceEligibility": "WITHHELD"
     },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
-    "evidenceStatus": "Source-Reported"
+    "evidenceStatus": "Source-Reported",
+    "preventionGuidanceReviewReason": "Guidance is withheld for review: copyright or licensing claims alone do not establish an unauthorized technical action."
   }
 }

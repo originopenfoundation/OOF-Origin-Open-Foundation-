@@ -184,7 +184,8 @@ def external_mapping_markup(analysis: dict) -> str:
 def prevention_markup(analysis: dict) -> str:
     guidance = analysis.get("preventionGuidance") or {}
     if not guidance:
-        return '<section><h2>Prevention guidance</h2><p class="oof-evidence-limitation">Case-specific prevention guidance is withheld because the publication gate did not pass.</p></section>'
+        reason = analysis.get("preventionGuidanceReviewReason") or "Case-specific prevention guidance is withheld because the publication gate did not pass."
+        return f'<section><h2>Prevention guidance</h2><p class="oof-evidence-limitation">{text(reason)}</p></section>'
     methodology = []
     for item in guidance.get("relevantMethodology") or []:
         label = text(item.get("name") or item.get("objectId"))

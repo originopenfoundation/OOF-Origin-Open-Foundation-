@@ -32,8 +32,10 @@ from openpyxl import load_workbook
 
 try:
     from tools.incident_analysis_storage import read_assessments
+    from tools.incident_intelligence_v2 import system_failure_classification
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments
+    from incident_intelligence_v2 import system_failure_classification
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -984,7 +986,7 @@ def latest_automated_analyses() -> dict[str, dict]:
     return latest
 
 
-def public_automated_analysis(analysis: dict | None) -> dict | None:
+def public_automated_analysis(analysis: dict | None, record: dict | None = None) -> dict | None:
     """Publish generated interpretation only when its production quality gate passes."""
     if not analysis:
         return None
@@ -1083,6 +1085,22 @@ def public_automated_analysis(analysis: dict | None) -> dict | None:
         guidance = dict(public["preventionGuidance"])
         verification = dict(guidance.get("howCanProtectionBeVerified") or {})
         control = (guidance.get("whatShouldBeImplemented") or {}).get("controlObjective")
+        source_text = " ".join(str((record or {}).get(key) or "") for key in (
+            "title", "summary", "system", "technology", "aiSystemType", "impactTypes",
+        ))
+        if (record and str(control or "").startswith("Conditionally enforce scoped, current authorization")
+                and re.search(r"\b(?:copyright|copyrighted|licensing|licence|license)\b", source_text, re.I)):
+            candidates = system_failure_classification(record).get("candidateFailureMechanisms") or []
+            technically_supported = any(item.get("label") == "Unauthorized action"
+                                        and item.get("technicalContextIndicated") is True for item in candidates)
+            if not technically_supported:
+                public["preventionGuidance"] = {}
+                public["preventionGuidanceReviewReason"] = (
+                    "Guidance is withheld for review: copyright or licensing claims alone do not establish an unauthorized technical action."
+                )
+                public["qualityOutcomes"] = {**outcomes, "preventionGuidanceEligibility": "WITHHELD"}
+                public["practicalChecklist"] = []
+                return public
         if control and verification.get("testObjective") == control:
             action = verification.get("testAction")
             verification["testObjective"] = action if action and action != control else "Verification procedure not established."
@@ -1114,7 +1132,7 @@ def public_records(records: list[dict]) -> list[dict]:
         record = dict(record)
         record["sources"] = [public_source(source) for source in record.get("sources") or []]
         if record["id"] in analyses:
-            record["automatedAnalysis"] = public_automated_analysis(analyses[record["id"]])
+            record["automatedAnalysis"] = public_automated_analysis(analyses[record["id"]], record)
         result.append(record)
     return result
 
@@ -1234,7 +1252,7 @@ def _list_projection(record: dict) -> dict:
             "applicability": _preview_text((prevention.get("couldThisHappenToYourSystem") or {}).get("applicability")),
             "control": _preview_text((prevention.get("whatShouldBeImplemented") or {}).get("controlObjective")),
             "verification": _preview_text((prevention.get("howCanProtectionBeVerified") or {}).get("testObjective")),
-            "limitation": _preview_text(prevention.get("evidenceLimitation")),
+            "limitation": _preview_text(prevention.get("evidenceLimitation") or analysis.get("preventionGuidanceReviewReason")),
         },
         "preventionFocus": prevention.get("recommendedPreventiveControl"),
         "searchText": " ".join(str(value or "") for value in (

@@ -1,11 +1,39 @@
 import json
+import copy
+import sys
 from pathlib import Path
 import unittest
 
 from tools.incident_intelligence_v2 import conditional_control_guidance, system_failure_classification
+from tools.ai_incidents import public_automated_analysis
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from tools.build_ai_incident_pages import prevention_markup
 
 
 class ProtectionVerificationTests(unittest.TestCase):
+    def test_legacy_copyright_guidance_is_withheld_without_changing_history(self):
+        root = Path(__file__).resolve().parents[1] / 'data' / 'ai-incidents' / 'public' / 'incident-details'
+        for incident_id in ('312669', '437009', '582143', '832470'):
+            with self.subTest(incident=incident_id):
+                record = json.loads(next(root.glob('oof-aii-' + incident_id + '-*.json')).read_text(encoding='utf-8'))
+                original = copy.deepcopy(record['automatedAnalysis'])
+                projected = public_automated_analysis(record['automatedAnalysis'], record)
+                self.assertFalse(projected['preventionGuidance'])
+                self.assertIn('copyright', projected['preventionGuidanceReviewReason'])
+                self.assertIn('copyright', prevention_markup(projected))
+                self.assertEqual(original, record['automatedAnalysis'])
+
+    def test_unrelated_copyright_claim_does_not_hide_technical_access_case(self):
+        record = {'title': 'AI agent reportedly accessed a server without permission.',
+                  'summary': 'A separate copyright dispute was also reported.',
+                  'system': 'AI agent systems', 'sources': [{'sourceId': 'synthetic-source'}]}
+        guidance = {'whatShouldBeImplemented': {'controlObjective': 'Conditionally enforce scoped, current authorization'},
+                    'howCanProtectionBeVerified': {'testObjective': 'Test the boundary'}}
+        analysis = {'preventionGuidance': guidance, 'qualityOutcomes': {}}
+        result = public_automated_analysis(analysis, record)
+        self.assertTrue(result['preventionGuidance'])
+        self.assertNotIn('preventionGuidanceReviewReason', result)
+
     def test_negated_domain_does_not_create_applicability_or_control(self):
         record = {'id': 'SYNTHETIC', 'title': 'Reported unauthorized action',
                   'summary': 'No AI agent was involved in the reported action.',
