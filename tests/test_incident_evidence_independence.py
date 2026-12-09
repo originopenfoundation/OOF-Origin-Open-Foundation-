@@ -29,6 +29,23 @@ class IndependenceEvidenceTests(unittest.TestCase):
         result = severity_assessment(incident, {})
         self.assertEqual(result['dimensions']['scale'], 0)
 
+    def test_potential_harm_is_not_counted_as_reported_harm(self):
+        incident = {'title': 'AI safety report', 'summary': 'Researchers warned of a risk of death and possible injury.', 'system': 'AI'}
+        result = severity_assessment(incident, {})
+        self.assertEqual(result['dimensions']['actualHarm'], 0)
+        self.assertEqual(result['dimensions']['physicalImpact'], 0)
+        self.assertEqual(result['dimensions']['reversibility'], 0)
+        self.assertEqual(result['level'], 'Insufficient Evidence')
+        self.assertIn('death', result['prospectiveHarmSignals'])
+        self.assertIn('injury', result['prospectiveHarmSignals'])
+
+    def test_reported_and_potential_harm_in_same_sentence_are_separated(self):
+        incident = {'title': 'AI safety report', 'summary': 'A death was reported and the system could cause injury.', 'system': 'AI'}
+        result = severity_assessment(incident, {})
+        self.assertEqual(result['dimensions']['actualHarm'], 3)
+        self.assertIn('death', result['matchedEvidence']['actualHarm'])
+        self.assertIn('injury', result['prospectiveHarmSignals'])
+
     def test_completeness_and_keyword_matches_do_not_prove_confidence(self):
         incident = {"summary": "Reported event", "countryCode": "US", "organization": "Example",
                     "system": "Example", "technology": "AI", "impactTypes": ["impact"],

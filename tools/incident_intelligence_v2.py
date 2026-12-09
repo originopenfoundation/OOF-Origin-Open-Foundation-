@@ -185,6 +185,22 @@ def has_non_negated_signal(value: str, signal: str) -> bool:
     return False
 
 
+def harm_signal_context(value: str, signal: str) -> tuple[bool, bool]:
+    """Separate explicit prospective harm wording from reported-harm signals."""
+    sentence = normalized_text(value)
+    phrase = normalized_text(signal)
+    reported = prospective = False
+    for match in re.finditer(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", sentence):
+        prefix = sentence[max(0, match.start() - 90):match.start()]
+        if re.search(r"\b(?:no|not|never|denied|without evidence of)\s+(?:\w+\s+){0,3}$", prefix):
+            continue
+        if re.search(r"\b(?:risk of|risk for|risk from|possibility of|potential for|threat of|possible|potential|may cause|might cause|could cause|could lead to|may lead to|might lead to|could result in|may result in|might result in)\s+(?:\w+\s+){0,3}$", prefix):
+            prospective = True
+        else:
+            reported = True
+    return reported, prospective
+
+
 def has_physical_energy_context(record: dict) -> bool:
     """Require a relevant physical energy system, not generic lexical overlap."""
     source = " ".join(str(record.get(field) or "") for field in ("title", "summary", "system", "technology", "industry"))
@@ -789,11 +805,17 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
     sentences = [sentence for field in fields for sentence in re.split(r"(?<=[.!?;])\s+|\n+", field)]
     dimensions = {}
     matched_evidence = {}
+    prospective_harm = set()
     for dimension, levels in SEVERITY_SIGNALS.items():
         score = 0
         signals = []
         for level, phrases in levels.items():
-            matches = [phrase for phrase in phrases if any(has_non_negated_signal(sentence, phrase) for sentence in sentences)]
+            if dimension in {"actualHarm", "physicalImpact", "reversibility"}:
+                contexts = {phrase: [harm_signal_context(sentence, phrase) for sentence in sentences] for phrase in phrases}
+                matches = [phrase for phrase, values in contexts.items() if any(value[0] for value in values)]
+                prospective_harm.update(phrase for phrase, values in contexts.items() if any(value[1] for value in values))
+            else:
+                matches = [phrase for phrase in phrases if any(has_non_negated_signal(sentence, phrase) for sentence in sentences)]
             if matches and level > score:
                 score = level
                 signals = matches
@@ -808,7 +830,8 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
         dimensions["affectedPopulation"] = 0
     score = sum(dimensions.values())
     evidence_depth = sum(bool(record.get(field)) for field in ("summary", "countryCode", "organization", "system", "impactTypes", "affectedParties"))
-    if evidence_depth < 2:
+    if evidence_depth < 2 or (prospective_harm and not dimensions.get("actualHarm")
+                              and not dimensions.get("physicalImpact") and score < 4):
         level = "Insufficient Evidence"
     elif score >= 15 and (dimensions.get("actualHarm", 0) >= 2 or dimensions.get("physicalImpact", 0) >= 2):
         level = "Critical"
@@ -827,7 +850,8 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
     return {
         "level": level, "score": score, "confidence": None, "dimensions": dimensions,
         "confidenceLimitation": "No calibrated confidence estimate is available for this heuristic.",
-        "matchedEvidence": matched_evidence, "rationale": rationale, "rubricVersion": "OOF-AII-SEV-1.1",
+        "matchedEvidence": matched_evidence, "prospectiveHarmSignals": sorted(prospective_harm),
+        "rationale": rationale, "rubricVersion": "OOF-AII-SEV-1.2",
     }
 
 
