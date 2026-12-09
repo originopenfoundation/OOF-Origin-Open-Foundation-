@@ -24,6 +24,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install incident validation dependencies
         run: pip install -r requirements-ai-incidents.txt
 
@@ -64,6 +69,9 @@ jobs:
 
       - name: Run incident intelligence tests
         run: python -m unittest tests.test_ai_incidents tests.test_incident_historical_references tests.test_incident_protection_verification tests.test_incident_evidence_independence tests.test_oecd_source_evidence tests.test_incident_benchmark
+
+      - name: Test local applicability comparison
+        run: node --test tests/local-applicability.test.mjs
 
       - name: Audit incident methodology accuracy
         run: python tools/run_incident_ci_audits.py incident

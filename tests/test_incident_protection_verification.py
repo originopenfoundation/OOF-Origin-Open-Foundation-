@@ -7,10 +7,24 @@ import unittest
 from tools.incident_intelligence_v2 import conditional_control_guidance, system_failure_classification
 from tools.ai_incidents import public_automated_analysis
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import prevention_markup, scenario_markup
+from tools.build_ai_incident_pages import applicability_check_markup, prevention_markup, scenario_markup
 
 
 class ProtectionVerificationTests(unittest.TestCase):
+    def test_comparison_requires_source_candidate_and_marks_disputes_unavailable(self):
+        analysis = {'systemFailureClassification': {'systemDomains': ['AI agents'],
+                    'candidateFailureMechanisms': [{'label': '<Unverified>', 'evidenceReferences': ['source']}]},
+                    'evidenceSnapshot': {'sources': [{'sourceId': 'source'}], 'publicEvidenceStatus': 'Source-Reported'}}
+        markup = applicability_check_markup(analysis)
+        self.assertIn('data-source-context="available"', markup)
+        self.assertIn('&lt;Unverified&gt;', markup)
+        self.assertNotIn('<Unverified>', markup)
+        analysis['systemFailureClassification']['candidateFailureMechanisms'][0]['evidenceReferences'] = ['unrelated']
+        self.assertIn('data-source-context="unavailable"', applicability_check_markup(analysis))
+        analysis['systemFailureClassification']['candidateFailureMechanisms'][0]['evidenceReferences'] = ['source']
+        analysis['evidenceSnapshot']['publicEvidenceStatus'] = 'Contradicted / Disputed'
+        self.assertIn('data-source-context="unavailable"', applicability_check_markup(analysis))
+
     def test_existing_record_receives_a_source_bounded_scenario(self):
         record = {'summary': 'A system reportedly malfunctioned.', 'organization': '<Unknown>',
                   'sources': [{'sourceId': 'one'}]}

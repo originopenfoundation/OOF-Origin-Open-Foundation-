@@ -237,8 +237,26 @@ def prevention_markup(analysis: dict) -> str:
         f'<section><h2>Prevention guidance</h2><p><b>Guidance state:</b> {text(guidance.get("status") or "EVIDENCE_LIMITED")}</p>'
         f'<div class="oof-prevention-grid">{"".join(markup)}</div>'
         f'<p><b>Relevant OOF® methodology:</b> {methodology_text}</p>'
-        f'<p class="oof-evidence-limitation">{text(guidance.get("evidenceLimitation"))}</p></section>'
+        f'<p class="oof-evidence-limitation">{text(guidance.get("evidenceLimitation"))}</p>'
+        f'{applicability_check_markup(analysis)}</section>'
     )
+
+
+def applicability_check_markup(analysis: dict) -> str:
+    classification = analysis.get("systemFailureClassification") or {}
+    evidence = analysis.get("evidenceSnapshot") or {}
+    source_ids = {source.get("sourceId") for source in evidence.get("sources") or [] if source.get("sourceId")}
+    candidates = [item for item in classification.get("candidateFailureMechanisms") or []
+                  if item.get("label") and source_ids.intersection(item.get("evidenceReferences") or [])]
+    eligible = bool(classification.get("systemDomains") and candidates and evidence.get("sources")
+                    and evidence.get("publicEvidenceStatus") != "Contradicted / Disputed")
+    mechanism = ", ".join(str(item["label"]) for item in candidates) if eligible else "Not established"
+    domains = ", ".join(str(item) for item in classification.get("systemDomains") or []) or "Not established"
+    return (f'<div class="oof-local-applicability" data-oof-applicability-check data-source-context="{"available" if eligible else "unavailable"}">'
+            f'<h3>Compare with your system</h3><p><b>Source-indicated systems:</b> {text(domains)}<br>'
+            f'<b>Candidate mechanisms:</b> {text(mechanism)}</p>'
+            '<p>Selections remain in this browser and are not submitted.</p>'
+            '<div data-applicability-controls></div><p data-applicability-result role="status" aria-live="polite"></p></div>')
 
 
 def commercial_markup() -> str:
@@ -308,7 +326,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{text(record['title'])} | OOF® AI Incident Intelligence</title>
 <meta name="description" content="{text(description)}" /><link rel="canonical" href="{canonical}" />
-<link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=7" />
+<link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=15" />
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False).replace('</', '<\\/')}</script></head>
 <body><div id="header"></div><main class="oof-incident-app oof-incident-detail"><article>
 <nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span aria-current="page">Incident record</span></nav>
@@ -341,7 +359,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 </article></main><div id="footer"></div><script src="/header.js"></script><script>
 fetch("/header.html").then(r=>r.text()).then(v=>{{document.getElementById("header").innerHTML=v;if(window.normalizePageLinks)window.normalizePageLinks();}});
 fetch("/footer.html").then(r=>r.text()).then(v=>{{document.getElementById("footer").innerHTML=v;if(window.normalizePageLinks)window.normalizePageLinks();}});
-</script></body></html>'''
+</script><script type="module" src="/assets/js/ai-incidents/local-applicability.mjs"></script></body></html>'''
 
 
 def build_submission_page(mode: str) -> str:
