@@ -122,7 +122,7 @@ FAILURE_MECHANISM_RULES = {
 
 SEVERITY_SIGNALS = {
     "actualHarm": {
-        3: ("death", "dead", "killed", "fatal", "hospitalized", "gunpoint"),
+        3: ("death", "deaths", "dead", "killed", "fatal", "hospitalized", "gunpoint"),
         2: ("injury", "injured", "arrested", "detained", "lost", "defrauded", "harassment"),
         1: ("denied", "blocked", "discrimination", "misidentified", "incorrect"),
     },
@@ -132,7 +132,7 @@ SEVERITY_SIGNALS = {
         1: ("multiple", "several", "community"),
     },
     "reversibility": {
-        3: ("death", "fatal", "permanent"),
+        3: ("death", "deaths", "fatal", "permanent"),
         2: ("financial loss", "lost £", "lost $", "lost €", "irreversible"),
         1: ("suspended", "removed", "reputational"),
     },
@@ -140,7 +140,7 @@ SEVERITY_SIGNALS = {
     "propagation": {2: ("viral", "mass-produced", "campaign", "widespread"), 1: ("shared", "social media")},
     "infrastructureImportance": {2: ("hospital", "election", "power grid", "police", "military", "government"), 1: ("school", "bank", "airport")},
     "financialImpact": {2: ("fraud", "defrauded", "financial loss", "lost £", "lost $", "lost €"), 1: ("credit", "loan", "insurance")},
-    "physicalImpact": {3: ("death", "killed", "fatal"), 2: ("injury", "injured", "gunpoint"), 1: ("collision", "unsafe")},
+    "physicalImpact": {3: ("death", "deaths", "killed", "fatal"), 2: ("injury", "injured", "gunpoint"), 1: ("collision", "unsafe")},
     "informationImpact": {2: ("deepfake", "misinformation", "disinformation", "fabricated", "cloned voice"), 1: ("hallucination", "incorrect claim")},
     "controlFailure": {2: ("without consent", "unauthorized", "no oversight"), 1: ("failed to", "malfunction", "vulnerability")},
     "persistence": {2: ("ongoing", "persistent", "retained indefinitely"), 1: ("repeated", "continued")},
@@ -785,14 +785,15 @@ def practical_checklist(record: dict, architecture: dict) -> list[dict]:
 
 
 def severity_assessment(record: dict, evidence: dict) -> dict:
-    text = normalized_text(" ".join(str(record.get(key) or "") for key in ("title", "summary", "system", "organization", "impactTypes", "affectedParties")))
+    fields = [str(record.get(key) or "") for key in ("title", "summary", "system", "organization", "impactTypes", "affectedParties")]
+    sentences = [sentence for field in fields for sentence in re.split(r"(?<=[.!?;])\s+|\n+", field)]
     dimensions = {}
     matched_evidence = {}
     for dimension, levels in SEVERITY_SIGNALS.items():
         score = 0
         signals = []
         for level, phrases in levels.items():
-            matches = [phrase for phrase in phrases if normalized_text(phrase) in text]
+            matches = [phrase for phrase in phrases if any(has_non_negated_signal(sentence, phrase) for sentence in sentences)]
             if matches and level > score:
                 score = level
                 signals = matches
@@ -807,7 +808,6 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
         dimensions["affectedPopulation"] = 0
     score = sum(dimensions.values())
     evidence_depth = sum(bool(record.get(field)) for field in ("summary", "countryCode", "organization", "system", "impactTypes", "affectedParties"))
-    confidence = min(0.88, 0.35 + evidence_depth * 0.06 + (0.16 if corroboration_established(evidence) else 0))
     if evidence_depth < 2:
         level = "Insufficient Evidence"
     elif score >= 15 and (dimensions.get("actualHarm", 0) >= 2 or dimensions.get("physicalImpact", 0) >= 2):
@@ -820,13 +820,14 @@ def severity_assessment(record: dict, evidence: dict) -> dict:
         level = "Low"
     active = [name for name, value in dimensions.items() if value]
     rationale = (
-        f"Automated evidence-based severity is {level} from {len(active)} supported dimensions: "
+        f"Automated preliminary severity is {level} from {len(active)} text-indicated dimensions: "
         f"{', '.join(active) if active else 'no material severity dimension identified'}. "
-        "This is an automated analysis, not an OOF® approved determination."
+        "Text matches are not verified harm or a calibrated risk assessment; authorized review is required."
     )
     return {
-        "level": level, "score": score, "confidence": round(confidence, 2), "dimensions": dimensions,
-        "matchedEvidence": matched_evidence, "rationale": rationale, "rubricVersion": "OOF-AII-SEV-1.0",
+        "level": level, "score": score, "confidence": None, "dimensions": dimensions,
+        "confidenceLimitation": "No calibrated confidence estimate is available for this heuristic.",
+        "matchedEvidence": matched_evidence, "rationale": rationale, "rubricVersion": "OOF-AII-SEV-1.1",
     }
 
 

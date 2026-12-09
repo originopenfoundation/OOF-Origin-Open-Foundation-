@@ -1,7 +1,7 @@
 import unittest
 import copy
 
-from tools.incident_intelligence_v2 import KnowledgeLayer, assessment_confidence, build_assessment, confidence_dimensions, evidence_snapshot, quality_outcomes, uncertainty_notes
+from tools.incident_intelligence_v2 import KnowledgeLayer, assessment_confidence, build_assessment, confidence_dimensions, evidence_snapshot, quality_outcomes, severity_assessment, uncertainty_notes
 from tools.ai_incidents import public_automated_analysis
 
 
@@ -10,6 +10,25 @@ def record(sources):
 
 
 class IndependenceEvidenceTests(unittest.TestCase):
+    def test_severity_does_not_count_negated_harm_or_claim_calibrated_confidence(self):
+        incident = {'title': 'Reported AI incident', 'summary': 'There were no deaths and no injury.', 'system': 'AI system'}
+        result = severity_assessment(incident, {})
+        self.assertEqual(result['dimensions']['actualHarm'], 0)
+        self.assertEqual(result['dimensions']['physicalImpact'], 0)
+        self.assertIsNone(result['confidence'])
+        self.assertIn('not verified harm', result['rationale'])
+
+    def test_severity_harm_signal_remains_indicated_in_another_sentence(self):
+        incident = {'title': 'Reported AI incident', 'summary': 'There was no injury. A death was later reported.', 'system': 'AI system'}
+        result = severity_assessment(incident, {})
+        self.assertEqual(result['dimensions']['actualHarm'], 3)
+        self.assertEqual(result['dimensions']['physicalImpact'], 3)
+
+    def test_severity_matches_whole_words_not_substrings(self):
+        incident = {'title': 'Reported incident', 'summary': 'A massive message was shared.', 'system': 'AI system'}
+        result = severity_assessment(incident, {})
+        self.assertEqual(result['dimensions']['scale'], 0)
+
     def test_completeness_and_keyword_matches_do_not_prove_confidence(self):
         incident = {"summary": "Reported event", "countryCode": "US", "organization": "Example",
                     "system": "Example", "technology": "AI", "impactTypes": ["impact"],
