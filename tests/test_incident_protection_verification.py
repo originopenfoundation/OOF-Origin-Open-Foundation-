@@ -2,10 +2,40 @@ import json
 from pathlib import Path
 import unittest
 
-from tools.incident_intelligence_v2 import conditional_control_guidance
+from tools.incident_intelligence_v2 import conditional_control_guidance, system_failure_classification
 
 
 class ProtectionVerificationTests(unittest.TestCase):
+    def test_negated_domain_does_not_create_applicability_or_control(self):
+        record = {'id': 'SYNTHETIC', 'title': 'Reported unauthorized action',
+                  'summary': 'No AI agent was involved in the reported action.',
+                  'sources': [{'sourceId': 'synthetic-source'}]}
+        result = system_failure_classification(record)
+        self.assertNotIn('AI agents', result['systemDomains'])
+        self.assertIsNone(conditional_control_guidance(result, None))
+
+    def test_positive_domain_reference_remains_eligible(self):
+        record = {'id': 'SYNTHETIC', 'title': 'Reported unauthorized action',
+                  'summary': 'An AI agent reportedly took an unauthorized action.',
+                  'sources': [{'sourceId': 'synthetic-source'}]}
+        result = system_failure_classification(record)
+        self.assertIn('AI agents', result['systemDomains'])
+        self.assertIsNotNone(conditional_control_guidance(result, None))
+
+    def test_negation_does_not_cross_sentences_or_source_fields(self):
+        record = {'id': 'SYNTHETIC', 'title': 'Reported unauthorized action',
+                  'summary': 'The data was never shared. An AI agent was used.',
+                  'system': 'AI agent systems', 'sources': [{'sourceId': 'synthetic-source'}]}
+        self.assertIn('AI agents', system_failure_classification(record)['systemDomains'])
+        record['summary'] = 'The data was never shared.'
+        self.assertIn('AI agents', system_failure_classification(record)['systemDomains'])
+
+    def test_plural_system_descriptions_remain_indicated(self):
+        record = {'id': 'SYNTHETIC', 'title': 'Reported incident',
+                  'summary': 'A participant denied using generative AI.',
+                  'system': 'Large language models', 'sources': [{'sourceId': 'synthetic-source'}]}
+        self.assertIn('Generative AI', system_failure_classification(record)['systemDomains'])
+
     def classification(self, label, domains=None, evidence=None):
         return {
             "candidateFailureMechanisms": [{"label": label, "evidenceReferences": evidence if evidence is not None else [{"url": "https://example.org/source"}]}],

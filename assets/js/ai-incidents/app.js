@@ -1051,16 +1051,20 @@ function createIncidentCard(incident, architectureLinks) {
       const content = document.createDocumentFragment();
       addRow(content, "How Can Protection Be Verified?", preview.verification && preview.verification !== preview.control ? preview.verification : "A case-specific verification procedure has not been established.");
       addRow(content, "Evidence and uncertainty", preview.limitation || "A proposed control is not evidence that protection is implemented or effective.");
+      const evidenceActions = element("div", "oof-card-evidence-actions");
       const verify = element("a", "oof-incident-secondary-action", "Help verify / Submit evidence");
       verify.href = incident.verifyUrl || `/ai-incidents/verify/?incident=${encodeURIComponent(incident.slug)}`;
-      content.append(verify);
+      evidenceActions.append(verify);
       if (/^[a-z0-9-]+$/.test(String(incident.slug || ""))) {
         const exportLink = element("a", "oof-incident-secondary-action", "Download case data (JSON)");
         exportLink.href = `/data/ai-incidents/public/incident-details/${incident.slug}.json`;
         exportLink.download = `${incident.slug}.json`;
         const reportLink = element("a", "oof-incident-secondary-action", "Print assessment / Save as PDF");
         reportLink.href = `/ai-incidents/assessment-report/?incident=${encodeURIComponent(incident.slug)}`;
-        content.append(exportLink, reportLink, element("p", "oof-evidence-limitation", "Public case data is not a certificate, independent audit, or compliance approval."));
+        evidenceActions.append(exportLink, reportLink);
+        content.append(evidenceActions, element("p", "oof-evidence-limitation", "Public case data is not a certificate, independent audit, or compliance approval."));
+      } else {
+        content.append(evidenceActions);
       }
       return content;
     },

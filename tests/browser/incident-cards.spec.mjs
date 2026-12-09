@@ -47,6 +47,23 @@ for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await verification.click();
     await expect(card.getByText('How Can Protection Be Verified?', { exact: true })).toBeVisible();
     await expect(card.getByRole('link', { name: 'Help verify / Submit evidence' })).toBeVisible();
+    const evidenceActions = card.locator('.oof-card-evidence-actions a');
+    await expect(evidenceActions).toHaveCount(3);
+    const actionGeometry = await evidenceActions.evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      const parent = node.parentElement.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+        height: rect.height, parentLeft: parent.left, parentRight: parent.right };
+    }));
+    for (const [index, item] of actionGeometry.entries()) {
+      expect(item.height).toBeGreaterThanOrEqual(44);
+      expect(item.left).toBeGreaterThanOrEqual(item.parentLeft - 0.5);
+      expect(item.right).toBeLessThanOrEqual(item.parentRight + 0.5);
+      for (const other of actionGeometry.slice(index + 1)) {
+        expect(item.right <= other.left - 7.5 || other.right <= item.left - 7.5 ||
+          item.bottom <= other.top - 7.5 || other.bottom <= item.top - 7.5).toBeTruthy();
+      }
+    }
     await verification.click();
     await expect(verification).toHaveAttribute('aria-expanded', 'false');
     await expect(card.getByRole('link', { name: 'Full Case' })).toHaveAttribute('href', /\/ai-incidents\/incidents\//);

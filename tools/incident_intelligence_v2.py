@@ -539,21 +539,26 @@ def original_oof_report(record: dict, evidence: dict) -> dict:
 
 def system_failure_classification(record: dict) -> dict:
     """Classify evidenced technical components without asserting root cause."""
-    source_text = " ".join(str(record.get(key) or "") for key in (
+    source_fields = [str(record.get(key) or "") for key in (
         "title", "summary", "system", "technology", "aiSystemType", "impactTypes",
-    ))
+    )]
+    source_text = " ".join(source_fields)
     normalized = normalized_text(source_text)
     domains = {
         "Autonomous and driver-assistance vehicles": ("self driving", "driver assistance", "autopilot", "autonomous vehicle"),
-        "AI agents": ("ai agent", "agentic", "coding agent"),
-        "Generative AI": ("generative ai", "large language model", "chatbot", "chatgpt", "deepfake"),
+        "AI agents": ("ai agent", "ai agents", "agentic", "coding agent", "coding agents"),
+        "Generative AI": ("generative ai", "large language model", "large language models", "chatbot", "chatbots", "chatgpt", "deepfake"),
         "Robotics": ("robot", "robotics"),
         "Computer vision": ("facial recognition", "computer vision", "image recognition"),
         "Recommendation systems": ("recommendation algorithm", "recommendation system", "recommendations"),
         "Decision support": ("decision support", "risk assessment algorithm", "automated decision"),
         "Industrial control": ("industrial control", "power grid control"),
     }
-    domain_matches = [label for label, terms in domains.items() if any(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", normalized) for term in terms)]
+    domain_sentences = [sentence for field in source_fields
+                        for sentence in re.split(r"(?<=[.!?;])\s+|\n+", field)]
+    domain_matches = [label for label, terms in domains.items()
+                      if any(has_non_negated_signal(sentence, term)
+                             for sentence in domain_sentences for term in terms)]
     sources = [source.get("sourceId") for source in record.get("sources", []) if source.get("sourceId")]
     candidates = []
     for label, signals in FAILURE_MECHANISM_RULES.items():
@@ -575,7 +580,7 @@ def system_failure_classification(record: dict) -> dict:
             "evidenceReferences": [source.get("sourceId") for source in record.get("sources", []) if source.get("sourceId")],
         })
     return {
-        "classificationVersion": "OOF-AII-SFC-1.1",
+        "classificationVersion": "OOF-AII-SFC-1.2",
         "incidentId": record.get("id"),
         "systemDomains": domain_matches,
         "observedOutcome": record.get("summary") or None,
