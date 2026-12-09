@@ -1,7 +1,7 @@
 import unittest
 import copy
 
-from tools.incident_intelligence_v2 import assessment_confidence, confidence_dimensions, evidence_snapshot, uncertainty_notes
+from tools.incident_intelligence_v2 import KnowledgeLayer, assessment_confidence, build_assessment, confidence_dimensions, evidence_snapshot, quality_outcomes, uncertainty_notes
 from tools.ai_incidents import public_automated_analysis
 
 
@@ -89,6 +89,38 @@ class IndependenceEvidenceTests(unittest.TestCase):
     def test_disputed_sources_remain_disputed(self):
         result = evidence_snapshot(record([{"sourceId": "one", "verificationStatus": "Disputed"}]))
         self.assertEqual(result["publicEvidenceStatus"], "Contradicted / Disputed")
+        self.assertTrue(result['corroboration']['reassessmentRequired'])
+        self.assertEqual(result['corroboration']['disputeFlaggedSourceIds'], ['one'])
+        assessment = {'assessmentIdentity': 'a', 'incidentId': 'i', 'assessmentDisclosure': 'disclosed',
+                      'architectureAnalysis': {'primaryArchitecture': {'canonicalUrl': 'https://example.org'}},
+                      'evidenceSnapshot': result}
+        outcomes = quality_outcomes(assessment)
+        self.assertEqual(outcomes['publicationEligibility'], 'PENDING')
+        self.assertEqual(outcomes['preventionGuidanceEligibility'], 'WITHHELD')
+        self.assertEqual(outcomes['sourceRecordEligibility'], 'PUBLISHABLE')
+
+    def test_negated_or_unrelated_status_is_not_a_dispute(self):
+        for status in ('Not disputed', 'No contradiction found', 'Disputed status not assessed'):
+            with self.subTest(status=status):
+                result = evidence_snapshot(record([{'sourceId': 'one', 'verificationStatus': status}]))
+                self.assertEqual(result['publicEvidenceStatus'], 'Source-Reported')
+                self.assertFalse(result['corroboration']['reassessmentRequired'])
+
+    def test_dispute_without_source_identifier_still_requires_review(self):
+        result = evidence_snapshot(record([{'verificationStatus': 'Contradicted / Disputed'}]))
+        self.assertTrue(result['corroboration']['reassessmentRequired'])
+        self.assertEqual(result['publicEvidenceStatus'], 'Contradicted / Disputed')
+
+    def test_disputed_record_stays_public_but_automated_guidance_is_withheld(self):
+        incident = record([{'sourceId': 'one', 'verificationStatus': 'Disputed'}])
+        incident.update({'title': 'Reported AI incident', 'system': 'AI agent systems',
+                         'summary': 'An AI agent reportedly took an unauthorized action.'})
+        analysis = build_assessment(incident, KnowledgeLayer(), 1, None, 'test', '2026-12-09T00:00:00Z')
+        result = public_automated_analysis(analysis, incident)
+        self.assertEqual(result['evidenceStatus'], 'Contradicted / Disputed')
+        self.assertEqual(result['analysisStatus'], 'GOVERNANCE_ANALYSIS_PENDING')
+        self.assertFalse(result['preventionGuidance'])
+        self.assertEqual(result['qualityOutcomes']['sourceRecordEligibility'], 'PUBLISHABLE')
 
 
 if __name__ == "__main__":

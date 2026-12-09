@@ -481,8 +481,10 @@ def evidence_snapshot(record: dict) -> dict:
             "verificationState": source.get("verificationStatus"),
         })
     incident_source_hash = content_hash(immutable_source_view(record))
-    verification_values = normalized_text(" ".join(str(item.get("verificationState") or "") for item in sources))
-    if "disputed" in verification_values or "contradicted" in verification_values:
+    dispute_states = {"disputed", "contradicted", "contradicted disputed", "disputed contradicted"}
+    flagged_sources = [item.get("sourceId") for item in sources
+                       if normalized_text(item.get("verificationState")) in dispute_states]
+    if flagged_sources:
         public_status = "Contradicted / Disputed"
     elif not sources or not record.get("summary"):
         public_status = "Evidence Insufficient"
@@ -496,7 +498,9 @@ def evidence_snapshot(record: dict) -> dict:
             "sourceCount": len(sources),
             "independentSourceCount": len(verified_independence_groups),
             "status": "Independence documented; corroboration not assessed" if len(verified_independence_groups) >= 2 else "Single-source" if len(sources) == 1 else "Independence unverified" if sources else "No sources",
-            "contradictionState": "Not evaluated",
+            "contradictionState": "Source status flags a dispute; substantive contradictions not evaluated" if flagged_sources else "Not evaluated",
+            "disputeFlaggedSourceIds": [item for item in flagged_sources if item],
+            "reassessmentRequired": bool(flagged_sources),
         },
         "publicEvidenceStatus": public_status,
     }
@@ -1034,12 +1038,14 @@ def quality_outcomes(assessment: dict) -> dict:
     semantic = "FAIL" if semantic_output_problems(assessment) else "PASS"
     methodological = "PASS" if primary and primary.get("canonicalUrl") else "REVIEW REQUIRED" if primary else "REVIEW REQUIRED"
     evidence_transparency = "PASS" if evidence.get("sources") and evidence.get("publicEvidenceStatus") else "FAIL"
-    assessment_eligibility = "PUBLISHABLE" if structural == semantic == methodological == evidence_transparency == "PASS" else "PENDING"
+    conflict_review = bool((evidence.get("corroboration") or {}).get("reassessmentRequired")) or evidence.get("publicEvidenceStatus") == "Contradicted / Disputed"
+    assessment_eligibility = "PUBLISHABLE" if structural == semantic == methodological == evidence_transparency == "PASS" and not conflict_review else "PENDING"
     return {
         "structuralIntegrity": structural,
         "semanticIntegrity": semantic,
         "methodologicalSupport": methodological,
         "evidenceTransparency": evidence_transparency,
+        "evidenceConflictReview": "REQUIRED" if conflict_review else "NOT INDICATED BY SOURCE STATUS",
         "publicationEligibility": assessment_eligibility,
         "sourceRecordEligibility": "PUBLISHABLE",
         # Evidence-limited public guidance is a disclosure of the control
@@ -1072,6 +1078,8 @@ def uncertainty_notes(record: dict, evidence: dict, architecture: dict) -> list[
     notes = []
     if not corroboration_established(evidence):
         notes.append("Independent corroboration is not established in the available incident record.")
+    if (evidence.get("corroboration") or {}).get("reassessmentRequired"):
+        notes.append("A source status flags a dispute; its substance and consequences require reassessment.")
     if not record.get("countryCode"):
         notes.append("Country could not be resolved from the available evidence.")
     for field, label in (("technology", "AI technology"), ("industry", "industry"), ("aiSystemType", "AI system type")):
