@@ -562,10 +562,22 @@ def system_failure_classification(record: dict) -> dict:
     sources = [source.get("sourceId") for source in record.get("sources", []) if source.get("sourceId")]
     candidates = []
     for label, signals in FAILURE_MECHANISM_RULES.items():
-        matches = [signal for signal in signals if has_non_negated_signal(source_text, signal)]
+        matches = [signal for signal in signals
+                   if any(has_non_negated_signal(sentence, signal) for sentence in domain_sentences)]
         if matches and sources:
-            candidates.append({"label": label, "matchedTerms": matches, "evidenceReferences": sources,
-                               "status": "CANDIDATE", "rationale": "Source language suggests a question for review; the technical mechanism and cause are not confirmed."})
+            candidate = {"label": label, "matchedTerms": matches, "evidenceReferences": sources,
+                         "status": "CANDIDATE", "rationale": "Source language suggests a question for review; the technical mechanism and cause are not confirmed."}
+            if label == "Unauthorized action":
+                # Licensing disputes alone do not establish an execution or access boundary.
+                action_terms = ("access", "accessed", "execution", "executed", "deleted", "modified",
+                                "transaction", "credentials", "login", "tool", "action")
+                candidate["technicalContextIndicated"] = any(
+                    any(has_non_negated_signal(sentence, signal) for signal in signals)
+                    and any(has_non_negated_signal(sentence, term) for term in action_terms)
+                    and not re.search(r"\b(?:copyright|copyrighted|licensing|licence|license)\b", normalized_text(sentence))
+                    for sentence in domain_sentences
+                )
+            candidates.append(candidate)
     components = []
     for component_id, (label, signals) in SYSTEM_COMPONENT_RULES.items():
         matched = [signal for signal in signals if re.search(r"(?<!\w)" + re.escape(normalized_text(signal)) + r"(?!\w)", normalized)]
@@ -580,7 +592,7 @@ def system_failure_classification(record: dict) -> dict:
             "evidenceReferences": [source.get("sourceId") for source in record.get("sources", []) if source.get("sourceId")],
         })
     return {
-        "classificationVersion": "OOF-AII-SFC-1.2",
+        "classificationVersion": "OOF-AII-SFC-1.3",
         "incidentId": record.get("id"),
         "systemDomains": domain_matches,
         "observedOutcome": record.get("summary") or None,
@@ -642,7 +654,9 @@ def conditional_control_guidance(classification: dict, primary: dict | None) -> 
             'residualRisk': 'An unavailable power source, an untested failure mode or intervention conditions outside the test may still prevent a safe state.',
         },
     }
-    selected = next((item for item in classification.get('candidateFailureMechanisms', []) if item.get('label') in controls and item.get('evidenceReferences')), None)
+    selected = next((item for item in classification.get('candidateFailureMechanisms', [])
+                     if item.get('label') in controls and item.get('evidenceReferences')
+                     and (item.get('label') != 'Unauthorized action' or item.get('technicalContextIndicated') is True)), None)
     components = classification.get('components') or []
     domains = classification.get('systemDomains') or []
     if not selected or not components or not domains:

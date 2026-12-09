@@ -38,7 +38,7 @@ class ProtectionVerificationTests(unittest.TestCase):
 
     def classification(self, label, domains=None, evidence=None):
         return {
-            "candidateFailureMechanisms": [{"label": label, "evidenceReferences": evidence if evidence is not None else [{"url": "https://example.org/source"}]}],
+            "candidateFailureMechanisms": [{"label": label, "technicalContextIndicated": True, "evidenceReferences": evidence if evidence is not None else [{"url": "https://example.org/source"}]}],
             "components": [{"label": "System component"}],
             "systemDomains": domains or ["AI agents"],
         }
@@ -57,6 +57,29 @@ class ProtectionVerificationTests(unittest.TestCase):
         self.assertIsNone(conditional_control_guidance(self.classification("Unauthorized action", evidence=[]), None))
         self.assertIsNone(conditional_control_guidance(self.classification("Unknown mechanism"), None))
 
+    def test_copyright_dispute_does_not_create_access_control_recommendation(self):
+        record = {'id': 'SYNTHETIC', 'title': 'Copyright dispute',
+                  'summary': 'A company allegedly copied copyrighted song lyrics without permission to train a model.',
+                  'system': 'Large language models', 'sources': [{'sourceId': 'synthetic-source'}]}
+        classification = system_failure_classification(record)
+        self.assertIn('Generative AI', classification['systemDomains'])
+        self.assertFalse(classification['candidateFailureMechanisms'][0]['technicalContextIndicated'])
+        self.assertIsNone(conditional_control_guidance(classification, None))
+
+    def test_reported_copyright_case_does_not_imply_technical_intrusion(self):
+        root = Path(__file__).resolve().parents[1] / 'data' / 'ai-incidents' / 'public' / 'incident-details'
+        paths = list(root.glob('oof-aii-962115-*.json'))
+        self.assertEqual(len(paths), 1)
+        record = json.loads(paths[0].read_text(encoding='utf-8'))
+        classification = system_failure_classification(record)
+        self.assertIn('Generative AI', classification['systemDomains'])
+        self.assertIsNone(conditional_control_guidance(classification, None))
+
+    def test_unscoped_legacy_unauthorized_signal_is_not_enough(self):
+        classification = self.classification('Unauthorized action')
+        del classification['candidateFailureMechanisms'][0]['technicalContextIndicated']
+        self.assertIsNone(conditional_control_guidance(classification, None))
+
     def test_physical_classification_case_is_not_generalized(self):
         self.assertIsNone(conditional_control_guidance(self.classification("Incorrect classification", ["Robotics"]), None))
 
@@ -66,8 +89,9 @@ class ProtectionVerificationTests(unittest.TestCase):
             with self.subTest(incident=incident_id):
                 paths = list(root.glob(incident_id + "-*.json"))
                 self.assertEqual(len(paths), 1)
-                analysis = json.loads(paths[0].read_text(encoding="utf-8"))["automatedAnalysis"]
-                result = conditional_control_guidance(analysis["systemFailureClassification"], analysis["architectureAnalysis"].get("primaryArchitecture"))
+                record = json.loads(paths[0].read_text(encoding="utf-8"))
+                analysis = record["automatedAnalysis"]
+                result = conditional_control_guidance(system_failure_classification(record), analysis["architectureAnalysis"].get("primaryArchitecture"))
                 self.assertEqual(result["howCanProtectionBeVerified"]["protectionStatus"], "NOT_TESTED")
                 self.assertTrue(result["supportingEvidence"])
 
