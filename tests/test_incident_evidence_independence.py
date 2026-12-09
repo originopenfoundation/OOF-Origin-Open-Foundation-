@@ -57,6 +57,22 @@ class IndependenceEvidenceTests(unittest.TestCase):
         self.assertIsNone(result["confidenceDimensions"]["sourceCorroboration"]["score"])
         self.assertEqual(source, original)
 
+    def test_public_view_withholds_legacy_severity_confidence_without_rewriting_history(self):
+        source = {'analysisType': 'Automated', 'severityAssessment': {
+            'level': 'High', 'confidence': 0.88, 'rubricVersion': 'OOF-AII-SEV-1.0',
+            'rationale': 'Automated evidence-based severity is High from supported dimensions.'}}
+        original = copy.deepcopy(source)
+        projected = public_automated_analysis(source)
+        self.assertIsNone(projected['severityAssessment']['confidence'])
+        self.assertEqual(projected['severityAssessment']['level'], 'High')
+        self.assertIn('require review', projected['severityAssessment']['rationale'])
+        self.assertIn('No calibrated confidence', projected['severityAssessment']['confidenceLimitation'])
+        self.assertEqual(source, original)
+
+    def test_public_view_does_not_change_human_severity_assessment(self):
+        source = {'analysisType': 'Human', 'severityAssessment': {'confidence': 0.7}}
+        self.assertEqual(public_automated_analysis(source)['severityAssessment']['confidence'], 0.7)
+
     def test_public_projection_corrects_legacy_publisher_counts_without_changing_history(self):
         legacy = {"qualityOutcomes": {"publicationEligibility": "PUBLISHABLE"},
                   "evidenceSnapshot": {"sources": [{"publisher": "A", "independenceKey": "a"}],

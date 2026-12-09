@@ -1045,6 +1045,16 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
     if public.get("analysisType") == "Automated":
         if public.get("assessmentConfidence") in {"High", "Moderate"}:
             public["assessmentConfidence"] = "Limited"
+        severity = dict(public.get("severityAssessment") or {})
+        if severity:
+            severity["confidence"] = None
+            severity["confidenceLimitation"] = "No calibrated confidence estimate is available for this heuristic."
+            if severity.get("rubricVersion") == "OOF-AII-SEV-1.0":
+                severity["rationale"] = (
+                    "Historical automated severity uses unverified keyword signals and has not been reassessed "
+                    "under the current rubric. The classification and its underlying signals require review."
+                )
+            public["severityAssessment"] = severity
         dimensions = dict(public.get("confidenceDimensions") or {})
         methodology = dict(dimensions.get("methodologicalAssignment") or {})
         if methodology:
