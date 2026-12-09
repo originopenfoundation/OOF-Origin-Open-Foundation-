@@ -452,12 +452,10 @@ def classify_architecture(record: dict) -> dict:
         if primary != "aig" and "aig" in approved and "aig" not in secondary:
             secondary = (secondary + ["aig"])[:3]
         signals = ", ".join(matches[primary][:4])
-        confidence = min(0.92, 0.62 + 0.06 * scores[primary])
         rationale = f"Automated mapping matched incident descriptors to {approved[primary]['displayName']} using signals: {signals}. Human review remains available."
     else:
         primary = "aig" if "aig" in approved else next(iter(approved), None)
         secondary = []
-        confidence = 0.55
         rationale = "Automated mapping assigned the general AI governance architecture because no more specific approved architecture signal was sufficiently explicit. Human review remains available."
 
     if not primary:
@@ -465,7 +463,7 @@ def classify_architecture(record: dict) -> dict:
             "status": "NO_ARCHITECTURE_IDENTIFIED", "classification": "Automated",
             "primaryArchitectureId": None, "secondaryArchitectureIds": [],
             "architectureIndexState": None, "classifiedAt": record.get("updatedAt") or now_iso(),
-            "confidence": 0.0, "rationale": "No approved architecture was available in the Architecture Index.",
+            "confidence": None, "rationale": "No approved architecture was available in the Architecture Index.",
         }
     return {
         "status": "ARCHITECTURE_IDENTIFIED",
@@ -474,7 +472,8 @@ def classify_architecture(record: dict) -> dict:
         "secondaryArchitectureIds": secondary,
         "architectureIndexState": approved[primary].get("acronymLabel") or approved[primary].get("acronym"),
         "classifiedAt": record.get("updatedAt") or now_iso(),
-        "confidence": round(confidence, 2),
+        "confidence": None,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
         "rationale": rationale,
     }
 
@@ -1082,6 +1081,11 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
         for item in architecture_analysis.get("contributingArchitectures") or []
     ]
     architecture_analysis["contributingArchitectures"] = [item for item in contributing if item]
+    if public.get("analysisType") == "Automated":
+        for assignment in [architecture_analysis.get("primaryArchitecture"), *architecture_analysis["contributingArchitectures"]]:
+            if assignment:
+                assignment["confidence"] = None
+                assignment["confidenceLimitation"] = "Automated descriptor matching has no calibrated confidence estimate."
     public["architectureAnalysis"] = architecture_analysis
     if not eligible:
         public["incidentGovernanceInsight"] = "Governance Analysis Pending"
@@ -1142,6 +1146,9 @@ def public_records(records: list[dict]) -> list[dict]:
             record = dict(record)
             record["architectureRelevance"] = architecture
         record = dict(record)
+        if (record.get("architectureRelevance") or {}).get("classification") == "Automated":
+            record["architectureRelevance"] = {**record["architectureRelevance"], "confidence": None,
+                "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate."}
         record["sources"] = [public_source(source) for source in record.get("sources") or []]
         if record["id"] in analyses:
             record["automatedAnalysis"] = public_automated_analysis(analyses[record["id"]], record)

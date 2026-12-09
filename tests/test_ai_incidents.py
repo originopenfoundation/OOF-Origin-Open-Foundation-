@@ -41,6 +41,32 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_public_architecture_confidence_is_withheld_only_for_automated_mappings(self):
+        import copy
+        item = record()
+        item['architectureRelevance'] = {'classification': 'Automated', 'primaryArchitectureId': 'aig', 'confidence': 0.9}
+        original = copy.deepcopy(item)
+        with mock.patch.object(incidents, 'latest_automated_analyses', return_value={}):
+            public = incidents.public_records([item])[0]
+        self.assertIsNone(public['architectureRelevance']['confidence'])
+        self.assertIn('no calibrated confidence', public['architectureRelevance']['confidenceLimitation'])
+        self.assertEqual(item, original)
+        item['architectureRelevance']['classification'] = 'Human reviewed'
+        with mock.patch.object(incidents, 'latest_automated_analyses', return_value={}):
+            reviewed = incidents.public_records([item])[0]
+        self.assertEqual(reviewed['architectureRelevance']['confidence'], 0.9)
+
+    def test_public_analysis_withholds_automated_architecture_confidence_without_mutation(self):
+        import copy
+        analysis = {'analysisType': 'Automated', 'qualityOutcomes': {'publicationEligibility': 'PUBLISHABLE'},
+                    'architectureAnalysis': {'primaryArchitecture': {'architectureId': 'aig', 'confidence': 0.85},
+                                             'contributingArchitectures': [{'architectureId': 'ora', 'confidence': 0.7}]}}
+        original = copy.deepcopy(analysis)
+        result = incidents.public_automated_analysis(analysis)
+        self.assertIsNone(result['architectureAnalysis']['primaryArchitecture']['confidence'])
+        self.assertIsNone(result['architectureAnalysis']['contributingArchitectures'][0]['confidence'])
+        self.assertEqual(analysis, original)
+
     def test_detail_page_uses_normalized_subject_without_mutating_source(self):
         import copy
         with mock.patch.object(sys, 'path', [str(ROOT / 'tools'), *sys.path]):

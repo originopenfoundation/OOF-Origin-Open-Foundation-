@@ -865,7 +865,6 @@ def architecture_analysis(record: dict, knowledge: KnowledgeLayer) -> dict:
     selected = [item for item in ranked if item["score"] >= max(3, maximum * 0.65)]
     results = []
     for index, candidate in enumerate(selected):
-        confidence = min(0.9, 0.48 + candidate["score"] / max(40, maximum * 2) * 0.35)
         references = knowledge.references(candidate["objectId"], record)
         mechanism = "the reported system and activity"
         deepest = references[0] if references else None
@@ -885,7 +884,8 @@ def architecture_analysis(record: dict, knowledge: KnowledgeLayer) -> dict:
             "governanceFocus": governance_focus,
             "methodologyDepth": deepest.get("artifactType") if deepest else "Architecture",
             "supportingEvidence": [source.get("sourceId") for source in record.get("sources") or []],
-            "confidence": round(confidence, 2),
+            "confidence": None,
+            "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
             "uncertainty": "Automated retrieval; no authorized human review performed.",
             "relevantStandardsModules": references,
         })
