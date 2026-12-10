@@ -118,6 +118,20 @@ class IncidentDomainTests(unittest.TestCase):
         self.assertIsNone(result['architectureAnalysis']['contributingArchitectures'][0]['confidence'])
         self.assertEqual(analysis, original)
 
+    def test_public_findings_do_not_present_heuristic_confidence_as_verified(self):
+        import copy
+        analysis = {'analysisType': 'Automated', 'qualityOutcomes': {'publicationEligibility': 'PUBLISHABLE'},
+                    'governanceFindings': [{'confidenceState': 'Moderate', 'finding': 'A signal'},
+                                           {'confidenceState': 'Limited', 'finding': 'Another signal'}]}
+        original = copy.deepcopy(analysis)
+        public = incidents.public_automated_analysis(analysis)
+        self.assertEqual(public['governanceFindings'][0]['confidenceState'], 'Not independently verified')
+        self.assertIn('does not provide calibrated confidence', public['governanceFindings'][0]['confidenceLimitation'])
+        self.assertEqual(public['governanceFindings'][1]['confidenceState'], 'Limited')
+        self.assertEqual(analysis, original)
+        analysis['analysisType'] = 'Human reviewed'
+        self.assertEqual(incidents.public_automated_analysis(analysis)['governanceFindings'][0]['confidenceState'], 'Moderate')
+
     def test_detail_page_uses_normalized_subject_without_mutating_source(self):
         import copy
         with mock.patch.object(sys, 'path', [str(ROOT / 'tools'), *sys.path]):

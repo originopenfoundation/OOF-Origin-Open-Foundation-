@@ -1047,6 +1047,16 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
     if public.get("analysisType") == "Automated":
         if public.get("assessmentConfidence") in {"High", "Moderate"}:
             public["assessmentConfidence"] = "Limited"
+        findings = []
+        for finding in public.get("governanceFindings") or []:
+            if isinstance(finding, dict):
+                finding = dict(finding)
+                if finding.get("confidenceState") in {"High", "Moderate"}:
+                    finding["confidenceState"] = "Not independently verified"
+                    finding["confidenceLimitation"] = "Automated matching does not provide calibrated confidence or establish the finding."
+            findings.append(finding)
+        if "governanceFindings" in public:
+            public["governanceFindings"] = findings
         severity = dict(public.get("severityAssessment") or {})
         if severity:
             severity["confidence"] = None
