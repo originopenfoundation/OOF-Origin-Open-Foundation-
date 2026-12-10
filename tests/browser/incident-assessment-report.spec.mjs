@@ -9,6 +9,9 @@ test('report renders the stored assessment and prints without claiming verificat
     automatedAnalysis: { engineVersion: 'test-engine', analysisVersion: 'test-analysis', architectureRegistryVersion: 'test-registry', createdAt: '2026-12-06T12:00:00Z',
       analysisStatus: 'AUTOMATED_ANALYSIS_AVAILABLE', reviewStatus: 'Not performed',
       scenarioReconstruction: { disclosure: 'Stored scenario disclosure' },
+      confidenceDimensions: { sourceCorroboration: { disclosure: 'Corroboration not established.' } },
+      uncertainties: ['Unresolved uncertainty for this case.'], humanReview: { status: 'Not performed' },
+      governanceQuestions: ['What evidence is missing?'], practicalChecklist: ['Review the control.'],
       preventionGuidanceReviewReason: 'Stored guidance review reason',
       preventionGuidance: { howCanProtectionBeVerified: { positiveTest: 'Stored positive test', protectionStatus: 'NOT_TESTED', residualRisk: 'Stored residual risk' } } }
   };
@@ -23,6 +26,10 @@ test('report renders the stored assessment and prints without claiming verificat
   await expect(page.getByText('test-registry')).toBeVisible();
   await expect(page.getByText('Stored scenario disclosure')).toBeVisible();
   await expect(page.getByText('Stored guidance review reason')).toBeVisible();
+  await expect(page.getByText('Corroboration not established.')).toBeVisible();
+  await expect(page.getByText('Unresolved uncertainty for this case.')).toBeVisible();
+  await expect(page.getByText('What evidence is missing?')).toBeVisible();
+  await expect(page.getByText('Review the control.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Analysis version' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Knowledge registry version' })).toBeVisible();
   await expect(page.getByText('NOT_TESTED')).toBeVisible();

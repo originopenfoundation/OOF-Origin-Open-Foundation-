@@ -27,6 +27,9 @@ test('public report uses correct version labels and includes available evidence 
     analysisVersion: 4, architectureRegistryVersion: 'registry-2',
     scenarioReconstruction: {disclosure: 'Reported, not independently verified.'},
     preventionGuidanceReviewReason: 'Guidance requires review.',
+    confidenceDimensions: {sourceCorroboration: {disclosure: 'Corroboration not established.'}},
+    uncertainties: ['An unresolved uncertainty.'], humanReview: {status: 'Not performed'},
+    governanceQuestions: ['What evidence is missing?'], practicalChecklist: ['Review the control.'],
   }};
   const fetch = async () => ({ok: true, json: async () => record});
   vm.runInNewContext(script, {document, location: {search: '?incident=oof-aii-123456'}, URLSearchParams, URL,
@@ -39,6 +42,8 @@ test('public report uses correct version labels and includes available evidence 
   assert.ok(text.includes('registry-2'));
   assert.ok(text.includes('Reported, not independently verified.'));
   assert.ok(text.includes('Guidance requires review.'));
+  for (const value of ['Corroboration not established.', 'An unresolved uncertainty.', 'Not performed',
+    'What evidence is missing?', 'Review the control.']) assert.ok(text.includes(value));
   assert.ok(text.includes('Download the public case data (JSON)'));
   assert.equal(status.hidden, true);
   assert.equal(print.disabled, false);

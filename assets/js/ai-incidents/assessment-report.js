@@ -94,12 +94,19 @@ function renderReport(record) {
     ['Knowledge registry version', assessment.architectureRegistryVersion],
     ['Assessment timestamp', assessment.createdAt], ['Evidence snapshot', reportEvidence],
     ['Evidence and uncertainty', assessment.incidentEvidence], ['Assessment disclosure', assessment.assessmentDisclosure],
+    ['Assessment confidence', assessment.assessmentConfidence], ['Confidence dimensions', assessment.confidenceDimensions],
+    ['Uncertainties', assessment.uncertainties], ['Human review', assessment.humanReview],
+    ['Evidence status', assessment.evidenceStatus],
+    ['Quality check limitation', 'Automated quality checks are not independent review, approval, or evidence that protection is effective.'],
+    ['Quality outcomes', assessment.qualityOutcomes],
   ]);
   section('Analysis and applicability', [
     ['Incident scenario', assessment.scenarioReconstruction], ['Severity assessment', assessment.severityAssessment],
     ['Primary governance problem', assessment.primaryGovernanceProblem], ['System failure classification', assessment.systemFailureClassification],
     ['Governance findings', assessment.governanceFindings], ['Evidence gaps', reportGaps],
     ['Architecture and methodology', assessment.architectureAnalysis], ['Could this happen to your system?', prevention.couldThisHappenToYourSystem],
+    ['Governance questions', assessment.governanceQuestions], ['Methodological reasoning', assessment.methodologicalReasoningChain],
+    ['Coverage assessment', assessment.coverageAssessment],
   ]);
   section('Prevention and verification', [
     ['What should be implemented?', prevention.whatShouldBeImplemented],
@@ -107,6 +114,7 @@ function renderReport(record) {
     ['Methodological references', prevention.relevantMethodology], ['Evidence limitation', prevention.evidenceLimitation],
     ['Guidance review reason', assessment.preventionGuidanceReviewReason],
     ['External technical mappings', assessment.externalTechnicalMappings],
+    ['Practical checklist', assessment.practicalChecklist],
   ]);
   const json = node('a', 'Download the public case data (JSON)');
   json.href = `/data/ai-incidents/public/incident-details/${encodeURIComponent(slug)}.json`;
