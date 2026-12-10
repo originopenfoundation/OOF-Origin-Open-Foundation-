@@ -84,6 +84,48 @@ class ModernizationPlanTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('outside the public repository', result.stderr)
 
+    def test_decision_is_bound_to_source_assessment_and_rules(self):
+        classification = {'classificationVersion': 'new', 'candidateFailureMechanisms': []}
+        severity = {'rubricVersion': 'new', 'level': 'Low'}
+        with patch.object(planner.engine, 'system_failure_classification', return_value=classification), \
+             patch.object(planner.engine, 'severity_assessment', return_value=severity):
+            initial = planner.build_plan([self.records[2]], [self.assessments[1]])
+            decision = {'reviewKey': initial['items'][0]['reviewKey'], 'incidentId': 'CHANGED',
+                        'outcome': 'DOCUMENTED_NO_CHANGE', 'reviewer': 'Reviewer',
+                        'reviewedAt': '2026-12-10T12:00:00Z', 'basis': 'Source review', 'note': 'No change recorded.'}
+            recorded = planner.build_plan([self.records[2]], [self.assessments[1]], decisions=[decision])
+            self.assertEqual(recorded['reviewRequired'], 0)
+            self.assertEqual(recorded['documentedNoChange'], 1)
+            changed_record = {**self.records[2], 'summary': 'New source evidence.'}
+            reopened = planner.build_plan([changed_record], [self.assessments[1]], decisions=[decision])
+            self.assertEqual(reopened['reviewRequired'], 1)
+            self.assertEqual(reopened['unmatchedDecisionCount'], 1)
+            self.assertNotEqual(initial['items'][0]['reviewKey'], reopened['items'][0]['reviewKey'])
+            revised_assessment = {**self.assessments[1], 'analysisVersion': 3, 'assessmentIdentity': 'a3'}
+            revised = planner.build_plan([self.records[2]], [revised_assessment], decisions=[decision])
+            self.assertEqual(revised['reviewRequired'], 1)
+            self.assertEqual(revised['unmatchedDecisionCount'], 1)
+            with patch.object(planner.engine, 'severity_assessment', return_value={'rubricVersion': 'newer', 'level': 'High'}):
+                revised_rules = planner.build_plan([self.records[2]], [self.assessments[1]], decisions=[decision])
+            self.assertEqual(revised_rules['reviewRequired'], 1)
+            self.assertEqual(revised_rules['unmatchedDecisionCount'], 1)
+
+    def test_decisions_require_explicit_metadata_and_never_approve(self):
+        with self.assertRaises(ValueError):
+            planner.validate_decisions([{'reviewKey': 'a' * 64, 'outcome': 'APPROVED'}])
+        with self.assertRaises(ValueError):
+            planner.validate_decisions([{'reviewKey': 'a' * 64, 'outcome': 'DOCUMENTED_NO_CHANGE',
+                                        'incidentId': 'X', 'reviewer': 'R', 'reviewedAt': '2026-12-10T12:00:00',
+                                        'basis': 'B', 'note': 'N'}])
+
+    def test_missing_assessment_cannot_be_recorded_as_no_change(self):
+        initial = planner.build_plan([self.records[0]], [])
+        decision = {'reviewKey': initial['items'][0]['reviewKey'], 'incidentId': 'NEW',
+                    'outcome': 'DOCUMENTED_NO_CHANGE', 'reviewer': 'R', 'reviewedAt': '2026-12-10T12:00:00Z',
+                    'basis': 'B', 'note': 'N'}
+        with self.assertRaises(ValueError):
+            planner.build_plan([self.records[0]], [], decisions=[decision])
+
 
 if __name__ == '__main__':
     unittest.main()

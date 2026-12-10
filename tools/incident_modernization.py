@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -13,7 +14,7 @@ except ModuleNotFoundError:
     import incident_intelligence_v2 as engine
 
 
-def build_plan(records: list[dict], assessments: list[dict], relevance: dict | None = None) -> dict:
+def build_plan(records: list[dict], assessments: list[dict], relevance: dict | None = None, decisions: list[dict] | None = None) -> dict:
     latest = {}
     for assessment in assessments:
         incident_id = assessment.get('incidentId')
@@ -31,7 +32,8 @@ def build_plan(records: list[dict], assessments: list[dict], relevance: dict | N
         previous = latest.get(incident_id)
         if previous is None:
             items.append({'incidentId': incident_id, 'priority': 0, 'reason': 'MISSING_ASSESSMENT',
-                          'status': 'REVIEW_REQUIRED', 'previousAssessment': None})
+                          'status': 'REVIEW_REQUIRED', 'previousAssessment': None,
+                          'reviewKey': engine.content_hash({'incidentId': incident_id, 'source': engine.immutable_source_view(raw), 'assessment': None})})
             continue
         normalized, _ = engine.normalized_incident_view(raw)
         evidence = engine.evidence_snapshot(raw)
@@ -82,24 +84,75 @@ def build_plan(records: list[dict], assessments: list[dict], relevance: dict | N
             'previousSeverity': old_level, 'candidateSeverity': proposed_severity.get('level'),
             'previousSeverityDimensions': old_severity.get('dimensions') or {},
             'candidateSeverityDimensions': proposed_severity.get('dimensions') or {},
+            'reviewKey': engine.content_hash({'incidentId': incident_id, 'source': engine.immutable_source_view(raw),
+                                              'assessment': previous, 'classification': proposed_classification,
+                                              'severity': proposed_severity}),
         })
     items.sort(key=lambda item: (item['priority'], item['incidentId']))
+    decisions_by_key = validate_decisions(decisions or [])
+    used = set()
+    for item in items:
+        decision = decisions_by_key.get(item['reviewKey'])
+        if decision and decision['incidentId'] == item['incidentId']:
+            if item['reason'] == 'MISSING_ASSESSMENT' and decision['outcome'] == 'DOCUMENTED_NO_CHANGE':
+                raise ValueError('a missing assessment cannot be marked as no change')
+            item['status'] = decision['outcome']
+            item['documentedReview'] = {key: decision[key] for key in ('reviewer', 'reviewedAt', 'basis', 'note')}
+            used.add(item['reviewKey'])
+    pending = sum(item['status'] != 'DOCUMENTED_NO_CHANGE' for item in items)
     return {'schemaVersion': '1.0', 'status': 'DRAFT_REVIEW_PLAN', 'sourceRecordsModified': False,
             'assessmentsModified': False, 'automatedApprovalPermitted': False,
-            'disclosure': 'Candidates are unverified comparisons, not corrected findings or approved assessments.',
-            'recordsConsidered': len(records), 'reviewRequired': len(items), 'skipped': skipped, 'items': items}
+            'disclosure': 'Candidates are unverified comparisons, not corrected findings or approved assessments. Review records are self-reported and do not authenticate reviewer identity, authority or evidence.',
+            'recordsConsidered': len(records), 'reviewRequired': pending, 'documentedNoChange': len(items) - pending,
+            'unmatchedDecisionCount': len(decisions_by_key) - len(used), 'skipped': skipped, 'items': items}
+
+
+def validate_decisions(decisions: list[dict]) -> dict:
+    """Accept only explicit records; a reviewer identity or source is not authenticated here."""
+    if not isinstance(decisions, list):
+        raise ValueError('decisions must be a list')
+    result = {}
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            raise ValueError('each decision must be an object')
+        key = decision.get('reviewKey')
+        if not isinstance(key, str) or len(key) != 64 or any(c not in '0123456789abcdef' for c in key):
+            raise ValueError('reviewKey must be a lowercase SHA-256 digest')
+        if key in result:
+            raise ValueError('duplicate reviewKey')
+        if decision.get('outcome') not in {'DOCUMENTED_NO_CHANGE', 'NEEDS_EVIDENCE', 'REASSESSMENT_REQUESTED'}:
+            raise ValueError('unsupported outcome')
+        if any(not isinstance(decision.get(name), str) or not decision[name].strip()
+               for name in ('incidentId', 'reviewer', 'reviewedAt', 'basis', 'note')):
+            raise ValueError('incidentId, reviewer, reviewedAt, basis and note are required')
+        try:
+            reviewed_at = datetime.fromisoformat(decision['reviewedAt'].replace('Z', '+00:00'))
+        except ValueError as exc:
+            raise ValueError('reviewedAt must be an ISO timestamp with timezone') from exc
+        if reviewed_at.tzinfo is None or reviewed_at.utcoffset() is None:
+            raise ValueError('reviewedAt must be an ISO timestamp with timezone')
+        result[key] = decision
+    return result
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='New private JSON file outside the repository')
+    parser.add_argument('--decisions', type=Path, help='Private JSON file containing explicit review records')
     args = parser.parse_args()
     output = args.output.resolve()
     if output.is_relative_to(engine.ROOT.resolve()):
         parser.error('Output must be outside the public repository.')
+    decisions = []
+    if args.decisions:
+        decision_path = args.decisions.resolve()
+        if decision_path.is_relative_to(engine.ROOT.resolve()):
+            parser.error('Review decisions must be outside the public repository.')
+        with decision_path.open(encoding='utf-8') as stream:
+            decisions = json.load(stream)
     payload = engine.read_assessments(engine.ANALYSIS_PATH, {'assessments': []})
     records = engine.read_json(engine.STORE_PATH, {'incidents': []}).get('incidents', [])
-    result = build_plan(records, payload.get('assessments', []), payload.get('relevanceByIncident'))
+    result = build_plan(records, payload.get('assessments', []), payload.get('relevanceByIncident'), decisions)
     with output.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result, stream, ensure_ascii=False, indent=2)
         stream.write('\n')
