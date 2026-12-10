@@ -92,7 +92,7 @@ jobs:
           python tools/incident_intelligence_v2.py validate
 
       - name: Run incident intelligence tests
-        run: python -m unittest tests.test_ai_incidents tests.test_incident_historical_references tests.test_incident_protection_verification tests.test_incident_evidence_independence tests.test_incident_modernization tests.test_oecd_source_evidence tests.test_incident_benchmark
+        run: python -m unittest tests.test_ai_incidents tests.test_incident_historical_references tests.test_incident_protection_verification tests.test_incident_evidence_independence tests.test_incident_modernization tests.test_oecd_source_evidence tests.test_incident_benchmark tests.test_verify_incident_publication
 
       - name: Test local applicability comparison
         run: node --test tests/local-applicability.test.mjs tests/assessment-report.test.mjs tests/site-search-worker.test.mjs
