@@ -730,6 +730,7 @@ function loadSiteSearchIndex(resultsId = "siteSearchResults") {
 
   siteSearchWorkerLoading = true;
   const workerUrl = new URL(withSiteRoot("assets/js/site-search-worker.js"), window.location.href);
+  workerUrl.searchParams.set("v", "2");
   const indexUrl = new URL(withSiteRoot("search-index.json"), window.location.href);
   siteSearchWorker = new Worker(workerUrl);
 
@@ -782,11 +783,14 @@ function runSiteSearch(query, resultsId = "siteSearchResults") {
   const results = getById(resultsId);
   if (!results) return;
   clearTimeout(siteSearchAnalyticsTimers.get(resultsId));
+  const cancelledRequestId = ++siteSearchRequestId;
+  siteSearchLatestRequests.set(resultsId, cancelledRequestId);
+  siteSearchPendingQueries.delete(resultsId);
+  if (siteSearchWorker) siteSearchWorker.postMessage({ type: "cancel", resultsId, requestId: cancelledRequestId });
 
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (words.join("").length < 2) {
     clearTimeout(siteSearchDebounceTimers.get(resultsId));
-    siteSearchPendingQueries.delete(resultsId);
     renderSearchStatus("Type at least 2 characters.", resultsId);
     return;
   }
