@@ -1,8 +1,8 @@
 {
   "sources": {
     "ManualOOFIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-10T16:32:36Z",
-      "lastSuccessfulSync": "2026-12-10T16:32:36Z",
+      "lastAttemptedSync": "2026-12-10T16:58:17Z",
+      "lastSuccessfulSync": "2026-12-10T16:58:18Z",
       "recordsRetrieved": 0,
       "recordsQueued": 0,
       "recordsRejected": 0,
@@ -13,8 +13,8 @@
       "mode": "incremental"
     },
     "AIIDWeeklyExcelAdapter": {
-      "lastAttemptedSync": "2026-12-10T16:32:36Z",
-      "lastSuccessfulSync": "2026-12-10T16:32:47Z",
+      "lastAttemptedSync": "2026-12-10T16:58:18Z",
+      "lastSuccessfulSync": "2026-12-10T16:58:36Z",
       "recordsRetrieved": 340,
       "recordsQueued": 100,
       "recordsRejected": 0,
@@ -24,16 +24,16 @@
       "name": "AIIDWeeklyExcelAdapter",
       "mode": "weekly-snapshot",
       "snapshotUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261207.xlsx",
-      "historyCursor": 634,
+      "historyCursor": 528,
       "latestSeenId": 1880
     },
     "OECDIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-10T16:32:47Z",
-      "lastSuccessfulSync": "2026-12-10T16:32:51Z",
+      "lastAttemptedSync": "2026-12-10T16:58:36Z",
+      "lastSuccessfulSync": "2026-12-10T16:58:40Z",
       "recordsRetrieved": 20,
-      "recordsQueued": 19,
+      "recordsQueued": 0,
       "recordsRejected": 0,
-      "duplicatesDetected": 1,
+      "duplicatesDetected": 20,
       "syncStatus": "success",
       "sourceErrors": [],
       "name": "OECDIncidentAdapter",
@@ -43,8 +43,8 @@
     "AVIDReferenceSource": {
       "name": "AVIDReferenceSource",
       "mode": "bounded-reference-probe",
-      "lastAttemptedSync": "2026-12-10T16:32:52Z",
-      "lastSuccessfulSync": "2026-12-10T16:33:39Z",
+      "lastAttemptedSync": "2026-12-10T16:58:42Z",
+      "lastSuccessfulSync": "2026-12-10T16:59:43Z",
       "syncStatus": "success",
       "recordsRetrieved": 301,
       "latestCommit": "8eda5f4e6f74a3738eb980b795c4f813c6e52ca8",
@@ -55,9 +55,9 @@
     }
   },
   "lastDailySummary": {
-    "createdAt": "2026-12-10T16:33:39Z",
+    "createdAt": "2026-12-10T16:59:44Z",
     "recordsRetrieved": 360,
-    "recordsQueued": 119,
+    "recordsQueued": 100,
     "newCandidates": 100,
     "changedCandidates": 0,
     "recordsProcessed": 100,
@@ -65,36 +65,23 @@
     "processedSourceChanges": 0,
     "recordsCreated": 100,
     "recordsUpdated": 0,
-    "duplicatesDetected": 241,
+    "duplicatesDetected": 260,
     "queueRemaining": 386,
     "queueRemainingNew": 0,
     "queueRemainingSourceChanges": 0,
     "queueRemainingSourceReview": 386,
     "sourceErrors": [],
-    "sourceWarnings": [
-      {
-        "source": "OECDSourceEvidence",
-        "sourceId": "oecd:2026-12-08-c4eb",
-        "error": "HTTPError",
-        "httpStatus": 404
-      }
-    ],
-    "baselineIncidentCount": 1286,
+    "sourceWarnings": [],
+    "baselineIncidentCount": 1386,
     "oecdSourceEvidence": {
       "attempted": 10,
-      "enriched": 9,
-      "failures": [
-        {
-          "sourceId": "oecd:2026-12-08-c4eb",
-          "error": "HTTPError",
-          "httpStatus": 404
-        }
-      ]
+      "enriched": 10,
+      "failures": []
     },
     "configuredNewLimit": null,
     "configuredUpdateLimit": null,
-    "afterIncidentCount": 1386,
-    "status": "partial-success"
+    "afterIncidentCount": 1486,
+    "status": "success"
   },
   "syncHistory": [
     {
@@ -1215,7 +1202,36 @@
       "configuredUpdateLimit": null,
       "afterIncidentCount": 1386,
       "status": "partial-success"
+    },
+    {
+      "createdAt": "2026-12-10T16:59:44Z",
+      "recordsRetrieved": 360,
+      "recordsQueued": 100,
+      "newCandidates": 100,
+      "changedCandidates": 0,
+      "recordsProcessed": 100,
+      "processedNew": 100,
+      "processedSourceChanges": 0,
+      "recordsCreated": 100,
+      "recordsUpdated": 0,
+      "duplicatesDetected": 260,
+      "queueRemaining": 386,
+      "queueRemainingNew": 0,
+      "queueRemainingSourceChanges": 0,
+      "queueRemainingSourceReview": 386,
+      "sourceErrors": [],
+      "sourceWarnings": [],
+      "baselineIncidentCount": 1386,
+      "oecdSourceEvidence": {
+        "attempted": 10,
+        "enriched": 10,
+        "failures": []
+      },
+      "configuredNewLimit": null,
+      "configuredUpdateLimit": null,
+      "afterIncidentCount": 1486,
+      "status": "success"
     }
   ],
-  "lastPublicExport": "2026-12-10T16:33:43Z"
+  "lastPublicExport": "2026-12-10T16:59:49Z"
 }
