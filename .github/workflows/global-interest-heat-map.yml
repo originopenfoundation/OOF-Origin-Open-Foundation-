@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: global-interest-heat-map
@@ -95,6 +96,7 @@ jobs:
         run: npx playwright test tests/browser/global-interest-heat-map.spec.mjs --config=playwright.config.mjs
 
       - name: Publish changed public dataset atomically
+        id: publish
         if: steps.analytics.outputs.configured == 'true' && github.ref == 'refs/heads/main1'
         run: |
           if git diff --quiet -- data/oof-global-interest-heat-map.json; then
@@ -106,12 +108,20 @@ jobs:
           git add data/oof-global-interest-heat-map.json
           git commit -m "Update Global Interest Heat Map"
           git push origin HEAD:main1
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request Pages build for updated dataset
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
 
       - name: Verify live dataset matches the validated refresh
         if: steps.analytics.outputs.configured == 'true' && github.ref == 'refs/heads/main1'
-        run: python tools/verify_global_interest_publication.py --max-wait 360
+        run: python tools/verify_global_interest_publication.py --max-wait 900
 
       - name: Record verified live dataset revision
+        id: publication_status
         if: steps.analytics.outputs.configured == 'true' && github.ref == 'refs/heads/main1'
         run: |
           python tools/write_global_interest_publication_status.py
@@ -124,6 +134,13 @@ jobs:
           git commit -m "Record verified interest map publication"
           git pull --rebase origin main1
           git push origin HEAD:main1
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request Pages build for verified publication status
+        if: steps.publication_status.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
 
       - name: Report refresh failure
         if: failure()
