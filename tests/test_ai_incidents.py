@@ -41,6 +41,34 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_source_clarification_is_evidence_linked_and_invalidates_old_analysis(self):
+        import copy
+        item = {'id': 'OOF-AII-222064', 'publicationStatus': 'Monitored',
+                'summary': 'Study on database reports of robotic surgery malfunctions (8,061), including those ending in injury (1,391) and death (144), between 2000 and 2013.',
+                'sources': [{'sourceId': 'aiid:5', 'url': 'https://incidentdatabase.ai/cite/5'}],
+                'architectureRelevance': {'classification': 'Automated', 'primaryArchitectureId': 'aig'}}
+        analysis = {'analysisType': 'Automated', 'qualityOutcomes': {'publicationEligibility': 'PUBLISHABLE'},
+                    'incidentEvidence': {'reportedClaims': [item['summary']]},
+                    'severityAssessment': {'level': 'Critical'}, 'preventionGuidance': {'test': 'old'}}
+        original_item, original_analysis = copy.deepcopy(item), copy.deepcopy(analysis)
+        with mock.patch.object(incidents, 'latest_automated_analyses', return_value={item['id']: analysis}):
+            output = incidents.public_records([item])[0]
+        self.assertIn('10,624 FDA reports', output['summary'])
+        self.assertEqual(output['sourceClarification']['originalSummary'], item['summary'])
+        self.assertEqual(output['sources'][-1]['url'], 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4838256/')
+        self.assertEqual(output['automatedAnalysis']['analysisStatus'], 'GOVERNANCE_ANALYSIS_PENDING')
+        self.assertEqual(output['automatedAnalysis']['severityAssessment']['level'], 'Unclassified')
+        self.assertFalse(output['automatedAnalysis']['preventionGuidance'])
+        self.assertIsNone(output['architectureRelevance']['primaryArchitectureId'])
+        self.assertFalse(output['automatedAnalysis']['methodologicalReasoningChain'])
+        self.assertFalse(output['automatedAnalysis']['confidenceDimensions'])
+        self.assertEqual(output['automatedAnalysis']['incidentEvidence']['reportedClaims'], [output['summary']])
+        self.assertEqual(item, original_item)
+        self.assertEqual(analysis, original_analysis)
+        item['summary'] = 'A newer source summary.'
+        with mock.patch.object(incidents, 'latest_automated_analyses', return_value={}):
+            self.assertNotIn('sourceClarification', incidents.public_records([item])[0])
+
     def test_public_architecture_confidence_is_withheld_only_for_automated_mappings(self):
         import copy
         item = record()

@@ -121,6 +121,15 @@ def source_evidence_markup(record: dict, analysis: dict) -> str:
     return f'<section><h2>Evidence and sources</h2><p><b>Evidence status:</b> {status}</p><ul class="oof-evidence-sources">{"".join(rows)}</ul></section>'
 
 
+def source_clarification_markup(record: dict) -> str:
+    clarification = record.get('sourceClarification') or {}
+    if not clarification:
+        return ''
+    return ('<section><h2>Source clarification</h2><p>' + text(clarification.get('explanation')) + '</p>'
+            '<p><a href="' + text(clarification.get('referenceUrl')) + '" rel="noopener noreferrer">Referenced study</a></p>'
+            '<p>The previous catalogue summary is preserved in the public case data. The historical automated analysis requires reassessment.</p></section>')
+
+
 def scenario_markup(analysis: dict) -> str:
     scenario = analysis.get("scenarioReconstruction") or {}
     if not scenario:
@@ -334,7 +343,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 <dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
 <section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
 {report_markup(analysis)}
-{source_evidence_markup(record, analysis)}
+{source_evidence_markup(record, analysis)}{source_clarification_markup(record)}
 {scenario_markup(analysis)}
 <section><h2>Source-reported incident overview</h2><p>{text(record.get('summary') or 'No public source summary is available.')}</p></section>
 <section><h2>AI involvement</h2><p><b>System:</b> {text(normalized.get('system') or 'Not established')}</p><p><b>Technology:</b> {text(normalized.get('technology') or normalized.get('aiSystemType') or 'Not established')}</p></section>

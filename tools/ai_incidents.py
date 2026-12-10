@@ -47,6 +47,7 @@ SYNC_STATE_PATH = DATA_ROOT / "sync-state.json"
 CANDIDATE_QUEUE_PATH = DATA_ROOT / "candidate-queue.json"
 ARCHITECTURE_REGISTRY = ROOT / "data" / "oof-architecture-registry.json"
 ANALYSIS_STORE_PATH = DATA_ROOT / "analysis-store.json"
+SOURCE_CLARIFICATIONS_PATH = DATA_ROOT / "source-clarifications.json"
 COUNTRY_GEOJSON = ROOT / "assets" / "data" / "ne_50m_admin_0_countries.geojson"
 AIID_SNAPSHOTS_URL = "https://incidentdatabase.ai/research/snapshots"
 AIID_INCIDENT_URL = "https://incidentdatabase.ai/cite/{incident_id}"
@@ -1067,7 +1068,24 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
             source_confidence["score"] = None
             dimensions["sourceCorroboration"] = source_confidence
         public["confidenceDimensions"] = dimensions
-    outcomes = public.get("qualityOutcomes") or {}
+    outcomes = dict(public.get("qualityOutcomes") or {})
+    if (record or {}).get("sourceClarification"):
+        outcomes.update({"publicationEligibility": "PENDING", "preventionGuidanceEligibility": "WITHHELD"})
+        public["qualityOutcomes"] = outcomes
+        public["preventionGuidanceReviewReason"] = "The public source summary was clarified against a cited study; this historical analysis requires reassessment."
+        public["severityAssessment"] = {"level": "Unclassified", "rationale": "The historical severity has not been reassessed against the clarified source summary."}
+        public["primaryGovernanceProblem"] = "The historical analysis requires reassessment against the clarified source summary."
+        public["systemFailureClassification"] = {}
+        public["methodologicalReasoningChain"] = {}
+        public["layerAnalysis"] = {}
+        public["governanceFailurePattern"] = {}
+        public["governanceRelationship"] = "The historical analysis requires reassessment against the clarified source summary."
+        public["confidenceDimensions"] = {}
+        public["assessmentConfidence"] = "Not reassessed"
+        incident_evidence = dict(public.get("incidentEvidence") or {})
+        incident_evidence["reportedClaims"] = [record["summary"]]
+        incident_evidence["materialUnknowns"] = [*(incident_evidence.get("materialUnknowns") or []), "Historical analysis has not been reassessed against the clarified source summary."]
+        public["incidentEvidence"] = incident_evidence
     eligible = outcomes.get("publicationEligibility") == "PUBLISHABLE"
     public["analysisStatus"] = "AUTOMATED_ANALYSIS_AVAILABLE" if eligible else "GOVERNANCE_ANALYSIS_PENDING"
     public["reviewStatus"] = (public.get("humanReview") or {}).get("status") or "Not performed"
@@ -1129,6 +1147,7 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
 def public_records(records: list[dict]) -> list[dict]:
     allowed = architecture_ids()
     analyses = latest_automated_analyses()
+    clarifications = {entry.get("incidentId"): entry for entry in read_json(SOURCE_CLARIFICATIONS_PATH, {}).get("clarifications", [])}
     result = []
     for record in records:
         if record["publicationStatus"] not in {"Monitored", "Published"}:
@@ -1146,6 +1165,18 @@ def public_records(records: list[dict]) -> list[dict]:
             record = dict(record)
             record["architectureRelevance"] = architecture
         record = dict(record)
+        clarification = clarifications.get(record["id"])
+        source_ids = {source.get("sourceId") for source in record.get("sources") or []}
+        summary_hash = hashlib.sha256(str(record.get("summary") or "").encode("utf-8")).hexdigest()
+        if clarification and clarification.get("catalogueSourceId") in source_ids and clarification.get("originalSummarySha256") == summary_hash:
+            record["sourceClarification"] = {"originalSummary": record.get("summary"), "explanation": clarification["explanation"],
+                                             "referenceUrl": clarification["reference"]["url"], "status": "ANALYSIS_REASSESSMENT_REQUIRED"}
+            record["summary"] = clarification["replacementSummary"]
+            record["sources"] = [*(record.get("sources") or []), clarification["reference"]]
+            if record.get("architectureRelevance"):
+                record["architectureRelevance"] = {**record["architectureRelevance"], "status": "ARCHITECTURE_REVIEW_REQUIRED",
+                    "primaryArchitectureId": None, "secondaryArchitectureIds": [],
+                    "rationale": "The historical assignment requires reassessment against the clarified source summary."}
         if (record.get("architectureRelevance") or {}).get("classification") == "Automated":
             record["architectureRelevance"] = {**record["architectureRelevance"], "confidence": None,
                 "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate."}
