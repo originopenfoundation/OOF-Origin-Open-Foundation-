@@ -11,6 +11,30 @@ permissions:
   contents: read
 
 jobs:
+  assessment-report-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false @playwright/test@1.55.0
+          npx playwright install --with-deps chromium
+
+      - name: Verify assessment report on mobile and in PDF
+        run: npx playwright test tests/browser/incident-assessment-report.spec.mjs --config=playwright.config.mjs
+
   validate:
     runs-on: ubuntu-latest
     steps:
