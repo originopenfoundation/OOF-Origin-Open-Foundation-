@@ -41,6 +41,29 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_search_index_refreshes_clarified_incident_without_overwriting_other_entries(self):
+        from tools import build_ai_compatibility as compatibility
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / 'data' / 'ai-incidents' / 'source-clarifications.json'
+            config.parent.mkdir(parents=True)
+            config.write_text(json.dumps({'clarifications': [{'incidentId': 'OOF-AII-222064'}]}), encoding='utf-8')
+            target = 'ai-incidents/incidents/oof-aii-222064-example/index.html'
+            other = 'content/example.html'
+            index = root / 'search-index.json'
+            index.write_text(json.dumps([{'url': target, 'title': 'Old', 'text': 'Outdated claim'},
+                                         {'url': other, 'title': 'Other', 'text': 'Preserve this'}]), encoding='utf-8')
+            records = [{'relative': target, 'title': 'Corrected', 'visibleText': 'Correct source-supported summary'},
+                       {'relative': other, 'title': 'Other changed', 'visibleText': 'Do not replace'}]
+            with mock.patch.object(compatibility, 'ROOT', root):
+                self.assertEqual(compatibility.update_search_index(records), 0)
+                first = index.read_text(encoding='utf-8')
+                compatibility.update_search_index(records)
+                self.assertEqual(first, index.read_text(encoding='utf-8'))
+            result = json.loads(first)
+            self.assertEqual(result[0]['text'], 'Correct source-supported summary')
+            self.assertEqual(result[1]['text'], 'Preserve this')
+
     def test_source_clarification_is_evidence_linked_and_invalidates_old_analysis(self):
         import copy
         item = {'id': 'OOF-AII-222064', 'publicationStatus': 'Monitored',

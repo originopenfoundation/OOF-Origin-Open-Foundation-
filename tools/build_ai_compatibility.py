@@ -900,8 +900,19 @@ def write_llm_indexes(records: list[dict]) -> None:
 def update_search_index(records: list[dict]) -> int:
     path = ROOT / "search-index.json"
     entries = json.loads(path.read_text(encoding="utf-8"))
+    clarification_path = ROOT / "data" / "ai-incidents" / "source-clarifications.json"
+    clarifications = json.loads(clarification_path.read_text(encoding="utf-8")) if clarification_path.exists() else {}
+    clarified_ids = {str(item.get("incidentId") or "").casefold() for item in clarifications.get("clarifications", [])
+                     if re.fullmatch(r"OOF-AII-\d{6}", str(item.get("incidentId") or ""), re.I)}
     canonical_relatives = {record["relative"] for record in records}
     entries = [entry for entry in entries if entry.get("url") in canonical_relatives]
+    records_by_relative = {record["relative"]: record for record in records}
+    for entry in entries:
+        relative = str(entry.get("url") or "")
+        match = re.fullmatch(r"ai-incidents/incidents/(oof-aii-\d{6})(?:-[^/]+)?/index\.html", relative, re.I)
+        if match and match.group(1).casefold() in clarified_ids:
+            record = records_by_relative[relative]
+            entry.update({"title": record["title"], "text": record["visibleText"]})
     existing = {entry.get("url") for entry in entries}
     added = 0
     for record in records:
