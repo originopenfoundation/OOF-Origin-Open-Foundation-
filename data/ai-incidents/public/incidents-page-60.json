@@ -1,25 +1,634 @@
 {
   "page": 60,
   "pageSize": 25,
-  "total": 1486,
+  "total": 1586,
   "items": [
     {
-      "id": "OOF-AII-737519",
-      "slug": "oof-aii-737519-google-instant-s-allegedly-anti-semitic-results-lead-to-lawsuit-in-france",
-      "title": "Google Instant's Allegedly 'Anti-Semitic' Results Lead To Lawsuit In France",
-      "summary": "The organizations SOS Racisme, Union of Jewish Students of France, Movement Against Racism and for Friendship Among Peoples are suing Google due to its autocomplete software suggesting \"jewish\" when the names of certain public figures were searched on the platform.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2012-01-05, France). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "id": "OOF-AII-654490",
+      "slug": "oof-aii-654490-data-breach-exposed-traveler-photos-from-a-u-s-border-facial-recognition",
+      "title": "Data Breach Exposed Traveler Photos from a U.S. Border Facial Recognition Pilot in Texas",
+      "summary": "At the Anzalduas port of entry in Texas, U.S. Customs and Border Protection tested an AI system that used facial recognition to match vehicle occupants' photos with images of recent travelers. A federal audit found that subcontractor Perceptics copied the pilot images without authorization. A ransomware attack on its network compromised about 184,000 image files. CBP estimated about 100,000 distinct images and found at least 19 on the dark web.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-05-13, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
       "eventType": "Incident",
-      "occurredAt": "2012-01-05",
+      "occurredAt": "2019-05-13",
+      "reportedAt": "2026-12-06T22:35:15.876000Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "Industry not specified",
+      "system": "Vehicle Face System, Traveler Verification Service, Facial recognition systems, Biometric identity verification systems",
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/1879",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "dwaga",
+        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "obidenity",
+          "label": "OBIDENITY® — Origin-Bound Identity Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/o/obidenity-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "vfm",
+          "label": "VFM® — Value Flow Mechanisms Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "asga",
+          "label": "ASGA™ — Autonomous Systems Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "integros",
+          "label": "INTEGROS® — Integrity Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/integros/About%20Integrity%20Governance%20Architecture%20(INTEGROS%C2%AE).html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 5,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Data Breach Exposed Traveler Photos from a U.S. Border Facial Recognition Pilot in Texas, involving Vehicle Face System, Traveler Verification Service, Facial recognition systems, Biometric identity verification systems, raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Data ingestion and provenance",
+        "components": [
+          "Data ingestion and provenance",
+          "Identity and authorization",
+          "Monitoring and auditability",
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Computer vision"
+        ],
+        "candidateMechanisms": [
+          "Unauthorized action"
+        ],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": true,
+        "applicability": "A similar question may be relevant to Computer vision when the reported unauthorized action scenario and local operating conditions actually apply.",
+        "control": "Conditionally enforce scoped, current authorization at the relevant access or execution boundary.",
+        "verification": "In an isolated test environment, request the same resource once with valid authorization and once with a revoked or out-of-scope permission.",
+        "limitation": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident."
+      },
+      "preventionFocus": "Before the action, validate actor identity, requested resource and action against an explicit permission; deny and log requests outside scope.",
+      "searchText": "oof-aii-654490 data breach exposed traveler photos from a u.s. border facial recognition pilot in texas at the anzalduas port of entry in texas, u.s. customs and border protection tested an ai system that used facial recognition to match vehicle occupants' photos with images of recent travelers. a federal audit found that subcontractor perceptics copied the pilot images without authorization. a ransomware attack on its network compromised about 184,000 image files. cbp estimated about 100,000 distinct images and found at least 19 on the dark web. united states of america vehicle face system, traveler verification service, facial recognition systems, biometric identity verification systems dwaga™ — delegated work acceptance governance architecture obidenity® — origin-bound identity governance architecture vfm® — value flow mechanisms architecture asga™ — autonomous systems governance architecture integros® — integrity governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-654490-data-breach-exposed-traveler-photos-from-a-u-s-border-facial-recognition/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-654490-data-breach-exposed-traveler-photos-from-a-u-s-border-facial-recognition"
+    },
+    {
+      "id": "OOF-AII-479643",
+      "slug": "oof-aii-479643-tesla-model-s-with-autopilot-reportedly-engaged-struck-parked-suv-in-key",
+      "title": "Tesla Model S with Autopilot Reportedly Engaged Struck Parked SUV in Key Largo, Killing One Person and Seriously Injuring Another Standing Nearby",
+      "summary": "On April 25, 2019, George McGee's Tesla Model S, with Autopilot reportedly engaged, drove through a Key Largo intersection and struck a parked Chevrolet Tahoe, which then hit two people standing beside it: Naibel Benavides Leon, who was killed, and Dillon Angulo, who was seriously injured. McGee admitted distraction. In 2025, a federal jury found Tesla 33% responsible on defective-design and failure-to-warn claims. Tesla disputed liability and said it would appeal.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-04-25). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2019-04-25",
+      "reportedAt": "2026-09-10T00:00:00Z",
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": "Tesla Autopilot, Automated Driving Systems",
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/1686",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "liga",
+        "label": "LIGA™ — Liability Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/liga/liga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "aga",
+          "label": "AGA™ — Accountability Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/a/aga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        },
+        {
+          "architectureId": "clia",
+          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from LIGA™ — Liability Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on Tesla Model S with Autopilot Reportedly Engaged Struck Parked SUV in Key Largo, Killing One Person and Seriously Injuring Another Standing Nearby indicates that Tesla Autopilot, Automated Driving Systems raises a preliminary question for LIGA™ — Liability Governance Architecture: Which questions from LIGA™ — Liability Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Physical-world execution and robotics",
+        "components": [
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Autonomous and driver-assistance vehicles"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Source independence and corroboration require review."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-479643 tesla model s with autopilot reportedly engaged struck parked suv in key largo, killing one person and seriously injuring another standing nearby on april 25, 2019, george mcgee's tesla model s, with autopilot reportedly engaged, drove through a key largo intersection and struck a parked chevrolet tahoe, which then hit two people standing beside it: naibel benavides leon, who was killed, and dillon angulo, who was seriously injured. mcgee admitted distraction. in 2025, a federal jury found tesla 33% responsible on defective-design and failure-to-warn claims. tesla disputed liability and said it would appeal. location not specified tesla autopilot, automated driving systems liga™ — liability governance architecture aga™ — accountability governance architecture clia® — cognitive governance intelligence architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-479643-tesla-model-s-with-autopilot-reportedly-engaged-struck-parked-suv-in-key/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-479643-tesla-model-s-with-autopilot-reportedly-engaged-struck-parked-suv-in-key"
+    },
+    {
+      "id": "OOF-AII-267152",
+      "slug": "oof-aii-267152-buenos-aires-government-reportedly-used-children-s-personal-data-in-facia",
+      "title": "Buenos Aires Government Reportedly Used Children's Personal Data in Facial Recognition System for Fugitives",
+      "summary": "Beginning in April 2019, the Buenos Aires city government reportedly used data from Argentina’s CONARC fugitive database, including children’s identities and reference photos, in its live Facial Recognition System for Fugitives (SRFP). Human Rights Watch found at least 166 children had appeared in CONARC between 2017 and 2020 and warned that the system exposed them to privacy violations and elevated risks of false matches.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-04-24, Argentina). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2019-04-24",
+      "reportedAt": "2026-09-03T22:41:43.698000Z",
+      "country": "Argentina",
+      "countryCode": "AR",
+      "industry": "law enforcement; public administration",
+      "system": "UltraIP, Surveillance technology, Sistema de Reconocimiento Facial de Prófugos (SRFP), Law enforcement facial recognition systems, Facial recognition systems, Consulta Nacional de Rebeldías y Capturas (CONARC), Buenos Aires live facial recognition system, Biometric data processing systems, AI-enabled decision support systems, AI identification and tracking systems",
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/76",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "vfm",
+        "label": "VFM® — Value Flow Mechanisms Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 19,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Buenos Aires Government Reportedly Used Children's Personal Data in Facial Recognition System for Fugitives, involving UltraIP, Surveillance technology, Sistema de Reconocimiento Facial de Prófugos (SRFP), Law enforcement facial recognition systems, Facial recognition systems, Consulta Nacional de Rebeldías y Capturas (CONARC), Buenos Aires live facial recognition system, Biometric data processing systems, AI-enabled decision support systems, AI identification and tracking systems, raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Training and dataset integrity",
+        "components": [
+          "Training and dataset integrity",
+          "Identity and authorization",
+          "Human oversight and intervention"
+        ],
+        "domains": [
+          "Computer vision",
+          "Decision support"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-267152 buenos aires government reportedly used children's personal data in facial recognition system for fugitives beginning in april 2019, the buenos aires city government reportedly used data from argentina’s conarc fugitive database, including children’s identities and reference photos, in its live facial recognition system for fugitives (srfp). human rights watch found at least 166 children had appeared in conarc between 2017 and 2020 and warned that the system exposed them to privacy violations and elevated risks of false matches. argentina ultraip, surveillance technology, sistema de reconocimiento facial de prófugos (srfp), law enforcement facial recognition systems, facial recognition systems, consulta nacional de rebeldías y capturas (conarc), buenos aires live facial recognition system, biometric data processing systems, ai-enabled decision support systems, ai identification and tracking systems vfm® — value flow mechanisms architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-267152-buenos-aires-government-reportedly-used-children-s-personal-data-in-facia/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-267152-buenos-aires-government-reportedly-used-children-s-personal-data-in-facia"
+    },
+    {
+      "id": "OOF-AII-941025",
+      "slug": "oof-aii-941025-the-christchurch-shooter-and-youtube-s-radicalization-trap",
+      "title": "The Christchurch shooter and YouTube’s radicalization trap",
+      "summary": "A New Zealand government report released following a right-wing terrorist killing 51 worshippers at two New Zealand mosques which indicated that Youtube's recommendation algorithm played an important role in the terrorist's radicalization.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-03-15, New Zealand). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2019-03-15",
+      "reportedAt": "2025-07-02T01:00:03Z",
+      "country": "New Zealand",
+      "countryCode": "NZ",
+      "industry": "information and communication; Arts, entertainment and recreation",
+      "system": "YouTube",
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/89",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "pga",
+        "label": "PGA™ — Prediction Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 13,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case The Christchurch shooter and YouTube’s radicalization trap, involving YouTube, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Training and dataset integrity",
+        "components": [
+          "Training and dataset integrity"
+        ],
+        "domains": [
+          "Recommendation systems"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-941025 the christchurch shooter and youtube’s radicalization trap a new zealand government report released following a right-wing terrorist killing 51 worshippers at two new zealand mosques which indicated that youtube's recommendation algorithm played an important role in the terrorist's radicalization. new zealand youtube pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-941025-the-christchurch-shooter-and-youtube-s-radicalization-trap/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-941025-the-christchurch-shooter-and-youtube-s-radicalization-trap"
+    },
+    {
+      "id": "OOF-AII-710189",
+      "slug": "oof-aii-710189-openai-alleged-by-lawsuit-violated-users-privacy-rights-by-training-ai-on",
+      "title": "OpenAI Alleged by Lawsuit Violated Users' Privacy Rights by Training AI on Private Info without Informed Consent",
+      "summary": "OpenAI's products such as ChatGPT and DALL-E were alleged in a lawsuit using  stolen private information from internet users without their informed consent or knowledge.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-03-11). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2019-03-11",
+      "reportedAt": "2026-06-17T18:02:21.337000Z",
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": "Web-scraped training datasets, OpenAI training data pipelines, OpenAI large language models, OpenAI Codex, Large language models, GPT-4, GPT-3.5, DALL-E, ChatGPT, Chatbots, Synthetic image generation technology",
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/561",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "dwaga",
+        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "pga",
+          "label": "PGA™ — Prediction Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on OpenAI Alleged by Lawsuit Violated Users' Privacy Rights by Training AI on Private Info without Informed Consent indicates that Web-scraped training datasets, OpenAI training data pipelines, OpenAI large language models, OpenAI Codex, Large language models, GPT-4, GPT-3.5, DALL-E, ChatGPT, Chatbots, Synthetic image generation technology raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Data ingestion and provenance",
+        "components": [
+          "Data ingestion and provenance",
+          "Training and dataset integrity"
+        ],
+        "domains": [
+          "Generative AI"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-710189 openai alleged by lawsuit violated users' privacy rights by training ai on private info without informed consent openai's products such as chatgpt and dall-e were alleged in a lawsuit using  stolen private information from internet users without their informed consent or knowledge. location not specified web-scraped training datasets, openai training data pipelines, openai large language models, openai codex, large language models, gpt-4, gpt-3.5, dall-e, chatgpt, chatbots, synthetic image generation technology dwaga™ — delegated work acceptance governance architecture pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-710189-openai-alleged-by-lawsuit-violated-users-privacy-rights-by-training-ai-on/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-710189-openai-alleged-by-lawsuit-violated-users-privacy-rights-by-training-ai-on"
+    },
+    {
+      "id": "OOF-AII-146193",
+      "slug": "oof-aii-146193-two-investment-firms-charged-with-making-false-claims-of-artificial-intel",
+      "title": "Two Investment Firms Charged with Making False Claims of Artificial Intelligence Capabilities in Case of AI Washing",
+      "summary": "In a case of AI washing, the SEC charged two investment advisers, Delphia and Global Predictions, for falsely stating their use of artificial intelligence in their investment strategies between 2019 and 2023. Their misleading claims resulted in a settlement whereby the firms agreed to pay a total of $400,000 in penalties, highlighting the critical consequences of misrepresenting AI capabilities on investment decisions and trust.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2019-01-01). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2019-01-01",
+      "reportedAt": "2024-03-18T19:57:04Z",
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": null,
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/653",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "pga",
+        "label": "PGA™ — Prediction Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "liga",
+          "label": "LIGA™ — Liability Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/liga/liga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "dwaga",
+          "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on Two Investment Firms Charged with Making False Claims of Artificial Intelligence Capabilities in Case of AI Washing indicates that Global Predictions, Delphia (USA) raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": null,
+        "components": [],
+        "domains": [],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-146193 two investment firms charged with making false claims of artificial intelligence capabilities in case of ai washing in a case of ai washing, the sec charged two investment advisers, delphia and global predictions, for falsely stating their use of artificial intelligence in their investment strategies between 2019 and 2023. their misleading claims resulted in a settlement whereby the firms agreed to pay a total of $400,000 in penalties, highlighting the critical consequences of misrepresenting ai capabilities on investment decisions and trust. location not specified  pga™ — prediction governance architecture liga™ — liability governance architecture dwaga™ — delegated work acceptance governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-146193-two-investment-firms-charged-with-making-false-claims-of-artificial-intel/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-146193-two-investment-firms-charged-with-making-false-claims-of-artificial-intel"
+    },
+    {
+      "id": "OOF-AII-628305",
+      "slug": "oof-aii-628305-warehouse-robot-ruptures-can-of-bear-spray-and-injures-workers",
+      "title": "Warehouse robot ruptures can of bear spray and injures workers",
+      "summary": "Twenty-four Amazon workers in New Jersey were hospitalized after a robot punctured a can of bear repellent spray in a warehouse.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-12-05, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-12-05",
       "reportedAt": null,
-      "country": "France",
-      "countryCode": "FR",
-      "industry": "information and communication",
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "wholesale and retail trade",
+      "system": null,
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/2",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Warehouse robot ruptures can of bear spray and injures workers, involving Amazon, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Physical-world execution and robotics",
+        "components": [
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Robotics"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-628305 warehouse robot ruptures can of bear spray and injures workers twenty-four amazon workers in new jersey were hospitalized after a robot punctured a can of bear repellent spray in a warehouse. united states of america  asga™ — autonomous systems governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-628305-warehouse-robot-ruptures-can-of-bear-spray-and-injures-workers/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-628305-warehouse-robot-ruptures-can-of-bear-spray-and-injures-workers"
+    },
+    {
+      "id": "OOF-AII-368357",
+      "slug": "oof-aii-368357-sleeping-driver-on-tesla-autopilot",
+      "title": "Sleeping Driver on Tesla AutoPilot",
+      "summary": "A Tesla Model S remained on autopilot while being operated by a drunk, sleeping operator whose hands were not on the wheel. The police had to slow the car down by slowing in front of the vehicle to activate its 'driver assist' feature .",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-12-01, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-12-01",
+      "reportedAt": null,
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "transportation and storage",
       "system": null,
       "severity": "Low",
       "source": {
         "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/75",
+        "url": "https://incidentdatabase.ai/cite/67",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "clia",
+          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Sleeping Driver on Tesla AutoPilot, involving Tesla, Motorist, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Human oversight and intervention",
+        "components": [
+          "Human oversight and intervention",
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Autonomous and driver-assistance vehicles"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Source independence and corroboration require review."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-368357 sleeping driver on tesla autopilot a tesla model s remained on autopilot while being operated by a drunk, sleeping operator whose hands were not on the wheel. the police had to slow the car down by slowing in front of the vehicle to activate its 'driver assist' feature . united states of america  asga™ — autonomous systems governance architecture clia® — cognitive governance intelligence architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-368357-sleeping-driver-on-tesla-autopilot/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-368357-sleeping-driver-on-tesla-autopilot"
+    },
+    {
+      "id": "OOF-AII-290080",
+      "slug": "oof-aii-290080-emotion-detection-models-showed-disparate-performance-along-racial-lines",
+      "title": "Emotion Detection Models Showed Disparate Performance along Racial Lines",
+      "summary": "Emotion detection tools by Face++ and Microsoft's Face API allegedly scored smiling or defaulted ambiguous facial photos for Black faces as negative emotion more often than for white faces.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-11-09, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-11-09",
+      "reportedAt": null,
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "information and communication; unclear",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/454",
         "publicationDate": null
       },
       "primaryArchitecture": {
@@ -35,7 +644,7 @@
         "available": true,
         "label": "Automated Preliminary Governance Assessment",
         "confidence": "Limited",
-        "analysisVersion": 17,
+        "analysisVersion": 14,
         "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
         "reviewStatus": "Not performed",
         "coverage": "UNDER_REVIEW",
@@ -45,12 +654,11 @@
         "oofApproved": false
       },
       "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Google Instant's Allegedly 'Anti-Semitic' Results Lead To Lawsuit In France, involving Google, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "governanceInsight": "The source-reported case Emotion Detection Models Showed Disparate Performance along Racial Lines, involving Megvii, Microsoft, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
       "systemFailure": {
         "component": "Training and dataset integrity",
         "components": [
-          "Training and dataset integrity",
-          "Retrieval and context handling"
+          "Training and dataset integrity"
         ],
         "domains": [],
         "candidateMechanisms": [],
@@ -64,27 +672,176 @@
         "limitation": "Independent corroboration is not established in the available incident record."
       },
       "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-737519 google instant's allegedly 'anti-semitic' results lead to lawsuit in france the organizations sos racisme, union of jewish students of france, movement against racism and for friendship among peoples are suing google due to its autocomplete software suggesting \"jewish\" when the names of certain public figures were searched on the platform. france  pga™ — prediction governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-737519-google-instant-s-allegedly-anti-semitic-results-lead-to-lawsuit-in-france/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-737519-google-instant-s-allegedly-anti-semitic-results-lead-to-lawsuit-in-france"
+      "searchText": "oof-aii-290080 emotion detection models showed disparate performance along racial lines emotion detection tools by face++ and microsoft's face api allegedly scored smiling or defaulted ambiguous facial photos for black faces as negative emotion more often than for white faces. united states of america  pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-290080-emotion-detection-models-showed-disparate-performance-along-racial-lines/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-290080-emotion-detection-models-showed-disparate-performance-along-racial-lines"
     },
     {
-      "id": "OOF-AII-800840",
-      "slug": "oof-aii-800840-major-universities-are-reportedly-using-race-as-a-high-impact-predictor-o",
-      "title": "Major Universities Are Reportedly Using Race as a 'High Impact Predictor' of Student Success",
-      "summary": "Several major universities are reportedly using a tool that uses race as one factor to predict student success.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2012-01-01, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "id": "OOF-AII-280495",
+      "slug": "oof-aii-280495-picture-of-woman-on-side-of-bus-shamed-for-jaywalking",
+      "title": "Picture of Woman on Side of Bus Shamed for Jaywalking",
+      "summary": "Facial recognition system in China mistakes celebrity's face on moving billboard for jaywalker",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-11-06, People's Republic of China). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
       "eventType": "Incident",
-      "occurredAt": "2012-01-01",
-      "reportedAt": "2026-09-03T21:27:10.492000Z",
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "administrative and support service activities; Education",
-      "system": "EAB Navigate, AI-enabled decision support systems",
+      "occurredAt": "2018-11-06",
+      "reportedAt": null,
+      "country": "People's Republic of China",
+      "countryCode": "CN",
+      "industry": "law enforcement",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/36",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "vfm",
+        "label": "VFM® — Value Flow Mechanisms Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "trega",
+          "label": "TREGA™ — Tax-Relevant Event Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/About%20TREGA%E2%84%A2%20-%20Tax-Relevant%20Event%20Governance%20Architecture.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 18,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Picture of Woman on Side of Bus Shamed for Jaywalking, involving Ningbo traffic police, raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": null,
+        "components": [],
+        "domains": [
+          "Computer vision"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-280495 picture of woman on side of bus shamed for jaywalking facial recognition system in china mistakes celebrity's face on moving billboard for jaywalker people's republic of china  vfm® — value flow mechanisms architecture trega™ — tax-relevant event governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-280495-picture-of-woman-on-side-of-bus-shamed-for-jaywalking/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-280495-picture-of-woman-on-side-of-bus-shamed-for-jaywalking"
+    },
+    {
+      "id": "OOF-AII-505606",
+      "slug": "oof-aii-505606-crashes-with-maneuvering-characteristics-augmentation-system-mcas",
+      "title": "Crashes with Maneuvering Characteristics Augmentation System (MCAS)",
+      "summary": "A Boeing 737 crashed into the sea, killing 189 people, after faulty sensor data caused an automated manuevering system to repeatedly push the plane's nose downward.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-10-27, Indonesia). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-10-27",
+      "reportedAt": null,
+      "country": "Indonesia",
+      "countryCode": "ID",
+      "industry": "transportation and storage",
+      "system": "maybe",
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/3",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "clia",
+        "label": "CLIA® — Cognitive Governance Intelligence Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "ora",
+          "label": "ORA™ - Operational Reality Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/o/ora-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "simulos",
+          "label": "SIMULOS® — Simulation Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/About%20SIMULOS%C2%AE%20-%20Simulation%20Governance%20Architecture.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 15,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Crashes with Maneuvering Characteristics Augmentation System (MCAS), involving maybe, raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": null,
+        "components": [],
+        "domains": [],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-505606 crashes with maneuvering characteristics augmentation system (mcas) a boeing 737 crashed into the sea, killing 189 people, after faulty sensor data caused an automated manuevering system to repeatedly push the plane's nose downward. indonesia maybe clia® — cognitive governance intelligence architecture ora™ - operational reality architecture simulos® — simulation governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-505606-crashes-with-maneuvering-characteristics-augmentation-system-mcas/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-505606-crashes-with-maneuvering-characteristics-augmentation-system-mcas"
+    },
+    {
+      "id": "OOF-AII-480180",
+      "slug": "oof-aii-480180-dutch-families-wrongfully-accused-of-tax-fraud-due-to-discriminatory-algo",
+      "title": "Dutch Families Wrongfully Accused of Tax Fraud Due to Discriminatory Algorithm",
+      "summary": "A childcare benefits system in the Netherlands falsely accused thousands of families of fraud, in part due to an algorithm that treated having a second nationality as a risk factor.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-09-01, Netherlands). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-09-01",
+      "reportedAt": null,
+      "country": "Netherlands",
+      "countryCode": "NL",
+      "industry": "public administration",
+      "system": null,
       "severity": "Moderate",
       "source": {
         "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/99",
+        "url": "https://incidentdatabase.ai/cite/101",
         "publicationDate": null
       },
       "primaryArchitecture": {
@@ -110,16 +867,13 @@
         "oofApproved": false
       },
       "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Major Universities Are Reportedly Using Race as a 'High Impact Predictor' of Student Success, involving EAB Navigate, AI-enabled decision support systems, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "governanceInsight": "The source-reported case Dutch Families Wrongfully Accused of Tax Fraud Due to Discriminatory Algorithm, involving Dutch Tax Authority, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
       "systemFailure": {
         "component": "Training and dataset integrity",
         "components": [
-          "Training and dataset integrity",
-          "Tool execution and external actions"
+          "Training and dataset integrity"
         ],
-        "domains": [
-          "Decision support"
-        ],
+        "domains": [],
         "candidateMechanisms": [],
         "mechanismStatus": "NOT_CONFIRMED"
       },
@@ -131,33 +885,33 @@
         "limitation": "Independent corroboration is not established in the available incident record."
       },
       "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-800840 major universities are reportedly using race as a 'high impact predictor' of student success several major universities are reportedly using a tool that uses race as one factor to predict student success. united states of america eab navigate, ai-enabled decision support systems pga™ — prediction governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-800840-major-universities-are-reportedly-using-race-as-a-high-impact-predictor-o/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-800840-major-universities-are-reportedly-using-race-as-a-high-impact-predictor-o"
+      "searchText": "oof-aii-480180 dutch families wrongfully accused of tax fraud due to discriminatory algorithm a childcare benefits system in the netherlands falsely accused thousands of families of fraud, in part due to an algorithm that treated having a second nationality as a risk factor. netherlands  pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-480180-dutch-families-wrongfully-accused-of-tax-fraud-due-to-discriminatory-algo/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-480180-dutch-families-wrongfully-accused-of-tax-fraud-due-to-discriminatory-algo"
     },
     {
-      "id": "OOF-AII-316540",
-      "slug": "oof-aii-316540-massachusetts-reportedly-revoked-a-driver-s-license-after-a-false-facial",
-      "title": "Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag",
-      "summary": "The Massachusetts Registry of Motor Vehicles reportedly revoked the license of John H. Gass, a motorist from Natick, after facial recognition software flagged his license photo as a possible duplicate of another driver's. Gass reportedly lost wages because he needed to drive for his municipal job. The registry restored his license after he proved his identity.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2011-04-01, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "id": "OOF-AII-750086",
+      "slug": "oof-aii-750086-hud-charges-facebook-with-enabling-housing-discrimination",
+      "title": "HUD charges Facebook with enabling housing discrimination",
+      "summary": "In March 2019 the U.S. Department of Housing and Urban Development charged Facebook with violating the Fair Housing Act by allowing real estate sellers to target advertisements in a discriminatory manner.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-08-13, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
       "eventType": "Incident",
-      "occurredAt": "2011-04-01",
-      "reportedAt": "2026-11-28T22:17:07.771000Z",
+      "occurredAt": "2018-08-13",
+      "reportedAt": null,
       "country": "United States of America",
       "countryCode": "US",
-      "industry": "Industry not specified",
-      "system": "Massachusetts Registry of Motor Vehicles facial recognition system, Facial recognition systems",
-      "severity": "High",
+      "industry": "information and communication",
+      "system": null,
+      "severity": "Low",
       "source": {
         "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/1857",
+        "url": "https://incidentdatabase.ai/cite/93",
         "publicationDate": null
       },
       "primaryArchitecture": {
-        "architectureId": "vfm",
-        "label": "VFM® — Value Flow Mechanisms Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+        "architectureId": "pga",
+        "label": "PGA™ — Prediction Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
         "role": "Primary",
         "methodologyDepth": "Architecture"
       },
@@ -167,7 +921,147 @@
         "available": true,
         "label": "Automated Preliminary Governance Assessment",
         "confidence": "Limited",
-        "analysisVersion": 2,
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case HUD charges Facebook with enabling housing discrimination, involving Facebook, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Training and dataset integrity",
+        "components": [
+          "Training and dataset integrity"
+        ],
+        "domains": [],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-750086 hud charges facebook with enabling housing discrimination in march 2019 the u.s. department of housing and urban development charged facebook with violating the fair housing act by allowing real estate sellers to target advertisements in a discriminatory manner. united states of america  pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-750086-hud-charges-facebook-with-enabling-housing-discrimination/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-750086-hud-charges-facebook-with-enabling-housing-discrimination"
+    },
+    {
+      "id": "OOF-AII-916812",
+      "slug": "oof-aii-916812-amazon-s-rekognition-falsely-matched-members-of-congress-to-mugshots",
+      "title": "Amazon's Rekognition Falsely Matched Members of Congress to Mugshots",
+      "summary": "Rekognition's face comparison feature was shown by the ACLU to have misidentified members of congress, and particularly members of colors, as other people who have been arrested using a mugshot database built on publicly available arrest photos.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-07-26, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-07-26",
+      "reportedAt": null,
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "information and communication; law enforcement",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/114",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "pga",
+        "label": "PGA™ — Prediction Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "vfm",
+          "label": "VFM® — Value Flow Mechanisms Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 19,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Amazon's Rekognition Falsely Matched Members of Congress to Mugshots, involving Amazon, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Training and dataset integrity",
+        "components": [
+          "Training and dataset integrity"
+        ],
+        "domains": [
+          "Computer vision"
+        ],
+        "candidateMechanisms": [
+          "Incorrect classification"
+        ],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": true,
+        "applicability": "A similar question may be relevant to Computer vision when the reported incorrect classification scenario and local operating conditions actually apply.",
+        "control": "Conditionally require independent verification before a consequential classification is acted upon.",
+        "verification": "In an isolated evaluation, submit labeled representative cases including known misclassifications and verify the review path before any consequential action.",
+        "limitation": "This is a conditional test idea based on source-language signals, not a verified cause or proof that the control would prevent the incident."
+      },
+      "preventionFocus": "Route defined high-impact or uncertain classification results to a qualified reviewer and record the evidence, override, and final decision.",
+      "searchText": "oof-aii-916812 amazon's rekognition falsely matched members of congress to mugshots rekognition's face comparison feature was shown by the aclu to have misidentified members of congress, and particularly members of colors, as other people who have been arrested using a mugshot database built on publicly available arrest photos. united states of america  pga™ — prediction governance architecture vfm® — value flow mechanisms architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-916812-amazon-s-rekognition-falsely-matched-members-of-congress-to-mugshots/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-916812-amazon-s-rekognition-falsely-matched-members-of-congress-to-mugshots"
+    },
+    {
+      "id": "OOF-AII-848916",
+      "slug": "oof-aii-848916-atlantic-city-casino-hotels-allegedly-used-cendyn-s-rainmaker-ai-to-coord",
+      "title": "Atlantic City Casino-Hotels Allegedly Used Cendyn's Rainmaker AI to Coordinate and Inflate Room Rates",
+      "summary": "Atlantic City casino-hotels were alleged to have used Cendyn's Rainmaker AI-powered pricing platform to coordinate room rates using competitors' non-public pricing and occupancy data. Plaintiffs alleged that the hotels accepted Rainmaker's recommendations about 90% of the time, resulting in anti-competitively high room prices for guests.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-06-28). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-06-28",
+      "reportedAt": "2026-08-08T13:49:42Z",
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": "Revcaster, Rainmaker, Guestrev, Grouprev, Algorithmic Pricing Systems, Ai Powered Dynamic Pricing Systems",
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/1630",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "vfm",
+        "label": "VFM® — Value Flow Mechanisms Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 16,
         "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
         "reviewStatus": "Not performed",
         "coverage": "UNDER_REVIEW",
@@ -177,14 +1071,251 @@
         "oofApproved": false
       },
       "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag, involving Massachusetts Registry of Motor Vehicles facial recognition system, Facial recognition systems, raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "governanceInsight": "Available reporting on Atlantic City Casino-Hotels Allegedly Used Cendyn's Rainmaker AI to Coordinate and Inflate Room Rates indicates that Revcaster, Rainmaker, Guestrev, Grouprev, Algorithmic Pricing Systems, Ai Powered Dynamic Pricing Systems raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
       "systemFailure": {
-        "component": "Identity and authorization",
+        "component": null,
+        "components": [],
+        "domains": [
+          "Recommendation systems"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Source independence and corroboration require review."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-848916 atlantic city casino-hotels allegedly used cendyn's rainmaker ai to coordinate and inflate room rates atlantic city casino-hotels were alleged to have used cendyn's rainmaker ai-powered pricing platform to coordinate room rates using competitors' non-public pricing and occupancy data. plaintiffs alleged that the hotels accepted rainmaker's recommendations about 90% of the time, resulting in anti-competitively high room prices for guests. location not specified revcaster, rainmaker, guestrev, grouprev, algorithmic pricing systems, ai powered dynamic pricing systems vfm® — value flow mechanisms architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-848916-atlantic-city-casino-hotels-allegedly-used-cendyn-s-rainmaker-ai-to-coord/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-848916-atlantic-city-casino-hotels-allegedly-used-cendyn-s-rainmaker-ai-to-coord"
+    },
+    {
+      "id": "OOF-AII-183892",
+      "slug": "oof-aii-183892-openai-s-training-data-for-llms-allegedly-comprised-of-copyrighted-books",
+      "title": "OpenAI's Training Data for LLMs Allegedly Comprised of Copyrighted Books",
+      "summary": "Two authors alleged in a class action lawsuit OpenAI infringed authors' copyrights by incorporating illegal \"shadow libraries\" offering copyrighted books without permission in the training data of its generative LLMs, such as ChatGPT.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-06-11). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-06-11",
+      "reportedAt": null,
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/555",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "obidenity",
+        "label": "OBIDENITY® — Origin-Bound Identity Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/o/obidenity-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "mgia",
+          "label": "MGIA™ — Memory Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/m/mgia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "dwaga",
+          "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from OBIDENITY® — Origin-Bound Identity Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on OpenAI's Training Data for LLMs Allegedly Comprised of Copyrighted Books indicates that OpenAI raises a preliminary question for OBIDENITY® — Origin-Bound Identity Governance Architecture: Which questions from OBIDENITY® — Origin-Bound Identity Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Data ingestion and provenance",
         "components": [
-          "Identity and authorization"
+          "Data ingestion and provenance",
+          "Training and dataset integrity"
         ],
         "domains": [
-          "Computer vision"
+          "Generative AI"
+        ],
+        "candidateMechanisms": [
+          "Unauthorized action"
+        ],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-183892 openai's training data for llms allegedly comprised of copyrighted books two authors alleged in a class action lawsuit openai infringed authors' copyrights by incorporating illegal \"shadow libraries\" offering copyrighted books without permission in the training data of its generative llms, such as chatgpt. location not specified  obidenity® — origin-bound identity governance architecture mgia™ — memory governance intelligence architecture dwaga™ — delegated work acceptance governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-183892-openai-s-training-data-for-llms-allegedly-comprised-of-copyrighted-books/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-183892-openai-s-training-data-for-llms-allegedly-comprised-of-copyrighted-books"
+    },
+    {
+      "id": "OOF-AII-160472",
+      "slug": "oof-aii-160472-tesla-on-autopilot-crashed-into-parked-police-car-in-california",
+      "title": "Tesla on Autopilot Crashed into Parked Police Car in California",
+      "summary": "A Tesla sedan on Autopilot mode collided with a parked Laguna Beach Police Department car, resulting in minor injuries for its driver in Laguna Beach, California.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-05-29, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-05-29",
+      "reportedAt": "2024-06-16T16:15:38Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "transportation and storage",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/323",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "pga",
+          "label": "PGA™ — Prediction Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        },
+        {
+          "architectureId": "clia",
+          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 13,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Tesla on Autopilot Crashed into Parked Police Car in California, involving Tesla, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Physical-world execution and robotics",
+        "components": [
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Autonomous and driver-assistance vehicles"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Source independence and corroboration require review."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-160472 tesla on autopilot crashed into parked police car in california a tesla sedan on autopilot mode collided with a parked laguna beach police department car, resulting in minor injuries for its driver in laguna beach, california. united states of america  asga™ — autonomous systems governance architecture pga™ — prediction governance architecture clia® — cognitive governance intelligence architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-160472-tesla-on-autopilot-crashed-into-parked-police-car-in-california/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-160472-tesla-on-autopilot-crashed-into-parked-police-car-in-california"
+    },
+    {
+      "id": "OOF-AII-133202",
+      "slug": "oof-aii-133202-tesla-autopilot-allegedly-malfunctioned-in-a-non-fatal-collision-in-greec",
+      "title": "Tesla Autopilot Allegedly Malfunctioned in a Non-Fatal Collision in Greece",
+      "summary": "Autopilot was alleged by its Tesla Model 3 driver to have unexpectedly malfunctioned, veering right without warning and crashing into a road divider near Thessaloniki, Greece, which resulted in damages to its wheel and door but no injury to the driver.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-05-26, Greece). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-05-26",
+      "reportedAt": null,
+      "country": "Greece",
+      "countryCode": "GR",
+      "industry": "transportation and storage",
+      "system": null,
+      "severity": "High",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/294",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "clia",
+          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 15,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Tesla Autopilot Allegedly Malfunctioned in a Non-Fatal Collision in Greece, involving Tesla, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Physical-world execution and robotics",
+        "components": [
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Autonomous and driver-assistance vehicles"
         ],
         "candidateMechanisms": [],
         "mechanismStatus": "NOT_CONFIRMED"
@@ -197,41 +1328,41 @@
         "limitation": "Independent corroboration is not established in the available incident record."
       },
       "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-316540 massachusetts reportedly revoked a driver's license after a false facial recognition flag the massachusetts registry of motor vehicles reportedly revoked the license of john h. gass, a motorist from natick, after facial recognition software flagged his license photo as a possible duplicate of another driver's. gass reportedly lost wages because he needed to drive for his municipal job. the registry restored his license after he proved his identity. united states of america massachusetts registry of motor vehicles facial recognition system, facial recognition systems vfm® — value flow mechanisms architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-316540-massachusetts-reportedly-revoked-a-driver-s-license-after-a-false-facial/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-316540-massachusetts-reportedly-revoked-a-driver-s-license-after-a-false-facial"
+      "searchText": "oof-aii-133202 tesla autopilot allegedly malfunctioned in a non-fatal collision in greece autopilot was alleged by its tesla model 3 driver to have unexpectedly malfunctioned, veering right without warning and crashing into a road divider near thessaloniki, greece, which resulted in damages to its wheel and door but no injury to the driver. greece  asga™ — autonomous systems governance architecture clia® — cognitive governance intelligence architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-133202-tesla-autopilot-allegedly-malfunctioned-in-a-non-fatal-collision-in-greec/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-133202-tesla-autopilot-allegedly-malfunctioned-in-a-non-fatal-collision-in-greec"
     },
     {
-      "id": "OOF-AII-270213",
-      "slug": "oof-aii-270213-hp-webcam-reportedly-failed-to-track-a-black-user-s-face-in-waller-texas",
-      "title": "HP Webcam Reportedly Failed to Track a Black User's Face in Waller, Texas",
-      "summary": "At a camping supply store in Waller, Texas, a video reportedly showed an HP MediaSmart computer’s webcam following a white employee as she moved while apparently failing to track her Black coworker, Desi Cryer. HP reportedly said insufficient foreground lighting could interfere with the software’s ability to detect faces. Consumer Reports observed a similar disparity in its own test and got the camera to track its Black participant after adding lighting.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2009-12-10, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "id": "OOF-AII-252799",
+      "slug": "oof-aii-252799-amazon-allegedly-violated-children-s-privacy-through-default-voice-collec",
+      "title": "Amazon Allegedly Violated Children's Privacy through Default Voice Collection Settings",
+      "summary": "Amazon's retention of children' voice recordings indefinitely as the default setting reportedly to train Alexa's voice recognition for Alexa-enabled devices was charged by the FTC and DOJ to violate COPPA Rule.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-05-10). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
       "eventType": "Incident",
-      "occurredAt": "2009-12-10",
-      "reportedAt": "2026-12-03T22:19:57.509000Z",
-      "country": "United States of America",
-      "countryCode": "US",
+      "occurredAt": "2018-05-10",
+      "reportedAt": "2026-05-29T17:46:22.462000Z",
+      "country": "Location not specified",
+      "countryCode": null,
       "industry": "Industry not specified",
-      "system": "Webcams, HP MediaSmart webcam face-tracking software, Facial detection software, Computer vision systems",
-      "severity": "Moderate",
+      "system": "Alexa",
+      "severity": "Low",
       "source": {
         "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/1866",
+        "url": "https://incidentdatabase.ai/cite/556",
         "publicationDate": null
       },
       "primaryArchitecture": {
-        "architectureId": "slga",
-        "label": "SLGA™ — Software Lifecycle Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/About%20SLGA%E2%84%A2%20-%20Software%20Lifecycle%20Governance%20Architecture.html",
+        "architectureId": "vfm",
+        "label": "VFM® — Value Flow Mechanisms Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
         "role": "Primary",
         "methodologyDepth": "Architecture"
       },
       "contributingArchitectures": [
         {
-          "architectureId": "mgia",
-          "label": "MGIA™ — Memory Governance Intelligence Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/m/mgia-about.html",
+          "architectureId": "trega",
+          "label": "TREGA™ — Tax-Relevant Event Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/About%20TREGA%E2%84%A2%20-%20Tax-Relevant%20Event%20Governance%20Architecture.html",
           "role": "Contributing",
           "methodologyDepth": "Architecture"
         }
@@ -250,13 +1381,370 @@
         "publicationEligibility": "PUBLISHABLE",
         "oofApproved": false
       },
-      "governanceFocus": "Which questions from SLGA™ — Software Lifecycle Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case HP Webcam Reportedly Failed to Track a Black User's Face in Waller, Texas, involving Webcams, HP MediaSmart webcam face-tracking software, Facial detection software, Computer vision systems, raises a preliminary question for SLGA™ — Software Lifecycle Governance Architecture: Which questions from SLGA™ — Software Lifecycle Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on Amazon Allegedly Violated Children's Privacy through Default Voice Collection Settings indicates that Alexa raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Memory and state management",
+        "components": [
+          "Memory and state management"
+        ],
+        "domains": [],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-252799 amazon allegedly violated children's privacy through default voice collection settings amazon's retention of children' voice recordings indefinitely as the default setting reportedly to train alexa's voice recognition for alexa-enabled devices was charged by the ftc and doj to violate coppa rule. location not specified alexa vfm® — value flow mechanisms architecture trega™ — tax-relevant event governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-252799-amazon-allegedly-violated-children-s-privacy-through-default-voice-collec/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-252799-amazon-allegedly-violated-children-s-privacy-through-default-voice-collec"
+    },
+    {
+      "id": "OOF-AII-479325",
+      "slug": "oof-aii-479325-investigative-journalist-rana-ayyub-targeted-by-ai-generated-deepfake-por",
+      "title": "Investigative Journalist Rana Ayyub Targeted by AI-Generated Deepfake Pornography",
+      "summary": "Investigative journalist Rana Ayyub was targeted by a deepfake porn campaign, where AI-generated explicit content falsely depicted her in a pornographic video. This was part of a broader effort to discredit and silence her, which included a doxxing attack that exposed her personal information that resulted in severe harassment and emotional distress.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-04-20). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-04-20",
+      "reportedAt": null,
+      "country": "Location not specified",
+      "countryCode": null,
+      "industry": "Industry not specified",
+      "system": null,
+      "severity": "High",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/769",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "dwaga",
+        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "obidenity",
+          "label": "OBIDENITY® — Origin-Bound Identity Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/o/obidenity-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on Investigative Journalist Rana Ayyub Targeted by AI-Generated Deepfake Pornography indicates that Deepfake creators raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Model inference and output generation",
+        "components": [
+          "Model inference and output generation",
+          "Identity and authorization"
+        ],
+        "domains": [
+          "Generative AI"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-479325 investigative journalist rana ayyub targeted by ai-generated deepfake pornography investigative journalist rana ayyub was targeted by a deepfake porn campaign, where ai-generated explicit content falsely depicted her in a pornographic video. this was part of a broader effort to discredit and silence her, which included a doxxing attack that exposed her personal information that resulted in severe harassment and emotional distress. location not specified  dwaga™ — delegated work acceptance governance architecture obidenity® — origin-bound identity governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-479325-investigative-journalist-rana-ayyub-targeted-by-ai-generated-deepfake-por/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-479325-investigative-journalist-rana-ayyub-targeted-by-ai-generated-deepfake-por"
+    },
+    {
+      "id": "OOF-AII-994961",
+      "slug": "oof-aii-994961-all-image-captions-produced-are-violent",
+      "title": "All Image Captions Produced are Violent",
+      "summary": "MIT Media Lab researchers create AI-powered \"psychopath\"  named Norman by training a model on \"dark corners\" of Reddit.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-04-02, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-04-02",
+      "reportedAt": null,
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "professional, scientific and technical activities",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/41",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "dwaga",
+        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "mgia",
+          "label": "MGIA™ — Memory Governance Intelligence Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/m/mgia-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        }
+      ],
+      "architectureCount": 2,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 15,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on All Image Captions Produced are Violent indicates that MIT Media Lab raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
       "systemFailure": {
         "component": "Training and dataset integrity",
         "components": [
           "Training and dataset integrity"
         ],
+        "domains": [],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-994961 all image captions produced are violent mit media lab researchers create ai-powered \"psychopath\"  named norman by training a model on \"dark corners\" of reddit. united states of america  dwaga™ — delegated work acceptance governance architecture mgia™ — memory governance intelligence architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-994961-all-image-captions-produced-are-violent/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-994961-all-image-captions-produced-are-violent"
+    },
+    {
+      "id": "OOF-AII-579984",
+      "slug": "oof-aii-579984-uber-av-killed-pedestrian-in-arizona",
+      "title": "Uber AV Killed Pedestrian in Arizona",
+      "summary": "An Uber autonomous vehicle (AV) in autonomous mode struck and killed a pedestrian in Tempe, Arizona.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-03-18, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-03-18",
+      "reportedAt": null,
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "transportation and storage",
+      "system": null,
+      "severity": "High",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/4",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Uber AV Killed Pedestrian in Arizona, involving Uber, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": "Physical-world execution and robotics",
+        "components": [
+          "Physical-world execution and robotics"
+        ],
+        "domains": [
+          "Autonomous and driver-assistance vehicles"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Source independence and corroboration require review."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-579984 uber av killed pedestrian in arizona an uber autonomous vehicle (av) in autonomous mode struck and killed a pedestrian in tempe, arizona. united states of america  asga™ — autonomous systems governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-579984-uber-av-killed-pedestrian-in-arizona/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-579984-uber-av-killed-pedestrian-in-arizona"
+    },
+    {
+      "id": "OOF-AII-100504",
+      "slug": "oof-aii-100504-man-arrested-for-sock-theft-by-false-facial-match-despite-alibi",
+      "title": "Man Arrested For Sock Theft by False Facial Match Despite Alibi",
+      "summary": "A man was arrested for theft of socks from a TJ Maxx store under the guise of an eyewitness ID case, after the local police asked the store's security guard to confirm the facial recognition match produced using surveillance footage, despite him having an alibi at the time of the theft.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-02-15, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-02-15",
+      "reportedAt": "2026-09-04T00:29:03.911000Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "industry": "Industry not specified",
+      "system": "Facial recognition systems, AI-enabled decision support systems",
+      "severity": "Moderate",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/517",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "vfm",
+        "label": "VFM® — Value Flow Mechanisms Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
+        "role": "Primary",
+        "methodologyDepth": "Architecture"
+      },
+      "contributingArchitectures": [
+        {
+          "architectureId": "dwaga",
+          "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "ParentStandard"
+        },
+        {
+          "architectureId": "pga",
+          "label": "PGA™ — Prediction Governance Architecture",
+          "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+          "role": "Contributing",
+          "methodologyDepth": "Architecture"
+        }
+      ],
+      "architectureCount": 3,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 1,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "Available reporting on Man Arrested For Sock Theft by False Facial Match Despite Alibi indicates that Facial recognition systems, AI-enabled decision support systems raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
+      "systemFailure": {
+        "component": "Training and dataset integrity",
+        "components": [
+          "Training and dataset integrity"
+        ],
+        "domains": [
+          "Computer vision",
+          "Decision support"
+        ],
+        "candidateMechanisms": [],
+        "mechanismStatus": "NOT_CONFIRMED"
+      },
+      "preventionPreview": {
+        "conditionalIdeaAvailable": false,
+        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
+        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
+        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
+        "limitation": "Independent corroboration is not established in the available incident record."
+      },
+      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
+      "searchText": "oof-aii-100504 man arrested for sock theft by false facial match despite alibi a man was arrested for theft of socks from a tj maxx store under the guise of an eyewitness id case, after the local police asked the store's security guard to confirm the facial recognition match produced using surveillance footage, despite him having an alibi at the time of the theft. united states of america facial recognition systems, ai-enabled decision support systems vfm® — value flow mechanisms architecture dwaga™ — delegated work acceptance governance architecture pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-100504-man-arrested-for-sock-theft-by-false-facial-match-despite-alibi/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-100504-man-arrested-for-sock-theft-by-false-facial-match-despite-alibi"
+    },
+    {
+      "id": "OOF-AII-228347",
+      "slug": "oof-aii-228347-google-photo-merge-decapitates-subject",
+      "title": "Google Photo Merge Decapitates Subject",
+      "summary": "Google Photos' AI Assistant created a strange hybrid photograph when merging three different pictures from a ski trip.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-01-25, Canada). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "eventType": "Incident",
+      "occurredAt": "2018-01-25",
+      "reportedAt": null,
+      "country": "Canada",
+      "countryCode": "CA",
+      "industry": "Arts, entertainment and recreation; information and communication",
+      "system": null,
+      "severity": "Low",
+      "source": {
+        "publisher": "AI Incident Database (Responsible AI Collaborative)",
+        "url": "https://incidentdatabase.ai/cite/63",
+        "publicationDate": null
+      },
+      "primaryArchitecture": {
+        "architectureId": "pga",
+        "label": "PGA™ — Prediction Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
+        "role": "Primary",
+        "methodologyDepth": "ParentStandard"
+      },
+      "contributingArchitectures": [],
+      "architectureCount": 1,
+      "assessment": {
+        "available": true,
+        "label": "Automated Preliminary Governance Assessment",
+        "confidence": "Limited",
+        "analysisVersion": 14,
+        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
+        "reviewStatus": "Not performed",
+        "coverage": "UNDER_REVIEW",
+        "corroboration": "Single-source",
+        "evidenceStatus": "Source-Reported",
+        "publicationEligibility": "PUBLISHABLE",
+        "oofApproved": false
+      },
+      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Google Photo Merge Decapitates Subject, involving Google, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "systemFailure": {
+        "component": null,
+        "components": [],
         "domains": [
           "Computer vision"
         ],
@@ -268,63 +1756,41 @@
         "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
         "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
         "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
+        "limitation": "Source independence and corroboration require review."
       },
       "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-270213 hp webcam reportedly failed to track a black user's face in waller, texas at a camping supply store in waller, texas, a video reportedly showed an hp mediasmart computer’s webcam following a white employee as she moved while apparently failing to track her black coworker, desi cryer. hp reportedly said insufficient foreground lighting could interfere with the software’s ability to detect faces. consumer reports observed a similar disparity in its own test and got the camera to track its black participant after adding lighting. united states of america webcams, hp mediasmart webcam face-tracking software, facial detection software, computer vision systems slga™ — software lifecycle governance architecture mgia™ — memory governance intelligence architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-270213-hp-webcam-reportedly-failed-to-track-a-black-user-s-face-in-waller-texas/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-270213-hp-webcam-reportedly-failed-to-track-a-black-user-s-face-in-waller-texas"
+      "searchText": "oof-aii-228347 google photo merge decapitates subject google photos' ai assistant created a strange hybrid photograph when merging three different pictures from a ski trip. canada  pga™ — prediction governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-228347-google-photo-merge-decapitates-subject/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-228347-google-photo-merge-decapitates-subject"
     },
     {
-      "id": "OOF-AII-597532",
-      "slug": "oof-aii-597532-algorithmic-teacher-evaluation-program-reportedly-failed-to-improve-stude",
-      "title": "Algorithmic Teacher Evaluation Program Reportedly Failed to Improve Student Outcomes and Was Alleged to Have Harmed Teachers",
-      "summary": "Gates Foundation-funded Intensive Partnerships for Effective Teaching Initiative's algorithmic program to assess teacher performance reportedly failed to achieve its goals for student outcomes, particularly for minority students, and was criticized for potentially causing harm against teachers.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2009-09-01, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
+      "id": "OOF-AII-528276",
+      "slug": "oof-aii-528276-customer-service-robot-scares-away-customers",
+      "title": "Customer Service Robot Scares Away Customers",
+      "summary": "Heriot-Watt Univeristy in Scotland developed an artificially intelligent grocery store robot, Fabio, who provided unhelpful answers to customer's questions and \"scared away\" multiple customers, according to the grocery store Margiotta.",
+      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2018-01-22, United Kingdom). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
       "eventType": "Incident",
-      "occurredAt": "2009-09-01",
-      "reportedAt": "2026-09-05T01:56:35.299000Z",
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "Education",
-      "system": "Intensive Partnerships for Effective Teaching teacher-evaluation system, Algorithmic teacher evaluation program, AI-enabled decision support systems, Algorithmic management systems",
+      "occurredAt": "2018-01-22",
+      "reportedAt": null,
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "industry": "wholesale and retail trade",
+      "system": null,
       "severity": "Moderate",
       "source": {
         "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/239",
+        "url": "https://incidentdatabase.ai/cite/64",
         "publicationDate": null
       },
       "primaryArchitecture": {
-        "architectureId": "clia",
-        "label": "CLIA® — Cognitive Governance Intelligence Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
+        "architectureId": "asga",
+        "label": "ASGA™ — Autonomous Systems Governance Architecture",
+        "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
         "role": "Primary",
-        "methodologyDepth": "Architecture"
+        "methodologyDepth": "ParentStandard"
       },
-      "contributingArchitectures": [
-        {
-          "architectureId": "dwaga",
-          "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "ParentStandard"
-        },
-        {
-          "architectureId": "asga",
-          "label": "ASGA™ — Autonomous Systems Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/a/asga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        },
-        {
-          "architectureId": "integros",
-          "label": "INTEGROS® — Integrity Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/integros/About%20Integrity%20Governance%20Architecture%20(INTEGROS%C2%AE).html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        }
-      ],
-      "architectureCount": 4,
+      "contributingArchitectures": [],
+      "architectureCount": 1,
       "assessment": {
         "available": true,
         "label": "Automated Preliminary Governance Assessment",
@@ -338,115 +1804,15 @@
         "publicationEligibility": "PUBLISHABLE",
         "oofApproved": false
       },
-      "governanceFocus": "Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Algorithmic Teacher Evaluation Program Reportedly Failed to Improve Student Outcomes and Was Alleged to Have Harmed Teachers, involving Intensive Partnerships for Effective Teaching teacher-evaluation system, Algorithmic teacher evaluation program, AI-enabled decision support systems, Algorithmic management systems, raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": null,
-        "components": [],
-        "domains": [
-          "Decision support"
-        ],
-        "candidateMechanisms": [],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-597532 algorithmic teacher evaluation program reportedly failed to improve student outcomes and was alleged to have harmed teachers gates foundation-funded intensive partnerships for effective teaching initiative's algorithmic program to assess teacher performance reportedly failed to achieve its goals for student outcomes, particularly for minority students, and was criticized for potentially causing harm against teachers. united states of america intensive partnerships for effective teaching teacher-evaluation system, algorithmic teacher evaluation program, ai-enabled decision support systems, algorithmic management systems clia® — cognitive governance intelligence architecture dwaga™ — delegated work acceptance governance architecture asga™ — autonomous systems governance architecture integros® — integrity governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-597532-algorithmic-teacher-evaluation-program-reportedly-failed-to-improve-stude/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-597532-algorithmic-teacher-evaluation-program-reportedly-failed-to-improve-stude"
-    },
-    {
-      "id": "OOF-AII-411828",
-      "slug": "oof-aii-411828-unverified-misreading-by-automated-plate-reader-led-to-traffic-stop-and-r",
-      "title": "Unverified Misreading by Automated Plate Reader Led to Traffic Stop and Restraint of an Innocent Person at Gunpoint in California",
-      "summary": "In San Francisco, an automated license plate reader (ALPR) camera misread a number as belonging to a stolen vehicle having the wrong make, but its photo was not visually confirmed by the police due to poor quality and allegedly despite multiple chances prior to making a traffic stop, causing an innocent person to be pulled over at gunpoint and restrained in handcuffed.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2009-03-30, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "2009-03-30",
-      "reportedAt": "2026-09-03T22:45:49.219000Z",
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "law enforcement",
-      "system": "AI-enabled decision support systems",
-      "severity": "High",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/245",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "dwaga",
-        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
-        "role": "Primary",
-        "methodologyDepth": "ParentStandard"
-      },
-      "contributingArchitectures": [
-        {
-          "architectureId": "aga",
-          "label": "AGA™ — Accountability Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/a/aga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "ParentStandard"
-        },
-        {
-          "architectureId": "pga",
-          "label": "PGA™ — Prediction Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        },
-        {
-          "architectureId": "integros",
-          "label": "INTEGROS® — Integrity Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/integros/About%20Integrity%20Governance%20Architecture%20(INTEGROS%C2%AE).html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        },
-        {
-          "architectureId": "ora",
-          "label": "ORA™ - Operational Reality Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/o/ora-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "ParentStandard"
-        },
-        {
-          "architectureId": "clia",
-          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        }
-      ],
-      "architectureCount": 6,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 18,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Unverified Misreading by Automated Plate Reader Led to Traffic Stop and Restraint of an Innocent Person at Gunpoint in California, involving AI-enabled decision support systems, raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "governanceFocus": "Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity?",
+      "governanceInsight": "The source-reported case Customer Service Robot Scares Away Customers, involving Heriot-Watt University, Margiotta, raises a preliminary question for ASGA™ — Autonomous Systems Governance Architecture: Which questions from ASGA™ — Autonomous Systems Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
       "systemFailure": {
         "component": "Physical-world execution and robotics",
         "components": [
           "Physical-world execution and robotics"
         ],
         "domains": [
-          "Decision support"
+          "Robotics"
         ],
         "candidateMechanisms": [],
         "mechanismStatus": "NOT_CONFIRMED"
@@ -459,356 +1825,9 @@
         "limitation": "Independent corroboration is not established in the available incident record."
       },
       "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-411828 unverified misreading by automated plate reader led to traffic stop and restraint of an innocent person at gunpoint in california in san francisco, an automated license plate reader (alpr) camera misread a number as belonging to a stolen vehicle having the wrong make, but its photo was not visually confirmed by the police due to poor quality and allegedly despite multiple chances prior to making a traffic stop, causing an innocent person to be pulled over at gunpoint and restrained in handcuffed. united states of america ai-enabled decision support systems dwaga™ — delegated work acceptance governance architecture aga™ — accountability governance architecture pga™ — prediction governance architecture integros® — integrity governance architecture ora™ - operational reality architecture clia® — cognitive governance intelligence architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-411828-unverified-misreading-by-automated-plate-reader-led-to-traffic-stop-and-r/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-411828-unverified-misreading-by-automated-plate-reader-led-to-traffic-stop-and-r"
-    },
-    {
-      "id": "OOF-AII-032495",
-      "slug": "oof-aii-032495-irs-audited-black-taxpayers-more-frequently-reportedly-due-to-algorithm",
-      "title": "IRS Audited Black Taxpayers More Frequently Reportedly Due to Algorithm",
-      "summary": "The IRS was auditing Black taxpayers more frequently than other groups allegedly due to the design of their algorithms, focusing on easier-to-conduct audits which inadvertently correlated with the group's pattern of tax filing errors.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2008-07-18, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "2008-07-18",
-      "reportedAt": "2026-09-03T21:59:40.426000Z",
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "public administration; financial and insurance activities",
-      "system": "AI-enabled decision support systems",
-      "severity": "Low",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/461",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "pga",
-        "label": "PGA™ — Prediction Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
-        "role": "Primary",
-        "methodologyDepth": "Architecture"
-      },
-      "contributingArchitectures": [
-        {
-          "architectureId": "liga",
-          "label": "LIGA™ — Liability Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/liga/liga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "ParentStandard"
-        },
-        {
-          "architectureId": "clia",
-          "label": "CLIA® — Cognitive Governance Intelligence Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/c/clia-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        },
-        {
-          "architectureId": "dwaga",
-          "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
-          "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
-          "role": "Contributing",
-          "methodologyDepth": "Architecture"
-        }
-      ],
-      "architectureCount": 4,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 14,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case IRS Audited Black Taxpayers More Frequently Reportedly Due to Algorithm, involving AI-enabled decision support systems, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": "Training and dataset integrity",
-        "components": [
-          "Training and dataset integrity",
-          "Monitoring and auditability"
-        ],
-        "domains": [
-          "Decision support"
-        ],
-        "candidateMechanisms": [],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-032495 irs audited black taxpayers more frequently reportedly due to algorithm the irs was auditing black taxpayers more frequently than other groups allegedly due to the design of their algorithms, focusing on easier-to-conduct audits which inadvertently correlated with the group's pattern of tax filing errors. united states of america ai-enabled decision support systems pga™ — prediction governance architecture liga™ — liability governance architecture clia® — cognitive governance intelligence architecture dwaga™ — delegated work acceptance governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-032495-irs-audited-black-taxpayers-more-frequently-reportedly-due-to-algorithm/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-032495-irs-audited-black-taxpayers-more-frequently-reportedly-due-to-algorithm"
-    },
-    {
-      "id": "OOF-AII-315781",
-      "slug": "oof-aii-315781-machine-personal-assistants-failed-to-maintain-social-norms",
-      "title": "Machine Personal Assistants Failed to Maintain Social Norms",
-      "summary": "During an experiment of software personal assistants at the Information Sciences Institute (ISI) at the University of Southern California (USC), researchers found that the assistants violated the privacy of their principals and were unable to respect the social norms of the office.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (2008-07-01, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "2008-07-01",
-      "reportedAt": null,
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "administrative and support service activities",
-      "system": null,
-      "severity": "Low",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/44",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "pga",
-        "label": "PGA™ — Prediction Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/pga/pga-about.html",
-        "role": "Primary",
-        "methodologyDepth": "Architecture"
-      },
-      "contributingArchitectures": [],
-      "architectureCount": 1,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 17,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Machine Personal Assistants Failed to Maintain Social Norms, involving USC Information Sciences Institute, raises a preliminary question for PGA™ — Prediction Governance Architecture: Which questions from PGA™ — Prediction Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": null,
-        "components": [],
-        "domains": [],
-        "candidateMechanisms": [],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-315781 machine personal assistants failed to maintain social norms during an experiment of software personal assistants at the information sciences institute (isi) at the university of southern california (usc), researchers found that the assistants violated the privacy of their principals and were unable to respect the social norms of the office. united states of america  pga™ — prediction governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-315781-machine-personal-assistants-failed-to-maintain-social-norms/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-315781-machine-personal-assistants-failed-to-maintain-social-norms"
-    },
-    {
-      "id": "OOF-AII-002783",
-      "slug": "oof-aii-002783-kidney-testing-method-allegedly-underestimated-risk-of-black-patients",
-      "title": "Kidney Testing Method Allegedly Underestimated Risk of Black Patients",
-      "summary": "Decades-long use of the estimated glomerular filtration rate (eGFR) method to test kidney function which considers race has been criticized by physicians and medical students for its racist history and inaccuracy against Black patients.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (1999-03-16, United States of America). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "1999-03-16",
-      "reportedAt": null,
-      "country": "United States of America",
-      "countryCode": "US",
-      "industry": "human health and social work activities",
-      "system": null,
-      "severity": "Low",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/79",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "dwaga",
-        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
-        "role": "Primary",
-        "methodologyDepth": "Architecture"
-      },
-      "contributingArchitectures": [],
-      "architectureCount": 1,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 14,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Kidney Testing Method Allegedly Underestimated Risk of Black Patients, involving Chronic Kidney Disease Epidemiology Collaboration, raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": "Training and dataset integrity",
-        "components": [
-          "Training and dataset integrity"
-        ],
-        "domains": [],
-        "candidateMechanisms": [],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-002783 kidney testing method allegedly underestimated risk of black patients decades-long use of the estimated glomerular filtration rate (egfr) method to test kidney function which considers race has been criticized by physicians and medical students for its racist history and inaccuracy against black patients. united states of america  dwaga™ — delegated work acceptance governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-002783-kidney-testing-method-allegedly-underestimated-risk-of-black-patients/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-002783-kidney-testing-method-allegedly-underestimated-risk-of-black-patients"
-    },
-    {
-      "id": "OOF-AII-251842",
-      "slug": "oof-aii-251842-st-george-s-hospital-medical-school-allegedly-automated-admissions-with-d",
-      "title": "St George's Hospital Medical School allegedly Automated Admissions with Discriminatory Results",
-      "summary": "From 1982 to 1986, St George's Hospital Medical School used a program to automate a portion of their admissions process that allegedly discriminated against women and members of ethnic minorities.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (1998-03-05, United Kingdom). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "1998-03-05",
-      "reportedAt": "2026-09-05T06:37:14.828000Z",
-      "country": "United Kingdom",
-      "countryCode": "GB",
-      "industry": "Education; human health and social work activities",
-      "system": "St George’s Hospital Medical School automated admissions screening program, Automated admissions screening systems, AI-enabled decision support systems",
-      "severity": "Moderate",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/43",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "dwaga",
-        "label": "DWAGA™ — Delegated Work Acceptance Governance Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/dwaga/dwaga-about.html",
-        "role": "Primary",
-        "methodologyDepth": "ParentStandard"
-      },
-      "contributingArchitectures": [],
-      "architectureCount": 1,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 14,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case St George's Hospital Medical School allegedly Automated Admissions with Discriminatory Results, involving St George’s Hospital Medical School automated admissions screening program, Automated admissions screening systems, AI-enabled decision support systems, raises a preliminary question for DWAGA™ — Delegated Work Acceptance Governance Architecture: Which questions from DWAGA™ — Delegated Work Acceptance Governance Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": "Training and dataset integrity",
-        "components": [
-          "Training and dataset integrity"
-        ],
-        "domains": [
-          "Decision support"
-        ],
-        "candidateMechanisms": [],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-251842 st george's hospital medical school allegedly automated admissions with discriminatory results from 1982 to 1986, st george's hospital medical school used a program to automate a portion of their admissions process that allegedly discriminated against women and members of ethnic minorities. united kingdom st george’s hospital medical school automated admissions screening program, automated admissions screening systems, ai-enabled decision support systems dwaga™ — delegated work acceptance governance architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-251842-st-george-s-hospital-medical-school-allegedly-automated-admissions-with-d/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-251842-st-george-s-hospital-medical-school-allegedly-automated-admissions-with-d"
-    },
-    {
-      "id": "OOF-AII-952674",
-      "slug": "oof-aii-952674-nuclear-false-alarm",
-      "title": "Nuclear False Alarm",
-      "summary": "An alert of five incoming intercontinental ballistic missiles was properly identified as a false-positive by the Soviet Union operator Stanislov Petrov.",
-      "oofReport": "OOF® provides a preliminary governance interpretation of the incident account catalogued by AI Incident Database (Responsible AI Collaborative) (1983-09-26, Russia). The source account and the automated interpretation are distinct; the interpretation does not establish a technical cause, fault, or liability.",
-      "eventType": "Incident",
-      "occurredAt": "1983-09-26",
-      "reportedAt": null,
-      "country": "Russia",
-      "countryCode": "RU",
-      "industry": "defense",
-      "system": null,
-      "severity": "Low",
-      "source": {
-        "publisher": "AI Incident Database (Responsible AI Collaborative)",
-        "url": "https://incidentdatabase.ai/cite/27",
-        "publicationDate": null
-      },
-      "primaryArchitecture": {
-        "architectureId": "vfm",
-        "label": "VFM® — Value Flow Mechanisms Architecture",
-        "canonicalUrl": "https://originopenfoundation.org/content/vfm/vfm-about.html",
-        "role": "Primary",
-        "methodologyDepth": "Architecture"
-      },
-      "contributingArchitectures": [],
-      "architectureCount": 1,
-      "assessment": {
-        "available": true,
-        "label": "Automated Preliminary Governance Assessment",
-        "confidence": "Limited",
-        "analysisVersion": 14,
-        "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
-        "reviewStatus": "Not performed",
-        "coverage": "UNDER_REVIEW",
-        "corroboration": "Single-source",
-        "evidenceStatus": "Source-Reported",
-        "publicationEligibility": "PUBLISHABLE",
-        "oofApproved": false
-      },
-      "governanceFocus": "Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity?",
-      "governanceInsight": "The source-reported case Nuclear False Alarm, involving Soviet Union, raises a preliminary question for VFM® — Value Flow Mechanisms Architecture: Which questions from VFM® — Value Flow Mechanisms Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
-      "systemFailure": {
-        "component": "Human oversight and intervention",
-        "components": [
-          "Human oversight and intervention"
-        ],
-        "domains": [],
-        "candidateMechanisms": [
-          "Incorrect classification"
-        ],
-        "mechanismStatus": "NOT_CONFIRMED"
-      },
-      "preventionPreview": {
-        "conditionalIdeaAvailable": false,
-        "applicability": "The available record does not establish a sufficiently specific system component or operational configuration for case-specific applicability.",
-        "control": "Establish the system, authority, evidence, and operating context before selecting a protective control.",
-        "verification": "Verify that the organization can identify missing facts before approving a case-specific control claim.",
-        "limitation": "Independent corroboration is not established in the available incident record."
-      },
-      "preventionFocus": "Collect sufficient system, operator, decision, and outcome evidence before control selection.",
-      "searchText": "oof-aii-952674 nuclear false alarm an alert of five incoming intercontinental ballistic missiles was properly identified as a false-positive by the soviet union operator stanislov petrov. russia  vfm® — value flow mechanisms architecture",
-      "detailUrl": "/ai-incidents/incidents/oof-aii-952674-nuclear-false-alarm/",
-      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-952674-nuclear-false-alarm"
+      "searchText": "oof-aii-528276 customer service robot scares away customers heriot-watt univeristy in scotland developed an artificially intelligent grocery store robot, fabio, who provided unhelpful answers to customer's questions and \"scared away\" multiple customers, according to the grocery store margiotta. united kingdom  asga™ — autonomous systems governance architecture",
+      "detailUrl": "/ai-incidents/incidents/oof-aii-528276-customer-service-robot-scares-away-customers/",
+      "verifyUrl": "/ai-incidents/verify/?incident=oof-aii-528276-customer-service-robot-scares-away-customers"
     }
   ]
 }
