@@ -59,6 +59,10 @@ EXPLICIT_ALIAS_TARGETS = {
     "content/oiga/architecture-original.html": "content/oiga/architecture-v2.html",
     "content/rsga/rsga-rcss-rcam-1.html": "content/rsga/rsga-rcss-rcasm-1.html",
     "content/uoevr/index.html": "content/u/uoevr-universal-operational-execution-verification-reference-model.html",
+    "content/uihi/index.html": "content/u/uihi-universal-institutional-health-index.html",
+    "content/uiea/index.html": "content/u/uiea-universal-independent-execution-authorization-principle.html",
+    "content/originity/index.html": "content/o/originity-universal-content-originality-monetization-integrity.html",
+    "content/gie/index.html": "content/g/gie-universal-operational-reality-intelligence.html",
 }
 
 
