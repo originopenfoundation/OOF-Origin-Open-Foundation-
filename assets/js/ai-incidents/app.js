@@ -65,7 +65,7 @@ function enhanceDashboardLayout() {
   if (overview) overview.textContent = 'Overview';
   if (nav) {
     const analyses = document.createElement('a');
-    analyses.href = '/ai-incidents/?lens=systems';
+    analyses.href = '/ai-incidents/?analysisStatus=AUTOMATED_ANALYSIS_AVAILABLE';
     analyses.textContent = 'Analyses';
     analyses.dataset.fixedTarget = 'true';
     nav.querySelector('a[href="/ai-incidents/architectures/"]')?.before(analyses);
@@ -99,7 +99,7 @@ function enhanceDashboardLayout() {
     publisher.innerHTML = '<dt>Source Publishers</dt><dd data-metric="sourcePublishers">—</dd>';
     metrics.append(publisher);
     const featured = ['totalIncidents', 'countriesAffected', 'automatedAnalyses', 'sourcePublishers'];
-    const destinations = {totalIncidents: '/ai-incidents/incidents/', countriesAffected: '/ai-incidents/countries/', automatedAnalyses: '/ai-incidents/?lens=systems', sourcePublishers: '/ai-incidents/#dashboard-sources-title'};
+    const destinations = {totalIncidents: '/ai-incidents/incidents/', countriesAffected: '/ai-incidents/countries/', automatedAnalyses: '/ai-incidents/?analysisStatus=AUTOMATED_ANALYSIS_AVAILABLE', sourcePublishers: '/ai-incidents/#dashboard-sources-title'};
     const extra = document.createElement('dl');
     extra.className = 'oof-incident-metrics';
     extra.setAttribute('aria-label', 'Additional incident dataset metrics');

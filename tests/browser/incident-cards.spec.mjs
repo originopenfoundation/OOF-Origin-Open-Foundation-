@@ -129,3 +129,46 @@ test('trend, source, and severity links expose actual dataset filters', async ({
   await expect(page).toHaveURL(/severity=High/);
   await expect(page.locator('#incident-filters select[name="severity"]')).toHaveValue('High');
 });
+
+test('analyses navigation and metric show records with available automated analysis', async ({ page }) => {
+  const summary = await (await page.request.get('/data/ai-incidents/public/summary.json')).json();
+  await page.goto('/ai-incidents/');
+  const target = '/ai-incidents/?analysisStatus=AUTOMATED_ANALYSIS_AVAILABLE';
+  const metric = page.getByRole('link', {name: 'View Automated Analyses'});
+  await expect(metric).toHaveAttribute('href', target);
+  await expect(page.locator('.oof-incident-nav > a').filter({hasText: /^Analyses$/})).toHaveAttribute('href', target);
+  await metric.click();
+  await expect(page).toHaveURL(/analysisStatus=AUTOMATED_ANALYSIS_AVAILABLE/);
+  await expect(page.locator('#incident-filters select[name="analysisStatus"]')).toHaveValue('AUTOMATED_ANALYSIS_AVAILABLE');
+  await expect(page.locator('#incident-result-count')).toHaveText(`${summary.automatedAnalyses} public records`);
+});
+
+test('country and publisher links filter the records they describe', async ({ page }) => {
+  await page.goto('/ai-incidents/');
+  const publisher = page.locator('.oof-dashboard-sources .oof-source-name').first();
+  const publisherName = (await publisher.textContent()).trim();
+  await publisher.click();
+  await expect(page).toHaveURL(/source=/);
+  await expect(page.locator('.oof-incident-row').first()).toContainText(publisherName);
+
+  await page.goto('/ai-incidents/countries/');
+  const row = page.locator('#incident-analysis-view tbody tr').first();
+  const country = (await row.locator('td').first().textContent()).trim();
+  await row.getByRole('link', {name: 'Filter incidents'}).click();
+  await expect(page).toHaveURL(/country=/);
+  await expect(page.locator('.oof-incident-row').first()).toContainText(country);
+});
+
+test('selecting a populated map country filters the visible incident count', async ({ page }) => {
+  await page.goto('/ai-incidents/map/');
+  const country = page.locator('#incident-map path[role="button"]');
+  await expect(country.first()).toHaveAttribute('aria-label', /:/);
+  const labels = await country.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')));
+  const label = labels.find(value => /: [1-9]\d* public incidents?$/.test(value || ''));
+  expect(label).toBeTruthy();
+  const count = Number(label.match(/: (\d+) public incident/)[1]);
+  await page.getByRole('button', {name: label, exact: true}).first().dispatchEvent('click');
+  await expect(page).toHaveURL(/country=/);
+  await expect(page.locator('#incident-result-count')).toHaveText(`${count} public record${count === 1 ? '' : 's'}`);
+  await expect(page.locator('.oof-incident-row').first()).toBeVisible();
+});
