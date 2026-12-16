@@ -16,7 +16,9 @@
   "industry": null,
   "aiSystemType": null,
   "severity": "Unclassified",
-  "impactTypes": [],
+  "impactTypes": [
+    "AI system safety, failures, and limitations"
+  ],
   "affectedParties": [
     "Watercraft",
     "Unmanned surface vessels"
@@ -31,9 +33,9 @@
       "publicationDate": null,
       "sourceType": "Official weekly data export",
       "url": "https://incidentdatabase.ai/cite/1878",
-      "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261207.xlsx",
-      "snapshotDate": "2026-12-07T00:00:00Z",
-      "retrievedAt": "2026-12-08T13:23:05Z",
+      "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261214.xlsx",
+      "snapshotDate": "2026-12-14T00:00:00Z",
+      "retrievedAt": "2026-12-16T13:33:05Z",
       "verificationStatus": "Source Catalogued / OOF Not Assessed"
     }
   ],
@@ -56,11 +58,11 @@
   "createdAt": "2026-12-06T22:35:31.441000Z",
   "updatedAt": "2026-12-06T22:35:31.441000Z",
   "automatedAnalysis": {
-    "assessmentIdentity": "OOF-AII-ASMT-611663-V1",
+    "assessmentIdentity": "OOF-AII-ASMT-611663-V2",
     "incidentId": "OOF-AII-611663",
-    "analysisVersion": 1,
+    "analysisVersion": 2,
     "engineVersion": "3.4.6",
-    "architectureRegistryVersion": "OOF-KI-1.1-f780be4232d7",
+    "architectureRegistryVersion": "OOF-KI-1.1-ab27dc12a38a",
     "knowledgeImpactFingerprint": "aff121ca8761f6583a48898123b24ca6264c9d3e57b61ab239ca8a402b419539",
     "assessmentLabel": "Automated Preliminary Governance Assessment",
     "assessmentDisclosure": "Generated from available public incident evidence using OOF® governance methodology. It is not an official investigation, legal determination, regulatory finding, certification, or OOF® Approved Assessment.",
@@ -73,9 +75,9 @@
         "disclosure": "Corroboration requires a documented review; different publishers alone do not establish it."
       },
       "extractionCompleteness": {
-        "level": "Moderate",
-        "score": 0.62,
-        "populatedFields": 5,
+        "level": "High",
+        "score": 0.75,
+        "populatedFields": 6,
         "evaluatedFields": 8,
         "disclosure": "Measures populated source fields after deterministic normalization; it does not measure correctness."
       },
@@ -92,14 +94,16 @@
     "sourceNormalization": {
       "policyVersion": "OOF-AII-NORM-3.2",
       "sourceRecordModified": false,
-      "rawRecordHash": "7303f75336be6c6faf807f1b3b056a0984c414de6177d8fb519d6dd372d526fe",
+      "rawRecordHash": "b99c9f21c4a9002862645fc13f9a89280061ce32c06ef2aaa71b1144f4c04308",
       "normalizedFields": {
         "organization": "United States Navy, Military autonomous systems operators",
         "system": "Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders",
         "technology": null,
         "industry": null,
         "aiSystemType": null,
-        "impactTypes": [],
+        "impactTypes": [
+          "AI system safety, failures, and limitations"
+        ],
         "affectedParties": [
           "Watercraft",
           "Unmanned surface vessels"
@@ -108,8 +112,8 @@
       "transformations": []
     },
     "evidenceSnapshot": {
-      "snapshotId": "OOF-AII-611663-EVID-7303f75336be",
-      "incidentSourceHash": "7303f75336be6c6faf807f1b3b056a0984c414de6177d8fb519d6dd372d526fe",
+      "snapshotId": "OOF-AII-611663-EVID-b99c9f21c4a9",
+      "incidentSourceHash": "b99c9f21c4a9002862645fc13f9a89280061ce32c06ef2aaa71b1144f4c04308",
       "sources": [
         {
           "sourceId": "aiid:1878",
@@ -120,8 +124,8 @@
           "independenceState": "Not established",
           "directness": "Secondary catalogue",
           "publicationTime": null,
-          "retrievalTime": "2026-12-08T13:23:05Z",
-          "snapshotTime": "2026-12-07T00:00:00Z",
+          "retrievalTime": "2026-12-16T13:33:05Z",
+          "snapshotTime": "2026-12-14T00:00:00Z",
           "eventTime": "2025-08-20",
           "verificationState": "Source Catalogued / OOF Not Assessed"
         }
@@ -130,7 +134,9 @@
         "sourceCount": 1,
         "independentSourceCount": 0,
         "status": "Single-source",
-        "contradictionState": "Not evaluated"
+        "contradictionState": "Not evaluated",
+        "disputeFlaggedSourceIds": [],
+        "reassessmentRequired": false
       },
       "publicEvidenceStatus": "Source-Reported"
     },
@@ -155,6 +161,37 @@
         "Independent corroboration is not established in the available incident record."
       ],
       "evidenceState": "Single-source"
+    },
+    "scenarioReconstruction": {
+      "status": "SOURCE_REPORTED",
+      "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
+      "fields": {
+        "reportedAccount": [
+          "Reuters reported that an uncrewed boat struck another that had stalled during a U.S. Navy test off California. Reuters said it verified video of the collision and identified vessels built by Saronic and BlackSea Technologies. A source with direct knowledge attributed the collision to human error and software failures involving the vessels' autonomy software."
+        ],
+        "reportedActors": [
+          "United States Navy, Military autonomous systems operators"
+        ],
+        "reportedSystems": [
+          "Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders"
+        ],
+        "reportedLocation": [
+          "United States of America"
+        ],
+        "recordedEventDate": [
+          "2025-08-20"
+        ],
+        "reportedImpactCategories": [
+          "AI system safety, failures, and limitations"
+        ]
+      },
+      "sourceReferences": [
+        "aiid:1878"
+      ],
+      "unknowns": [
+        "Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
+        "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."
+      ]
     },
     "oofIncidentReport": {
       "headline": "Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California",
@@ -185,6 +222,7 @@
         "persistence": 0,
         "affectedPopulation": 1
       },
+      "confidenceLimitation": "No calibrated confidence estimate is available for this heuristic.",
       "matchedEvidence": {
         "autonomy": [
           "autonomous"
@@ -196,9 +234,9 @@
           "collision"
         ]
       },
-      "rationale": "Historical automated severity uses unverified keyword signals and has not been reassessed under the current rubric. The classification and its underlying signals require review.",
-      "rubricVersion": "OOF-AII-SEV-1.0",
-      "confidenceLimitation": "No calibrated confidence estimate is available for this heuristic."
+      "prospectiveHarmSignals": [],
+      "rationale": "Automated preliminary severity is Moderate from 4 text-indicated dimensions: autonomy, infrastructureImportance, physicalImpact, affectedPopulation. Text matches are not verified harm or a calibrated risk assessment; authorized review is required.",
+      "rubricVersion": "OOF-AII-SEV-1.2"
     },
     "architectureAnalysis": {
       "status": "AUTOMATED_ANALYSIS",
@@ -222,9 +260,9 @@
           "aiid:1878"
         ],
         "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
         "uncertainty": "Automated retrieval; no authorized human review performed.",
-        "relevantStandardsModules": [],
-        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate."
+        "relevantStandardsModules": []
       },
       "contributingArchitectures": [
         {
@@ -247,6 +285,7 @@
             "aiid:1878"
           ],
           "confidence": null,
+          "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
           "uncertainty": "Automated retrieval; no authorized human review performed.",
           "relevantStandardsModules": [
             {
@@ -263,7 +302,7 @@
               "coreQuestion": null,
               "parentObjectId": null,
               "canonicalProvenance": {
-                "knowledgeBuildId": "OOF-KI-1.1-f780be4232d7",
+                "knowledgeBuildId": "OOF-KI-1.1-ab27dc12a38a",
                 "contentHash": "92b4c928671fb188d965309ff7c284d6452b996f3d0034cd3685745cf9d88dfe",
                 "authorityState": "CANONICAL_AUTHORITATIVE"
               }
@@ -282,18 +321,17 @@
               "coreQuestion": null,
               "parentObjectId": "OOF-OID-ASGA-AES-2026-07-04-0003",
               "canonicalProvenance": {
-                "knowledgeBuildId": "OOF-KI-1.1-f780be4232d7",
+                "knowledgeBuildId": "OOF-KI-1.1-ab27dc12a38a",
                 "contentHash": "6d0a1bca92c5edc4a4824e2e8da12341594ae3269fa2618b47e6bbeb00b2e963",
                 "authorityState": "CANONICAL_AUTHORITATIVE"
               }
             }
-          ],
-          "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate."
+          ]
         }
       ]
     },
     "systemFailureClassification": {
-      "classificationVersion": "OOF-AII-SFC-1.1",
+      "classificationVersion": "OOF-AII-SFC-1.3",
       "incidentId": "OOF-AII-611663",
       "systemDomains": [],
       "observedOutcome": "Reuters reported that an uncrewed boat struck another that had stalled during a U.S. Navy test off California. Reuters said it verified video of the collision and identified vessels built by Saronic and BlackSea Technologies. A source with direct knowledge attributed the collision to human error and software failures involving the vessels' autonomy software.",
@@ -346,7 +384,7 @@
       "What evidence would establish how Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders produced or enabled the reported outcome?",
       "What additional independent evidence is required to resolve the material evidence gaps?"
     ],
-    "incidentGovernanceInsight": "The source-reported case Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California, involving Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders, raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+    "incidentGovernanceInsight": "Available reporting on Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California indicates that Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
     "preventionGuidance": {
       "status": "EVIDENCE_LIMITED",
       "couldThisHappenToYourSystem": {
@@ -402,7 +440,7 @@
         "What evidence would establish how Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders produced or enabled the reported outcome?",
         "What additional independent evidence is required to resolve the material evidence gaps?"
       ],
-      "incidentGovernanceInsight": "The source-reported case Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California, involving Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders, raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? This automated interpretation does not establish fault, control failure, or legal responsibility.",
+      "incidentGovernanceInsight": "Available reporting on Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California indicates that Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders raises a preliminary question for CLIA® — Cognitive Governance Intelligence Architecture: Which questions from CLIA® — Cognitive Governance Intelligence Architecture, if any, are relevant to the reported system and activity? The current evidence does not yet establish whether the relevant control existed or was effective.",
       "deepestJustifiedLevel": "Architecture"
     },
     "layerAnalysis": {
@@ -430,10 +468,9 @@
           "autonomy"
         ],
         "architectureReference": "OOF-KO-ARCH-CLIA",
-        "confidenceState": "Not independently verified",
+        "confidenceState": "Limited",
         "status": "Indicated",
-        "limitation": "Architecture relevance does not establish architecture failure, legal fault, liability, or regulatory non-compliance.",
-        "confidenceLimitation": "Automated matching does not provide calibrated confidence or establish the finding."
+        "limitation": "Architecture relevance does not establish architecture failure, legal fault, liability, or regulatory non-compliance."
       },
       {
         "type": "Governance Signal",
@@ -447,10 +484,9 @@
           "execution"
         ],
         "architectureReference": "OOF-KO-ARCH-ASGA",
-        "confidenceState": "Not independently verified",
+        "confidenceState": "Limited",
         "status": "Indicated",
-        "limitation": "Architecture relevance does not establish architecture failure, legal fault, liability, or regulatory non-compliance.",
-        "confidenceLimitation": "Automated matching does not provide calibrated confidence or establish the finding."
+        "limitation": "Architecture relevance does not establish architecture failure, legal fault, liability, or regulatory non-compliance."
       }
     ],
     "evidenceGaps": [
@@ -472,47 +508,19 @@
       "reviewedAt": null
     },
     "oofApproved": false,
-    "createdAt": "2026-12-08T13:24:14Z",
-    "supersedes": null,
-    "reassessmentReason": "Initial automated analysis",
+    "createdAt": "2026-12-16T13:34:12Z",
+    "supersedes": "OOF-AII-ASMT-611663-V1",
+    "reassessmentReason": "Incident evidence changed",
     "qualityGateVersion": "OOF-AII-QG-3.4.5.5",
     "qualityOutcomes": {
       "structuralIntegrity": "PASS",
       "semanticIntegrity": "PASS",
       "methodologicalSupport": "PASS",
       "evidenceTransparency": "PASS",
+      "evidenceConflictReview": "NOT INDICATED BY SOURCE STATUS",
       "publicationEligibility": "PUBLISHABLE",
       "sourceRecordEligibility": "PUBLISHABLE",
       "preventionGuidanceEligibility": "LIMITED_PUBLICATION"
-    },
-    "scenarioReconstruction": {
-      "status": "SOURCE_REPORTED",
-      "disclosure": "Catalogued descriptions are reported claims, not independently verified facts or a causal determination.",
-      "fields": {
-        "reportedAccount": [
-          "Reuters reported that an uncrewed boat struck another that had stalled during a U.S. Navy test off California. Reuters said it verified video of the collision and identified vessels built by Saronic and BlackSea Technologies. A source with direct knowledge attributed the collision to human error and software failures involving the vessels' autonomy software."
-        ],
-        "reportedActors": [
-          "United States Navy, Military autonomous systems operators"
-        ],
-        "reportedSystems": [
-          "Unmanned surface vessels, BlackSea Technologies autonomous vessel, Autonomous maritime systems, Autonomous command-and-control software, National security and intelligence stakeholders"
-        ],
-        "reportedLocation": [
-          "United States of America"
-        ],
-        "recordedEventDate": [
-          "2025-08-20"
-        ],
-        "reportedImpactCategories": []
-      },
-      "sourceReferences": [
-        "aiid:1878"
-      ],
-      "unknowns": [
-        "Initial conditions, system configuration and control conditions are not separately extracted or independently verified by this reconstruction.",
-        "A causal mechanism and the specific observed consequences require evidence beyond an automated field summary."
-      ]
     },
     "analysisStatus": "AUTOMATED_ANALYSIS_AVAILABLE",
     "reviewStatus": "Not performed",
