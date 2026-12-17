@@ -7,7 +7,7 @@
 <title>Global AI Incident Map | OOF®</title>
 <link rel="stylesheet" href="/style.css" />
 <link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css" />
-<link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=14" />
+<link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=16" />
 <!-- OOF AI DISCOVERY START -->
 <meta name="description" content="Global AI Incident Map | OOF®. OOF® Global AI Incident Intelligence™ Public AI incident source records with separate automated governance analysis, evidence." />
 <link rel="canonical" href="https://originopenfoundation.org/ai-incidents/map/" />
@@ -150,6 +150,17 @@
 <p id="incident-empty" class="oof-incident-empty" hidden>No public incident records currently match this view.</p>
 </section>
 </div>
+<section class="oof-recent-records" aria-labelledby="recent-high-profile-title">
+<h2 id="recent-high-profile-title" role="heading" aria-level="2">Latest High-Profile AI Incidents</h2>
+<p>Independent popularity and high-profile rankings are not yet established. Browse source-record timestamps relative to the latest public export; a timestamp can reflect an update and is not necessarily the event or original reporting date.</p>
+<div id="incident-recent-record-links" aria-live="polite">Record-time filters are loading.</div>
+</section>
+<section class="oof-enterprise-contact" aria-labelledby="enterprise-prevention-title">
+<h2 id="enterprise-prevention-title" role="heading" aria-level="2">Enterprise Problem Discovery &amp; Prevention Intelligence</h2>
+<p>Individual enterprise problem assessments are conducted separately upon request and tailored to the organization's specific operational environment.</p>
+<p>Contact us to discuss your organization's AI-related operational, technological or governance challenges.</p>
+<a href="mailto:contact@originopenfoundation.org?subject=Enterprise%20AI%20incident%20assessment">Contact OOF</a>
+</section>
 </section>
 
 <section id="incident-methodology-view" class="oof-incident-methodology" hidden>
@@ -198,7 +209,7 @@
 <div id="footer"></div>
 <script src="/header.js"></script>
 <script src="/assets/vendor/leaflet-1.9.4/leaflet.js"></script>
-<script type="module" src="/assets/js/ai-incidents/app.js?v=21"></script>
+<script type="module" src="/assets/js/ai-incidents/app.js?v=22"></script>
 <script>
 fetch("/header.html").then(r => r.text()).then(v => { document.getElementById("header").innerHTML = v; if (window.normalizePageLinks) window.normalizePageLinks(); });
 fetch("/footer.html").then(r => r.text()).then(v => { document.getElementById("footer").innerHTML = v; if (window.normalizePageLinks) window.normalizePageLinks(); });

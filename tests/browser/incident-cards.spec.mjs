@@ -172,3 +172,57 @@ test('selecting a populated map country filters the visible incident count', asy
   await expect(page.locator('#incident-result-count')).toHaveText(`${count} public record${count === 1 ? '' : 's'}`);
   await expect(page.locator('.oof-incident-row').first()).toBeVisible();
 });
+
+test('additional source publisher filter finds the cited incident without claiming corroboration', async ({ page }) => {
+  await page.goto('/ai-incidents/');
+  await page.locator('.oof-dashboard-sources .oof-source-name').filter({hasText: 'PLOS ONE'}).click();
+  await expect(page).toHaveURL(/source=PLOS/);
+  const card = page.locator('.oof-incident-row').filter({hasText: 'OOF-AII-222064'});
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Additional cited source: PLOS ONE');
+  await expect(card).toContainText('does not establish independent corroboration');
+});
+
+test('saved incidents persist locally and can be removed from the saved view', async ({ page }) => {
+  await page.goto('/ai-incidents/');
+  await page.evaluate(() => localStorage.removeItem('oof.ai-incidents.saved.v1'));
+  const card = page.locator('.oof-incident-row').first();
+  await expect(card).toBeVisible();
+  const id = await card.locator('.oof-incident-id').textContent();
+  await card.getByRole('button', {name: 'Save incident'}).click();
+  await expect(card.getByRole('button', {name: 'Remove saved incident'})).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('.oof-incident-row').first().getByRole('button', {name: 'Remove saved incident'})).toBeVisible();
+  await page.locator('.oof-nav-more summary').click();
+  await page.getByRole('link', {name: 'Saved incidents'}).click();
+  await expect(page).toHaveURL(/saved=1/);
+  await expect(page.locator('#incident-list')).toContainText(id);
+  await page.getByRole('button', {name: 'Remove saved incident'}).click();
+  await expect(page.locator('#incident-empty')).toContainText('No saved incidents');
+});
+
+test('map bookmark help opens the map and enterprise contact is actionable', async ({ page }) => {
+  await page.goto('/ai-incidents/');
+  await expect(page.getByRole('link', {name: 'Contact OOF'})).toHaveAttribute('href', /^mailto:contact@originopenfoundation\.org/);
+  await page.getByRole('button', {name: 'Bookmark map'}).click();
+  await expect(page).toHaveURL(/\/ai-incidents\/map\/#bookmark-map/);
+  await expect(page.locator('.oof-map-action-status')).toContainText('bookmark this map');
+});
+
+test('recent record links filter timestamps without presenting them as event dates', async ({ page }) => {
+  const search = await (await page.request.get('/data/ai-incidents/public/incident-search.json')).json();
+  await page.goto('/ai-incidents/');
+  const link = page.locator('#incident-recent-record-links').getByRole('link', {name: 'Last 7 days'});
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute('href');
+  const query = new URL(href, 'http://localhost').searchParams;
+  const from = Date.parse(query.get('recordFrom'));
+  const to = Date.parse(query.get('recordTo'));
+  const expected = search.items.filter(item => {
+    const timestamp = Date.parse(item.reportedAt || '');
+    return Number.isFinite(timestamp) && timestamp >= from && timestamp <= to;
+  }).length;
+  await link.click();
+  await expect(page.locator('#incident-result-count')).toHaveText(`${expected} public record${expected === 1 ? '' : 's'}`);
+  await expect(page.locator('#incident-record-time-note')).toContainText('not necessarily event or original reporting dates');
+});

@@ -14,6 +14,23 @@ const listPane = document.querySelector(".oof-incident-list-pane");
 let leafletMap = null;
 let filtersWired = false;
 let activeRequest = null;
+const SAVED_INCIDENTS_KEY = "oof.ai-incidents.saved.v1";
+
+function savedIncidents() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(SAVED_INCIDENTS_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter((slug) => typeof slug === "string" && /^[a-z0-9-]+$/.test(slug)) : [];
+  } catch { return []; }
+}
+
+function storeSavedIncident(slug, save) {
+  try {
+    const saved = new Set(savedIncidents());
+    if (save) saved.add(slug); else saved.delete(slug);
+    localStorage.setItem(SAVED_INCIDENTS_KEY, JSON.stringify([...saved]));
+    return true;
+  } catch { return false; }
+}
 
 enhanceDashboardLayout();
 attachAssistantDock();
@@ -74,6 +91,11 @@ function enhanceDashboardLayout() {
     sourcesLink.textContent = 'Sources';
     sourcesLink.dataset.fixedTarget = 'true';
     nav.querySelector('a[href="/ai-incidents/methodology/"]')?.before(sourcesLink);
+    const savedLink = document.createElement('a');
+    savedLink.href = '/ai-incidents/?saved=1';
+    savedLink.textContent = 'Saved incidents';
+    savedLink.dataset.fixedTarget = 'true';
+    nav.append(savedLink);
     const mainLinks = [overview, nav.querySelector('a[href="/ai-incidents/map/"]'), nav.querySelector('a[href="/ai-incidents/latest/"]'), analyses, nav.querySelector('a[href="/ai-incidents/architectures/"]'), sourcesLink, nav.querySelector('a[href="/ai-incidents/methodology/"]')];
     const latest = mainLinks[2];
     if (latest) latest.textContent = 'Incidents';
@@ -135,6 +157,36 @@ function enhanceDashboardLayout() {
     disclosure.append(title);
     if (geographySummary) disclosure.append(geographySummary);
     disclosure.append(countryTable);
+  }
+  if (mapPane && ['dashboard', 'map'].includes(view)) {
+    const actions = element('div', 'oof-map-actions');
+    const bookmark = element('button', '', 'Bookmark map');
+    const share = element('button', '', 'Share map');
+    const status = element('p', 'oof-map-action-status');
+    status.setAttribute('role', 'status');
+    bookmark.type = share.type = 'button';
+    const bookmarkHelp = 'Use Ctrl+D on Windows, Command+D on Mac, or your mobile browser menu to bookmark this map.';
+    if (view === 'map' && location.hash === '#bookmark-map') status.textContent = bookmarkHelp;
+    bookmark.addEventListener('click', () => {
+      if (view === 'dashboard') { location.assign('/ai-incidents/map/#bookmark-map'); return; }
+      status.textContent = bookmarkHelp;
+    });
+    share.addEventListener('click', async () => {
+      const url = `${location.origin}/ai-incidents/map/`;
+      try {
+        if (navigator.share) await navigator.share({ title: 'OOF Global AI Incident Map', url });
+        else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); status.textContent = 'Map link copied.'; }
+        else throw new Error('Clipboard unavailable');
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        status.replaceChildren(document.createTextNode('Copy map link: '));
+        const link = element('a', '', url);
+        link.href = url;
+        status.append(link);
+      }
+    });
+    actions.append(bookmark, share, status);
+    mapPane.querySelector('#incident-map')?.after(actions);
   }
   const filters = document.getElementById('incident-filters');
   if (filters) {
@@ -384,10 +436,21 @@ function markCurrentView() {
 
 function requiresSearchProjection() {
   return ["critical", "stress-tests"].includes(view)
-    || ["q", "severity", "eventType", "analysisStatus", "reviewStatus", "evidenceStatus", "source", "country", "architecture", "dateFrom", "dateTo", "lens", "domain", "component", "mechanism", "prevention"].some((key) => params.get(key));
+    || ["q", "severity", "eventType", "analysisStatus", "reviewStatus", "evidenceStatus", "source", "country", "architecture", "dateFrom", "dateTo", "recordFrom", "recordTo", "lens", "domain", "component", "mechanism", "prevention", "saved"].some((key) => params.get(key));
 }
 
 async function renderRoute(result, mapData, aggregations, architectureLinks, signal) {
+  if (view === 'dashboard') {
+    const heading = listPane.querySelector('h2');
+    if (heading) heading.textContent = params.get('saved') === '1' ? 'Saved Incidents' : 'Recent Incidents';
+  }
+  const countNote = document.getElementById('incident-record-time-note');
+  if (countNote) countNote.remove();
+  if (params.get('recordFrom') || params.get('recordTo')) {
+    const note = element('p', 'oof-chart-note', `Filtered by source-record timestamp from ${params.get('recordFrom') || 'any time'} to ${params.get('recordTo') || 'any time'}; these are not necessarily event or original reporting dates.`);
+    note.id = 'incident-record-time-note';
+    listPane.querySelector('.oof-incident-section-heading')?.after(note);
+  }
   const showMap = view === "dashboard" || view === "map";
   const aggregateViews = ["architectures", "industries", "countries", "trends"];
   mapPane.hidden = !showMap;
@@ -476,6 +539,18 @@ async function loadArchitectureLinks(signal) {
 }
 
 function renderSummary(summary) {
+  const recentLinks = document.getElementById('incident-recent-record-links');
+  if (recentLinks) {
+    const end = Date.parse(summary.generatedAt || '');
+    if (Number.isFinite(end)) {
+      recentLinks.replaceChildren(...[[24, 'Last 24 hours'], [168, 'Last 7 days'], [720, 'Last 30 days']].map(([hours, label]) => {
+        const link = element('a', '', label);
+        const query = new URLSearchParams({recordFrom: new Date(end - hours * 3600000).toISOString(), recordTo: new Date(end).toISOString()});
+        link.href = `/ai-incidents/latest/?${query}`;
+        return link;
+      }));
+    } else recentLinks.textContent = 'Record-time filters are unavailable because the export time is unknown.';
+  }
   document.querySelectorAll("[data-metric]").forEach((element) => {
     const value = element.dataset.metric === 'sourcePublishers' ? summary.sourceTransparency?.publisherCount : summary[element.dataset.metric];
     element.textContent = Number.isFinite(Number(value)) ? Number(value).toLocaleString("en") : "—";
@@ -521,6 +596,15 @@ function renderSummary(summary) {
       list.append(row);
     }
     sourcePanel.querySelector('ul, p')?.replaceWith(list);
+    sourcePanel.querySelector('.oof-source-acquisition')?.remove();
+    const acquisition = summary.sourceAcquisition?.diddledByAI;
+    if (acquisition && acquisition.status !== 'not-configured') {
+      const note = element('p', 'oof-source-acquisition');
+      const sourceLink = element('a', '', 'Diddled By AI');
+      sourceLink.href = 'https://diddledby.ai/';
+      note.append(sourceLink, document.createTextNode(`: ${Number(acquisition.pendingSourceReview || 0).toLocaleString('en')} awaiting source review; ${Number(acquisition.publicIncidentsPublished || 0).toLocaleString('en')} public incidents. Acquisition status: ${acquisition.status}. CC BY 4.0.`));
+      sourcePanel.append(note);
+    }
   }
   const sourceSelect = document.querySelector('#incident-filters select[name="source"]');
   if (sourceSelect) {
@@ -715,6 +799,8 @@ function wireFilters() {
     event.preventDefault();
     const query = new URLSearchParams();
     new FormData(form).forEach((value, key) => { if (value) query.set(key, value); });
+    if (params.get('saved') === '1') query.set('saved', '1');
+    ['recordFrom', 'recordTo'].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
     navigate(Object.fromEntries(query.entries()), false, true);
   });
   form.addEventListener("reset", (event) => {
@@ -750,6 +836,10 @@ function navigate(changes, replace = false, clear = false) {
 
 function applyFilters(items) {
   let result = [...items];
+  if (params.get("saved") === "1") {
+    const saved = new Set(savedIncidents());
+    result = result.filter((item) => saved.has(item.slug));
+  }
   const query = (params.get("q") || "").toLowerCase();
   if (query) result = result.filter((item) => {
     const text = `${item.id || ""} ${item.searchText || ""}`.toLowerCase();
@@ -761,7 +851,8 @@ function applyFilters(items) {
   if (params.get("analysisStatus")) result = result.filter((item) => item.assessment?.analysisStatus === params.get("analysisStatus"));
   if (params.get("reviewStatus")) result = result.filter((item) => item.assessment?.reviewStatus === params.get("reviewStatus"));
   if (params.get("evidenceStatus")) result = result.filter((item) => item.assessment?.evidenceStatus === params.get("evidenceStatus"));
-  if (params.get("source")) result = result.filter((item) => item.source?.publisher === params.get("source"));
+  if (params.get("source")) result = result.filter((item) =>
+    (item.sourcePublishers || [item.source?.publisher]).includes(params.get("source")));
   if (params.get("country")) result = result.filter((item) => item.countryCode === params.get("country"));
   if (params.get("domain")) result = result.filter((item) => (item.systemFailure?.domains || []).includes(params.get("domain")));
   if (params.get("component")) result = result.filter((item) => (item.systemFailure?.components || []).includes(params.get("component")));
@@ -770,6 +861,14 @@ function applyFilters(items) {
   if (params.get("excludeDisputed") === "1") result = result.filter((item) => item.assessment?.evidenceStatus !== "Contradicted / Disputed");
   if (params.get("dateFrom")) result = result.filter((item) => item.occurredAt && item.occurredAt.slice(0, 10) >= params.get("dateFrom"));
   if (params.get("dateTo")) result = result.filter((item) => item.occurredAt && item.occurredAt.slice(0, 10) <= params.get("dateTo"));
+  if (params.get("recordFrom") || params.get("recordTo")) {
+    const from = params.get("recordFrom") ? Date.parse(params.get("recordFrom")) : -Infinity;
+    const to = params.get("recordTo") ? Date.parse(params.get("recordTo")) : Infinity;
+    result = result.filter((item) => {
+      const timestamp = Date.parse(item.reportedAt || '');
+      return Number.isFinite(timestamp) && timestamp >= from && timestamp <= to;
+    });
+  }
   if (params.get("architecture")) result = result.filter((item) => {
     const ids = [item.primaryArchitecture, ...(item.contributingArchitectures || [])].map((entry) => entry?.architectureId);
     return ids.includes(params.get("architecture"));
@@ -959,6 +1058,7 @@ function renderIncidents(items, architectureLinks, options) {
   if (overviewPreview) visibleItems = visibleItems.slice(0, 1);
   document.getElementById("incident-result-count").textContent = `${options.total} public record${options.total === 1 ? "" : "s"}`;
   list.replaceChildren();
+  empty.textContent = params.get('saved') === '1' ? 'No saved incidents match this view on this device.' : 'No public incident records currently match this view.';
   empty.hidden = options.total > 0;
   visibleItems.forEach((incident) => list.append(createIncidentCard(incident, architectureLinks)));
   if (!overviewPreview && options.total > options.pageSize) list.append(createPagination(currentPage, pageCount));
@@ -998,6 +1098,10 @@ function createIncidentCard(incident, architectureLinks) {
     status.append(group);
   });
   headingBlock.append(status);
+  const additionalPublishers = (incident.sourcePublishers || []).filter((name) => name !== incident.source?.publisher);
+  if (additionalPublishers.length) {
+    headingBlock.append(element("p", "oof-card-architecture-status", `Additional cited source: ${additionalPublishers.join(", ")}. This does not establish independent corroboration.`));
+  }
 
   const architecture = incident.assessment?.available ? incident.primaryArchitecture : null;
   const architectureUrl = architectureLinks.get(String(architecture?.architectureId || "").toLowerCase()) || architecture?.canonicalUrl;
@@ -1032,6 +1136,10 @@ function createIncidentCard(incident, architectureLinks) {
   const sections = {
     Analysis: () => {
       const content = document.createDocumentFragment();
+      addRow(content, "Assessment note", incident.assessment?.available && ["High", "Moderate", "Limited"].includes(incident.assessment?.confidence) && systemFailure.component
+        ? "Based on the currently available information and evidence, the following problem has been provisionally identified. This assessment may be revised as additional evidence becomes available."
+        : "The available evidence is insufficient for reliable problem identification. This assessment may be revised as additional evidence becomes available.");
+      addRow(content, "Assessment limitation", "This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility.");
       addRow(content, "Observed event", incident.summary || "Event details not available.");
       addRow(content, "Candidate problem", incident.assessment?.available ? (incident.governanceInsight || "No case-specific finding available.") : "Analysis is not available for this record.");
       addRow(content, "Evidence", incident.assessment?.evidenceStatus || "Evidence status unavailable.");
@@ -1042,6 +1150,7 @@ function createIncidentCard(incident, architectureLinks) {
     },
     Prevention: () => {
       const content = document.createDocumentFragment();
+      addRow(content, "Assessment limitation", "This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility.");
       addRow(content, "Could This Happen to Your System?", preview.applicability || "Applicability has not been established. Assess the local system and operating conditions before drawing conclusions.");
       addRow(content, "What Should Be Implemented?", preview.control || "A case-specific preventive control has not been established from the available evidence.");
       addRow(content, "Limitations", preview.limitation || "These are conditional review ideas, not a confirmed cause or proof of protection.");
@@ -1049,6 +1158,7 @@ function createIncidentCard(incident, architectureLinks) {
     },
     Verification: () => {
       const content = document.createDocumentFragment();
+      addRow(content, "Assessment limitation", "This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility.");
       addRow(content, "How Can Protection Be Verified?", preview.verification && preview.verification !== preview.control ? preview.verification : "A case-specific verification procedure has not been established.");
       addRow(content, "Evidence and uncertainty", preview.limitation || "A proposed control is not evidence that protection is implemented or effective.");
       const evidenceActions = element("div", "oof-card-evidence-actions");
@@ -1120,7 +1230,29 @@ function createIncidentCard(incident, architectureLinks) {
   const detailAction = element("a", "oof-incident-primary-action", "Full Case");
   detailAction.href = incident.detailUrl;
   actions.append(detailAction);
-  headingBlock.append(actions, panel);
+  const save = element("button", "oof-card-save", "Save");
+  save.type = "button";
+  const saveStatus = element("p", "oof-card-save-status");
+  saveStatus.setAttribute("role", "status");
+  const updateSaveButton = () => {
+    const isSaved = savedIncidents().includes(incident.slug);
+    save.setAttribute("aria-pressed", String(isSaved));
+    save.setAttribute("aria-label", isSaved ? "Remove saved incident" : "Save incident");
+    save.textContent = isSaved ? "Saved" : "Save";
+  };
+  updateSaveButton();
+  save.addEventListener("click", () => {
+    const shouldSave = save.getAttribute("aria-pressed") !== "true";
+    if (!storeSavedIncident(incident.slug, shouldSave)) {
+      saveStatus.textContent = "Your browser could not save this incident locally.";
+      return;
+    }
+    updateSaveButton();
+    saveStatus.textContent = shouldSave ? "Saved on this device." : "Removed from saved incidents.";
+    if (!shouldSave && params.get("saved") === "1") navigate({page: null});
+  });
+  actions.append(save);
+  headingBlock.append(actions, saveStatus, panel);
   article.append(headingBlock);
   return article;
 }

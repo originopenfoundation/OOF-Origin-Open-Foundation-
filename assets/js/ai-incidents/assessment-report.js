@@ -83,6 +83,11 @@ function renderReport(record) {
   }
   document.title = `${record.id} incident assessment | OOF`;
   content.append(node('h2', record.title || 'Untitled incident'), node('p', record.id));
+  const hasContext = assessment.analysisStatus === 'AUTOMATED_ANALYSIS_AVAILABLE' && ['High', 'Moderate', 'Limited'].includes(assessment.assessmentConfidence) && (assessment.systemFailureClassification?.components || []).length > 0;
+  content.append(node('p', hasContext
+    ? 'Based on the currently available information and evidence, the following problem has been provisionally identified. This assessment may be revised as additional evidence becomes available.'
+    : 'The available evidence is insufficient for reliable problem identification. This assessment may be revised as additional evidence becomes available.'));
+  content.append(node('p', 'This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility.'));
   section('Incident and sources', [
     ['Source-reported summary', record.summary], ['Event date', record.occurredAt],
     ['Record timestamp', record.reportedAt], ['Country', record.country], ['Sources', record.sources],

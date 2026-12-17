@@ -7,10 +7,28 @@ import unittest
 from tools.incident_intelligence_v2 import conditional_control_guidance, system_failure_classification
 from tools.ai_incidents import public_automated_analysis
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import applicability_check_markup, prevention_markup, scenario_markup
+from tools.build_ai_incident_pages import applicability_check_markup, prevention_markup, scenario_markup, build_incident_detail, source_evidence_markup
 
 
 class ProtectionVerificationTests(unittest.TestCase):
+    def test_public_detail_does_not_claim_problem_identification_without_evidence(self):
+        record = {'id': 'OOF-AII-000001', 'slug': 'oof-aii-000001-example', 'title': 'Example',
+                  'sources': [{'sourceId': 'example', 'url': 'https://example.test/'}],
+                  'automatedAnalysis': {'analysisStatus': 'GOVERNANCE_ANALYSIS_PENDING'}}
+        page = build_incident_detail(record)
+        self.assertIn('insufficient for reliable problem identification', page)
+        self.assertIn('does not constitute an independent investigation', page)
+
+    def test_diddled_source_credit_and_original_link_are_displayed_without_corroboration_claim(self):
+        record = {'sources': [{'sourceId': 'diddledbyai:example', 'publisher': 'Diddled By AI',
+                    'url': 'https://diddledby.ai/events/example', 'license': 'CC BY 4.0',
+                    'originalEvidenceUrls': ['https://example.test/report', 'javascript:alert(1)']}]}
+        markup = source_evidence_markup(record, {})
+        self.assertIn('creativecommons.org/licenses/by/4.0/', markup)
+        self.assertIn('https://example.test/report', markup)
+        self.assertNotIn('javascript:alert', markup)
+        self.assertIn('does not establish independent corroboration', markup)
+
     def test_comparison_requires_source_candidate_and_marks_disputes_unavailable(self):
         analysis = {'systemFailureClassification': {'systemDomains': ['AI agents'],
                     'candidateFailureMechanisms': [{'label': '<Unverified>', 'evidenceReferences': ['source']}]},

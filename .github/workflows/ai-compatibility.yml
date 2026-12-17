@@ -35,6 +35,9 @@ jobs:
       - name: Verify assessment report on mobile and in PDF
         run: npx playwright test tests/browser/incident-assessment-report.spec.mjs --config=playwright.config.mjs
 
+      - name: Verify incident sources, saved cases and map actions
+        run: npx playwright test tests/browser/incident-cards.spec.mjs --config=playwright.config.mjs --grep "additional source publisher|saved incidents persist|map bookmark help|recent record links"
+
   validate:
     runs-on: ubuntu-latest
     steps:

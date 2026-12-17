@@ -41,6 +41,81 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_diddled_source_is_review_only_and_preserves_original_links_and_attribution(self):
+        raw = {'url': 'https://diddledby.ai/events/example', 'title': 'Reported incident',
+               'summary': 'A source reported an incident.', 'date_reported': '2026-01-02',
+               'date_published': '2026-01-03', 'countries': 'US', 'severity': 5,
+               'documented_loss_usd': 100, 'estimate_band': 'Medium',
+               'sources': 'https://example.test/article https://other.test/report'}
+        adapter = incidents.DiddledByAIAdapter({'count': 1, 'licence': {'name': 'CC BY 4.0'}, 'incidents': [raw]})
+        output = adapter.normalize(adapter.fetch_new_records(None)[0])
+        self.assertTrue(output['sourceReviewRequired'])
+        self.assertEqual(output['publicationStatus'], 'Pending Review')
+        self.assertEqual(output['severity'], 'Unclassified')
+        self.assertIsNone(output['countryCode'])
+        self.assertIsNone(output['occurredAt'])
+        self.assertEqual(output['sources'][0]['originalEvidenceUrls'], ['https://example.test/article', 'https://other.test/report'])
+        self.assertEqual(output['sources'][0]['sourceReportedFigures']['documented_loss_usd'], 100)
+        self.assertEqual(output['sources'][0]['sourceReportedFields']['date_reported'], '2026-01-02')
+        self.assertEqual(output['sources'][0]['license'], 'CC BY 4.0')
+        changed = adapter.normalize({**raw, 'sources': 'https://example.test/new'})
+        self.assertNotEqual(incidents.source_record_fingerprint(output), incidents.source_record_fingerprint(changed))
+
+    def test_diddled_invalid_source_or_dataset_is_rejected(self):
+        adapter = incidents.DiddledByAIAdapter({'count': 2, 'licence': {'name': 'CC BY 4.0'}, 'incidents': []})
+        with self.assertRaises(ValueError):
+            adapter.fetch_new_records(None)
+        with self.assertRaises(ValueError):
+            adapter.normalize({'url': 'https://evil.test/events/example', 'title': 'Example', 'summary': 'Example', 'sources': 'https://example.test/'})
+        with self.assertRaises(ValueError):
+            adapter.normalize({'url': 'https://diddledby.ai/events/example', 'title': 'Example', 'summary': 'Example', 'sources': ''})
+
+    def test_diddled_staging_never_publishes_and_records_actual_review_state(self):
+        raw = {'url': 'https://diddledby.ai/events/example', 'title': 'Example', 'summary': 'Reported.',
+               'sources': 'https://example.test/report'}
+        adapter = incidents.DiddledByAIAdapter({'count': 1, 'licence': {'name': 'CC BY 4.0'}, 'incidents': [raw]})
+        repository = mock.Mock()
+        repository.list.return_value = []
+        with tempfile.TemporaryDirectory() as directory:
+            queue, state = Path(directory) / 'queue.json', Path(directory) / 'state.json'
+            real_queue = incidents.queue_candidates
+            def enqueue(records, existing):
+                return real_queue(records, existing, queue)
+            with mock.patch.object(incidents, 'DiddledByAIAdapter', return_value=adapter), \
+                 mock.patch.object(incidents, 'FileIncidentRepository', return_value=repository), \
+                 mock.patch.object(incidents, 'CANDIDATE_QUEUE_PATH', queue), \
+                 mock.patch.object(incidents, 'SYNC_STATE_PATH', state), \
+                 mock.patch.object(incidents, 'queue_candidates', side_effect=enqueue):
+                result = incidents.stage_diddled_review()
+            self.assertEqual(result['pendingSourceReview'], 1)
+            self.assertEqual(result['publicIncidentsPublished'], 0)
+            self.assertEqual(json.loads(queue.read_text(encoding='utf-8'))['candidates'][0]['candidateKind'], 'source-review')
+            repository.upsert_sources.assert_not_called()
+
+    def test_review_candidates_flag_potential_duplicates_without_publishing(self):
+        existing = record('existing', 'Same title')
+        candidate = record('candidate', 'Same title')
+        candidate['sourceReviewRequired'] = True
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / 'queue.json'
+            incidents.queue_candidates([candidate], [existing], queue)
+            result = json.loads(queue.read_text(encoding='utf-8'))['candidates'][0]
+            self.assertEqual(result['candidateKind'], 'source-review')
+            self.assertIn(existing['id'], result['possibleDuplicateIncidentIds'])
+            self.assertIn('review', result['identityReviewNote'])
+            with self.assertRaisesRegex(ValueError, 'potential duplicate'):
+                incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Checked sources', [existing], queue)
+            decision = incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Different events', [existing], queue, confirm_distinct=True)
+            self.assertEqual(decision['identityReview']['decision'], 'confirmed-distinct')
+
+    def test_card_and_search_projection_preserve_all_attributed_publishers(self):
+        item = record()
+        item['sources'].append({'sourceId': 'study:1', 'publisher': 'PLOS ONE', 'url': 'https://example.test/study'})
+        projection = incidents._list_projection(item)
+        self.assertEqual(projection['source']['publisher'], 'Test Authority')
+        self.assertEqual(projection['sourcePublishers'], ['PLOS ONE', 'Test Authority'])
+        self.assertEqual(incidents._search_projection(projection)['sourcePublishers'], projection['sourcePublishers'])
+
     def test_search_index_refreshes_clarified_incident_without_overwriting_other_entries(self):
         from tools import build_ai_compatibility as compatibility
         with tempfile.TemporaryDirectory() as directory:

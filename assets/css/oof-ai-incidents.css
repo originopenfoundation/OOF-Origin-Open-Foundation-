@@ -1132,6 +1132,18 @@ html[data-ai-incidents-view="dashboard"] .oof-incident-card-actions > details, h
 html[data-ai-incidents-view="dashboard"] .oof-card-disclosure > summary, html[data-ai-incidents-view="dashboard"] .oof-incident-card-actions > a { display: block; min-height: 38px; padding: 9px; text-align: center; background: #6d777b; border-radius: 4px; }
 html[data-ai-incidents-view="dashboard"] .oof-card-disclosure[open] { flex-basis: 100%; }
 .oof-dashboard-supplementary { margin-top: 16px; }
+.oof-enterprise-contact, .oof-recent-records { margin: 24px 0 0; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.35); }
+.oof-enterprise-contact h2, .oof-recent-records h2 { font-size: 19px; margin: 0 0 8px; }
+.oof-enterprise-contact p, .oof-recent-records p { max-width: 760px; margin: 6px 0; }
+.oof-enterprise-contact a { display: inline-block; margin-top: 6px; color: inherit; }
+#incident-recent-record-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#incident-recent-record-links a { color: inherit; border: 1px solid currentColor; border-radius: 4px; padding: 8px 11px; }
+.oof-map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.oof-map-actions button { min-height: 40px; padding: 8px 11px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+.oof-map-action-status { flex-basis: 100%; margin: 0; font-size: 13px; }
+.oof-map-action-status:empty, .oof-card-save-status:empty { display: none; }
+.oof-map-action-status a { color: inherit; overflow-wrap: anywhere; }
+.oof-card-save-status { margin: 6px 0 0; font-size: 12px; }
 .oof-dashboard-supplementary .oof-incident-source-disclosure { margin: 14px 0; }
 @media (max-width: 1199px) {
   html[data-ai-incidents-view="dashboard"] .oof-incident-nav { flex-wrap: wrap; justify-content: flex-start; }
@@ -1274,7 +1286,7 @@ html[data-ai-incidents-view="dashboard"] .oof-incident-app .oof-incident-card-st
 .oof-incident-app .oof-card-insight-block p,
 .oof-incident-app .oof-card-architecture-block p { color: #102b49; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .oof-incident-app .oof-card-architecture-status { margin-top: 3px; color: #586b78 !important; font-size: 11px !important; }
-.oof-incident-app .oof-incident-card-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; }
+.oof-incident-app .oof-incident-card-actions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; }
 .oof-incident-app .oof-incident-card-actions button,
 .oof-incident-app .oof-incident-card-actions a,
 html[data-ai-incidents-view="dashboard"] .oof-incident-app .oof-incident-card-actions > a {

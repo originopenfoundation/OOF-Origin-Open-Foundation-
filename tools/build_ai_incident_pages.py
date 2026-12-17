@@ -6,6 +6,7 @@ import argparse
 import html
 import json
 import re
+from urllib.parse import urlparse
 
 import ai_incidents
 import build_ai_compatibility as discovery
@@ -117,6 +118,17 @@ def source_evidence_markup(record: dict, analysis: dict) -> str:
             f'<li>{heading}<span>{text(source.get("authority") or source.get("sourceType") or "Source type not classified")} · '
             f'{text(source.get("publicationTime") or source.get("publicationDate") or "Publication date not specified")}</span></li>'
         )
+    for source in record.get('sources') or []:
+        if source.get('publisher') != 'Diddled By AI' or source.get('license') != 'CC BY 4.0':
+            continue
+        rows.append('<li>Catalogue attribution: <a href="https://diddledby.ai/" rel="noopener noreferrer">Diddled By AI</a> · '
+                    '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>. '
+                    'The catalogue text may be adapted; inclusion does not establish independent corroboration.</li>')
+        for original_url in source.get('originalEvidenceUrls') or []:
+            parsed = urlparse(str(original_url))
+            if parsed.scheme in {'http', 'https'} and parsed.netloc:
+                rows.append(f'<li><a href="{text(original_url)}" rel="noopener noreferrer">Original report linked by Diddled By AI</a> '
+                            '<span>Source link requires independent review.</span></li>')
     status = text(snapshot.get("publicEvidenceStatus") or "Evidence Insufficient")
     return f'<section><h2>Evidence and sources</h2><p><b>Evidence status:</b> {status}</p><ul class="oof-evidence-sources">{"".join(rows)}</ul></section>'
 
@@ -317,6 +329,12 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
     source = (record.get("sources") or [{}])[0]
     report = analysis.get("oofIncidentReport") or {}
     disclosure = analysis.get("assessmentDisclosure") or "No automated governance assessment is available for this record."
+    has_supported_context = (analysis.get("analysisStatus") == "AUTOMATED_ANALYSIS_AVAILABLE"
+                             and analysis.get("assessmentConfidence") in {"High", "Moderate", "Limited"}
+                             and bool((analysis.get("systemFailureClassification") or {}).get("components")))
+    assessment_note = ("Based on the currently available information and evidence, the following problem has been provisionally identified. This assessment may be revised as additional evidence becomes available."
+                       if has_supported_context else "The available evidence is insufficient for reliable problem identification. This assessment may be revised as additional evidence becomes available.")
+    public_limitation = "This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility."
     json_ld = {
         "@context": "https://schema.org", "@type": "Report", "url": canonical,
         "headline": record["title"], "description": description, "inLanguage": "en",
@@ -341,7 +359,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 <nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span aria-current="page">Incident record</span></nav>
 <header><p class="oof-incident-id">{text(record['id'])}</p><h1>{text(record['title'])}</h1><p class="oof-detail-lede">{text(record.get('summary') or 'No public summary is available.')}</p></header>
 <dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
-<section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
+<section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(assessment_note)}</p><p>{text(public_limitation)}</p><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
 {report_markup(analysis)}
 {source_evidence_markup(record, analysis)}{source_clarification_markup(record)}
 {scenario_markup(analysis)}

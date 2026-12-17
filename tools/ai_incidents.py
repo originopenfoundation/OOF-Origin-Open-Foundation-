@@ -160,13 +160,20 @@ def source_record_fingerprint(record: dict) -> str:
     """
     sources = []
     for source in record.get("sources") or []:
-        sources.append({
+        stable_source = {
             "sourceId": source.get("sourceId"),
             "url": source.get("url"),
             "publisher": source.get("publisher"),
             "publicationDate": source_publication_date(source),
             "sourceType": source.get("sourceType"),
-        })
+        }
+        if "originalEvidenceUrls" in source:
+            stable_source["originalEvidenceUrls"] = sorted(source["originalEvidenceUrls"])
+        if "sourceReportedFigures" in source:
+            stable_source["sourceReportedFigures"] = source["sourceReportedFigures"]
+        if "sourceReportedFields" in source:
+            stable_source["sourceReportedFields"] = source["sourceReportedFields"]
+        sources.append(stable_source)
     projection = {
         key: record.get(key) for key in (
             "id", "title", "summary", "eventType", "occurredAt", "reportedAt", "country",
@@ -186,8 +193,17 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
             return "review:" + str((sources[0] if sources else {}).get("sourceId") or record["id"])
         return record["id"]
     queued = {queue_key(item["record"]): item for item in payload.get("candidates", []) if item.get("record", {}).get("id")}
+    existing = list(existing)
     existing_by_id = {item["id"]: item for item in existing}
     existing_fingerprints = {item["id"]: source_record_fingerprint(item) for item in existing}
+    by_title, by_url = defaultdict(set), defaultdict(set)
+    for item in existing:
+        if item.get("title"):
+            by_title[normalized_text(item["title"])].add(item["id"])
+        for source in item.get("sources") or []:
+            for url in [source.get("url"), *(source.get("originalEvidenceUrls") or [])]:
+                if url:
+                    by_url[str(url).rstrip("/")].add(item["id"])
     decisions = {event.get("sourceId"): event for event in payload.get("sourceReviewHistory", [])}
     added = refreshed = new_candidates = changed_candidates = 0
     for record in candidates:
@@ -219,6 +235,17 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
             "candidateKind": candidate_kind,
             "record": record,
         }
+        if record.get("sourceReviewRequired"):
+            possible = set(by_title.get(normalized_text(record.get("title")), set()))
+            if record["id"] in existing_by_id:
+                possible.add(record["id"])
+            for source in record.get("sources") or []:
+                for url in [source.get("url"), *(source.get("originalEvidenceUrls") or [])]:
+                    if url:
+                        possible.update(by_url.get(str(url).rstrip("/"), set()))
+            if possible:
+                entry["possibleDuplicateIncidentIds"] = sorted(possible)
+                entry["identityReviewNote"] = "Possible match or identifier collision; independent review is required."
         previous = queued.get(key) or {}
         if previous.get("fingerprint") == fingerprint:
             for field in ("sourceEvidence", "sourceEvidenceAttempts", "sourceEvidenceLastError", "sourceResearch"):
@@ -260,7 +287,8 @@ def configured_daily_limit(name: str, default: int | None) -> int | None:
 
 
 def review_source_candidate(source_id: str, decision: str, reviewer: str, reason: str,
-                            existing: Iterable[dict], path: Path = CANDIDATE_QUEUE_PATH) -> dict:
+                            existing: Iterable[dict], path: Path = CANDIDATE_QUEUE_PATH,
+                            confirm_distinct: bool = False) -> dict:
     if decision not in {"accept", "reject"} or not reviewer.strip() or not reason.strip():
         raise ValueError("source review requires accept/reject, reviewer and reason")
     payload = read_json(path, {"schemaVersion": "1.0", "candidates": []})
@@ -276,11 +304,15 @@ def review_source_candidate(source_id: str, decision: str, reviewer: str, reason
                 raise ValueError("source candidate identifier collides with an unrelated incident")
         if any(item is not entry and item.get("incidentId") == entry["incidentId"] for item in payload.get("candidates", [])):
             raise ValueError("source candidate identifier collides with another queued item")
+        if entry.get("possibleDuplicateIncidentIds") and not confirm_distinct:
+            raise ValueError("potential duplicate requires explicit reviewer confirmation that it is distinct")
     event = {"sourceId": source_id, "incidentId": entry["incidentId"], "decision": decision,
              "reviewer": reviewer, "reason": reason, "reviewedAt": now_iso(),
              "candidateFingerprint": entry.get("fingerprint"),
              "sourceSnapshot": json.loads(json.dumps(entry["record"], ensure_ascii=False)),
              "oofApproval": False}
+    if decision == "accept" and entry.get("possibleDuplicateIncidentIds"):
+        event["identityReview"] = {"decision": "confirmed-distinct", "possibleDuplicateIncidentIds": entry["possibleDuplicateIncidentIds"]}
     if entry.get("sourceEvidence"):
         event["sourceEvidenceSnapshot"] = json.loads(json.dumps(entry["sourceEvidence"], ensure_ascii=False))
     if entry.get("sourceResearch"):
@@ -601,6 +633,87 @@ class ManualOOFIncidentAdapter(SourceAdapter):
         }
         validate_incident(normalized)
         return normalized
+
+
+class DiddledByAIAdapter(SourceAdapter):
+    """Acquire the open ledger as review-only candidates, not verified incidents."""
+
+    name = "DiddledByAIAdapter"
+    url = "https://diddledby.ai/data/incidents.json"
+    max_bytes = 20 * 1024 * 1024
+
+    def __init__(self, dataset=None):
+        self.dataset = dataset
+        self.generated_at = None
+
+    def fetch_new_records(self, since: str | None) -> list[dict]:
+        del since  # Review the complete snapshot so corrections are not missed.
+        if self.dataset is None:
+            request = urllib.request.Request(self.url, headers={"User-Agent": "OOF-Incident-Sync/1.0", "Accept": "application/json"})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                final = urlparse(response.geturl())
+                if final.scheme != "https" or final.netloc != "diddledby.ai":
+                    raise ValueError("Diddled By AI dataset redirected outside the approved host")
+                raw = response.read(self.max_bytes + 1)
+            if len(raw) > self.max_bytes:
+                raise ValueError("Diddled By AI dataset exceeds the size limit")
+            self.dataset = json.loads(raw.decode("utf-8"))
+        data = self.dataset
+        if not isinstance(data, dict) or not isinstance(data.get("incidents"), list):
+            raise ValueError("Diddled By AI dataset has an invalid incident list")
+        if not isinstance(data.get("count"), int) or data["count"] != len(data["incidents"]):
+            raise ValueError("Diddled By AI dataset count does not match the incident list")
+        if not isinstance(data.get("licence"), dict) or data["licence"].get("name") != "CC BY 4.0":
+            raise ValueError("Diddled By AI dataset license requires review")
+        self.generated_at = data.get("generated_at")
+        return data["incidents"]
+
+    def normalize(self, record: dict) -> dict:
+        if not isinstance(record, dict):
+            raise ValueError("Diddled By AI incident is not an object")
+        url = str(record.get("url") or "").strip()
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != "diddledby.ai" or not re.fullmatch(r"/events/[a-z0-9-]+/?", parsed.path) or parsed.query or parsed.fragment:
+            raise ValueError("Diddled By AI incident URL is invalid")
+        if not isinstance(record.get("title"), str) or not isinstance(record.get("summary"), str):
+            raise ValueError("Diddled By AI incident title or summary has an invalid type")
+        title, summary = record["title"].strip(), record["summary"].strip()
+        if not title or len(title) > 500 or not summary or len(summary) > 20000:
+            raise ValueError("Diddled By AI incident title or summary is missing or oversized")
+        source_text = record.get("sources") or ""
+        if not isinstance(source_text, str) or len(source_text) > 30000:
+            raise ValueError("Diddled By AI original sources are invalid")
+        evidence_urls = sorted(set(re.findall(r"https?://[^\s<>\"']+", source_text)))
+        if not evidence_urls or any(len(item) > 2048 or not urlparse(item).hostname or urlparse(item).username or urlparse(item).password for item in evidence_urls):
+            raise ValueError("Diddled By AI incident lacks an original evidence URL")
+        published = str(record.get("date_published") or "").strip()
+        if published:
+            try:
+                datetime.strptime(published, "%Y-%m-%d")
+            except ValueError as error:
+                raise ValueError("Diddled By AI publication date is invalid") from error
+        source_id = "diddledbyai:" + parsed.path.rstrip("/").rsplit("/", 1)[-1]
+        incident_id = stable_incident_id(source_id)
+        timestamp = now_iso()
+        figures = {key: record.get(key) for key in ("documented_loss_usd", "loss_kind", "estimate_band", "damage_counted_usd", "claimed_usd")}
+        reported_fields = {key: record.get(key) for key in ("date_reported", "sectors", "companies", "ai_products", "countries", "what_went_wrong", "who_got_hurt", "outcome", "deaths", "injured", "severity", "ai_blame")}
+        normalized = ManualOOFIncidentAdapter().normalize({
+            "id": incident_id, "title": title, "summary": summary, "eventType": "Incident",
+            "occurredAt": None, "reportedAt": published or None, "severity": "Unclassified",
+            "evidenceConfidence": "Unverified", "verificationState": "Pending Review", "publicationStatus": "Pending Review",
+            "sources": [{"sourceId": source_id, "publisher": "Diddled By AI", "publicationDate": published or None,
+                         "sourceType": "Open source incident catalogue", "url": url, "datasetUrl": self.url,
+                         "retrievedAt": timestamp, "verificationStatus": "Pending Review", "originalEvidenceUrls": evidence_urls,
+                         "license": "CC BY 4.0", "attributionUrl": "https://diddledby.ai/", "sourceReportedFigures": figures,
+                         "sourceReportedFields": reported_fields}],
+        })
+        normalized["sourceReviewRequired"] = True
+        return normalized
+
+    def metadata(self) -> dict:
+        return {"name": self.name, "mode": "full-snapshot-review-only", "datasetUrl": self.url,
+                "datasetGeneratedAt": self.generated_at, "license": "CC BY 4.0",
+                "limitation": "Candidates require source review and cross-source identity resolution before publication."}
 
 
 class AIIDWeeklyExcelAdapter(SourceAdapter):
@@ -1280,6 +1393,8 @@ def _list_projection(record: dict) -> dict:
             "url": source.get("url"),
             "publicationDate": source_publication_date(source),
         },
+        "sourcePublishers": sorted({str(item.get("publisher")).strip() for item in (record.get("sources") or [])
+                                    if item.get("publisher") and str(item.get("publisher")).strip()}),
         "primaryArchitecture": _architecture_projection(primary),
         "contributingArchitectures": [
             value for value in (_architecture_projection(item) for item in architecture_analysis.get("contributingArchitectures", [])) if value
@@ -1331,7 +1446,7 @@ def _search_projection(projection: dict) -> dict:
         key: projection.get(key)
         for key in (
             "id", "slug", "title", "eventType", "occurredAt", "reportedAt", "country",
-            "countryCode", "industry", "system", "severity", "source", "primaryArchitecture",
+            "countryCode", "industry", "system", "severity", "source", "sourcePublishers", "primaryArchitecture",
             "contributingArchitectures", "architectureCount", "assessment", "governanceFocus",
             "governanceInsight", "systemFailure", "preventionPreview", "preventionFocus", "searchText", "detailUrl", "verifyUrl",
         )
@@ -1524,6 +1639,8 @@ def export_public(records: list[dict]) -> None:
         if source.get("lastSuccessfulSync")
     ]
     aiid_state = (sync_state.get("sources") or {}).get("AIIDWeeklyExcelAdapter") or {}
+    diddled_state = (sync_state.get("sources") or {}).get("DiddledByAIAdapter") or {}
+    queued_candidates = read_json(CANDIDATE_QUEUE_PATH, {}).get("candidates") or []
     source_publishers = {
         source.get("publisher")
         for record in records for source in (record.get("sources") or []) if source.get("publisher")
@@ -1573,6 +1690,18 @@ def export_public(records: list[dict]) -> None:
             "publishers": sorted(source_publishers),
             "disclosure": "Current records are attributed to their listed source publisher. Independent corroboration and authorized human review remain separate record-level statuses.",
         },
+        "sourceAcquisition": {
+            "diddledByAI": {
+                "status": diddled_state.get("syncStatus") or "not-configured",
+                "lastSuccessfulSync": diddled_state.get("lastSuccessfulSync"),
+                "datasetGeneratedAt": diddled_state.get("datasetGeneratedAt"),
+                "recordsRetrieved": diddled_state.get("recordsRetrieved", 0),
+                "pendingSourceReview": sum(candidate_source(item) == "diddledbyai" and item.get("candidateKind") == "source-review" for item in queued_candidates),
+                "publicIncidentsPublished": sum(any(str(s.get("sourceId") or "").startswith("diddledbyai:") for s in r.get("sources") or []) for r in records),
+                "license": "CC BY 4.0", "sourceUrl": "https://diddledby.ai/",
+                "limitation": "Catalogue entries require source review and cross-source identity resolution; availability does not establish corroboration.",
+            },
+        },
         "humanReviewPriorityQueueDetail": {
             "count": len(review_queue.get("items") or []),
             "label": "Human review priority queue",
@@ -1594,7 +1723,7 @@ def export_public(records: list[dict]) -> None:
             "latestPublicExport": generated,
             "newlyPublishedIncidents": latest_run.get("recordsCreated", 0),
             "updatedIncidents": latest_run.get("recordsUpdated", 0),
-            "pendingCandidateCount": latest_run.get("queueRemaining", 0),
+            "pendingCandidateCount": len(queued_candidates),
             "runStatus": latest_run.get("status") or "not-recorded",
             "latestSourceSnapshot": aiid_state.get("snapshotUrl"),
             "sourceFreshness": _source_snapshot_freshness(aiid_state.get("snapshotUrl"), generated),
@@ -1666,7 +1795,7 @@ def sync() -> dict:
     repository = FileIncidentRepository()
     state = read_json(SYNC_STATE_PATH, {"sources": {}, "lastDailySummary": None})
     baseline_count = len(repository.list())
-    adapters = [ManualOOFIncidentAdapter(), AIIDWeeklyExcelAdapter(), OECDIncidentAdapter()]
+    adapters = [ManualOOFIncidentAdapter(), AIIDWeeklyExcelAdapter(), OECDIncidentAdapter(), DiddledByAIAdapter()]
     totals = {
         "recordsRetrieved": 0, "recordsQueued": 0, "newCandidates": 0, "changedCandidates": 0,
         "recordsProcessed": 0, "processedNew": 0, "processedSourceChanges": 0,
@@ -1707,13 +1836,13 @@ def sync() -> dict:
             totals["changedCandidates"] += queue_result["changedCandidates"]
             totals["duplicatesDetected"] += max(0, len(raw) - queue_result["added"] - queue_result["refreshed"])
             state["sources"][adapter.name] = {
-                "lastAttemptedSync": attempted, "lastSuccessfulSync": source_state.get("lastSuccessfulSync") if rejected and isinstance(adapter, AIIDWeeklyExcelAdapter) else now_iso(),
+                "lastAttemptedSync": attempted, "lastSuccessfulSync": source_state.get("lastSuccessfulSync") if rejected else now_iso(),
                 "recordsRetrieved": len(raw), "recordsQueued": queue_result["added"], "recordsRejected": rejected,
                 "duplicatesDetected": max(0, len(raw) - queue_result["added"] - queue_result["refreshed"]), "syncStatus": "partial" if rejected else "success", "sourceErrors": [],
                 **adapter.metadata(),
             }
         except Exception as error:  # keep source failures isolated
-            failures = totals["sourceWarnings"] if isinstance(adapter, OECDIncidentAdapter) else totals["sourceErrors"]
+            failures = totals["sourceWarnings"] if isinstance(adapter, (OECDIncidentAdapter, DiddledByAIAdapter)) else totals["sourceErrors"]
             failures.append({"source": adapter.name, "error": str(error)})
             state["sources"][adapter.name] = {
                 **source_state, "lastAttemptedSync": attempted, "syncStatus": "failed", "sourceErrors": [str(error)]
@@ -1781,19 +1910,54 @@ def sync() -> dict:
     return totals
 
 
+def stage_diddled_review() -> dict:
+    """Fetch one open snapshot into the review queue without publishing incidents."""
+    adapter = DiddledByAIAdapter()
+    attempted = now_iso()
+    raw = adapter.fetch_new_records(None)
+    normalized, rejected = [], []
+    for row in raw:
+        try:
+            normalized.append(adapter.normalize(row))
+        except (ValueError, TypeError, KeyError) as error:
+            rejected.append(str(error))
+    queued = queue_candidates(normalized, FileIncidentRepository().list())
+    payload = read_json(CANDIDATE_QUEUE_PATH, {"candidates": []})
+    pending = [item for item in payload.get("candidates", []) if candidate_source(item) == "diddledbyai"]
+    state = read_json(SYNC_STATE_PATH, {"sources": {}})
+    previous = state.setdefault("sources", {}).get(adapter.name, {})
+    result = {
+        **adapter.metadata(), "lastAttemptedSync": attempted,
+        "lastSuccessfulSync": previous.get("lastSuccessfulSync") if rejected else now_iso(),
+        "syncStatus": "partial" if rejected else "success", "recordsRetrieved": len(raw),
+        "recordsQueued": queued["added"], "recordsRefreshed": queued["refreshed"],
+        "recordsRejected": len(rejected), "pendingSourceReview": len(pending),
+        "possibleIdentityMatches": sum(bool(item.get("possibleDuplicateIncidentIds")) for item in pending),
+        "publicIncidentsPublished": 0, "sourceErrors": rejected[:20],
+    }
+    state["sources"][adapter.name] = result
+    write_atomic_json(SYNC_STATE_PATH, state)
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("sync", "validate", "export", "review-source"))
+    parser.add_argument("command", choices=("sync", "sync-diddled-review", "validate", "export", "review-source"))
     parser.add_argument("--source-id")
     parser.add_argument("--decision", choices=("accept", "reject"))
     parser.add_argument("--reviewer")
     parser.add_argument("--reason")
+    parser.add_argument("--confirm-distinct", action="store_true", help="Reviewer confirms a flagged possible match is a different incident")
     args = parser.parse_args()
     repository = FileIncidentRepository()
     if args.command == "review-source":
         if not all((args.source_id, args.decision, args.reviewer, args.reason)):
             parser.error("review-source requires --source-id, --decision, --reviewer and --reason")
-        print(json.dumps(review_source_candidate(args.source_id, args.decision, args.reviewer, args.reason, repository.list()), indent=2))
+        print(json.dumps(review_source_candidate(args.source_id, args.decision, args.reviewer, args.reason, repository.list(), confirm_distinct=args.confirm_distinct), indent=2))
+    elif args.command == "sync-diddled-review":
+        result = stage_diddled_review()
+        print(json.dumps(result, indent=2))
+        return 1 if result.get("recordsRejected") else 0
     elif args.command == "sync":
         result = sync()
         print(json.dumps(result, indent=2))
