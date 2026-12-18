@@ -107,6 +107,37 @@ class IncidentDomainTests(unittest.TestCase):
                 incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Checked sources', [existing], queue)
             decision = incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Different events', [existing], queue, confirm_distinct=True)
             self.assertEqual(decision['identityReview']['decision'], 'confirmed-distinct')
+            incidents.queue_candidates([candidate], [existing], queue)
+            self.assertEqual(incidents.read_json(queue, {})['candidates'][0]['candidateKind'], 'new')
+            other = record('another', 'Same title')
+            incidents.queue_candidates([candidate], [existing, other], queue)
+            self.assertEqual(incidents.read_json(queue, {})['candidates'][0]['candidateKind'], 'source-review')
+
+    def test_source_review_detects_duplicate_added_after_queueing(self):
+        candidate = record('candidate', 'Same title')
+        candidate['sourceReviewRequired'] = True
+        existing = record('existing', 'Same title')
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / 'queue.json'
+            incidents.queue_candidates([candidate], [], queue)
+            with self.assertRaisesRegex(ValueError, 'potential duplicate'):
+                incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Checked sources', [existing], queue)
+            event = incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Different events', [existing], queue, confirm_distinct=True)
+            self.assertIn(existing['id'], event['identityReview']['possibleDuplicateIncidentIds'])
+
+    def test_new_duplicate_invalidates_prior_acceptance_until_reviewed(self):
+        candidate = record('candidate', 'Same title')
+        candidate['sourceReviewRequired'] = True
+        existing = record('existing', 'Same title')
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / 'queue.json'
+            incidents.queue_candidates([candidate], [], queue)
+            incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Checked', [], queue)
+            incidents.queue_candidates([candidate], [existing], queue)
+            entries = incidents.read_json(queue, {})['candidates']
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]['candidateKind'], 'source-review')
+            self.assertIn(existing['id'], entries[0]['possibleDuplicateIncidentIds'])
 
     def test_card_and_search_projection_preserve_all_attributed_publishers(self):
         item = record()

@@ -23,6 +23,15 @@ CRITERIA = (
     'verification_usability', 'evidence_requirements', 'residual_risk',
     'regulatory_reference_accuracy', 'false_positive_review',
 )
+BUILD014_WEIGHTS = {
+    'problem_identification': 25,
+    'evidence_reliability': 20,
+    'practical_prevention': 20,
+    'protection_verification': 15,
+    'methodological_correctness': 10,
+    'scenario_reasoning': 10,
+}
+CRITICAL_ERROR_TYPES = frozenset({'factual', 'causal', 'methodological'})
 HINTS = {
     'autonomous_systems': ('autonomous', 'driverless', 'self-driving'),
     'ai_agents': ('agent', 'agentic'),
@@ -180,12 +189,84 @@ def review_material(manifest: dict, incident_id: str, records: list[dict], asses
             'limitation': 'Version labels are visible. Reviewers must check cited sources and state uncertainty; no rating is generated automatically.'}
 
 
+def score_build014_reviews(manifest: dict, reviews: list[dict]) -> dict:
+    """Summarize submitted judgments; missing judgments never become scores."""
+    score_reviews(manifest, [])
+    if not isinstance(reviews, list):
+        raise ValueError('Reviews must be a JSON array')
+    cases = {case['incidentId']: case for case in manifest['cases']}
+    seen = set()
+    totals = defaultdict(lambda: {'baseline': 0.0, 'candidate': 0.0, 'rated': 0})
+    errors = defaultdict(lambda: {'baseline': 0, 'candidate': 0})
+    for review in reviews:
+        if not isinstance(review, dict):
+            raise ValueError('Review must be an object')
+        incident_id = review.get('incidentId')
+        if (incident_id not in cases or incident_id in seen
+                or review.get('manifestHash') != manifest['manifestHash']
+                or not str(review.get('reviewer') or '').strip()):
+            raise ValueError('Review must identify one frozen case, manifest and named reviewer')
+        seen.add(incident_id)
+        ratings = review.get('build014Ratings')
+        critical = review.get('criticalErrors')
+        if not isinstance(ratings, dict) or set(ratings) != set(BUILD014_WEIGHTS):
+            raise ValueError('Each case requires all six Build 014 ratings')
+        if not isinstance(critical, dict) or set(critical) != {'baseline', 'candidate'}:
+            raise ValueError('Critical errors must be explicitly assessed for both versions')
+        split = cases[incident_id]['split']
+        for category, weight in BUILD014_WEIGHTS.items():
+            rating = ratings[category]
+            if not isinstance(rating, dict) or not str(rating.get('evidence') or '').strip():
+                raise ValueError('Every rating requires supporting evidence or rationale')
+            for version in ('baseline', 'candidate'):
+                value = rating.get(version)
+                if type(value) is not int or value not in range(3):
+                    raise ValueError('Ratings must be integers from 0 to 2')
+                totals[split][version] += weight * value / 2
+        for version in ('baseline', 'candidate'):
+            findings = critical[version]
+            if not isinstance(findings, list):
+                raise ValueError('Critical errors must be lists, including an empty list when none were found')
+            for finding in findings:
+                if (not isinstance(finding, dict) or finding.get('type') not in CRITICAL_ERROR_TYPES
+                        or not str(finding.get('evidence') or '').strip()):
+                    raise ValueError('Critical errors require a valid type and supporting evidence')
+            errors[split][version] += len(findings)
+        totals[split]['rated'] += 1
+    result = {}
+    for split in ('development', 'held_out'):
+        expected = sum(case['split'] == split for case in cases.values())
+        rated = totals[split]['rated']
+        complete = rated == expected and expected > 0
+        result[split] = {
+            'reviewedCases': rated, 'totalCases': expected,
+            'baselineScore': round(totals[split]['baseline'] / rated, 2) if complete else None,
+            'candidateScore': round(totals[split]['candidate'] / rated, 2) if complete else None,
+            'baselineCriticalErrors': errors[split]['baseline'],
+            'candidateCriticalErrors': errors[split]['candidate'],
+            'criticalErrorGate': ('FAIL' if errors[split]['candidate'] else 'NO_ERRORS_REPORTED') if complete else 'INCOMPLETE',
+        }
+    return {'manifestHash': manifest['manifestHash'], 'weights': BUILD014_WEIGHTS,
+            'reviewedCases': len(seen), 'totalCases': len(cases), 'splits': result,
+            'status': 'RATINGS_SUBMITTED' if len(seen) == len(cases) else 'INCOMPLETE',
+            'limitation': 'Submitted reviewer judgments are not independently validated; no aggregate score or absence of critical errors proves correctness, independence, acceptance, or certification.'}
+
+
+def build_review_pack(manifest: dict, records: list[dict], assessments: list[dict]) -> dict:
+    materials = [review_material(manifest, case['incidentId'], records, assessments)
+                 for case in manifest['cases']]
+    return {'manifestHash': manifest['manifestHash'], 'weights': BUILD014_WEIGHTS,
+            'cases': materials,
+            'limitation': 'Unblinded review material, not benchmark results. Protect the file and independently verify each claim and source. The held-out split is disclosed and is not guaranteed unseen.'}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('prepare', 'show-case', 'score'))
+    parser.add_argument('command', choices=('prepare', 'show-case', 'review-pack', 'score', 'score-build014'))
     parser.add_argument('--manifest', required=True, type=Path)
     parser.add_argument('--reviews', type=Path)
     parser.add_argument('--incident')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.command == 'prepare':
         target = args.manifest.resolve()
@@ -204,12 +285,26 @@ def main() -> None:
         records = json.loads(STORE_PATH.read_text(encoding='utf-8')).get('incidents', [])
         assessments = read_assessments(ANALYSIS_PATH, {}).get('assessments', [])
         print(json.dumps(review_material(manifest, args.incident, records, assessments), ensure_ascii=False, indent=2))
+    elif args.command == 'review-pack':
+        if not args.output:
+            parser.error('review-pack requires --output')
+        target = args.output.resolve()
+        if target.is_relative_to(ROOT.resolve()) or target.exists():
+            raise ValueError('Use a new private output path outside the website repository')
+        manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
+        records = json.loads(STORE_PATH.read_text(encoding='utf-8')).get('incidents', [])
+        assessments = read_assessments(ANALYSIS_PATH, {}).get('assessments', [])
+        pack = build_review_pack(manifest, records, assessments)
+        with target.open('x', encoding='utf-8', newline='\n') as output:
+            output.write(json.dumps(pack, ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps({'cases': len(pack['cases']), 'manifestHash': pack['manifestHash'], 'status': 'UNREVIEWED'}))
     else:
         if not args.reviews:
             parser.error('score requires --reviews')
         manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
         reviews = json.loads(args.reviews.read_text(encoding='utf-8'))
-        print(json.dumps(score_reviews(manifest, reviews), ensure_ascii=False, indent=2))
+        scorer = score_build014_reviews if args.command == 'score-build014' else score_reviews
+        print(json.dumps(scorer(manifest, reviews), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

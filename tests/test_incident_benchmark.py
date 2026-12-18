@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from tools.incident_benchmark import CRITERIA, build_manifest, review_material, score_reviews
+from tools.incident_benchmark import BUILD014_WEIGHTS, CRITERIA, build_manifest, build_review_pack, review_material, score_build014_reviews, score_reviews
 from tools.incident_intelligence_v2 import content_hash, immutable_source_view
 
 
@@ -62,6 +62,18 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'assessment changed'):
             review_material(manifest, case['incidentId'], records, changed_assessments)
 
+    def test_review_pack_checks_every_frozen_case_and_remains_unreviewed(self):
+        records, assessments = examples()
+        manifest = build_manifest(records, assessments)
+        pack = build_review_pack(manifest, records, assessments)
+        self.assertEqual(len(pack['cases']), 30)
+        self.assertEqual(pack['manifestHash'], manifest['manifestHash'])
+        self.assertIn('not benchmark results', pack['limitation'])
+        changed = copy.deepcopy(records)
+        next(row for row in changed if row['id'] == manifest['cases'][-1]['incidentId'])['summary'] = 'Changed evidence'
+        with self.assertRaisesRegex(ValueError, 'source record changed'):
+            build_review_pack(manifest, changed, assessments)
+
     def test_reviews_require_evidence_manifest_and_complete_ratings(self):
         manifest = build_manifest(*examples())
         review = {'incidentId': manifest['cases'][0]['incidentId'], 'reviewer': 'Reviewer',
@@ -87,6 +99,47 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result['status'], 'RATINGS_SUBMITTED')
         self.assertEqual(result['submittedRatings'], result['requiredRatings'])
         self.assertIn('not independent certification', result['limitation'])
+
+    def test_build014_scores_are_weighted_and_critical_errors_are_separate(self):
+        manifest = build_manifest(*examples())
+        reviews = [{'incidentId': case['incidentId'], 'reviewer': 'Reviewer', 'manifestHash': manifest['manifestHash'],
+                    'build014Ratings': {name: {'baseline': 1, 'candidate': 2, 'evidence': 'Source and review note'} for name in BUILD014_WEIGHTS},
+                    'criticalErrors': {'baseline': [], 'candidate': []}} for case in manifest['cases']]
+        heldout = next(i for i, case in enumerate(manifest['cases']) if case['split'] == 'held_out')
+        reviews[heldout]['criticalErrors']['candidate'] = [{'type': 'causal', 'evidence': 'Unsupported causal claim'}]
+        result = score_build014_reviews(manifest, reviews)
+        self.assertEqual(result['status'], 'RATINGS_SUBMITTED')
+        self.assertEqual(result['splits']['held_out']['baselineScore'], 50)
+        self.assertEqual(result['splits']['held_out']['candidateScore'], 100)
+        self.assertEqual(result['splits']['held_out']['criticalErrorGate'], 'FAIL')
+        self.assertEqual(result['splits']['development']['criticalErrorGate'], 'NO_ERRORS_REPORTED')
+        self.assertIn('not independently validated', result['limitation'])
+
+    def test_build014_missing_cases_never_produce_a_split_score_or_pass(self):
+        manifest = build_manifest(*examples())
+        result = score_build014_reviews(manifest, [])
+        for split in result['splits'].values():
+            self.assertIsNone(split['baselineScore'])
+            self.assertIsNone(split['candidateScore'])
+            self.assertEqual(split['criticalErrorGate'], 'INCOMPLETE')
+
+    def test_build014_rejects_missing_ratings_and_unsubstantiated_errors(self):
+        manifest = build_manifest(*examples())
+        review = {'incidentId': manifest['cases'][0]['incidentId'], 'reviewer': 'Reviewer', 'manifestHash': manifest['manifestHash'],
+                  'build014Ratings': {name: {'baseline': 1, 'candidate': 2, 'evidence': 'Source note'} for name in BUILD014_WEIGHTS},
+                  'criticalErrors': {'baseline': [], 'candidate': []}}
+        invalid = copy.deepcopy(review)
+        invalid['build014Ratings'].pop('scenario_reasoning')
+        with self.assertRaisesRegex(ValueError, 'six'):
+            score_build014_reviews(manifest, [invalid])
+        invalid = copy.deepcopy(review)
+        invalid['criticalErrors']['candidate'] = [{'type': 'factual', 'evidence': ''}]
+        with self.assertRaisesRegex(ValueError, 'evidence'):
+            score_build014_reviews(manifest, [invalid])
+        invalid = copy.deepcopy(review)
+        invalid['build014Ratings']['evidence_reliability']['candidate'] = True
+        with self.assertRaisesRegex(ValueError, 'integers'):
+            score_build014_reviews(manifest, [invalid])
 
 
 if __name__ == '__main__':

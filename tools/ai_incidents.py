@@ -185,6 +185,25 @@ def source_record_fingerprint(record: dict) -> str:
     return hashlib.sha256(json.dumps(projection, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def potential_existing_duplicates(candidate: dict, existing: Iterable[dict]) -> set[str]:
+    candidate_sources = candidate.get('sources') or []
+    candidate_ids = {source.get('sourceId') for source in candidate_sources if source.get('sourceId')}
+    candidate_urls = {str(url).rstrip('/') for source in candidate_sources
+                      for url in [source.get('url'), *(source.get('originalEvidenceUrls') or [])] if url}
+    title = normalized_text(candidate.get('title') or '')
+    matches = set()
+    for item in existing:
+        sources = item.get('sources') or []
+        if candidate_ids.intersection(source.get('sourceId') for source in sources):
+            continue
+        urls = {str(url).rstrip('/') for source in sources
+                for url in [source.get('url'), *(source.get('originalEvidenceUrls') or [])] if url}
+        if (item.get('id') == candidate.get('id') or (title and title == normalized_text(item.get('title') or ''))
+                or candidate_urls.intersection(urls)):
+            matches.add(item['id'])
+    return matches
+
+
 def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path: Path = CANDIDATE_QUEUE_PATH) -> dict:
     payload = read_json(path, {"schemaVersion": "1.0", "updatedAt": None, "candidates": []})
     def queue_key(record):
@@ -216,8 +235,16 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
                 if decision.get("decision") == "reject":
                     continue
                 if decision.get("decision") == "accept":
-                    record = {**record, "sourceReviewRequired": False, "publicationStatus": "Monitored",
-                              "verificationState": "Source Catalogued / OOF Not Assessed"}
+                    confirmed = set((decision.get('identityReview') or {}).get('possibleDuplicateIncidentIds') or [])
+                    current_matches = potential_existing_duplicates(record, existing)
+                    if current_matches <= confirmed:
+                        record = {**record, "sourceReviewRequired": False, "publicationStatus": "Monitored",
+                                  "verificationState": "Source Catalogued / OOF Not Assessed"}
+                    else:
+                        stale = [key for key, item in queued.items() if item.get('candidateKind') != 'source-review'
+                                 and any(source.get('sourceId') == source_id for source in item.get('record', {}).get('sources', []))]
+                        for key in stale:
+                            queued.pop(key)
             elif decision.get("decision") == "accept":
                 stale = [key for key, item in queued.items() if item.get("candidateKind") != "source-review"
                          and any(source.get("sourceId") == source_id for source in item.get("record", {}).get("sources", []))]
@@ -298,21 +325,23 @@ def review_source_candidate(source_id: str, decision: str, reviewer: str, reason
         raise ValueError("source review candidate not found or ambiguous")
     entry = matches[0]
     records = list(existing)
+    possible_matches = set(entry.get('possibleDuplicateIncidentIds') or [])
+    possible_matches.update(potential_existing_duplicates(entry['record'], records))
     if decision == "accept":
         for record in records:
             if record.get("id") == entry["incidentId"] and not any(s.get("sourceId") == source_id for s in record.get("sources", [])):
                 raise ValueError("source candidate identifier collides with an unrelated incident")
         if any(item is not entry and item.get("incidentId") == entry["incidentId"] for item in payload.get("candidates", [])):
             raise ValueError("source candidate identifier collides with another queued item")
-        if entry.get("possibleDuplicateIncidentIds") and not confirm_distinct:
+        if possible_matches and not confirm_distinct:
             raise ValueError("potential duplicate requires explicit reviewer confirmation that it is distinct")
     event = {"sourceId": source_id, "incidentId": entry["incidentId"], "decision": decision,
              "reviewer": reviewer, "reason": reason, "reviewedAt": now_iso(),
              "candidateFingerprint": entry.get("fingerprint"),
              "sourceSnapshot": json.loads(json.dumps(entry["record"], ensure_ascii=False)),
              "oofApproval": False}
-    if decision == "accept" and entry.get("possibleDuplicateIncidentIds"):
-        event["identityReview"] = {"decision": "confirmed-distinct", "possibleDuplicateIncidentIds": entry["possibleDuplicateIncidentIds"]}
+    if decision == "accept" and possible_matches:
+        event["identityReview"] = {"decision": "confirmed-distinct", "possibleDuplicateIncidentIds": sorted(possible_matches)}
     if entry.get("sourceEvidence"):
         event["sourceEvidenceSnapshot"] = json.loads(json.dumps(entry["sourceEvidence"], ensure_ascii=False))
     if entry.get("sourceResearch"):
