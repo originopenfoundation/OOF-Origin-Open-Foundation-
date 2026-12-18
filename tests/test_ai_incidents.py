@@ -369,6 +369,15 @@ class IncidentDomainTests(unittest.TestCase):
         self.assertLess(workflow.index('python tools/build_ai_incident_pages.py'), workflow.index('python tools/build_ai_compatibility.py'))
         self.assertIn('python tools/validate_ai_compatibility.py', workflow)
 
+    def test_incident_landing_headings_have_stable_section_markers(self):
+        import re
+        source = (ROOT / 'ai-incidents/index.html').read_text(encoding='utf-8')
+        headings = re.findall(r'<h[1-6]\b([^>]*)>', source, re.I)
+        self.assertTrue(headings)
+        for heading in headings:
+            self.assertRegex(heading, r'\bid=["\'][^"\']+["\']')
+            self.assertIn('data-oof-section-id', heading)
+
     def test_real_vehicle_case_does_not_infer_memory_from_united_states(self):
         store = json.loads((ROOT / 'data/ai-incidents/incident-store.json').read_text(encoding='utf-8'))
         item = next(item for item in store['incidents'] if item['id'] == 'OOF-AII-134071')
