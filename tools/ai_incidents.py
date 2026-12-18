@@ -227,9 +227,13 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
     added = refreshed = new_candidates = changed_candidates = 0
     for record in candidates:
         fingerprint = source_record_fingerprint(record)
+        identity_leads = []
         if record.get("sourceReviewRequired"):
             sources = record.get("sources") or []
             source_id = (sources[0] if sources else {}).get("sourceId")
+            prior_entry = queued.get('review:' + str(source_id)) or queued.get(record['id']) or {}
+            identity_leads = [lead for lead in prior_entry.get('identityLeads', [])
+                              if lead.get('candidateFingerprint') == fingerprint]
             decision = decisions.get(source_id) or {}
             if decision.get("candidateFingerprint") == fingerprint:
                 if decision.get("decision") == "reject":
@@ -237,6 +241,7 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
                 if decision.get("decision") == "accept":
                     confirmed = set((decision.get('identityReview') or {}).get('possibleDuplicateIncidentIds') or [])
                     current_matches = potential_existing_duplicates(record, existing)
+                    current_matches.update(lead['relatedIncidentId'] for lead in identity_leads)
                     if current_matches <= confirmed:
                         record = {**record, "sourceReviewRequired": False, "publicationStatus": "Monitored",
                                   "verificationState": "Source Catalogued / OOF Not Assessed"}
@@ -264,6 +269,7 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
         }
         if record.get("sourceReviewRequired"):
             possible = set(by_title.get(normalized_text(record.get("title")), set()))
+            possible.update(lead['relatedIncidentId'] for lead in identity_leads)
             if record["id"] in existing_by_id:
                 possible.add(record["id"])
             for source in record.get("sources") or []:
@@ -273,6 +279,8 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
             if possible:
                 entry["possibleDuplicateIncidentIds"] = sorted(possible)
                 entry["identityReviewNote"] = "Possible match or identifier collision; independent review is required."
+        if identity_leads:
+            entry['identityLeads'] = identity_leads
         previous = queued.get(key) or {}
         if previous.get("fingerprint") == fingerprint:
             for field in ("sourceEvidence", "sourceEvidenceAttempts", "sourceEvidenceLastError", "sourceResearch"):
@@ -300,6 +308,33 @@ def candidate_source(item: dict) -> str:
     sources = item.get("record", {}).get("sources") or []
     source_id = str((sources[0] if sources else {}).get("sourceId") or "unknown")
     return source_id.split(":", 1)[0].casefold()
+
+
+def record_identity_lead(source_id: str, incident_id: str, evidence_url: str, note: str,
+                         existing: Iterable[dict], path: Path = CANDIDATE_QUEUE_PATH) -> dict:
+    parsed = urlparse(evidence_url)
+    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
+            or parsed.query or parsed.fragment or not note.strip() or len(note) > 500):
+        raise ValueError('Identity lead requires a public HTTPS evidence URL and a concise note')
+    records = list(existing)
+    if sum(record.get('id') == incident_id for record in records) != 1:
+        raise ValueError('Identity lead must refer to one existing incident')
+    payload = read_json(path, {'schemaVersion': '1.0', 'candidates': []})
+    matches = [item for item in payload.get('candidates', []) if item.get('candidateKind') == 'source-review'
+               and any(source.get('sourceId') == source_id for source in item.get('record', {}).get('sources', []))]
+    if len(matches) != 1:
+        raise ValueError('Source review candidate not found or ambiguous')
+    entry = matches[0]
+    lead = {'relatedIncidentId': incident_id, 'candidateFingerprint': entry['fingerprint'],
+            'evidenceUrl': evidence_url, 'note': note.strip(), 'recordedAt': now_iso(),
+            'status': 'POSSIBLE_MATCH_REQUIRES_REVIEW'}
+    leads = [item for item in entry.get('identityLeads', []) if item.get('relatedIncidentId') != incident_id]
+    entry['identityLeads'] = leads + [lead]
+    entry['possibleDuplicateIncidentIds'] = sorted(set(entry.get('possibleDuplicateIncidentIds') or []) | {incident_id})
+    entry['identityReviewNote'] = 'Possible match or identifier collision; independent review is required.'
+    payload['updatedAt'] = now_iso()
+    write_atomic_json(path, payload)
+    return lead
 
 
 def configured_daily_limit(name: str, default: int | None) -> int | None:
@@ -342,6 +377,8 @@ def review_source_candidate(source_id: str, decision: str, reviewer: str, reason
              "oofApproval": False}
     if decision == "accept" and possible_matches:
         event["identityReview"] = {"decision": "confirmed-distinct", "possibleDuplicateIncidentIds": sorted(possible_matches)}
+    if entry.get('identityLeads'):
+        event['identityLeadsSnapshot'] = json.loads(json.dumps(entry['identityLeads'], ensure_ascii=False))
     if entry.get("sourceEvidence"):
         event["sourceEvidenceSnapshot"] = json.loads(json.dumps(entry["sourceEvidence"], ensure_ascii=False))
     if entry.get("sourceResearch"):
@@ -1971,15 +2008,21 @@ def stage_diddled_review() -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("sync", "sync-diddled-review", "validate", "export", "review-source"))
+    parser.add_argument("command", choices=("sync", "sync-diddled-review", "validate", "export", "review-source", "record-identity-lead"))
     parser.add_argument("--source-id")
     parser.add_argument("--decision", choices=("accept", "reject"))
     parser.add_argument("--reviewer")
     parser.add_argument("--reason")
+    parser.add_argument("--related-incident")
+    parser.add_argument("--evidence-url")
     parser.add_argument("--confirm-distinct", action="store_true", help="Reviewer confirms a flagged possible match is a different incident")
     args = parser.parse_args()
     repository = FileIncidentRepository()
-    if args.command == "review-source":
+    if args.command == "record-identity-lead":
+        if not all((args.source_id, args.related_incident, args.evidence_url, args.reason)):
+            parser.error('record-identity-lead requires --source-id, --related-incident, --evidence-url and --reason')
+        print(json.dumps(record_identity_lead(args.source_id, args.related_incident, args.evidence_url, args.reason, repository.list()), indent=2))
+    elif args.command == "review-source":
         if not all((args.source_id, args.decision, args.reviewer, args.reason)):
             parser.error("review-source requires --source-id, --decision, --reviewer and --reason")
         print(json.dumps(review_source_candidate(args.source_id, args.decision, args.reviewer, args.reason, repository.list(), confirm_distinct=args.confirm_distinct), indent=2))

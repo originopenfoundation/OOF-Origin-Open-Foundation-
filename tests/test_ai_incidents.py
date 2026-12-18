@@ -139,6 +139,40 @@ class IncidentDomainTests(unittest.TestCase):
             self.assertEqual(entries[0]['candidateKind'], 'source-review')
             self.assertIn(existing['id'], entries[0]['possibleDuplicateIncidentIds'])
 
+    def test_identity_lead_survives_unchanged_sync_and_blocks_unreviewed_match(self):
+        candidate = record('candidate', 'One description')
+        candidate['sourceReviewRequired'] = True
+        existing = record('existing', 'Different description')
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / 'queue.json'
+            incidents.queue_candidates([candidate], [existing], queue)
+            incidents.record_identity_lead('candidate', existing['id'], 'https://example.test/evidence', 'Same reported event', [existing], queue)
+            incidents.queue_candidates([candidate], [existing], queue)
+            item = incidents.read_json(queue, {})['candidates'][0]
+            self.assertEqual(item['identityLeads'][0]['relatedIncidentId'], existing['id'])
+            self.assertIn(existing['id'], item['possibleDuplicateIncidentIds'])
+            with self.assertRaisesRegex(ValueError, 'potential duplicate'):
+                incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Checked', [existing], queue)
+            event = incidents.review_source_candidate('candidate', 'accept', 'Reviewer', 'Different incidents', [existing], queue, confirm_distinct=True)
+            self.assertEqual(event['identityLeadsSnapshot'][0]['relatedIncidentId'], existing['id'])
+            incidents.queue_candidates([candidate], [existing], queue)
+            self.assertEqual(incidents.read_json(queue, {})['candidates'][0]['identityLeads'][0]['relatedIncidentId'], existing['id'])
+            changed = dict(candidate, summary='Changed source information')
+            incidents.queue_candidates([changed], [existing], queue)
+            self.assertNotIn('identityLeads', incidents.read_json(queue, {})['candidates'][0])
+
+    def test_identity_lead_rejects_unknown_incident_and_unsafe_url(self):
+        candidate = record('candidate', 'One description')
+        candidate['sourceReviewRequired'] = True
+        existing = record('existing', 'Different description')
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / 'queue.json'
+            incidents.queue_candidates([candidate], [existing], queue)
+            with self.assertRaises(ValueError):
+                incidents.record_identity_lead('candidate', existing['id'], 'http://example.test/', 'Note', [existing], queue)
+            with self.assertRaises(ValueError):
+                incidents.record_identity_lead('candidate', 'missing', 'https://example.test/', 'Note', [existing], queue)
+
     def test_card_and_search_projection_preserve_all_attributed_publishers(self):
         item = record()
         item['sources'].append({'sourceId': 'study:1', 'publisher': 'PLOS ONE', 'url': 'https://example.test/study'})
