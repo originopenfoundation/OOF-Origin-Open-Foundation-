@@ -1,3 +1,4 @@
+import os
 import subprocess
 import unittest
 from pathlib import Path
@@ -16,8 +17,10 @@ class IncidentWorkflowPrivacyTests(unittest.TestCase):
         self.assertIn('git diff --cached --quiet', workflow)
         result = subprocess.run(
             ['git', 'ls-files', '--', 'data/ai-incidents', ':(exclude)data/ai-incidents/*audit*'],
-            cwd=ROOT, check=True, capture_output=True, text=True,
+            cwd=ROOT, check=False, capture_output=True, text=True,
+            env={key: value for key, value in os.environ.items() if not key.upper().startswith('GIT_CONFIG_')},
         )
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(any('audit' in path.lower() for path in result.stdout.splitlines()))
 
 
