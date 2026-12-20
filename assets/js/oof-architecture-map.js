@@ -26,7 +26,8 @@
     VEGA: "VE",
     VALIDOS: "VA",
     HAGA: "HA",
-    LIGA: "LI"
+    LIGA: "LI",
+    OriginEco: "OE"
   };
 
   const root = document.getElementById("oof-architecture-territories");
@@ -38,12 +39,18 @@
   const note = document.getElementById("oof-selected-development-note");
   const frame = document.getElementById("oof-selected-page");
 
+  function itemStatus(item) {
+    if (item.type === "reference-model") return "Reference Model";
+    if (item.type === "ecosystem") return "Ecological Integrity Ecosystem";
+    return item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture";
+  }
+
   function selectArchitecture(item, button) {
     root.querySelectorAll(".oof-map-territory").forEach((territory) => territory.setAttribute("aria-pressed", "false"));
     button.setAttribute("aria-pressed", "true");
     panel.hidden = false;
     title.textContent = item.displayName || `${item.acronym} — ${item.name}`;
-    selectedStatus.textContent = item.type === "reference-model" ? "Reference Model" : item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture";
+    selectedStatus.textContent = itemStatus(item);
     links.replaceChildren();
     note.textContent = item.acronym === "SAGA"
       ? "Final draft; canonical adoption is pending."
@@ -74,13 +81,15 @@
       .sort((left, right) => (positions.get(left.acronym) ?? 999) - (positions.get(right.acronym) ?? 999));
     const ucarPage = { url: "content/u/ucar-universal-chain-accountability-responsibility-control-reference-model.html", label: "UCAR Reference Model" };
     items.push({ acronym: "UCAR", name: "Universal Chain of Accountability, Responsibility & Control Reference Model", status: "completed", type: "reference-model", primaryPage: ucarPage, pages: [ucarPage] });
+    const originEcoPage = { url: "content/o/origineco-ecosystem.html", label: "OriginEco Ecosystem" };
+    items.push({ acronym: "OriginEco", acronymLabel: "OriginEco™", name: "Global Ecological Integrity Ecosystem", status: "completed", type: "ecosystem", primaryPage: originEcoPage, pages: [originEcoPage] });
     items.forEach((item) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "oof-map-territory";
       button.dataset.status = item.status;
       button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", `${item.displayName || `${item.acronym} — ${item.name}`}. ${item.type === "reference-model" ? "Reference Model" : item.status === "development" ? "Status: In Development" : "Status: Completed / Published Architecture"}.`);
+      button.setAttribute("aria-label", `${item.displayName || `${item.acronym} — ${item.name}`}. ${itemStatus(item)}.`);
       const icon = document.createElement("span");
       icon.className = "oof-map-icon";
       icon.setAttribute("aria-hidden", "true");
@@ -101,7 +110,7 @@
       root.append(button);
     });
     root.setAttribute("aria-busy", "false");
-    status.textContent = `${data.architectures.length} completed architectures from the official Architecture Index${data.developmentArchitectures.length ? ` · ${data.developmentArchitectures.length} in development` : ""} · 1 reference model.`;
+    status.textContent = `${data.architectures.length} completed architectures from the official Architecture Index${data.developmentArchitectures.length ? ` · ${data.developmentArchitectures.length} in development` : ""} · 1 reference model · 1 ecosystem.`;
   }
 
   fetch("data/oof-architecture-registry.json")
