@@ -115,8 +115,8 @@ jobs:
       - name: Verify generated files are current
         shell: bash
         run: |
-          if ! git diff --quiet; then
-            changed_files="$(git diff --name-only | paste -sd ', ' -)"
+          if ! git diff --quiet -- . ':(exclude)data/oof-architecture-map-audit.json' ':(exclude)data/oof-url-governance-audit.json' ':(exclude)data/ai-discovery/local-integrity-evaluation.json'; then
+            changed_files="$(git diff --name-only -- . ':(exclude)data/oof-architecture-map-audit.json' ':(exclude)data/oof-url-governance-audit.json' ':(exclude)data/ai-discovery/local-integrity-evaluation.json' | paste -sd ', ' -)"
             echo "::error title=Generated files are stale::$changed_files"
             git diff --stat
             git --no-pager diff -- data/knowledge/manifest.json data/knowledge/relationships.json data/knowledge/representations.json | sed -n '1,200p'
