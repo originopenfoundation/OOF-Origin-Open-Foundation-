@@ -12,10 +12,9 @@ function rank(index, query, lang, disabled=new Set(), limit=5) {
     const title=(r.title||'').toLocaleLowerCase(), meta=[...(r.keywords||[]),...(r.topics||[]),r.architecture||'',r.parent_standard||'',r.module||''].join(' ').toLocaleLowerCase();
     if(!tokenCache.has(r))tokenCache.set(r,{title:tokens(title),meta:tokens(meta)});
     const cached=tokenCache.get(r),{title:titleWords,meta:metaWords}=cached;
-    // A title or metadata anchor is mandatory; avoid caching irrelevant bodies.
+    // A title or metadata anchor is mandatory; normalized bodies are temporary.
     if(!terms.some(term=>titleWords.has(term)||metaWords.has(term)))return {resource:r,score:0};
-    if(cached.body===undefined)cached.body=normalized((r.chunks||[]).map(c=>c.text).join(' '));
-    let score=0,matched=0,anchors=0;const bodyWords=cached.body;
+    let score=0,matched=0,anchors=0;const bodyWords=normalized((r.chunks||[]).map(c=>c.text).join(' '));
     for(const [i,term] of terms.entries()){const direct=titleWords.has(term)||metaWords.has(term),body=boundaries[i].test(bodyWords);if(direct||body)matched++;if(direct){score+=10;anchors++;}else if(body)score+=1;}
     if(!anchors||matched<Math.max(1,Math.ceil(terms.length*0.6)))return {resource:r,score:0};
     const cleanTitle=normalized(r.title).replace(/^oof[®™]?\s*/,'');

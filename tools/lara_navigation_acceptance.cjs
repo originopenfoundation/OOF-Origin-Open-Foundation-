@@ -52,6 +52,6 @@ async function run(){
   assert.equal(conflict.status,'AUTHORITY_UNRESOLVED');assert.equal(conflict.results.length,0);
   report.cases.push({id:'conflicting-authority',fixture:true,status:'VERIFIED',navigation:conflict});
   report.result='PASS';
- }catch(error){report.error=error.message;process.exitCode=1;}finally{child.kill();const output=path.resolve(process.argv[2]||'lara-navigation-evidence.json');fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({result:report.result,cases:report.cases.length,error:report.error,output}));}
+ }catch(error){report.error=error.message;report.server_error=errors;report.server_exit_code=child.exitCode;process.exitCode=1;}finally{child.kill();const output=path.resolve(process.argv[2]||'lara-navigation-evidence.json');fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({result:report.result,cases:report.cases.length,error:report.error,output}));}
 }
 run().catch(error=>{console.error(error.message);process.exitCode=1;});
