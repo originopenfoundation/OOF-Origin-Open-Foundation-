@@ -1,0 +1,73 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup
+from tools.audit_ai_incident_seo import audit
+from tools.ai_incidents import FileIncidentRepository, public_incident_slug
+
+
+class IncidentSeoTests(unittest.TestCase):
+    def test_snapshot_is_dated_crawlable_and_source_bounded(self):
+        records = [{'id': 'OOF-AII-123456', 'title': 'A reported AI incident', 'reportedAt': '2023-02-01'}]
+        page = build_snapshot_markup(records, {'totalIncidents': 1, 'generatedAt': '2026-12-22T09:05:56Z'})
+        self.assertIn('1 public incident records', page)
+        self.assertIn('2026-12-22T09:05:56Z', page)
+        self.assertIn('/ai-incidents/incidents/oof-aii-123456-a-reported-ai-incident/', page)
+        self.assertIn('/ai-incidents/map/', page)
+        self.assertIn('not necessarily an accident', page)
+        self.assertIn('oof-incident-static-snapshot', page)
+        self.assertNotIn('class="oof-incident-operations"', page)
+        with self.assertRaises(ValueError):
+            build_snapshot_markup(records, {'totalIncidents': 0, 'generatedAt': '2026-12-22T09:05:56Z'})
+        with self.assertRaises(ValueError):
+            build_snapshot_markup(records, {'totalIncidents': 1})
+
+    def test_detail_links_to_map_and_excludes_null_structured_context(self):
+        record = {'id': 'OOF-AII-123456', 'title': 'A reported incident',
+                  'sources': [{'sourceId': 'one', 'url': 'https://example.test/'}]}
+        page = build_incident_detail(record)
+        self.assertIn('href="/ai-incidents/map/"', page)
+        self.assertIn('not a ranking of national risk', page)
+        self.assertIn('Record reported date', page)
+        structured = json.loads(page.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+        self.assertEqual(structured['about'], ['AI incident intelligence'])
+
+    def test_inventory_detects_missing_map_link_and_canonical(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / 'ai-incidents/incidents/example/index.html'
+            target.parent.mkdir(parents=True)
+            data = root / 'data/ai-incidents/public/incident-index.json'
+            data.parent.mkdir(parents=True)
+            data.write_text(json.dumps({'total': 1, 'items': [{'id': 'OOF-AII-1', 'detailUrl': '/ai-incidents/incidents/example/'}]}), encoding='utf-8')
+            (root / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://originopenfoundation.org/ai-incidents/incidents/example/</loc></url></urlset>', encoding='utf-8')
+            target.write_text('<html><head><title>Example</title><meta name="description" content="Description"><script type="application/ld+json">{}</script></head><body><h1>OOF-AII-1</h1></body></html>', encoding='utf-8')
+            self.assertEqual(audit(root)['issueCounts'], {'canonical-mismatch': 1, 'missing-map-link': 1})
+
+    def test_title_update_preserves_public_incident_address(self):
+        record = {'id': 'OOF-AII-123456', 'slug': 'source-slug', 'title': 'Original incident title',
+                  'eventType': 'Incident', 'evidenceConfidence': 'Unverified', 'publicationStatus': 'Monitored',
+                  'createdAt': '2026-01-01', 'updatedAt': '2026-01-01',
+                  'architectureRelevance': {'status': 'NOT_ASSESSED'},
+                  'sources': [{'sourceId': 'one', 'url': 'https://example.test/'}]}
+        with tempfile.TemporaryDirectory() as directory:
+            repo = FileIncidentRepository(Path(directory) / 'store.json')
+            repo.upsert_sources([record])
+            original = public_incident_slug(repo.list()[0])
+            repo.upsert_sources([{**record, 'title': 'Corrected incident title', 'updatedAt': '2026-01-02'}])
+            updated = repo.list()[0]
+            self.assertEqual(updated['title'], 'Corrected incident title')
+            self.assertEqual(public_incident_slug(updated), original)
+            self.assertIn(f'/ai-incidents/incidents/{original}/', build_incident_detail(updated))
+            repo.upsert_sources([{**updated, 'canonicalSlug': 'oof-aii-123456-untrusted-replacement'}])
+            self.assertEqual(public_incident_slug(repo.list()[0]), original)
+            with self.assertRaises(ValueError):
+                public_incident_slug({**updated, 'canonicalSlug': '../invalid'})
+
+
+if __name__ == '__main__':
+    unittest.main()

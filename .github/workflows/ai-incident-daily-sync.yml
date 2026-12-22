@@ -54,6 +54,8 @@ jobs:
           python tools/validate_ai_compatibility.py --allow-visible-changes
           python tools/validate_url_governance.py
           python tools/validate_knowledge_infrastructure.py
+          python -m unittest tests.test_ai_incident_seo
+          python tools/audit_ai_incident_seo.py --strict
           python tools/build_incident_release_manifest.py
           python tools/build_incident_release_manifest.py --verify
       - name: Commit changed public projections

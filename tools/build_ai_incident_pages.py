@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DISCOVERY_BLOCK_RE = re.compile(r"<!-- OOF AI DISCOVERY START -->.*?<!-- OOF AI DISCOVERY END -->\s*", re.S)
 SOURCE = ROOT / "ai-incidents" / "index.html"
 ROUTES = {
-    "map": "Global AI Incident Map",
+    "map": "Global AI Incident Map & AI Accident Map",
     "latest": "Latest AI Incidents",
     "critical": "Critical AI Incidents",
     "architectures": "AI Incident Architecture Intelligence",
@@ -45,8 +45,7 @@ def generated_page_signature(value: str) -> tuple[str, tuple[str, ...]]:
 
 
 def public_slug(record: dict) -> str:
-    raw = re.sub(r"[^a-z0-9]+", "-", f"{record.get('id', '')}-{record.get('title', '')}".casefold()).strip("-")
-    return raw[:88].rstrip("-")
+    return ai_incidents.public_incident_slug(record)
 
 
 def list_markup(title: str, values: list) -> str:
@@ -339,7 +338,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
         "@context": "https://schema.org", "@type": "Report", "url": canonical,
         "headline": record["title"], "description": description, "inLanguage": "en",
         "publisher": {"@id": "https://originopenfoundation.org/#organization"},
-        "about": ["AI incident intelligence", record.get("country"), record.get("industry")],
+        "about": [value for value in ("AI incident intelligence", record.get("country"), record.get("industry")) if isinstance(value, str) and value.strip()],
         "isBasedOn": source.get("url"),
         "breadcrumb": {
             "@type": "BreadcrumbList", "itemListElement": [
@@ -352,13 +351,13 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{text(record['title'])} | OOF® AI Incident Intelligence</title>
-<meta name="description" content="{text(description)}" /><link rel="canonical" href="{canonical}" />
+<meta name="description" content="{text(description)}" />
 <link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=15" />
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False).replace('</', '<\\/')}</script></head>
 <body><div id="header"></div><main class="oof-incident-app oof-incident-detail"><article>
 <nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span aria-current="page">Incident record</span></nav>
 <header><p class="oof-incident-id">{text(record['id'])}</p><h1>{text(record['title'])}</h1><p class="oof-detail-lede">{text(record.get('summary') or 'No public summary is available.')}</p></header>
-<dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
+<dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Record reported date</dt><dd>{text((record.get('reportedAt') or 'Unknown')[:10])}</dd></div><div><dt>Record updated</dt><dd>{text((record.get('updatedAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
 <section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(assessment_note)}</p><p>{text(public_limitation)}</p><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
 {report_markup(analysis)}
 {source_evidence_markup(record, analysis)}{source_clarification_markup(record)}
@@ -378,6 +377,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 {checklist_markup(analysis)}
 {commercial_markup()}
 {related_markup(related or [])}
+<section><h2>Explore the global map</h2><p>This record is part of OOF® Global AI Incident Intelligence™. Explore the <a href="/ai-incidents/map/">Global AI Incident Map</a> and its public source records. Mapped counts are not a ranking of national risk.</p></section>
 {list_markup('Preliminary governance questions', analysis.get('governanceQuestions') or [])}
 {list_markup('Evidence gaps and limitations', analysis.get('evidenceGaps') or analysis.get('uncertainties') or [])}
 <section><h2>Verification and correction</h2><p>Submit attributable evidence or a correction for review. Submission does not imply acceptance, publication, or an OOF® Approved Assessment.</p><div class="oof-detail-actions"><a href="/ai-incidents/verify/?incident={text(public_slug(record))}">Help verify this incident</a><a href="/ai-incidents/report/">Report another AI incident</a></div></section>
@@ -401,9 +401,8 @@ def build_submission_page(mode: str) -> str:
         "Include the incident ID or page URL, evidence URL, publisher, publication date, what the evidence supports or disputes, and your contact details."
         if verify else "Include a source URL, publisher, publication date, event date, location, system or organization, a concise description, and your contact details."
     )
-    canonical = f"https://originopenfoundation.org/ai-incidents/{mode}/"
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>{title} | OOF®</title><meta name="description" content="{text(description)}" /><link rel="canonical" href="{canonical}" />
+<title>{title} | OOF®</title><meta name="description" content="{text(description)}" />
 <link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=7" /></head><body><div id="header"></div>
 <main class="oof-incident-app oof-incident-detail"><article><nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span>{title}</span></nav>
 <header><h1>{title}</h1><p class="oof-detail-lede">{description}</p></header>
@@ -423,12 +422,25 @@ def build_incident_directory(records: list[dict]) -> str:
         )
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Public AI Incident Index | OOF®</title><meta name="description" content="Index of public AI incident records monitored by OOF® Global AI Incident Intelligence™." />
-<link rel="canonical" href="https://originopenfoundation.org/ai-incidents/incidents/" /><link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=6" /></head>
+<link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=6" /></head>
 <body><div id="header"></div><main class="oof-incident-app oof-incident-directory"><article><nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span aria-current="page">Incident Index</span></nav>
 <header><h1>Public AI Incident Index</h1><p>All {len(records)} public records, ordered by recorded event date; unknown event dates appear last. Inclusion does not constitute an OOF® Approved Assessment.</p></header>
 <ol class="oof-incident-directory-list">{"".join(rows)}</ol></article></main><div id="footer"></div><script src="/header.js"></script><script>
 fetch("/header.html").then(r=>r.text()).then(v=>{{document.getElementById("header").innerHTML=v;if(window.normalizePageLinks)window.normalizePageLinks();}});fetch("/footer.html").then(r=>r.text()).then(v=>{{document.getElementById("footer").innerHTML=v;if(window.normalizePageLinks)window.normalizePageLinks();}});
 </script></body></html>'''
+
+
+def build_snapshot_markup(records: list[dict], summary: dict) -> str:
+    if summary.get('totalIncidents') != len(records) or not summary.get('generatedAt'):
+        raise ValueError('Public summary must match the incident records and include its generation time')
+    recent = sorted(records, key=lambda item: (str(item.get('reportedAt') or ''), item['id']), reverse=True)[:5]
+    links = ''.join(f'<li><a href="/ai-incidents/incidents/{text(public_slug(item))}/">{text(item["title"])}</a></li>' for item in recent)
+    return (f'<section class="oof-incident-static-snapshot" aria-labelledby="incident-static-snapshot-title">'
+            f'<h2 id="incident-static-snapshot-title" data-oof-section-id="true" role="heading" aria-level="2">Public incident dataset snapshot</h2>'
+            f'<p>{len(records)} public incident records in the snapshot generated {text(summary["generatedAt"])}. '
+            'The interactive view may load newer data. An incident is not necessarily an accident, and inclusion does not imply an independently verified assessment.</p>'
+            f'<details><summary>Recently reported incident records</summary><ul>{links}</ul></details><p><a href="/ai-incidents/incidents/">Browse the complete public incident index</a> · '
+            '<a href="/ai-incidents/map/">Explore the Global AI Incident Map</a></p></section>')
 
 
 def build(check: bool = False) -> None:
@@ -444,7 +456,17 @@ def build(check: bool = False) -> None:
         target.write_text(value, encoding="utf-8", newline="\n")
         generated_targets.append(target)
 
+    payload = json.loads((ROOT / "data" / "ai-incidents" / "incident-store.json").read_text(encoding="utf-8"))
+    analyses = ai_incidents.read_assessments(ROOT / "data" / "ai-incidents" / "analysis-store.json")
+    public_records = ai_incidents.public_records(payload.get("incidents", []))
+    summary = json.loads((ROOT / "data" / "ai-incidents" / "public" / "summary.json").read_text(encoding="utf-8"))
     source = SOURCE.read_text(encoding="utf-8")
+    marker = re.compile(r'<!-- OOF INCIDENT SNAPSHOT START -->.*?<!-- OOF INCIDENT SNAPSHOT END -->', re.S)
+    if len(marker.findall(source)) != 1:
+        raise ValueError('The main incident page must contain exactly one snapshot marker pair')
+    snapshot = '<!-- OOF INCIDENT SNAPSHOT START -->\n' + build_snapshot_markup(public_records, summary) + '\n<!-- OOF INCIDENT SNAPSHOT END -->'
+    source = marker.sub(lambda _: snapshot, source, count=1)
+    emit(SOURCE, source)
     for route, title in ROUTES.items():
         page = re.sub(r'<html lang="en" data-ai-incidents-view="[^"]+">', f'<html lang="en" data-ai-incidents-view="{route}">', source, count=1)
         page = re.sub(r"<title>.*?</title>", f"<title>{title} | OOF®</title>", page, count=1)
@@ -456,9 +478,6 @@ def build(check: bool = False) -> None:
         )
         target = ROOT / "ai-incidents" / route / "index.html"
         emit(target, page)
-    payload = json.loads((ROOT / "data" / "ai-incidents" / "incident-store.json").read_text(encoding="utf-8"))
-    analyses = ai_incidents.read_assessments(ROOT / "data" / "ai-incidents" / "analysis-store.json")
-    public_records = ai_incidents.public_records(payload.get("incidents", []))
     detail_count = 0
     for record in public_records:
         analysis = record.get("automatedAnalysis") or {}
@@ -489,13 +508,7 @@ def build(check: bool = False) -> None:
     for child in directory.parent.iterdir():
         if not child.is_dir() or child.name in expected_directories:
             continue
-        if check:
-            mismatches.append(str(child.relative_to(ROOT)))
-        else:
-            for generated_file in child.iterdir():
-                if generated_file.is_file():
-                    generated_file.unlink()
-            child.rmdir()
+        mismatches.append(str(child.relative_to(ROOT)))
     if not check:
         # Generated incident routes are public documents too. Hydrate their
         # discovery metadata here so a later regeneration cannot remove it.
@@ -504,7 +517,7 @@ def build(check: bool = False) -> None:
             discovery.inject_section_ids(record["path"])
             discovery.inject_semantic_structure(record["path"])
     if mismatches:
-        raise SystemExit("Generated AI incident pages are stale:\n- " + "\n- ".join(mismatches[:50]))
+        raise SystemExit("Generated AI incident pages are stale or unexpected; existing directories were preserved:\n- " + "\n- ".join(mismatches[:50]))
     if check:
         print(f"Verified {len(ROUTES)} AI incident routes, the incident index, and {detail_count} incident detail pages.")
         return

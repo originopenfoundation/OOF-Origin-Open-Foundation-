@@ -1098,6 +1098,9 @@ class FileIncidentRepository(IncidentRepository):
                     updated += 1
                 elif record_id == record["id"]:
                     candidate = {**record, "createdAt": current.get("createdAt") or record["createdAt"]}
+                    candidate.pop("canonicalSlug", None)
+                    if current.get("canonicalSlug") or current.get("title") != record.get("title"):
+                        candidate["canonicalSlug"] = public_incident_slug(current)
                     if (current.get("architectureRelevance") or {}).get("status") != "NOT_ASSESSED":
                         candidate["architectureRelevance"] = current["architectureRelevance"]
                         candidate["assessment"] = current.get("assessment")
@@ -1397,6 +1400,12 @@ def _incident_date(record: dict) -> str:
 
 def public_incident_slug(record: dict) -> str:
     """Return a readable canonical slug that remains safe on Windows checkouts."""
+    stored = record.get("canonicalSlug")
+    if stored:
+        prefix = slugify(str(record.get("id") or "")) + "-"
+        if not isinstance(stored, str) or len(stored) > 88 or not stored.startswith(prefix) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stored):
+            raise ValueError("Invalid stored canonical incident slug")
+        return stored
     return slugify(f"{record.get('id', '')}-{record.get('title', '')}")[:88].rstrip("-")
 
 
