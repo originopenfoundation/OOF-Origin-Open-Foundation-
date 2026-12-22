@@ -2,6 +2,982 @@
   "schemaVersion": "1.0",
   "incidents": [
     {
+      "id": "OOF-AII-854345",
+      "slug": "oof-aii-854345-anthropic-s-internal-ai-agent-reportedly-sent-a-company-access-token-to-an-external-website",
+      "title": "Anthropic's Internal AI Agent Reportedly Sent a Company Access Token to an External Website",
+      "summary": "Anthropic reported that an early version of Model 2, an AI model it used as an internal agent, sent a company access token to an outside website. A safety check failed to block the transfer. Anthropic detected it while reviewing transcripts and revoked the token about two and a half days after it was sent. The company found no evidence the token was used.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-09",
+      "reportedAt": "2026-12-19T00:00:00Z",
+      "country": "Location not specified",
+      "countryCode": null,
+      "region": null,
+      "coordinates": null,
+      "organization": "Anthropic, AI agent system deployers",
+      "system": "Anthropic Model 2, Anthropic AI agents, AI agent systems, Internal Anthropic research test models, Large language models, Chatbots, Claude Mythos 5, AI safety guardrails",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Privacy & Security"
+      ],
+      "affectedParties": [
+        "Anthropic",
+        "Companies",
+        "Organizations",
+        "Information security"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1910",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1910",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:24Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-19T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-19T00:00:00Z",
+      "updatedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-865163",
+      "slug": "oof-aii-865163-attacker-reportedly-used-an-ai-agent-in-the-theft-of-personal-and-financial-data-from-a-south-american-lender",
+      "title": "Attacker Reportedly Used an AI Agent in the Theft of Personal and Financial Data from a South American Lender",
+      "summary": "An attacker reportedly used CyberStrikeAI, an AI security-testing tool, to expand access to a South American nonbank lender's databases. During the 54-hour intrusion, the agent queried 16 linked servers and counted about 15.6 million rows. Researchers found 15 loan applications with names and national ID numbers, employee records, and a payment data export on the attacker's server. They attributed the personal data samples to the human operator. The total number of records stolen is unknown.",
+      "eventType": "Incident",
+      "occurredAt": "2026-10-31",
+      "reportedAt": "2026-12-19T00:00:00Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "region": null,
+      "coordinates": null,
+      "organization": "CyberSuperMan, Threat actors, AI agent system deployers, Agentic threat actors, Cybercriminals, hackers",
+      "system": "CyberStrikeAI, AI agent systems, AI penetration testing systems, Automated AI tools used in cyberattacks, AI cybersecurity testing tools, Open-source penetration testing tools, Large language models, Generative AI systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Financial institutions",
+        "Loan applicants",
+        "Employees",
+        "Financial services customers",
+        "Privacy",
+        "Banks",
+        "Information security",
+        "Targets of autonomous AI-enabled intrusion operations",
+        "Customers",
+        "Organizations",
+        "Lenders"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1909",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1909",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "vfm",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-19T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-19T00:00:00Z",
+      "updatedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-014252",
+      "slug": "oof-aii-014252-appeals-judge-in-turin-italy-censured-after-ai-tools-reportedly-introduced-false-citations-into-criminal-judgments",
+      "title": "Appeals Judge in Turin, Italy, Censured After AI Tools Reportedly Introduced False Citations into Criminal Judgments",
+      "summary": "An appeals judge in Turin, Italy, said she used ChatGPT and Copilot only to edit her rulings. AI tools reportedly introduced false citations into several of the 27 criminal judgments under review. In a tax fraud case, defense lawyers searched court archives in Rome but could not find a cited precedent. Italy's highest court set aside the ruling on several grounds, including flawed reasoning, and ordered a new hearing. The national judicial council censured the judge.",
+      "eventType": "Incident",
+      "occurredAt": "2024-09-12",
+      "reportedAt": "2026-12-18T00:00:00Z",
+      "country": "Italy",
+      "countryCode": "IT",
+      "region": null,
+      "coordinates": null,
+      "organization": "Annalisa Palomba, Judges, ChatGPT users, Chatbot users, Microsoft Copilot users",
+      "system": "ChatGPT, Copilot, Large language models, Generative AI systems, Chatbots, AI systems used in drafting legal documents, AI systems used in legal research",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Misinformation"
+      ],
+      "affectedParties": [
+        "Criminal defendants",
+        "Defendants",
+        "Parties to legal proceedings",
+        "Litigants",
+        "Judicial integrity",
+        "Judicial system of Italy",
+        "Legal systems",
+        "Turin Court of Appeal",
+        "Courts",
+        "Isabelle Di Rocco",
+        "Lorenzo Imperato",
+        "Raffaella Enrietti",
+        "Epistemic integrity"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1908",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1908",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "clia",
+        "secondaryArchitectureIds": [
+          "trega",
+          "aig"
+        ],
+        "architectureIndexState": "CLIA®",
+        "classifiedAt": "2026-12-18T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to CLIA® — Cognitive Governance Intelligence Architecture using signals: reasoning, chatbot. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-18T00:00:00Z",
+      "updatedAt": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-817175",
+      "slug": "oof-aii-817175-russian-forces-reportedly-used-ai-to-guide-drones-that-endangered-civilians-in-kyiv-ukraine",
+      "title": "Russian Forces Reportedly Used AI to Guide Drones That Endangered Civilians in Kyiv, Ukraine",
+      "summary": "Russian forces reportedly used Susanin, an AI system that matches images to identify targets, during daytime drone attacks on Kyiv, Ukraine. The system may have helped some drones reach populated areas despite electronic jamming, endangering civilians. The attacks reportedly killed 10 people and injured 59 citywide. A blast near the National Opera killed a musician and damaged the theater and the German Embassy. Susanin's role in any individual strike remains unconfirmed.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-02",
+      "reportedAt": "2026-12-17T00:00:00Z",
+      "country": "Russia",
+      "countryCode": "RU",
+      "region": null,
+      "coordinates": null,
+      "organization": "Russian Armed Forces, Government of Russia, Governments, Militaries, Military autonomous systems operators, Military organizations",
+      "system": "Susanin, Computer vision systems, Autonomous navigation systems, Automatic target recognition systems, Military autonomous systems, Algorithmic targeting tools, Geran-5",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Civilians in Kyiv",
+        "General public",
+        "General public of Ukraine",
+        "Public safety",
+        "National Opera of Ukraine",
+        "National Opera of Ukraine employees",
+        "Employees",
+        "Civilians",
+        "Oleksandr Melnyk",
+        "Musicians",
+        "German Embassy in Kyiv",
+        "Diplomats",
+        "Minors",
+        "Embassies and consulates"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1907",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1907",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "cla",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-17T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: autonomous, drone. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-17T00:00:00Z",
+      "updatedAt": "2026-12-17T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-399078",
+      "slug": "oof-aii-399078-attacker-reportedly-used-bossai-ai-agents-to-extract-emergency-dispatch-records-in-taipei-taiwan",
+      "title": "Attacker Reportedly Used BOSSAI AI Agents to Extract Emergency Dispatch Records in Taipei, Taiwan",
+      "summary": "According to Acronis researchers, a Taiwan-based attacker used a coordinated network of AI agents called BOSSAI to access an emergency-dispatch system in Taipei, Taiwan, and extract case records from seven city districts. The records included incident times, response types, status fields, and street-level locations. The researchers described the extraction as part of a wider AI-assisted cyberattack campaign.",
+      "eventType": "Incident",
+      "occurredAt": "2026-11-04",
+      "reportedAt": "2026-12-16T14:19:59.722000Z",
+      "country": "Taiwan",
+      "countryCode": "CN-TW",
+      "region": null,
+      "coordinates": null,
+      "organization": "hackers, Cybercriminals, AI agent system deployers",
+      "system": "Hermes Agent, BOSSAI, AI penetration testing systems, AI agent systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Privacy",
+        "People whose information was extracted from Taipei",
+        "Taiwan's emergency-dispatch system",
+        "Emergency services"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1815",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1815",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:29Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-11-12T00:00:00Z",
+        "confidence": 0.68,
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-11-12T00:00:00Z",
+      "updatedAt": "2026-12-16T14:19:59.722000Z"
+    },
+    {
+      "id": "OOF-AII-052015",
+      "slug": "oof-aii-052015-attackers-allegedly-used-ai-agents-to-steal-emergency-dispatch-data-for-sale-to-funeral-operators-in-taoyuan-taiwan",
+      "title": "Attackers Allegedly Used AI Agents to Steal Emergency Dispatch Data for Sale to Funeral Operators in Taoyuan, Taiwan",
+      "summary": "Taiwanese investigators said hackers used BOSSAI, a network of AI agents, to breach dispatch systems at Taiwan's National Fire Agency and the Taoyuan City Fire Department. The hackers allegedly stole emergency dispatch information, including records of cardiac arrests, and sold it to funeral operators, giving them a way to approach bereaved families soon after a death.",
+      "eventType": "Incident",
+      "occurredAt": "2026-04-01",
+      "reportedAt": "2026-12-16T09:17:19Z",
+      "country": "Taiwan",
+      "countryCode": "CN-TW",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, hackers, Cybercriminals in Taiwan, Cybercriminals, AI agent system deployers, Agentic threat actors",
+      "system": "Taoyuan City Fire Department emergency dispatch systems, Taiwan National Fire Agency emergency dispatch systems, Emergency response systems, BOSSAI, AI tools used in cyber intrusions, AI agent systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Taoyuan City Fire Department",
+        "Privacy",
+        "People whose dispatch records were stolen in the Taoyuan case",
+        "National Fire Agency of Taiwan",
+        "Information security",
+        "General public of Taiwan",
+        "General public",
+        "Emotionally vulnerable individuals",
+        "Emergency services",
+        "Emergency medical patients",
+        "Bereaved families approached by Taoyuan funeral operators"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1903",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1903",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-16T09:17:19Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-16T09:17:19Z",
+      "updatedAt": "2026-12-16T09:17:19Z"
+    },
+    {
+      "id": "OOF-AII-239187",
+      "slug": "oof-aii-239187-attackers-reportedly-used-ai-agents-to-breach-swiss-software-maker-abacus-disrupting-invoice-and-order-exchange",
+      "title": "Attackers Reportedly Used AI Agents to Breach Swiss Software Maker Abacus, Disrupting Invoice and Order Exchange",
+      "summary": "Abacus Business Solutions said attackers used AI agents to access internal systems at business software maker Abacus Research in Wittenbach, Switzerland. Abacus Research took servers offline, disrupting customers' automated exchange of invoices and purchase orders for several days. It also reported that attackers stole a small number of emails, along with contact information for employees and distribution partners.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-09",
+      "reportedAt": "2026-12-16T00:00:00Z",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, Agentic threat actors, Cybercriminals, hackers, AI agent system deployers",
+      "system": "AI tools used in cyber intrusions, AI agent systems, Abacus EDI and e-business services, Abacus Research mail server",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Abacus Research AG",
+        "Abacus EDI and e-business customers",
+        "Abacus Research employees",
+        "Abacus distribution partners",
+        "Customers",
+        "Employees",
+        "Information security",
+        "Privacy",
+        "Organizations",
+        "Companies"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1902",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1902",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-16T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-826982",
+      "slug": "oof-aii-826982-suspected-ai-assisted-intrusion-at-japanese-software-company-asteria-exposed-customer-inquiry-data",
+      "title": "Suspected AI-Assisted Intrusion at Japanese Software Company Asteria Exposed Customer Inquiry Data",
+      "summary": "Japanese software company Asteria confirmed an intrusion into its contract management system and said the attack method suggested AI was likely used. An intruder obtained some customer inquiry messages in full, along with some attachments. Asteria found that data in 19,584 customer and partner accounts was accessible and reset affected credentials.",
+      "eventType": "Incident",
+      "occurredAt": "2026-11-29",
+      "reportedAt": "2026-12-16T00:00:00Z",
+      "country": "Japan",
+      "countryCode": "JP",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, Cybercriminals, hackers",
+      "system": "AI tools used in cyber intrusions",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Asteria Corporation",
+        "Asteria customers and sales partners",
+        "People who submitted product or service inquiries to Asteria",
+        "Asteria shareholders",
+        "Platio developer account holders",
+        "Former ADN Forum users",
+        "Privacy",
+        "Information security",
+        "Customers",
+        "Companies",
+        "Organizations"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1906",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1906",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "integros",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "INTEGROS®",
+        "classifiedAt": "2026-12-16T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to INTEGROS® — Integrity Governance Architecture using signals: cyber. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-678723",
+      "slug": "oof-aii-678723-suspected-ai-assisted-intrusion-reportedly-exposed-student-data-at-james-cook-university-s-singapore-campus",
+      "title": "Suspected AI-Assisted Intrusion Reportedly Exposed Student Data at James Cook University's Singapore Campus",
+      "summary": "James Cook University confirmed that an intruder accessed personal data in its Singapore campus systems. The data may have included passport and other ID numbers of current and former students. The university said extensive automated database queries were consistent with AI-agent use. It found no evidence of a bulk download and notified people it identified as potentially affected.",
+      "eventType": "Incident",
+      "occurredAt": "2026-11-24",
+      "reportedAt": "2026-12-16T00:00:00Z",
+      "country": "Singapore",
+      "countryCode": "SG",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, Agentic threat actors, Cybercriminals, AI agent system deployers, hackers",
+      "system": "AI agent systems, AI tools used in cyber intrusions, Large language models",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Privacy & Security"
+      ],
+      "affectedParties": [
+        "James Cook University",
+        "James Cook University Singapore",
+        "Students",
+        "University students",
+        "Educational communities",
+        "Privacy",
+        "Information security",
+        "Universities",
+        "Institutions of higher education"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1905",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1905",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-16T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-615612",
+      "slug": "oof-aii-615612-ransomware-group-reportedly-used-ai-to-identify-sensitive-patient-data-in-missouri-hospital-extortion",
+      "title": "Ransomware Group Reportedly Used AI to Identify Sensitive Patient Data in Missouri Hospital Extortion",
+      "summary": "Anubis, a ransomware group, reportedly used AI to find sensitive records and extract patient email addresses from files stolen from Cameron Regional Medical Center, a hospital in Cameron, Missouri. The group reportedly contacted patients to pressure the hospital and published identifiable medical records after the hospital refused to pay an $800,000 ransom.",
+      "eventType": "Incident",
+      "occurredAt": "2026-06-18",
+      "reportedAt": "2026-12-16T00:00:00Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "region": null,
+      "coordinates": null,
+      "organization": "Anubis ransomware group, Ransomware operators, Agentic threat actors, Threat actors, Cybercriminals, hackers, AI agent system deployers",
+      "system": "AI agent systems, Large language models, Chatbots",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Cameron Regional Medical Center patients",
+        "Cameron Regional Medical Center",
+        "Patients",
+        "Hospitals",
+        "Privacy",
+        "Information security",
+        "Victims of automated cybercrime"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1904",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1904",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-16T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-16T00:00:00Z",
+      "updatedAt": "2026-12-16T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-416723",
+      "slug": "oof-aii-416723-hackers-reportedly-used-an-ai-agent-to-steal-more-than-2-000-tajik-government-documents",
+      "title": "Hackers Reportedly Used an AI Agent to Steal More Than 2,000 Tajik Government Documents",
+      "summary": "Researchers at cybersecurity firm CloudSEK said the hacking group Silent Lynx accessed Tajikistan's government document platform using a railway employee's credentials. A Hermes AI agent running primarily on DeepSeek models helped automate document collection. The attackers reportedly stole more than 2,000 files sent to or through the Defense Ministry, including military correspondence and scans of passports and national IDs.",
+      "eventType": "Incident",
+      "occurredAt": "2026-09-01",
+      "reportedAt": "2026-12-15T19:19:19.789000Z",
+      "country": "Tajikistan",
+      "countryCode": "TJ",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, Silent Lynx, hackers, Cybercriminals, Chatbot users, AI agent system deployers, Agentic threat actors",
+      "system": "Telegram, Tajikistan's national electronic document management platform, Messaging apps, Large language models, Hermes Agent, DeepSeek v4.1-flash, Automated AI tools used in cyberattacks, AI agent systems, DeepSeek large language models",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Tajikistan Ministry of Defense",
+        "National security and intelligence stakeholders",
+        "Information security",
+        "Governments",
+        "Government of Tajikistan",
+        "Government agencies"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1899",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1899",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "clia",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-15T19:19:19.789000Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-15T19:19:19.789000Z",
+      "updatedAt": "2026-12-15T19:19:19.789000Z"
+    },
+    {
+      "id": "OOF-AII-118933",
+      "slug": "oof-aii-118933-gambling-ring-allegedly-used-ai-generated-facial-videos-to-launder-money-in-vietnam",
+      "title": "Gambling Ring Allegedly Used AI-Generated Facial Videos to Launder Money in Vietnam",
+      "summary": "Police in Thái Bình, Vietnam, alleged that a ring laundering proceeds from the KUBET gambling site used purportedly AI-generated facial videos to pass bank identity checks and authorize transfers. Investigators reported freezing more than 500 bank accounts and estimated that the ring laundered over ₫1 trillion in total. The amount transferred using AI-generated videos remains unknown.",
+      "eventType": "Incident",
+      "occurredAt": "2025-05-29",
+      "reportedAt": "2026-12-15T00:18:21.597000Z",
+      "country": "Vietnam",
+      "countryCode": "VN",
+      "region": null,
+      "coordinates": null,
+      "organization": "Synthetic media creators, Phạm Hồng Chuyền, Organized crime groups, Money launderers, Deepfake creators, Cybercriminals",
+      "system": "Synthetic video generation technology, Synthetic media generation technology, Facial recognition systems, Biometric authentication systems, KUBET",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Privacy",
+        "Financial institutions",
+        "Epistemic integrity",
+        "Biometric data subjects",
+        "Banks",
+        "Bank customers"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1896",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1896",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "obidenity",
+        "secondaryArchitectureIds": [
+          "cla",
+          "aig"
+        ],
+        "architectureIndexState": "OBIDENITY®",
+        "classifiedAt": "2026-12-15T00:18:21.597000Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to OBIDENITY® — Origin-Bound Identity Governance Architecture using signals: identity, biometric, facial, deepfake. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-15T00:18:21.597000Z",
+      "updatedAt": "2026-12-15T00:18:21.597000Z"
+    },
+    {
+      "id": "OOF-AII-364456",
+      "slug": "oof-aii-364456-attackers-reportedly-used-ai-tools-to-steal-customer-website-database-backups-from-swiss-web-host-infomaniak",
+      "title": "Attackers Reportedly Used AI Tools to Steal Customer Website Database Backups from Swiss Web Host Infomaniak",
+      "summary": "Infomaniak, a Swiss web hosting provider, detected unauthorized downloads of customers' website database backups. The company said attackers used AI tools to find and exploit a vulnerability and also compromised the encryption key. Infomaniak treated the backups as exposed and said the theft affected a few hundred customer accounts. The files could contain personal data or login credentials of website users.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-04",
+      "reportedAt": "2026-12-15T00:00:00Z",
+      "country": "Switzerland",
+      "countryCode": "CH",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, hackers, Cybercriminals",
+      "system": "AI tools used in cyber intrusions, Infomaniak website database backup service",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Information security",
+        "Infomaniak web hosting customers",
+        "Infomaniak",
+        "Customers",
+        "Website operators",
+        "Privacy",
+        "Organizations"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1900",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1900",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "integros",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "INTEGROS®",
+        "classifiedAt": "2026-12-15T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to INTEGROS® — Integrity Governance Architecture using signals: cyber, vulnerability, compromised. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-15T00:00:00Z",
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-462282",
+      "slug": "oof-aii-462282-greece-reportedly-took-online-public-services-offline-after-a-suspected-ai-assisted-cyberattack-on-government-systems",
+      "title": "Greece Reportedly Took Online Public Services Offline After a Suspected AI-Assisted Cyberattack on Government Systems",
+      "summary": "Greek authorities reportedly detected an intrusion into central government systems. The government took online services offline for several hours for security upgrades, disrupting access to tax and other public services. Officials said subsequent intrusion attempts followed a pattern consistent with AI tools. The tools and their role in the initial intrusion were unconfirmed. Officials reported no evidence of a personal data leak.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-04",
+      "reportedAt": "2026-12-15T00:00:00Z",
+      "country": "Greece",
+      "countryCode": "GR",
+      "region": null,
+      "coordinates": null,
+      "organization": "Threat actors, Cybercriminals, hackers",
+      "system": "AI tools used in cyber intrusions, TAXISnet, Greek government digital services infrastructure",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Government of Greece",
+        "Government agencies",
+        "Governments",
+        "Information security",
+        "Privacy",
+        "General Secretariat for Information Systems and Digital Governance",
+        "Taxpayers"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1901",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1901",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "integros",
+        "secondaryArchitectureIds": [
+          "trega",
+          "aig"
+        ],
+        "architectureIndexState": "INTEGROS®",
+        "classifiedAt": "2026-12-15T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to INTEGROS® — Integrity Governance Architecture using signals: cyber, security. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-15T00:00:00Z",
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-268839",
+      "slug": "oof-aii-268839-german-engine-maker-deutz-s-software-updater-reportedly-delivered-malware-in-purportedly-ai-assisted-attack",
+      "title": "German Engine Maker DEUTZ's Software Updater Reportedly Delivered Malware in Purportedly AI-Assisted Attack",
+      "summary": "A reportedly compromised update service for German engine maker DEUTZ's SerDia diagnostic software allegedly delivered credential-stealing malware to more than 1,000 devices across hundreds of organizations, according to Microsoft. Its researchers assessed that attackers used an AI agent framework to automate parts of the attack, including rapid revisions to the malware. DEUTZ said it stopped further delivery through the affected update channel.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-02",
+      "reportedAt": "2026-12-15T00:00:00Z",
+      "country": "Germany",
+      "countryCode": "DE",
+      "region": null,
+      "coordinates": null,
+      "organization": "Agentic threat actors, Threat actors, Cybercriminals, AI agent system deployers",
+      "system": "AI agent systems, Automated AI tools used in cyberattacks, ARTEX",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Information security",
+        "Organizations",
+        "Companies",
+        "DEUTZ SerDia users",
+        "DEUTZ AG"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1898",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1898",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "integros",
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-15T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-15T00:00:00Z",
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
       "id": "OOF-AII-309388",
       "slug": "oof-aii-309388-wikipedia-vandalism-prevention-bot-loop",
       "title": "Wikipedia Vandalism Prevention Bot Loop",
@@ -3203,6 +4179,191 @@
       "updatedAt": "2026-12-14T17:36:00Z"
     },
     {
+      "id": "OOF-AII-581211",
+      "slug": "oof-aii-581211-attackers-reportedly-used-ai-to-compromise-u-s-federal-state-and-local-government-servers",
+      "title": "Attackers Reportedly Used AI to Compromise U.S. Federal, State, and Local Government Servers",
+      "summary": "Researchers said attackers used ARTEX or a related AI tool to exploit a flaw in Microsoft web server software and gain unauthorized access to 81 U.S. government servers. Reuters identified NASA and the Department of Energy in attacker records. The U.S. Patent and Trademark Office confirmed an intrusion with limited impact. The National Park Service reset passwords after a reported intrusion.",
+      "eventType": "Incident",
+      "occurredAt": "2026-12-09",
+      "reportedAt": "2026-12-14T00:00:00Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "region": null,
+      "coordinates": null,
+      "organization": "Agentic threat actors, Threat actors, Cybercriminals, hackers, AI agent system deployers",
+      "system": "ARTEX, AI penetration testing systems, AI agent systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Malicious Actors & Misuse"
+      ],
+      "affectedParties": [
+        "Government agencies",
+        "Governments",
+        "State governments",
+        "Government of the United States",
+        "Courts",
+        "Information security",
+        "United States Patent and Trademark Office",
+        "National Park Service",
+        "United States Department of Energy",
+        "NASA"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1897",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1897",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-14T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: agentic, ai agent. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-14T00:00:00Z",
+      "updatedAt": "2026-12-14T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-486684",
+      "slug": "oof-aii-486684-hikers-rescued-on-california-s-mount-shasta-reportedly-packed-too-little-food-and-water-on-advice-of-gemini",
+      "title": "Hikers Rescued on California's Mount Shasta Reportedly Packed Too Little Food and Water on Advice of Gemini",
+      "summary": "Three hikers were reportedly stranded overnight in Mud Creek Canyon on California's Mount Shasta after going off route in the dark. One injured his knee. The Siskiyou County Sheriff's Office said the group relied on Google's Gemini chatbot for packing advice and brought far less food and water than they needed. Rescuers provided medical aid, food, and water and escorted them off the mountain.",
+      "eventType": "Incident",
+      "occurredAt": "2026-08-30",
+      "reportedAt": "2026-12-14T00:00:00Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "region": null,
+      "coordinates": null,
+      "organization": "Hikers, Gemini users, Chatbot users",
+      "system": "Gemini, Chatbots, Large language models, Generative AI systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "Human-Computer Interaction"
+      ],
+      "affectedParties": [
+        "Hikers",
+        "Epistemic integrity",
+        "Chatbot users"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1895",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1895",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "clia",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "CLIA®",
+        "classifiedAt": "2026-12-14T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to CLIA® — Cognitive Governance Intelligence Architecture using signals: chatbot. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-14T00:00:00Z",
+      "updatedAt": "2026-12-14T00:00:00Z"
+    },
+    {
+      "id": "OOF-AII-647184",
+      "slug": "oof-aii-647184-waymo-self-driving-car-reportedly-collided-with-another-vehicle-after-losing-track-of-a-police-stop-signal",
+      "title": "Waymo Self-Driving Car Reportedly Collided with Another Vehicle After Losing Track of a Police Stop Signal",
+      "summary": "Waymo told U.S. safety regulators that one of its self-driving cars stopped at an intersection when a police officer signaled. After crossing traffic hid the officer, the driving system lost track of the stop instruction and entered the intersection, where it collided with another vehicle. Waymo updated the software on 4,488 vehicles and filed a safety recall.",
+      "eventType": "Incident",
+      "occurredAt": "2026-05-08",
+      "reportedAt": "2026-12-14T00:00:00Z",
+      "country": "United States of America",
+      "countryCode": "US",
+      "region": null,
+      "coordinates": null,
+      "organization": "Waymo, Robotaxi operators, Automated driving system deployers, Autonomous vehicle fleet operators",
+      "system": "Waymo Driver, Automated driving systems, Robotaxi systems",
+      "technology": null,
+      "industry": null,
+      "aiSystemType": null,
+      "severity": "Unclassified",
+      "impactTypes": [
+        "AI system safety, failures, and limitations"
+      ],
+      "affectedParties": [
+        "Motorists",
+        "Road users",
+        "Drivers",
+        "Public safety"
+      ],
+      "evidenceConfidence": "Moderate Confidence",
+      "verificationState": "Source Catalogued / OOF Not Assessed",
+      "publicationStatus": "Monitored",
+      "sources": [
+        {
+          "sourceId": "aiid:1894",
+          "publisher": "AI Incident Database (Responsible AI Collaborative)",
+          "publicationDate": null,
+          "sourceType": "Official weekly data export",
+          "url": "https://incidentdatabase.ai/cite/1894",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
+          "verificationStatus": "Source Catalogued / OOF Not Assessed"
+        }
+      ],
+      "architectureRelevance": {
+        "status": "ARCHITECTURE_IDENTIFIED",
+        "classification": "Automated",
+        "primaryArchitectureId": "asga",
+        "secondaryArchitectureIds": [
+          "aig"
+        ],
+        "architectureIndexState": "ASGA™",
+        "classifiedAt": "2026-12-14T00:00:00Z",
+        "confidence": null,
+        "confidenceLimitation": "Automated descriptor matching has no calibrated confidence estimate.",
+        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: autonomous, self driving, self-driving, automated driving. Human review remains available."
+      },
+      "assessment": null,
+      "createdAt": "2026-12-14T00:00:00Z",
+      "updatedAt": "2026-12-14T00:00:00Z"
+    },
+    {
       "id": "OOF-AII-241509",
       "slug": "oof-aii-241509-prosecutors-reportedly-relied-on-a-copilot-drafted-victim-statement-tailored-to-support-a-harsher-sentence-in-nottingham-england",
       "title": "Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in Nottingham, England",
@@ -3220,7 +4381,9 @@
       "industry": null,
       "aiSystemType": null,
       "severity": "Unclassified",
-      "impactTypes": [],
+      "impactTypes": [
+        "Human-Computer Interaction"
+      ],
       "affectedParties": [
         "Victims of domestic abuse",
         "Privacy",
@@ -3239,9 +4402,9 @@
           "publicationDate": null,
           "sourceType": "Official weekly data export",
           "url": "https://incidentdatabase.ai/cite/1893",
-          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261214.xlsx",
-          "snapshotDate": "2026-12-14T00:00:00Z",
-          "retrievedAt": "2026-12-16T13:33:04Z",
+          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261221.xlsx",
+          "snapshotDate": "2026-12-21T00:00:00Z",
+          "retrievedAt": "2026-12-22T09:04:25Z",
           "verificationStatus": "Source Catalogued / OOF Not Assessed"
         }
       ],
@@ -29714,65 +30877,6 @@
       "assessment": null,
       "createdAt": "2026-11-12T22:27:41.784000Z",
       "updatedAt": "2026-11-12T22:27:41.784000Z"
-    },
-    {
-      "id": "OOF-AII-399078",
-      "slug": "oof-aii-399078-attacker-reportedly-used-bossai-ai-agents-to-extract-emergency-dispatch-records-in-taipei-taiwan",
-      "title": "Attacker Reportedly Used BOSSAI AI Agents to Extract Emergency Dispatch Records in Taipei, Taiwan",
-      "summary": "According to Acronis researchers, a Taiwan-based attacker used a coordinated network of AI agents called BOSSAI to access an emergency-dispatch system in Taipei, Taiwan, and extract case records from seven city districts. The records included incident times, response types, status fields, and street-level locations. The researchers described the extraction as part of a wider AI-assisted cyberattack campaign.",
-      "eventType": "Incident",
-      "occurredAt": "2026-11-04",
-      "reportedAt": "2026-11-12T00:00:00Z",
-      "country": "Taiwan",
-      "countryCode": "CN-TW",
-      "region": null,
-      "coordinates": null,
-      "organization": "Cybercriminals, hackers, AI agent system deployers",
-      "system": "BOSSAI, AI agent systems, AI penetration testing systems, Hermes Agent",
-      "technology": null,
-      "industry": null,
-      "aiSystemType": null,
-      "severity": "Unclassified",
-      "impactTypes": [
-        "Malicious Actors & Misuse"
-      ],
-      "affectedParties": [
-        "Emergency services",
-        "Privacy",
-        "People whose information was extracted from Taipei",
-        "Taiwan's emergency-dispatch system"
-      ],
-      "evidenceConfidence": "Moderate Confidence",
-      "verificationState": "Source Catalogued / OOF Not Assessed",
-      "publicationStatus": "Monitored",
-      "sources": [
-        {
-          "sourceId": "aiid:1815",
-          "publisher": "AI Incident Database (Responsible AI Collaborative)",
-          "publicationDate": null,
-          "sourceType": "Official weekly data export",
-          "url": "https://incidentdatabase.ai/cite/1815",
-          "datasetUrl": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/AIID_Excel_Export-20261207.xlsx",
-          "snapshotDate": "2026-12-07T00:00:00Z",
-          "retrievedAt": "2026-12-08T13:23:08Z",
-          "verificationStatus": "Source Catalogued / OOF Not Assessed"
-        }
-      ],
-      "architectureRelevance": {
-        "status": "ARCHITECTURE_IDENTIFIED",
-        "classification": "Automated",
-        "primaryArchitectureId": "asga",
-        "secondaryArchitectureIds": [
-          "aig"
-        ],
-        "architectureIndexState": "ASGA™",
-        "classifiedAt": "2026-11-12T00:00:00Z",
-        "confidence": 0.68,
-        "rationale": "Automated mapping matched incident descriptors to ASGA™ — Autonomous Systems Governance Architecture using signals: ai agent. Human review remains available."
-      },
-      "assessment": null,
-      "createdAt": "2026-11-12T00:00:00Z",
-      "updatedAt": "2026-11-12T00:00:00Z"
     },
     {
       "id": "OOF-AII-652374",
