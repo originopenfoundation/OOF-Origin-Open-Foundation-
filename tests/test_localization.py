@@ -45,7 +45,7 @@ class LocalizationTests(unittest.TestCase):
                 self.assertIn('property="og:locale" content="' + locale + '"', source)
                 self.assertIn('href="../index.html" hreflang="en"', source)
                 self.assertNotIn("\ufffd", source)
-                for term in ("OOF®", "Structured Reality™", "UCL™", "Global AI Incident Intelligence™"):
+                for term in ("OOF®", "Structured Reality™", "UCL™", "AI Accident Map™"):
                     self.assertIn(term, source)
                 parser = PageLinks()
                 parser.feed(source)
@@ -73,7 +73,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('href="../index.html" hreflang="en"', source)
         self.assertNotIn("\ufffd", source)
         self.assertIn("Русский", source)
-        for term in ("OOF®", "Structured Reality™", "UCL™", "Global AI Incident Intelligence™"):
+        for term in ("OOF®", "Structured Reality™", "UCL™", "AI Accident Map™"):
             self.assertIn(term, source)
         parser = PageLinks()
         parser.feed(source)
@@ -135,7 +135,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('property="og:locale" content="ko_KR"', page)
         self.assertIn('rel="canonical" href="https://originopenfoundation.org/ko/"', page)
         self.assertIn('href="../index.html" hreflang="en"', page)
-        for term in ("OOF®", "OriginOpen® Foundation", "Structured Reality™", "UCL™", "Global AI Incident Intelligence™"):
+        for term in ("OOF®", "OriginOpen® Foundation", "Structured Reality™", "UCL™", "AI Accident Map™"):
             self.assertIn(term, page)
         self.assertNotIn("\ufffd", page)
         self.assertRegex(page, r"[가-힣]")

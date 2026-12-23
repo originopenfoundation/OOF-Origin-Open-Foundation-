@@ -1151,9 +1151,44 @@ function createIncidentCard(incident, architectureLinks) {
     Prevention: () => {
       const content = document.createDocumentFragment();
       addRow(content, "Assessment limitation", "This automated methodological assessment is based on currently available information. It does not constitute an independent investigation, a definitive determination of causality or a confirmation of legal responsibility.");
-      addRow(content, "Could This Happen to Your System?", preview.applicability || "Applicability has not been established. Assess the local system and operating conditions before drawing conclusions.");
-      addRow(content, "What Should Be Implemented?", preview.control || "A case-specific preventive control has not been established from the available evidence.");
-      addRow(content, "Limitations", preview.limitation || "These are conditional review ideas, not a confirmed cause or proof of protection.");
+      const chooser = element("div", "oof-protection-levels");
+      chooser.setAttribute("role", "group");
+      chooser.setAttribute("aria-label", "Protection information level");
+      const guidance = element("div", "oof-protection-guidance");
+      const levels = {
+        Everyday: [
+          ["What happened?", incident.summary ? `Source-reported account: ${incident.summary}` : "The available record does not provide enough detail."],
+          ["What should I do?", "Check whether the reported situation is relevant to you. Follow your organization's incident reporting process or contact an appropriate responsible person; do not share sensitive information publicly."],
+          ["Warning signs", "The source record may not establish reliable warning signs for another situation. Seek qualified help when the situation is unclear."],
+        ],
+        Organizational: [
+          ["Could This Happen to Your System?", preview.applicability || "Applicability has not been established. Assess the local system and operating conditions before drawing conclusions."],
+          ["What Should Be Implemented?", preview.control || "A case-specific preventive control has not been established from the available evidence."],
+          ["Who should respond?", "Assign a suitably qualified owner under your organization's procedures. Urgency and escalation depend on your own circumstances and have not been established by this record."],
+        ],
+        Professional: [
+          ["Preventive control to examine", preview.control || "A case-specific preventive control has not been established from the available evidence."],
+          ["Verification and evidence", preview.verification || "A case-specific verification procedure has not been established."],
+          ["Limitations and residual risk", preview.limitation || "These are conditional review ideas, not a confirmed cause or proof of protection."],
+        ],
+      };
+      const choices = [];
+      Object.entries(levels).forEach(([name, rows]) => {
+        const button = element("button", "oof-protection-level", name);
+        button.type = "button";
+        button.addEventListener("click", () => {
+          choices.forEach((choice) => choice.setAttribute("aria-pressed", String(choice === button)));
+          guidance.replaceChildren();
+          rows.forEach(([label, value]) => addRow(guidance, label, value));
+        });
+        choices.push(button);
+        chooser.append(button);
+      });
+      choices[0].setAttribute("aria-pressed", "true");
+      choices.slice(1).forEach((choice) => choice.setAttribute("aria-pressed", "false"));
+      levels.Everyday.forEach(([label, value]) => addRow(guidance, label, value));
+      content.append(chooser, guidance);
+      addRow(content, "Protection status", "Recommendations are not evidence that a control has been implemented or that protection is effective.");
       return content;
     },
     Verification: () => {
@@ -1202,8 +1237,13 @@ function createIncidentCard(incident, architectureLinks) {
             if (!guidance) return;
             if (label === "Prevention") {
               const control = guidance.whatShouldBeImplemented || {};
-              if (control.governanceBoundary) addRow(panel, "Governance boundary", control.governanceBoundary);
-              if (control.expectedBehavior) addRow(panel, "Expected protective behavior", control.expectedBehavior);
+              if (control.governanceBoundary || control.expectedBehavior) {
+                const details = document.createElement("details");
+                details.append(element("summary", "", "Additional technical context"));
+                if (control.governanceBoundary) addRow(details, "Governance boundary", control.governanceBoundary);
+                if (control.expectedBehavior) addRow(details, "Expected protective behavior", control.expectedBehavior);
+                panel.append(details);
+              }
             } else {
               const verification = guidance.howCanProtectionBeVerified || {};
               if (verification.prerequisite) addRow(panel, "Test prerequisites", verification.prerequisite);

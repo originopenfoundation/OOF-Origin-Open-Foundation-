@@ -43,7 +43,7 @@ systems or enforce outcomes. Protected names and identifiers remain in English.
 | non-executable authority | 시스템을 직접 실행하지 않는 기준 기관 |
 
 OOF®, OriginOpen® Foundation, Structured Reality™, UCL™,
-Global AI Incident Intelligence™ and MIP® — Methodological Intellectual Property
+AI Accident Map™ and MIP® — Methodological Intellectual Property
 retain their source spelling. The footer states that the published English HTML
 text prevails in case of ambiguity.
 
