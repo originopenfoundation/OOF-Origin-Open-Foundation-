@@ -41,6 +41,16 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_reserved_identifiers_are_unique_and_do_not_alias_other_sources(self):
+        ids = incidents.ID_RESERVATIONS
+        self.assertEqual(len(ids), len(set(ids.values())))
+        for source_id, reserved in ids.items():
+            self.assertRegex(reserved, r'^OOF-AII-\d{6}$')
+            self.assertEqual(incidents.stable_incident_id(source_id), reserved)
+        for item in incidents.FileIncidentRepository().list():
+            if item['id'] in ids.values():
+                self.assertTrue(any(ids.get(s['sourceId']) == item['id'] for s in item['sources']))
+
     def test_tracking_links_are_review_leads_not_rewritten_citations(self):
         url = 'https://Example.test/report/?utm_source=feed&id=1&fbclid=foo'
         candidate = {'id': 'new', 'sources': [{'originalEvidenceUrls': [url]}]}

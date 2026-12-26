@@ -603,7 +603,13 @@ def enrich_incident(record: dict) -> dict:
     return enriched
 
 
+# Reserved only for reviewed ID collisions, never for deciding event identity.
+ID_RESERVATIONS = json.loads(Path(__file__).with_name("incident_id_reservations.json").read_text(encoding="utf-8"))
+
+
 def stable_incident_id(source_id: str) -> str:
+    if source_id in ID_RESERVATIONS:
+        return ID_RESERVATIONS[source_id]
     number = int(hashlib.sha256(source_id.encode("utf-8")).hexdigest()[:12], 16) % 1_000_000
     return f"OOF-AII-{number:06d}"
 
