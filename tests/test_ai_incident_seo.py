@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup
+from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup, universal_intelligence_markup
 from tools.audit_ai_incident_seo import audit
 from tools.ai_incidents import FileIncidentRepository, public_incident_slug
 
@@ -47,6 +47,24 @@ class IncidentSeoTests(unittest.TestCase):
             (root / 'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://originopenfoundation.org/ai-incidents/incidents/example/</loc></url></urlset>', encoding='utf-8')
             target.write_text('<html><head><title>Example</title><meta name="description" content="Description"><script type="application/ld+json">{}</script></head><body><h1>OOF-AII-1</h1></body></html>', encoding='utf-8')
             self.assertEqual(audit(root)['issueCounts'], {'canonical-mismatch': 1, 'missing-map-link': 1})
+
+    def test_six_intelligence_layers_preserve_unknowns_and_withhold_unavailable_analysis(self):
+        record = {'summary': 'A & B were reported', 'country': None, 'occurredAt': None}
+        hidden = {'analysisStatus': 'GOVERNANCE_ANALYSIS_PENDING', 'primaryGovernanceProblem': 'Do not publish',
+                  'preventionGuidance': {'whatShouldBeImplemented': {'protectiveMechanism': 'Do not publish'}}}
+        page = universal_intelligence_markup(record, hidden, {})
+        for heading in ('Incident Overview', 'Technical Intelligence', 'OOF® Analysis', 'Risk Applicability',
+                        'Solutions &amp; Prevention', 'Protection Verification', 'Sources &amp; Evidence'):
+            self.assertIn(heading, page)
+        self.assertIn('A &amp; B were reported', page)
+        self.assertIn('Event date:</b> Not established', page)
+        self.assertNotIn('Do not publish', page)
+        self.assertIn('does not mean that protection has been tested or verified', page)
+        self.assertIn('href="#incident-sources"', page)
+        available = {'analysisStatus': 'AUTOMATED_ANALYSIS_AVAILABLE', 'primaryGovernanceProblem': '<script>unsafe</script>'}
+        rendered = universal_intelligence_markup(record, available, {})
+        self.assertIn('&lt;script&gt;unsafe&lt;/script&gt;', rendered)
+        self.assertNotIn('<script>unsafe</script>', rendered)
 
     def test_title_update_preserves_public_incident_address(self):
         record = {'id': 'OOF-AII-123456', 'slug': 'source-slug', 'title': 'Original incident title',

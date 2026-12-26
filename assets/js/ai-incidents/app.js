@@ -160,12 +160,13 @@ function enhanceDashboardLayout() {
   }
   if (mapPane && ['dashboard', 'map'].includes(view)) {
     const actions = element('div', 'oof-map-actions');
-    const bookmark = element('button', '', 'Bookmark map');
-    const share = element('button', '', 'Share map');
+    const bookmark = element('button', '', 'Save AI Incident Map™');
+    const share = element('button', '', 'Share AI Incident Map™');
+    const copy = element('button', '', 'Copy website address');
     const status = element('p', 'oof-map-action-status');
     status.setAttribute('role', 'status');
-    bookmark.type = share.type = 'button';
-    const bookmarkHelp = 'Use Ctrl+D on Windows, Command+D on Mac, or your mobile browser menu to bookmark this map.';
+    bookmark.type = share.type = copy.type = 'button';
+    const bookmarkHelp = 'Use Ctrl+D on Windows, Command+D on Mac, or your mobile browser menu to bookmark this map. Where supported, use the mobile browser menu to add it to your home screen.';
     if (view === 'map' && location.hash === '#bookmark-map') status.textContent = bookmarkHelp;
     bookmark.addEventListener('click', () => {
       if (view === 'dashboard') { location.assign('/ai-incidents/map/#bookmark-map'); return; }
@@ -174,7 +175,7 @@ function enhanceDashboardLayout() {
     share.addEventListener('click', async () => {
       const url = `${location.origin}/ai-incidents/map/`;
       try {
-        if (navigator.share) await navigator.share({ title: 'OOF Global AI Incident Map', url });
+        if (navigator.share) await navigator.share({ title: 'AI Incident Map™', url });
         else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); status.textContent = 'Map link copied.'; }
         else throw new Error('Clipboard unavailable');
       } catch (error) {
@@ -185,7 +186,20 @@ function enhanceDashboardLayout() {
         status.append(link);
       }
     });
-    actions.append(bookmark, share, status);
+    copy.addEventListener('click', async () => {
+      const url = `${location.origin}/ai-incidents/`;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Website address copied.';
+      } catch {
+        status.replaceChildren(document.createTextNode('Website address: '));
+        const link = element('a', '', url);
+        link.href = url;
+        status.append(link);
+      }
+    });
+    actions.append(bookmark, share, copy, status);
     mapPane.querySelector('#incident-map')?.after(actions);
   }
   const filters = document.getElementById('incident-filters');

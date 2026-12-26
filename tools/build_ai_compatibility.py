@@ -165,6 +165,11 @@ def assign_descriptions(records: list[dict]) -> None:
                 "OOF® — OriginOpen® Foundation publishes Structured Reality™ standards, governance architectures, "
                 "methodology infrastructure, and canonical references."
             )
+        elif record["relative"] == "ai-incidents/index.html":
+            description = (
+                "Explore public AI incident records, source evidence and preliminary analysis of AI safety risks, "
+                "prevention and protection verification."
+            )
         elif existing and counts[existing.casefold()] == 1:
             description = truncate_description(existing)
         else:

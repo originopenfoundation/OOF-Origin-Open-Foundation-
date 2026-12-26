@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DISCOVERY_BLOCK_RE = re.compile(r"<!-- OOF AI DISCOVERY START -->.*?<!-- OOF AI DISCOVERY END -->\s*", re.S)
 SOURCE = ROOT / "ai-incidents" / "index.html"
 ROUTES = {
-    "map": "Global AI Incident Map & AI Accident Map",
+    "map": "AI Incident Map™",
     "latest": "Latest AI Incidents",
     "critical": "Critical AI Incidents",
     "architectures": "AI Incident Architecture Intelligence",
@@ -129,7 +129,36 @@ def source_evidence_markup(record: dict, analysis: dict) -> str:
                 rows.append(f'<li><a href="{text(original_url)}" rel="noopener noreferrer">Original report linked by Diddled By AI</a> '
                             '<span>Source link requires independent review.</span></li>')
     status = text(snapshot.get("publicEvidenceStatus") or "Evidence Insufficient")
-    return f'<section><h2>Evidence and sources</h2><p><b>Evidence status:</b> {status}</p><ul class="oof-evidence-sources">{"".join(rows)}</ul></section>'
+    return f'<section id="incident-sources"><h2>Evidence and sources</h2><p><b>Evidence status:</b> {status}</p><ul class="oof-evidence-sources">{"".join(rows)}</ul></section>'
+
+
+def universal_intelligence_markup(record: dict, analysis: dict, normalized: dict) -> str:
+    available = analysis.get("analysisStatus") == "AUTOMATED_ANALYSIS_AVAILABLE"
+    guidance = (analysis.get("preventionGuidance") or {}) if available else {}
+    applicability = guidance.get("couldThisHappenToYourSystem") or {}
+    control = guidance.get("whatShouldBeImplemented") or {}
+    verification = guidance.get("howCanProtectionBeVerified") or {}
+    incident_date = (record.get("occurredAt") or "")[:10] or "Not established"
+    fields = [
+        ("Incident Overview", f'<p>{text(record.get("summary") or "No public summary is available.")}</p>'
+         f'<p><b>Event date:</b> {text(incident_date)} · <b>Location:</b> {text(record.get("country") or "Not established")}</p>'),
+        ("Technical Intelligence", f'<p><b>System:</b> {text(normalized.get("system") or "Not established")}</p>'
+         f'<p><b>Technology:</b> {text(normalized.get("technology") or normalized.get("aiSystemType") or "Not established")}</p>'
+         f'<p><b>Reported organization:</b> {text(normalized.get("organization") or "Not established")}</p>'
+         '<p>Product versions, technical specifications, official corrections and manufacturer guidance are not established unless supported by the sources below.</p>'),
+        ("OOF® Analysis", f'<p>{text((analysis.get("primaryGovernanceProblem") or "No specific problem has been established.") if available else "No automated analysis is available for this record.")}</p>'
+         '<p>Automated interpretation is separate from the source account and is not an independent investigation.</p>'),
+        ("Risk Applicability", f'<p>{text(applicability.get("applicability") or "Applicability to a specific person or organization has not been established.")}</p>'),
+        ("Solutions & Prevention", f'<p>{text(control.get("protectiveMechanism") or control.get("controlObjective") or "A case-specific solution has not been established from the available evidence.")}</p>'
+         '<p>A proposed measure is not evidence that a solution was implemented or effective.</p>'),
+        ("Protection Verification", f'<p>{text(verification.get("testObjective") or "A case-specific verification procedure has not been established.")}</p>'
+         f'<p><b>Evidence to retain:</b> {text(verification.get("evidenceToRetain") or "Not established")}</p>'
+         '<p>A proposed test does not mean that protection has been tested or verified.</p>'),
+    ]
+    panels = ''.join(f'<details><summary>{text(label)}</summary>{body}</details>' for label, body in fields)
+    return ('<section class="oof-universal-intelligence"><h2>Incident &amp; Solution Intelligence</h2>'
+            '<p>Source-reported information and preliminary analysis are presented separately. Missing details remain unverified.</p>'
+            + panels + '<p><a href="#incident-sources">Sources &amp; Evidence</a></p></section>')
 
 
 def source_clarification_markup(record: dict) -> str:
@@ -343,22 +372,23 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
         "breadcrumb": {
             "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "OOF®", "item": "https://originopenfoundation.org/"},
-                {"@type": "ListItem", "position": 2, "name": "AI Incident Intelligence", "item": "https://originopenfoundation.org/ai-incidents/"},
+                {"@type": "ListItem", "position": 2, "name": "AI Incident Map™", "item": "https://originopenfoundation.org/ai-incidents/"},
                 {"@type": "ListItem", "position": 3, "name": record["title"], "item": canonical},
             ],
         },
     }
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>{text(record['title'])} | OOF® AI Incident Intelligence</title>
+<title>{text(record['title'])} | AI Incident Map™</title>
 <meta name="description" content="{text(description)}" />
-<link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=15" />
+<link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/assets/css/oof-ai-incidents.css?v=20" />
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False).replace('</', '<\\/')}</script></head>
 <body><div id="header"></div><main class="oof-incident-app oof-incident-detail"><article>
-<nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Intelligence</a><span>/</span><span aria-current="page">Incident record</span></nav>
+<nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Map™</a><span>/</span><span aria-current="page">Incident record</span></nav>
 <header><p class="oof-incident-id">{text(record['id'])}</p><h1>{text(record['title'])}</h1><p class="oof-detail-lede">{text(record.get('summary') or 'No public summary is available.')}</p></header>
 <dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Record reported date</dt><dd>{text((record.get('reportedAt') or 'Unknown')[:10])}</dd></div><div><dt>Record updated</dt><dd>{text((record.get('updatedAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
 <section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(assessment_note)}</p><p>{text(public_limitation)}</p><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
+{universal_intelligence_markup(record, analysis, normalized)}
 {report_markup(analysis)}
 {source_evidence_markup(record, analysis)}{source_clarification_markup(record)}
 {scenario_markup(analysis)}

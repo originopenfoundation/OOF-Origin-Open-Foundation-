@@ -209,11 +209,28 @@ test('saved incidents persist locally and can be removed from the saved view', a
 });
 
 test('map bookmark help opens the map and enterprise contact is actionable', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {value: undefined, configurable: true}));
   await page.goto('/ai-incidents/');
   await expect(page.getByRole('link', {name: 'Contact OOF'})).toHaveAttribute('href', /^mailto:contact@originopenfoundation\.org/);
-  await page.getByRole('button', {name: 'Bookmark map'}).click();
+  await page.getByRole('button', {name: 'Copy website address'}).click();
+  await expect(page.locator('.oof-map-action-status a')).toHaveAttribute('href', 'http://127.0.0.1:8770/ai-incidents/');
+  await page.getByRole('button', {name: 'Save AI Incident Map™'}).click();
   await expect(page).toHaveURL(/\/ai-incidents\/map\/#bookmark-map/);
   await expect(page.locator('.oof-map-action-status')).toContainText('bookmark this map');
+});
+
+test('six incident intelligence layers preserve uncertainty on mobile', async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 900});
+  await page.goto('/ai-incidents/');
+  const first = page.locator('.oof-incident-row h3 a').first();
+  await expect(first).toBeVisible();
+  await first.click();
+  const layers = page.locator('.oof-universal-intelligence');
+  await expect(layers.locator('summary')).toHaveCount(6);
+  await layers.getByText('Protection Verification', {exact: true}).click();
+  await expect(layers.getByText('A proposed test does not mean that protection has been tested or verified.')).toBeVisible();
+  await expect(layers.getByRole('link', {name: 'Sources & Evidence'})).toHaveAttribute('href', '#incident-sources');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('recent record links filter timestamps without presenting them as event dates', async ({ page }) => {

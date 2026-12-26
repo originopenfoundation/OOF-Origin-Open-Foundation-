@@ -9,6 +9,14 @@ from tools import build_ai_compatibility as build
 
 
 class MetadataEscapingTest(unittest.TestCase):
+    def test_incident_home_description_is_specific_and_does_not_claim_news(self):
+        record = {'relative': 'ai-incidents/index.html', 'existingDescription': '',
+                  'title': 'AI Incident Map™', 'visibleText': 'AI Incident Map™'}
+        build.assign_descriptions([record])
+        self.assertIn('AI safety risks', record['description'])
+        self.assertNotIn('News', record['description'])
+        self.assertLessEqual(len(record['description']), 160)
+
     def test_semantic_wrapper_is_idempotent_for_generated_pages(self):
         bodies = ('<div id="header"></div>\n  <section>Body</section><div id="footer"></div>',
                   '<div id="header"></div><main class="oof-discovery-shell">\n  <section>Body</section></main>')
