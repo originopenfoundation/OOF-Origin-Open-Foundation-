@@ -227,6 +227,18 @@ test('six incident intelligence layers preserve uncertainty on mobile', async ({
   await first.click();
   const layers = page.locator('.oof-universal-intelligence');
   await expect(layers.locator('summary')).toHaveCount(6);
+  const perspective = layers.getByRole('combobox', {name: 'Review perspective'});
+  await expect(perspective.locator('option')).toHaveCount(14);
+  const questions = layers.locator('[data-review-question]');
+  const unique = new Set();
+  for (let i = 0; i < 13; i++) {
+    await perspective.selectOption(String(i));
+    await expect(questions).toHaveCount(6);
+    unique.add((await questions.allTextContents()).join('|'));
+  }
+  expect(unique.size).toBe(13);
+  await perspective.selectOption('');
+  await expect(questions).toHaveCount(0);
   await layers.getByText('Protection Verification', {exact: true}).click();
   await expect(layers.getByText('A proposed test does not mean that protection has been tested or verified.')).toBeVisible();
   await expect(layers.getByRole('link', {name: 'Sources & Evidence'})).toHaveAttribute('href', '#incident-sources');

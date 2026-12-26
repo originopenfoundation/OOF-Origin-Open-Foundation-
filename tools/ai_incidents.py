@@ -185,10 +185,25 @@ def source_record_fingerprint(record: dict) -> str:
     return hashlib.sha256(json.dumps(projection, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def evidence_match_key(url: str) -> str:
+    """Comparison only: preserve the original citation and meaningful query parameters."""
+    raw = str(url)
+    try:
+        parsed = urlparse(raw)
+    except ValueError:
+        return raw
+    if parsed.scheme not in ('http', 'https') or not parsed.hostname:
+        return raw.rstrip('/')
+    query = '&'.join(part for part in parsed.query.split('&')
+                     if part.partition('=')[0].lower() not in
+                     {'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'})
+    return parsed._replace(netloc=parsed.netloc.lower(), path=parsed.path.rstrip('/'), query=query).geturl()
+
+
 def potential_existing_duplicates(candidate: dict, existing: Iterable[dict]) -> set[str]:
     candidate_sources = candidate.get('sources') or []
     candidate_ids = {source.get('sourceId') for source in candidate_sources if source.get('sourceId')}
-    candidate_urls = {str(url).rstrip('/') for source in candidate_sources
+    candidate_urls = {evidence_match_key(url) for source in candidate_sources
                       for url in [source.get('url'), *(source.get('originalEvidenceUrls') or [])] if url}
     title = normalized_text(candidate.get('title') or '')
     matches = set()
@@ -196,7 +211,7 @@ def potential_existing_duplicates(candidate: dict, existing: Iterable[dict]) -> 
         sources = item.get('sources') or []
         if candidate_ids.intersection(source.get('sourceId') for source in sources):
             continue
-        urls = {str(url).rstrip('/') for source in sources
+        urls = {evidence_match_key(url) for source in sources
                 for url in [source.get('url'), *(source.get('originalEvidenceUrls') or [])] if url}
         if (item.get('id') == candidate.get('id') or (title and title == normalized_text(item.get('title') or ''))
                 or candidate_urls.intersection(urls)):
@@ -222,7 +237,7 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
         for source in item.get("sources") or []:
             for url in [source.get("url"), *(source.get("originalEvidenceUrls") or [])]:
                 if url:
-                    by_url[str(url).rstrip("/")].add(item["id"])
+                    by_url[evidence_match_key(url)].add(item["id"])
     decisions = {event.get("sourceId"): event for event in payload.get("sourceReviewHistory", [])}
     added = refreshed = new_candidates = changed_candidates = 0
     for record in candidates:
@@ -275,7 +290,7 @@ def queue_candidates(candidates: Iterable[dict], existing: Iterable[dict], path:
             for source in record.get("sources") or []:
                 for url in [source.get("url"), *(source.get("originalEvidenceUrls") or [])]:
                     if url:
-                        possible.update(by_url.get(str(url).rstrip("/"), set()))
+                        possible.update(by_url.get(evidence_match_key(url), set()))
             if possible:
                 entry["possibleDuplicateIncidentIds"] = sorted(possible)
                 entry["identityReviewNote"] = "Possible match or identifier collision; independent review is required."

@@ -50,6 +50,7 @@ def main():
         paths.append(path)
     paths.extend(ROOT / item for item in ('sitemap.xml', 'search-index.json', 'data/oof-site-knowledge-graph.json',
                                          'assets/js/ai-incidents/app.js', 'assets/js/ai-incidents/repository.js',
+                                         'assets/js/ai-incidents/local-applicability.mjs',
                                          'assets/css/oof-ai-incidents.css'))
     artifacts = {path.relative_to(ROOT).as_posix(): artifact_hash(path) for path in sorted(set(paths))}
     version = hashlib.sha256(json.dumps(artifacts, sort_keys=True, separators=(',', ':')).encode()).hexdigest()

@@ -41,6 +41,13 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_tracking_links_are_review_leads_not_rewritten_citations(self):
+        url = 'https://Example.test/report/?utm_source=feed&id=1&fbclid=foo'
+        candidate = {'id': 'new', 'sources': [{'originalEvidenceUrls': [url]}]}
+        records = [{'id': str(i), 'sources': [{'url': f'https://example.test/report?id={i}'}]} for i in [1, 2]]
+        self.assertEqual(incidents.potential_existing_duplicates(candidate, records), {'1'})
+        self.assertEqual(candidate['sources'][0]['originalEvidenceUrls'], [url])
+
     def test_diddled_source_is_review_only_and_preserves_original_links_and_attribution(self):
         raw = {'url': 'https://diddledby.ai/events/example', 'title': 'Reported incident',
                'summary': 'A source reported an incident.', 'date_reported': '2026-01-02',
@@ -397,7 +404,7 @@ class IncidentDomainTests(unittest.TestCase):
             (public / 'summary.json').write_text(json.dumps({'totalIncidents': 0, 'automatedAnalyses': 0}), encoding='utf-8')
             for name in ['incident-index.json', 'incident-search.json']:
                 (public / name).write_text(json.dumps({'items': []}), encoding='utf-8')
-            for name in ['sitemap.xml', 'search-index.json', 'data/oof-site-knowledge-graph.json', 'assets/js/ai-incidents/app.js', 'assets/js/ai-incidents/repository.js', 'assets/css/oof-ai-incidents.css', 'ai-incidents/index.html']:
+            for name in ['sitemap.xml', 'search-index.json', 'data/oof-site-knowledge-graph.json', 'assets/js/ai-incidents/app.js', 'assets/js/ai-incidents/repository.js', 'assets/js/ai-incidents/local-applicability.mjs', 'assets/css/oof-ai-incidents.css', 'ai-incidents/index.html']:
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text('test', encoding='utf-8')
