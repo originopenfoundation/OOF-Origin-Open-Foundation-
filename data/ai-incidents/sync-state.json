@@ -1,20 +1,20 @@
 {
   "sources": {
     "ManualOOFIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-26T23:04:31Z",
-      "lastSuccessfulSync": "2026-12-26T23:04:31Z",
-      "recordsRetrieved": 12,
+      "lastAttemptedSync": "2026-12-26T23:13:49Z",
+      "lastSuccessfulSync": "2026-12-26T23:13:49Z",
+      "recordsRetrieved": 15,
       "recordsQueued": 3,
       "recordsRejected": 0,
-      "duplicatesDetected": 9,
+      "duplicatesDetected": 12,
       "syncStatus": "success",
       "sourceErrors": [],
       "name": "ManualOOFIncidentAdapter",
       "mode": "incremental"
     },
     "AIIDWeeklyExcelAdapter": {
-      "lastAttemptedSync": "2026-12-26T23:04:31Z",
-      "lastSuccessfulSync": "2026-12-26T23:04:40Z",
+      "lastAttemptedSync": "2026-12-26T23:13:49Z",
+      "lastSuccessfulSync": "2026-12-26T23:13:56Z",
       "recordsRetrieved": 240,
       "recordsQueued": 0,
       "recordsRejected": 0,
@@ -28,8 +28,8 @@
       "latestSeenId": 1910
     },
     "OECDIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-26T23:04:40Z",
-      "lastSuccessfulSync": "2026-12-26T23:04:43Z",
+      "lastAttemptedSync": "2026-12-26T23:13:56Z",
+      "lastSuccessfulSync": "2026-12-26T23:13:59Z",
       "recordsRetrieved": 20,
       "recordsQueued": 0,
       "recordsRejected": 0,
@@ -43,21 +43,19 @@
     "AVIDReferenceSource": {
       "name": "AVIDReferenceSource",
       "mode": "bounded-reference-probe",
-      "lastAttemptedSync": "2026-12-26T23:04:52Z",
-      "lastSuccessfulSync": "2026-12-26T22:50:33Z",
-      "syncStatus": "failed",
+      "lastAttemptedSync": "2026-12-26T23:14:07Z",
+      "lastSuccessfulSync": "2026-12-26T23:14:50Z",
+      "syncStatus": "success",
       "recordsRetrieved": 301,
       "latestCommit": "8eda5f4e6f74a3738eb980b795c4f813c6e52ca8",
       "limitation": "Bounded recent repository commits only; records are not established incidents or independent corroboration. No private reference store is configured; records are not retained.",
       "internalReferencesRetained": 0,
       "publicIncidentsPublished": 0,
-      "sourceErrors": [
-        "HTTP Error 403: rate limit exceeded"
-      ]
+      "sourceErrors": []
     },
     "DiddledByAIAdapter": {
-      "lastAttemptedSync": "2026-12-26T23:04:43Z",
-      "lastSuccessfulSync": "2026-12-26T23:04:45Z",
+      "lastAttemptedSync": "2026-12-26T23:13:59Z",
+      "lastSuccessfulSync": "2026-12-26T23:14:01Z",
       "recordsRetrieved": 1664,
       "recordsQueued": 0,
       "recordsRejected": 0,
@@ -67,14 +65,14 @@
       "name": "DiddledByAIAdapter",
       "mode": "full-snapshot-review-only",
       "datasetUrl": "https://diddledby.ai/data/incidents.json",
-      "datasetGeneratedAt": "2026-12-26T23:04:44.457Z",
+      "datasetGeneratedAt": "2026-12-26T23:14:00.316Z",
       "license": "CC BY 4.0",
       "limitation": "Candidates require source review and cross-source identity resolution before publication."
     }
   },
   "lastDailySummary": {
-    "createdAt": "2026-12-26T23:04:54Z",
-    "recordsRetrieved": 1936,
+    "createdAt": "2026-12-26T23:14:51Z",
+    "recordsRetrieved": 1939,
     "recordsQueued": 3,
     "newCandidates": 3,
     "changedCandidates": 0,
@@ -83,71 +81,25 @@
     "processedSourceChanges": 0,
     "recordsCreated": 3,
     "recordsUpdated": 0,
-    "duplicatesDetected": 1933,
+    "duplicatesDetected": 1936,
     "queueRemaining": 2315,
     "queueRemainingNew": 0,
     "queueRemainingSourceChanges": 0,
     "queueRemainingSourceReview": 2315,
     "sourceErrors": [],
-    "sourceWarnings": [
-      {
-        "source": "OECDSourceEvidence",
-        "sourceId": "oecd:2026-12-18-fab8",
-        "error": "HTTPError",
-        "httpStatus": 404
-      },
-      {
-        "source": "OECDSourceEvidence",
-        "sourceId": "oecd:2026-12-18-616c",
-        "error": "HTTPError",
-        "httpStatus": 404
-      },
-      {
-        "source": "AVIDReferenceSource",
-        "error": "HTTP Error 403: rate limit exceeded"
-      }
-    ],
-    "baselineIncidentCount": 1906,
+    "sourceWarnings": [],
+    "baselineIncidentCount": 1909,
     "oecdSourceEvidence": {
       "attempted": 10,
-      "enriched": 8,
-      "failures": [
-        {
-          "sourceId": "oecd:2026-12-18-fab8",
-          "error": "HTTPError",
-          "httpStatus": 404
-        },
-        {
-          "sourceId": "oecd:2026-12-18-616c",
-          "error": "HTTPError",
-          "httpStatus": 404
-        }
-      ]
+      "enriched": 10,
+      "failures": []
     },
     "configuredNewLimit": null,
     "configuredUpdateLimit": null,
-    "afterIncidentCount": 1909,
-    "status": "partial-success"
+    "afterIncidentCount": 1912,
+    "status": "success"
   },
   "syncHistory": [
-    {
-      "createdAt": "2026-10-25T07:39:14Z",
-      "recordsRetrieved": 240,
-      "recordsQueued": 0,
-      "newCandidates": 0,
-      "changedCandidates": 0,
-      "recordsProcessed": 0,
-      "processedNew": 0,
-      "processedSourceChanges": 0,
-      "recordsCreated": 0,
-      "recordsUpdated": 0,
-      "duplicatesDetected": 240,
-      "queueRemaining": 0,
-      "sourceErrors": [],
-      "baselineIncidentCount": 300,
-      "afterIncidentCount": 300,
-      "status": "success"
-    },
     {
       "createdAt": "2026-10-26T07:52:47Z",
       "recordsRetrieved": 240,
@@ -1787,7 +1739,36 @@
       "configuredUpdateLimit": null,
       "afterIncidentCount": 1909,
       "status": "partial-success"
+    },
+    {
+      "createdAt": "2026-12-26T23:14:51Z",
+      "recordsRetrieved": 1939,
+      "recordsQueued": 3,
+      "newCandidates": 3,
+      "changedCandidates": 0,
+      "recordsProcessed": 3,
+      "processedNew": 3,
+      "processedSourceChanges": 0,
+      "recordsCreated": 3,
+      "recordsUpdated": 0,
+      "duplicatesDetected": 1936,
+      "queueRemaining": 2315,
+      "queueRemainingNew": 0,
+      "queueRemainingSourceChanges": 0,
+      "queueRemainingSourceReview": 2315,
+      "sourceErrors": [],
+      "sourceWarnings": [],
+      "baselineIncidentCount": 1909,
+      "oecdSourceEvidence": {
+        "attempted": 10,
+        "enriched": 10,
+        "failures": []
+      },
+      "configuredNewLimit": null,
+      "configuredUpdateLimit": null,
+      "afterIncidentCount": 1912,
+      "status": "success"
     }
   ],
-  "lastPublicExport": "2026-12-26T23:04:58Z"
+  "lastPublicExport": "2026-12-26T23:14:55Z"
 }
