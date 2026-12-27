@@ -171,6 +171,9 @@ def main() -> int:
             errors.append(f"{relative(path)}: Open Graph and Twitter image URLs differ")
         if social_values.get("og:image"):
             validate_social_image(social_values["og:image"], relative(path), errors)
+        canonical_tags = re.findall(r"""<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>""", source.partition("</head>")[0], re.I)
+        if len(canonical_tags) != 1:
+            errors.append(f"{relative(path)}: expected one canonical link, found {len(canonical_tags)}")
         canonical_match = re.search(r'<link rel="canonical" href="([^"]+)"', block)
         if not canonical_match:
             errors.append(f"{relative(path)}: missing canonical URL")

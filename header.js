@@ -363,6 +363,8 @@ function setupPagePdfDownload() {
       });
       link.dataset.pdfBound = "true";
     }
+    // The rolling map and selected traffic view cannot be represented by a fixed PDF.
+    if (document.body.classList.contains("oof-global-interest-page")) return;
     if (location.protocol !== "http:" && location.protocol !== "https:") return;
     fetch(pdfUrl, { method: "HEAD", credentials: "same-origin" })
       .then(response => {

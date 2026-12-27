@@ -555,10 +555,18 @@ def metadata_block(record: dict) -> str:
     return "\n".join(lines)
 
 
+def remove_legacy_canonical(source: str) -> str:
+    head, end, rest = source.partition("</head>")
+    if not end:
+        return source
+    head = re.sub(r"""<link\b(?=[^>]*\brel\s*=\s*['"]canonical['"])[^>]*>""", "", head, flags=re.I)
+    return head + end + rest
+
+
 def inject_metadata(record: dict) -> None:
     path = record["path"]
     source = path.read_text(encoding="utf-8")
-    source = BLOCK_RE.sub("", source)
+    source = remove_legacy_canonical(BLOCK_RE.sub("", source))
     source = re.sub(
         r'\s*<meta\b(?=[^>]*\b(?:property|name)=["\'](?:og:image(?:[:][\w-]+)?|twitter:image(?:[:][\w-]+)?)["\'])[^>]*>',
         "",
@@ -589,7 +597,7 @@ def inject_metadata(record: dict) -> None:
 def inject_alias_metadata(record: dict, target: dict) -> None:
     path = record["path"]
     source = path.read_text(encoding="utf-8")
-    source = BLOCK_RE.sub("", source)
+    source = remove_legacy_canonical(BLOCK_RE.sub("", source))
     source = re.sub(
         r'\s*<meta\b(?=[^>]*\b(?:property|name)=["\'](?:og:image(?:[:][\w-]+)?|twitter:image(?:[:][\w-]+)?)["\'])[^>]*>',
         "",

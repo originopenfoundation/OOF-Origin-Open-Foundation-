@@ -397,6 +397,15 @@
     else window.addEventListener("resize", () => map.invalidateSize({ pan: false }));
   }
 
+  // Keep Leaflet's coordinate system intact when the print layout narrows.
+  window.addEventListener("beforeprint", () => {
+    if (!map) return;
+    const { x, y } = map.getSize();
+    container.style.setProperty("--map-print-width", x + "px");
+    container.style.setProperty("--map-print-height", y + "px");
+    container.style.setProperty("--map-print-scale", Math.min(1, 650 / x, 355 / y));
+  });
+
   function rebuildMap() {
     selectedEntry = null;
     selectedFeature = null;

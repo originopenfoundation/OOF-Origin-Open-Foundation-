@@ -26,6 +26,16 @@ for (const delayed of ['header.html', 'footer.html']) {
   });
 }
 
+test('heat map prints the live view even when a historical PDF exists', async ({ page }) => {
+  await page.route('**/pdf/**', route => route.fulfill({status: 200, contentType: 'application/pdf', body: ''}));
+  await page.goto('/global-interest-heat-map.html');
+  const link = page.locator('.page-pdf-download a');
+  await expect(page.locator('#global-interest-window')).not.toHaveText('Checking...');
+  await expect(link).toHaveAttribute('data-pdf-mode', 'print');
+  await link.click();
+  expect(await page.evaluate(() => window.__oofPrintRequested)).toBe(true);
+});
+
 test('a verified canonical PDF is downloaded when present', async ({ page }) => {
   await page.route('**/pdf/**', route => route.fulfill({
     status: 200, contentType: 'application/pdf', body: ''

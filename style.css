@@ -4281,3 +4281,43 @@ html[dir="rtl"] .footer-email { direction: ltr; unicode-bidi: isolate; }
 .oof-interest-flag { display: inline-block; width: 1.35em; height: 1em; object-fit: cover; vertical-align: -0.1em; flex: 0 0 auto; }
 .oof-interest-flag[hidden] { display: none; }
 .oof-interest-group-heading { display: flex; align-items: center; gap: .55rem; margin-top: .75rem; font-weight: 700; }
+
+@media print {
+  .oof-global-interest-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .oof-global-interest-page #footer,
+  .oof-global-interest-assistant-dock,
+  .oof-global-interest-view-controls,
+  .oof-global-interest-controls,
+  .oof-global-interest-map-title,
+  .oof-global-interest-data-mode,
+  .oof-global-interest-country-list > p { display: none !important; }
+  .oof-global-interest-page .oof-global-interest-section { padding: 0 !important; margin: 0 !important; }
+  .oof-global-interest-heading h1 { font-size: 19pt; }
+  .oof-global-interest-page .oof-global-interest-legend,
+  .oof-global-interest-page .oof-global-interest-transparency {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 4px 14px;
+    padding: 5px 0;
+    margin: 0;
+  }
+  .oof-global-interest-page .oof-global-interest-legend span { font-size: 9pt; }
+  .oof-global-interest-page .oof-global-interest-heading p,
+  .oof-global-interest-page .oof-global-interest-principle { margin: 4px 0; font-size: 10pt; }
+  .oof-global-interest-globe-shell { display: block; }
+  .oof-global-interest-map-panel { break-inside: avoid; }
+  .oof-global-interest-page #global-interest-globe {
+    width: var(--map-print-width, 100%);
+    height: var(--map-print-height, 350px);
+    min-height: 0;
+    margin: auto;
+    zoom: var(--map-print-scale, 1);
+  }
+  .oof-global-interest-page #global-interest-globe * { color: white !important; }
+  .oof-global-interest-country-list { max-height: none; overflow: visible; background: none; padding: 6px 0; }
+  .oof-global-interest-country-list ul { columns: 2; column-gap: 18px; }
+  .oof-global-interest-country-list li { break-inside: avoid; }
+  .oof-interest-group-heading { break-after: avoid; }
+  .oof-interest-group-heading:not(:has(+ li .oof-global-interest-country-option)) { display: none; }
+  .oof-global-interest-country-option { min-height: 0; padding: 3px 0; }
+}
