@@ -1,10 +1,10 @@
 {
   "sources": {
     "ManualOOFIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-27T08:58:00Z",
-      "lastSuccessfulSync": "2026-12-27T08:58:01Z",
-      "recordsRetrieved": 15,
-      "recordsQueued": 0,
+      "lastAttemptedSync": "2026-12-27T20:20:41Z",
+      "lastSuccessfulSync": "2026-12-27T20:20:42Z",
+      "recordsRetrieved": 19,
+      "recordsQueued": 4,
       "recordsRejected": 0,
       "duplicatesDetected": 15,
       "syncStatus": "success",
@@ -13,8 +13,8 @@
       "mode": "incremental"
     },
     "AIIDWeeklyExcelAdapter": {
-      "lastAttemptedSync": "2026-12-27T08:58:01Z",
-      "lastSuccessfulSync": "2026-12-27T08:58:10Z",
+      "lastAttemptedSync": "2026-12-27T20:20:42Z",
+      "lastSuccessfulSync": "2026-12-27T20:20:53Z",
       "recordsRetrieved": 240,
       "recordsQueued": 0,
       "recordsRejected": 0,
@@ -28,12 +28,12 @@
       "latestSeenId": 1910
     },
     "OECDIncidentAdapter": {
-      "lastAttemptedSync": "2026-12-27T08:58:10Z",
-      "lastSuccessfulSync": "2026-12-27T08:58:12Z",
+      "lastAttemptedSync": "2026-12-27T20:20:53Z",
+      "lastSuccessfulSync": "2026-12-27T20:20:56Z",
       "recordsRetrieved": 20,
-      "recordsQueued": 10,
+      "recordsQueued": 0,
       "recordsRejected": 0,
-      "duplicatesDetected": 10,
+      "duplicatesDetected": 20,
       "syncStatus": "success",
       "sourceErrors": [],
       "name": "OECDIncidentAdapter",
@@ -43,8 +43,8 @@
     "AVIDReferenceSource": {
       "name": "AVIDReferenceSource",
       "mode": "bounded-reference-probe",
-      "lastAttemptedSync": "2026-12-27T08:58:17Z",
-      "lastSuccessfulSync": "2026-12-27T08:58:45Z",
+      "lastAttemptedSync": "2026-12-27T20:21:00Z",
+      "lastSuccessfulSync": "2026-12-27T20:21:27Z",
       "syncStatus": "success",
       "recordsRetrieved": 301,
       "latestCommit": "8eda5f4e6f74a3738eb980b795c4f813c6e52ca8",
@@ -54,10 +54,10 @@
       "sourceErrors": []
     },
     "DiddledByAIAdapter": {
-      "lastAttemptedSync": "2026-12-27T08:58:12Z",
-      "lastSuccessfulSync": "2026-12-27T08:58:15Z",
-      "recordsRetrieved": 1664,
-      "recordsQueued": 0,
+      "lastAttemptedSync": "2026-12-27T20:20:56Z",
+      "lastSuccessfulSync": "2026-12-27T20:20:58Z",
+      "recordsRetrieved": 1670,
+      "recordsQueued": 6,
       "recordsRejected": 0,
       "duplicatesDetected": 1664,
       "syncStatus": "success",
@@ -65,38 +65,32 @@
       "name": "DiddledByAIAdapter",
       "mode": "full-snapshot-review-only",
       "datasetUrl": "https://diddledby.ai/data/incidents.json",
-      "datasetGeneratedAt": "2026-12-27T08:58:14.162Z",
+      "datasetGeneratedAt": "2026-12-27T20:20:56.902Z",
       "license": "CC BY 4.0",
       "limitation": "Candidates require source review and cross-source identity resolution before publication."
     }
   },
   "lastDailySummary": {
-    "createdAt": "2026-12-27T08:58:45Z",
-    "recordsRetrieved": 1939,
+    "createdAt": "2026-12-27T20:21:28Z",
+    "recordsRetrieved": 1949,
     "recordsQueued": 10,
-    "newCandidates": 0,
+    "newCandidates": 4,
     "changedCandidates": 0,
-    "recordsProcessed": 0,
-    "processedNew": 0,
+    "recordsProcessed": 4,
+    "processedNew": 4,
     "processedSourceChanges": 0,
-    "recordsCreated": 0,
+    "recordsCreated": 4,
     "recordsUpdated": 0,
-    "duplicatesDetected": 1929,
-    "queueRemaining": 2325,
+    "duplicatesDetected": 1939,
+    "queueRemaining": 2331,
     "queueRemainingNew": 0,
     "queueRemainingSourceChanges": 0,
-    "queueRemainingSourceReview": 2325,
+    "queueRemainingSourceReview": 2331,
     "sourceErrors": [],
     "sourceWarnings": [
       {
         "source": "OECDSourceEvidence",
-        "sourceId": "oecd:2026-12-21-cfc0",
-        "error": "HTTPError",
-        "httpStatus": 404
-      },
-      {
-        "source": "OECDSourceEvidence",
-        "sourceId": "oecd:2026-12-21-eaef",
+        "sourceId": "oecd:2026-12-21-0cdd",
         "error": "HTTPError",
         "httpStatus": 404
       }
@@ -104,15 +98,10 @@
     "baselineIncidentCount": 1912,
     "oecdSourceEvidence": {
       "attempted": 10,
-      "enriched": 8,
+      "enriched": 9,
       "failures": [
         {
-          "sourceId": "oecd:2026-12-21-cfc0",
-          "error": "HTTPError",
-          "httpStatus": 404
-        },
-        {
-          "sourceId": "oecd:2026-12-21-eaef",
+          "sourceId": "oecd:2026-12-21-0cdd",
           "error": "HTTPError",
           "httpStatus": 404
         }
@@ -120,28 +109,10 @@
     },
     "configuredNewLimit": null,
     "configuredUpdateLimit": null,
-    "afterIncidentCount": 1912,
+    "afterIncidentCount": 1916,
     "status": "partial-success"
   },
   "syncHistory": [
-    {
-      "createdAt": "2026-10-29T19:55:00Z",
-      "recordsRetrieved": 240,
-      "recordsQueued": 26,
-      "newCandidates": 26,
-      "changedCandidates": 0,
-      "recordsProcessed": 10,
-      "processedNew": 10,
-      "processedSourceChanges": 0,
-      "recordsCreated": 10,
-      "recordsUpdated": 0,
-      "duplicatesDetected": 214,
-      "queueRemaining": 16,
-      "sourceErrors": [],
-      "baselineIncidentCount": 300,
-      "afterIncidentCount": 310,
-      "status": "success"
-    },
     {
       "createdAt": "2026-11-03T19:23:42Z",
       "recordsRetrieved": 240,
@@ -1827,7 +1798,49 @@
       "configuredUpdateLimit": null,
       "afterIncidentCount": 1912,
       "status": "partial-success"
+    },
+    {
+      "createdAt": "2026-12-27T20:21:28Z",
+      "recordsRetrieved": 1949,
+      "recordsQueued": 10,
+      "newCandidates": 4,
+      "changedCandidates": 0,
+      "recordsProcessed": 4,
+      "processedNew": 4,
+      "processedSourceChanges": 0,
+      "recordsCreated": 4,
+      "recordsUpdated": 0,
+      "duplicatesDetected": 1939,
+      "queueRemaining": 2331,
+      "queueRemainingNew": 0,
+      "queueRemainingSourceChanges": 0,
+      "queueRemainingSourceReview": 2331,
+      "sourceErrors": [],
+      "sourceWarnings": [
+        {
+          "source": "OECDSourceEvidence",
+          "sourceId": "oecd:2026-12-21-0cdd",
+          "error": "HTTPError",
+          "httpStatus": 404
+        }
+      ],
+      "baselineIncidentCount": 1912,
+      "oecdSourceEvidence": {
+        "attempted": 10,
+        "enriched": 9,
+        "failures": [
+          {
+            "sourceId": "oecd:2026-12-21-0cdd",
+            "error": "HTTPError",
+            "httpStatus": 404
+          }
+        ]
+      },
+      "configuredNewLimit": null,
+      "configuredUpdateLimit": null,
+      "afterIncidentCount": 1916,
+      "status": "partial-success"
     }
   ],
-  "lastPublicExport": "2026-12-27T08:58:50Z"
+  "lastPublicExport": "2026-12-27T20:21:34Z"
 }
