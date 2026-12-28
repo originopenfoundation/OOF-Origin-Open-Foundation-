@@ -1887,10 +1887,55 @@ def export_public(records: list[dict]) -> None:
     validate_public_export()
 
 
+def require_source_review(record, existing_by_id):
+    """Keep new, unverified reports out of the public incident store."""
+    prior = existing_by_id.get(record["id"])
+    if prior and {s.get("sourceId") for s in prior["sources"]} & {
+            s.get("sourceId") for s in record["sources"] if s.get("sourceId")}:
+        return record
+    if (record.get("evidenceConfidence") == "Verified"
+            and record.get("publicationStatus") in {"Published", "Monitored"}
+            and not record.get("sourceReviewRequired")
+            and not potential_existing_duplicates(record, existing_by_id.values())):
+        return record
+    return {**record, "sourceReviewRequired": True, "publicationStatus": "Pending Review"}
+
+
+def check_publication_queue(existing, path=CANDIDATE_QUEUE_PATH):
+    payload = read_json(path, {"candidates": []})
+    decisions = {event["sourceId"]: event for event in payload.get("sourceReviewHistory", [])}
+    seen = list(existing)
+    held = 0
+    for item in payload["candidates"]:
+        if item.get("candidateKind") != "new":
+            continue
+        record = item["record"]
+        source_id = record["sources"][0]["sourceId"]
+        decision = decisions.get(source_id, {})
+        reviewed = (decision.get("decision") == "accept"
+                    and decision.get("incidentId") == record["id"]
+                    and decision.get("candidateFingerprint") == source_record_fingerprint(record)
+                    and decision.get("reviewer") and decision.get("reason"))
+        confirmed = set((decision.get("identityReview") or {}).get("possibleDuplicateIncidentIds", [])) if reviewed else set()
+        duplicates = potential_existing_duplicates(record, seen) - confirmed
+        if (record.get("sourceReviewRequired") or duplicates
+                or any(r["id"] == record["id"] for r in seen)
+                or not (reviewed or (not decision and record.get("evidenceConfidence") == "Verified"))):
+            item["candidateKind"] = "source-review"
+            record.update(sourceReviewRequired=True, publicationStatus="Pending Review")
+            item["possibleDuplicateIncidentIds"] = sorted(duplicates)
+            held += 1
+        else:
+            seen.append(record)
+    if held:
+        write_atomic_json(path, payload)
+
+
 def sync() -> dict:
     repository = FileIncidentRepository()
     state = read_json(SYNC_STATE_PATH, {"sources": {}, "lastDailySummary": None})
     baseline_count = len(repository.list())
+    existing_by_id = {r["id"]: r for r in repository.list()}
     adapters = [ManualOOFIncidentAdapter(), AIIDWeeklyExcelAdapter(), OECDIncidentAdapter(), DiddledByAIAdapter()]
     totals = {
         "recordsRetrieved": 0, "recordsQueued": 0, "newCandidates": 0, "changedCandidates": 0,
@@ -1915,7 +1960,7 @@ def sync() -> dict:
             rejected = 0
             for source_record in raw:
                 try:
-                    item = adapter.normalize(source_record)
+                    item = require_source_review(adapter.normalize(source_record), existing_by_id)
                     normalized.append(item if item.get("sourceReviewRequired") else enrich_incident(item))
                 except (ValueError, TypeError, KeyError) as error:
                     rejected += 1
@@ -1975,6 +2020,7 @@ def sync() -> dict:
         totals['sourceWarnings'].append({'source': 'AVIDReferenceSource', 'error': str(error)})
         state['sources']['AVIDReferenceSource'] = {**avid_state, 'lastAttemptedSync': attempted,
                                                    'syncStatus': 'failed', 'sourceErrors': [str(error)]}
+    check_publication_queue(repository.list())
     new_limit = configured_daily_limit("OOF_INCIDENT_DAILY_NEW_LIMIT", None)
     update_limit = configured_daily_limit("OOF_INCIDENT_DAILY_UPDATE_LIMIT", None)
     queue_result = process_candidate_queue(repository, limit=new_limit, update_limit=update_limit, daily_limit=new_limit)

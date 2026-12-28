@@ -2,7 +2,13 @@ name: OOF AI Incident Daily Sync
 
 on:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main1]
+    paths:
+      - 'data/ai-incidents/manual-inbox.json'
+      - 'data/ai-incidents/candidate-queue.json'
+      - '.github/workflows/ai-incident-daily-sync.yml'
   workflow_dispatch:
 
 concurrency:
@@ -19,7 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          ref: main1
+          fetch-depth: 1
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -27,16 +34,25 @@ jobs:
           cache-dependency-path: requirements-ai-incidents.txt
       - name: Install incident sync dependencies
         run: pip install -r requirements-ai-incidents.txt
+      - name: Check incident feeds and reviewed candidates
+        id: watch
+        run: python tools/incident_watch.py
       - name: Build Architecture Index registry
+        if: steps.watch.outputs.sync == 'true' || github.event_name != 'schedule'
         run: |
+          git fetch --unshallow origin main1
           python tools/build_architecture_registry.py
           python tools/build_knowledge_infrastructure.py
       - name: Synchronize configured incident sources
+        id: intake
+        if: steps.watch.outputs.sync == 'true' || github.event_name != 'schedule'
         run: |
           python -c "from tools.incident_analysis_storage import recover_interrupted_write; from pathlib import Path; recover_interrupted_write(Path('data/ai-incidents/analysis-store.json'))"
           python tools/ai_incidents.py sync
       - name: Validate incident records
+        if: steps.intake.outcome == 'success'
         run: |
+          python -m unittest tests.test_incident_watch
           python tools/incident_intelligence_v2.py build
           python tools/incident_intelligence_v2.py validate
           python tools/ai_incidents.py export
@@ -44,6 +60,7 @@ jobs:
           python tools/run_incident_ci_audits.py incident
           python -m unittest tests.test_ai_incidents tests.test_incident_storage_capacity tests.test_incident_relevance tests.test_incident_recognition_reference tests.test_ai_metadata_escaping tests.test_oecd_source_evidence tests.test_incident_evidence_independence tests.test_verify_incident_publication tests.test_incident_workflow_privacy
       - name: Rebuild public incident pages and discovery metadata
+        if: steps.intake.outcome == 'success'
         run: |
           python tools/build_localization.py
           python tools/build_ai_discovery_guides.py
@@ -59,6 +76,7 @@ jobs:
           python tools/build_incident_release_manifest.py
           python tools/build_incident_release_manifest.py --verify
       - name: Commit changed public projections
+        if: steps.intake.outcome == 'success'
         id: publish
         run: |
           git config user.name "OOF Incident Sync"
