@@ -41,6 +41,18 @@ def record(source_id="source-1", title="Test incident"):
 
 
 class IncidentDomainTests(unittest.TestCase):
+    def test_queue_identifiers_are_unique_and_match_reserved_sources(self):
+        queued = incidents.read_json(incidents.CANDIDATE_QUEUE_PATH, {})['candidates']
+        seen = set()
+        for item in queued:
+            identifier = item['incidentId']
+            self.assertNotIn(identifier, seen, f'Duplicate queue identifier: {identifier}')
+            seen.add(identifier)
+            self.assertEqual(identifier, item['record']['id'])
+            source = item['record']['sources'][0]['sourceId']
+            if source in incidents.ID_RESERVATIONS:
+                self.assertEqual(identifier, incidents.stable_incident_id(source))
+
     def test_reserved_identifiers_are_unique_and_do_not_alias_other_sources(self):
         ids = incidents.ID_RESERVATIONS
         self.assertEqual(len(ids), len(set(ids.values())))
