@@ -75,6 +75,10 @@ function enhanceDashboardLayout() {
     title.textContent = 'About this intelligence platform';
     intro.before(disclosure);
     disclosure.append(title, intro);
+    if (view !== 'methodology') {
+      const description = document.querySelectorAll('.oof-incident-header > div > p:nth-of-type(n+3)');
+      disclosure.append(...description);
+    }
     document.querySelector('.oof-incident-nav')?.after(disclosure);
   }
   const nav = document.querySelector('.oof-incident-nav');
@@ -200,7 +204,7 @@ function enhanceDashboardLayout() {
       }
     });
     actions.append(bookmark, share, copy, status);
-    mapPane.querySelector('#incident-map')?.after(actions);
+    mapPane.querySelector('.oof-incident-map-legend')?.after(actions);
   }
   const filters = document.getElementById('incident-filters');
   if (filters) {
@@ -262,6 +266,9 @@ function enhanceDashboardLayout() {
       if (item) supplementary.append(item);
     });
     workspace?.after(supplementary);
+    // Keep the static records accessible without pushing the live map below them.
+    const snapshot = document.querySelector('.oof-incident-static-snapshot');
+    if (snapshot && workspace) supplementary.after(snapshot);
     const search = document.createElement('button');
     search.type = 'button';
     search.className = 'oof-dashboard-search';
@@ -592,6 +599,9 @@ function renderSummary(summary) {
   if (sourcePanel) {
     const list = document.createElement('ul');
     const publishers = transparency.publishers || [];
+    list.tabIndex = 0;
+    list.setAttribute('aria-labelledby', 'dashboard-sources-title');
+    sourcePanel.querySelector('h2').textContent = publishers.length ? `Sources (${publishers.length})` : 'Sources';
     publishers.forEach((publisher) => {
       const row = document.createElement('li');
       const name = element('a', 'oof-source-name', publisher);
@@ -711,9 +721,17 @@ async function renderMap(mapData, signal) {
   }
   const map = L.map("incident-map", { minZoom: 0, maxZoom: 7, zoomSnap: 0.25, worldCopyJump: true, attributionControl: false, scrollWheelZoom: false });
   leafletMap = map;
+  let autoFit = true;
   const resetMap = () => {
+    if (map !== leafletMap) return;
     map.invalidateSize({ pan: false });
-    map.fitBounds([[-58, -170], [78, 180]], { padding: [8, 8], animate: false });
+    const compact = map.getSize().x <= 520;
+    map.fitBounds([[-58, -178], [82, 180]], {
+      paddingTopLeft: compact ? [6, 60] : [58, 8],
+      paddingBottomRight: [8, 8],
+      animate: false,
+    });
+    autoFit = true;
   };
   const resetControl = L.Control.extend({
     options: { position: 'topleft' },
@@ -781,6 +799,9 @@ async function renderMap(mapData, signal) {
       });
     },
   }).addTo(map);
+  // Fit a resized world view, but keep the user's zoom and pan after interaction.
+  map.on('dragstart zoomstart', () => { autoFit = false; });
+  map.on('resize', () => requestAnimationFrame(() => { if (autoFit) resetMap(); }));
   requestAnimationFrame(resetMap);
   mapElement?.setAttribute("aria-busy", "false");
 }

@@ -6,13 +6,34 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+test('incident list actions fit cards beside the site sidebar', async ({page}) => {
+  await page.goto('/ai-incidents/latest/');
+  const actions = page.locator('.oof-incident-card-actions').first();
+  await expect(actions).toBeVisible();
+  for (const width of [375, 960, 1200, 1300, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    expect(await actions.evaluate(node => [...node.children].every(item => item.scrollWidth <= item.clientWidth + 1))).toBe(true);
+  }
+});
+
+for (const width of [320, 360, 375, 390, 430, 768, 960, 1024, 1200, 1280, 1440, 1920]) {
   test(`incident card stays readable and interactive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/ai-incidents/');
     const featured = page.locator('.oof-dashboard-kpis .oof-incident-metrics');
     await expect(featured.locator('[data-metric="sourcePublishers"]')).not.toHaveText('—');
     await expect(featured.locator('[data-metric="humanReviewPriorityQueue"]')).toHaveCount(0);
+    const sources = page.locator('.oof-dashboard-sources');
+    await expect(sources.locator('ul')).toBeVisible();
+    const map = await page.locator('.oof-incident-map-pane').boundingBox();
+    const recent = await page.locator('.oof-incident-list-pane').boundingBox();
+    const gap = recent.y - map.y - map.height;
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThan(width >= 1200 ? 32 : 450);
+    if (width <= 620) {
+      const nav = await page.locator('.oof-incident-nav').boundingBox();
+      expect(nav.height).toBeLessThan(80);
+    }
     for (const name of ['Total Incidents', 'Countries', 'Automated Analyses', 'Source Publishers']) {
       await expect(featured.getByRole('link', {name: `View ${name}`})).toHaveAttribute('href', /\/ai-incidents\//);
     }
