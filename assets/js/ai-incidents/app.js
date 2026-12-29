@@ -216,17 +216,6 @@ function enhanceDashboardLayout() {
     disclosure.append(title, filters);
     if (params.toString()) disclosure.open = true;
   }
-  const operations = document.querySelector('.oof-incident-operations');
-  if (operations && listPane) {
-    const disclosure = document.createElement('details');
-    disclosure.className = 'oof-dashboard-operations';
-    const title = document.createElement('summary');
-    title.textContent = 'Operational transparency';
-    operations.querySelector('h2')?.remove();
-    operations.before(disclosure);
-    disclosure.append(title, operations);
-    document.querySelector('.oof-incident-workspace')?.after(disclosure);
-  }
   if (mapPane && view === 'dashboard') {
     const sources = document.createElement('aside');
     sources.className = 'oof-dashboard-sources';
@@ -404,7 +393,6 @@ async function start() {
     ]);
     renderSummary(summary);
     renderDashboardCharts(aggregations, summary);
-    loadWorkflowStatus(signal);
     let result = page;
     if (requiresSearchProjection()) {
       const search = await repository.search(signal);
@@ -589,7 +577,6 @@ function renderSummary(summary) {
     : summary.generatedAt
       ? `Public dataset updated ${formatTimestamp(summary.generatedAt)}`
       : "Public dataset synchronization time is unavailable";
-  renderOperationalStatus(operational);
   const transparency = summary.sourceTransparency || {};
   const sourcePanel = document.querySelector('.oof-dashboard-sources');
   if (sourcePanel) {
@@ -616,15 +603,6 @@ function renderSummary(summary) {
       list.append(row);
     }
     sourcePanel.querySelector('ul, p')?.replaceWith(list);
-    sourcePanel.querySelector('.oof-source-acquisition')?.remove();
-    const acquisition = summary.sourceAcquisition?.diddledByAI;
-    if (acquisition && acquisition.status !== 'not-configured') {
-      const note = element('p', 'oof-source-acquisition');
-      const sourceLink = element('a', '', 'Diddled By AI');
-      sourceLink.href = 'https://diddledby.ai/';
-      note.append(sourceLink, document.createTextNode(`: ${Number(acquisition.pendingSourceReview || 0).toLocaleString('en')} awaiting source review; ${Number(acquisition.publicIncidentsPublished || 0).toLocaleString('en')} public incidents. Acquisition status: ${acquisition.status}. CC BY 4.0.`));
-      sourcePanel.append(note);
-    }
   }
   const sourceSelect = document.querySelector('#incident-filters select[name="source"]');
   if (sourceSelect) {
@@ -640,62 +618,6 @@ function renderSummary(summary) {
 function formatTimestamp(value) {
   const parsed = new Date(value || "");
   return Number.isNaN(parsed.valueOf()) ? "not recorded" : parsed.toLocaleString("en");
-}
-
-function renderOperationalStatus(status) {
-  const target = document.getElementById("incident-operational-status");
-  if (!target) return;
-  const rows = [
-    ["Last successful source check", formatTimestamp(status.lastSuccessfulSourceCheck)],
-    ["Last incident update", formatTimestamp(status.lastSuccessfulIncidentUpdate)],
-    ["Latest public export", formatTimestamp(status.latestPublicExport)],
-    ["Source freshness", formatFreshness(status.sourceFreshness, status.latestSourceSnapshot)],
-    ["Newly published incidents", Number(status.newlyPublishedIncidents || 0).toLocaleString("en")],
-    ["Pending candidates", Number(status.pendingCandidateCount || 0).toLocaleString("en")],
-    ["Last run recorded in export", `${status.runStatus || "not recorded"} (later runs may not be reflected)`],
-    ["Latest GitHub workflow run", "Checking GitHub Actions…"],
-    ["Most recent unsuccessful run (last 20)", "Checking GitHub Actions…"],
-  ];
-  target.replaceChildren();
-  rows.forEach(([label, value]) => {
-    const group = document.createElement("div");
-    const detail = element("dd", "", value);
-    if (label === "Latest GitHub workflow run") detail.id = "incident-live-workflow";
-    if (label === "Most recent unsuccessful run (last 20)") detail.id = "incident-live-failure";
-    group.append(element("dt", "", label), detail);
-    target.append(group);
-  });
-}
-
-async function loadWorkflowStatus(signal) {
-  const latestTarget = document.getElementById("incident-live-workflow");
-  const failedTarget = document.getElementById("incident-live-failure");
-  if (!latestTarget || !failedTarget) return;
-  try {
-    const url = "https://api.github.com/repos/originopenfoundation/OOF-Origin-Open-Foundation-/actions/workflows/ai-incident-daily-sync.yml/runs?branch=main1&per_page=20";
-    const response = await fetch(url, { signal, headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) throw new Error(`Workflow status request failed (${response.status})`);
-    const runs = (await response.json()).workflow_runs || [];
-    const describe = (run) => run ? `${run.conclusion || run.status || "unknown"} · ${formatTimestamp(run.created_at)}` : "No recorded run in the latest 20";
-    latestTarget.textContent = describe(runs[0]);
-    failedTarget.textContent = describe(runs.find((run) => ["failure", "timed_out", "cancelled"].includes(run.conclusion)));
-  } catch (error) {
-    if (error.name === "AbortError") return;
-    latestTarget.textContent = "Unavailable; GitHub status could not be checked";
-    failedTarget.textContent = "Unavailable; GitHub status could not be checked";
-  }
-}
-
-function formatFreshness(freshness, snapshotUrl) {
-  if (!freshness) return "not recorded";
-  const dateMatch = String(snapshotUrl || "").match(/(20\d{2})(\d{2})(\d{2})/);
-  const timestamp = Date.parse(freshness.snapshotDate || (dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}T00:00:00Z` : ""));
-  if (Number.isFinite(timestamp)) {
-    const hours = Math.max(0, Math.floor((Date.now() - timestamp) / 3600000));
-    return `${hours > freshness.sloHours ? "Older than expected: " : ""}${hours} hours old (weekly snapshot; alert after ${freshness.sloHours} hours). A successful check does not guarantee a newer export exists.`;
-  }
-  if (Number.isFinite(freshness.snapshotAgeHours)) return `at export: ${freshness.snapshotAgeHours} hours old; current age unavailable`;
-  return "snapshot date unavailable";
 }
 
 function incidentCountColor(country) {

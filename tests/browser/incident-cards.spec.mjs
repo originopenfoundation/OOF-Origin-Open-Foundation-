@@ -19,6 +19,14 @@ test('severity bars reconcile with all public records including undated cases', 
   expect(undated.length).toBeGreaterThan(0);
 });
 
+test('public dashboard excludes internal processing diagnostics', async ({page}) => {
+  await page.goto('/ai-incidents/');
+  await expect(page.locator('.oof-severity-bars')).toBeVisible();
+  await expect(page.locator('.oof-incident-operations, .oof-source-acquisition')).toHaveCount(0);
+  await expect(page.locator('[data-metric="humanReviewPriorityQueue"], [data-metric="unreviewedAssessments"], [data-metric="architectureCoverageReviewRequired"]')).toHaveCount(0);
+  await expect(page.locator('.oof-dashboard-sources .oof-source-name').first()).toBeVisible();
+});
+
 test('incident list actions fit cards beside the site sidebar', async ({page}) => {
   await page.goto('/ai-incidents/latest/');
   const actions = page.locator('.oof-incident-card-actions').first();
