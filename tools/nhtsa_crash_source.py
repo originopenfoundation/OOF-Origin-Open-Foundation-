@@ -40,6 +40,7 @@ def fetch_csv(kind: str) -> bytes:
 
 def collect_leads(datasets: dict[str, bytes]) -> dict:
     grouped = defaultdict(list)
+    versions = defaultdict(list)
     unavailable_identity = 0
     report_count = 0
     for kind, raw in datasets.items():
@@ -54,10 +55,27 @@ def collect_leads(datasets: dict[str, bytes]) -> dict:
             report_id = (row.get('Report ID') or '').strip()
             if not ID.fullmatch(same_id) or not ID.fullmatch(report_id):
                 unavailable_identity += 1
+            if not ID.fullmatch(report_id):
                 continue
             status = (row.get('Engagement Status') or '').strip()
-            grouped[same_id].append({'reportId': report_id, 'kind': kind,
-                                     'engagement': status if status in ('Verified Engaged', 'Alleged Engaged', 'Verified Not Engaged') else 'Unknown'})
+            version = (row.get('Report Version') or '').strip()
+            versions[(kind, report_id)].append({
+                'incidentId': same_id if ID.fullmatch(same_id) else None,
+                'version': int(version) if version.isascii() and version.isdigit() and len(version) <= 9 else None,
+                'reportId': report_id, 'kind': kind,
+                'engagement': status if status in ('Verified Engaged', 'Alleged Engaged', 'Verified Not Engaged') else 'Unknown',
+            })
+    superseded = 0
+    for entries in versions.values():
+        # If any version is unknown, retaining every candidate is safer than
+        # assuming which report supersedes another.
+        latest = max((entry['version'] for entry in entries), default=None) if all(entry['version'] is not None for entry in entries) else None
+        for entry in entries:
+            if latest is not None and entry['version'] < latest:
+                superseded += 1
+                continue
+            if entry['incidentId'] is not None:
+                grouped[entry['incidentId']].append(entry)
     leads = []
     for incident_id, reports in sorted(grouped.items()):
         eligible = any(report['engagement'] in ('Verified Engaged', 'Alleged Engaged') for report in reports)
@@ -72,7 +90,8 @@ def collect_leads(datasets: dict[str, bytes]) -> dict:
             'eligibility': 'REVIEW_REQUIRED' if eligible else 'INSUFFICIENT_ENGAGEMENT_EVIDENCE',
             'limitations': 'Reports may be incomplete or unverified. Reported engagement does not establish cause, fault, or independent corroboration. Same Incident ID may itself be incomplete or inaccurate.',
         })
-    return {'reports': report_count, 'incidents': len(leads), 'missingIdentityReports': unavailable_identity, 'leads': leads}
+    return {'reports': report_count, 'incidents': len(leads), 'missingIdentityReports': unavailable_identity,
+            'supersededReports': superseded, 'leads': leads}
 
 
 if __name__ == '__main__':

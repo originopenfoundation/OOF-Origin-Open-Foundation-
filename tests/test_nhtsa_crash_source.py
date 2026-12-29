@@ -25,6 +25,34 @@ class NhtsaCrashSourceTests(unittest.TestCase):
         self.assertEqual(result['missingIdentityReports'], 1)
         self.assertEqual(result['leads'], [])
 
+    def test_latest_report_version_replaces_older_engagement(self):
+        rows = (HEADER + 'R1,2,I1,Verified Not Engaged,x,x,x\n'
+                'R1,1,I1,Verified Engaged,x,x,x\n').encode()
+        result = collect_leads({'ADS': rows})
+        self.assertEqual(result['supersededReports'], 1)
+        self.assertEqual(result['leads'][0]['eligibility'], 'INSUFFICIENT_ENGAGEMENT_EVIDENCE')
+        self.assertEqual(result['leads'][0]['reportedEngagement'], ['Verified Not Engaged'])
+
+    def test_unknown_version_does_not_discard_possible_evidence(self):
+        rows = (HEADER + 'R1,unknown,I1,Alleged Engaged,x,x,x\n'
+                'R1,2,I1,Verified Not Engaged,x,x,x\n').encode()
+        result = collect_leads({'ADS': rows})
+        self.assertEqual(result['supersededReports'], 0)
+        self.assertEqual(result['leads'][0]['eligibility'], 'REVIEW_REQUIRED')
+
+    def test_latest_version_can_change_incident_identity(self):
+        rows = (HEADER + 'R1,1,OLD,Alleged Engaged,x,x,x\n'
+                'R1,2,NEW,Alleged Engaged,x,x,x\n').encode()
+        result = collect_leads({'ADS': rows})
+        self.assertEqual([lead['sourceId'] for lead in result['leads']], ['nhtsa-sgo:NEW'])
+
+    def test_latest_version_without_identity_does_not_restore_old_identity(self):
+        rows = (HEADER + 'R1,1,OLD,Alleged Engaged,x,x,x\n'
+                'R1,2,,Alleged Engaged,x,x,x\n').encode()
+        result = collect_leads({'ADS': rows})
+        self.assertEqual(result['leads'], [])
+        self.assertEqual(result['missingIdentityReports'], 1)
+
     def test_no_engagement_evidence_is_not_incident_eligibility(self):
         result = collect_leads({'OTHER': (HEADER + 'R1,1,I1,Unknown,x,x,x\n').encode()})
         self.assertEqual(result['leads'][0]['eligibility'], 'INSUFFICIENT_ENGAGEMENT_EVIDENCE')
