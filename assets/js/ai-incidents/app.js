@@ -918,6 +918,15 @@ function applyFilters(items) {
 function renderGeographySummary(geography) {
   const container = document.getElementById("incident-geography-summary");
   container.replaceChildren(metric("Public records", geography.total), metric("Geographically assigned", geography.geographicallyAssigned), metric("Location not specified", geography.locationNotSpecified));
+  const mapPane = document.querySelector('.oof-incident-map-pane');
+  if (mapPane) {
+    let note = mapPane.querySelector('.oof-map-coverage-note');
+    if (!note) {
+      note = element('p', 'oof-map-coverage-note');
+      mapPane.querySelector('.oof-incident-map-legend')?.after(note);
+    }
+    note.textContent = `${Number(geography.geographicallyAssigned || 0).toLocaleString('en')} of ${Number(geography.total || 0).toLocaleString('en')} public records have a country; ${Number(geography.locationNotSpecified || 0).toLocaleString('en')} have no specified location.`;
+  }
 }
 
 function metric(label, value) {
