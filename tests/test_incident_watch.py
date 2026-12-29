@@ -69,3 +69,23 @@ class WatchTests(unittest.TestCase):
         self.assertIs(watch.ai.require_source_review(record, {}), record)
         other = dict(record, id='other', sources=[{'sourceId': 'other'}])
         self.assertTrue(watch.ai.require_source_review(record, {'other': other})['sourceReviewRequired'])
+
+    def test_bad_record_does_not_hide_later_new_source_record(self):
+        class Adapter:
+            name = 'TestSource'
+            def fetch_new_records(self, since):
+                return ['bad', 'known', 'new']
+            def normalize(self, row):
+                if row == 'bad':
+                    raise ValueError('malformed')
+                return {'sources': [{'sourceId': row}]}
+        self.assertTrue(watch.has_unseen_record(Adapter(), {'known'}))
+        self.assertFalse(watch.has_unseen_record(Adapter(), {'known', 'new'}))
+
+    def test_source_fetch_error_is_not_treated_as_no_updates(self):
+        class Adapter:
+            name = 'TestSource'
+            def fetch_new_records(self, since):
+                raise OSError('source unavailable')
+        with self.assertRaises(OSError):
+            watch.has_unseen_record(Adapter(), set())

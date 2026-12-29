@@ -82,6 +82,24 @@ def rss_candidates(known):
             print(f'::warning::AIID {number} held: {type(error).__name__}')
 
 
+def has_unseen_record(adapter, known):
+    rejected = 0
+    found = False
+    for row in adapter.fetch_new_records(None):
+        try:
+            source_id = adapter.normalize(row)['sources'][0]['sourceId']
+            if not isinstance(source_id, str) or not source_id:
+                raise ValueError('Missing source identity')
+            if source_id not in known:
+                found = True
+                break
+        except (ValueError, TypeError, KeyError, IndexError):
+            rejected += 1
+    if rejected:
+        print(f'::warning::{adapter.name}: {rejected} malformed records skipped during source check')
+    return found
+
+
 def check():
     payload = ai.read_json(ai.CANDIDATE_QUEUE_PATH, {})
     queue = payload['candidates']
@@ -103,8 +121,7 @@ def check():
             if isinstance(adapter, ai.AIIDWeeklyExcelAdapter):
                 changed = adapter._latest_snapshot_url() != state.get(adapter.name, {}).get('snapshotUrl')
             else:
-                changed = any(adapter.normalize(row)['sources'][0]['sourceId'] not in known
-                              for row in adapter.fetch_new_records(None))
+                changed = has_unseen_record(adapter, known)
             if changed:
                 reasons.append(adapter.name)
         except Exception as error:
