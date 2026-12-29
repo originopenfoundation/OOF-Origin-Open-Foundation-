@@ -34,6 +34,22 @@ test('incident overview is available on regular and filtered cards', async ({pag
   await expect(page.locator('.oof-card-source-summary').first()).toContainText('Source-reported:');
 });
 
+test('all source publishers are accessible on mobile without expanding the map', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 900});
+  await page.goto('/ai-incidents/');
+  const open = page.getByRole('button', {name: 'View all source publishers'});
+  await expect(open).toBeVisible();
+  const summary = await page.evaluate(async () => (await fetch('/data/ai-incidents/public/summary.json')).json());
+  await open.click();
+  const dialog = page.getByRole('dialog', {name: 'Source publishers'});
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('li a')).toHaveCount(summary.sourceTransparency.publishers.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
 test('incident list actions fit cards beside the site sidebar', async ({page}) => {
   await page.goto('/ai-incidents/latest/');
   const actions = page.locator('.oof-incident-card-actions').first();

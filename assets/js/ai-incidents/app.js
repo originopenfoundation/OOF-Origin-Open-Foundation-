@@ -603,6 +603,36 @@ function renderSummary(summary) {
       list.append(row);
     }
     sourcePanel.querySelector('ul, p')?.replaceWith(list);
+    let openSources = sourcePanel.querySelector('.oof-sources-open');
+    if (!openSources) {
+      openSources = element('button', 'oof-sources-open', 'View all source publishers');
+      openSources.type = 'button';
+      openSources.setAttribute('aria-haspopup', 'dialog');
+      sourcePanel.append(openSources);
+      openSources.addEventListener('click', () => document.getElementById('oof-sources-dialog').showModal());
+    }
+    openSources.hidden = publishers.length === 0;
+    let dialog = document.getElementById('oof-sources-dialog');
+    if (!dialog) {
+      dialog = element('dialog', 'oof-sources-dialog');
+      dialog.id = 'oof-sources-dialog';
+      dialog.setAttribute('aria-labelledby', 'oof-sources-dialog-title');
+      const heading = element('h2', '', 'Source publishers');
+      heading.id = 'oof-sources-dialog-title';
+      const close = element('button', 'oof-sources-close', 'Close');
+      close.type = 'button';
+      close.addEventListener('click', () => dialog.close());
+      dialog.append(heading, close, document.createElement('ul'));
+      document.body.append(dialog);
+    }
+    const dialogList = dialog.querySelector('ul');
+    dialogList.replaceChildren(...publishers.map((publisher) => {
+      const row = document.createElement('li');
+      const link = element('a', '', publisher);
+      link.href = `/ai-incidents/?source=${encodeURIComponent(publisher)}`;
+      row.append(link);
+      return row;
+    }));
   }
   const sourceSelect = document.querySelector('#incident-filters select[name="source"]');
   if (sourceSelect) {

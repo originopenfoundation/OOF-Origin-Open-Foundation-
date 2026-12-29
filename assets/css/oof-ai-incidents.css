@@ -1146,6 +1146,14 @@ html[data-ai-incidents-view="dashboard"] .oof-dashboard-countries > summary { pa
   border-block: 1px solid #999fa0;
 }
 .oof-dashboard-sources ul:focus-visible { outline: 2px solid #d4e9ff; }
+.oof-sources-open { margin: 4px 0 10px; align-self: flex-start; }
+.oof-sources-dialog { width: min(520px, calc(100vw - 32px)); max-height: min(80vh, 700px); padding: 20px; color: #fff; background: #555d60; border: 1px solid #b5c2c5; }
+.oof-sources-dialog::backdrop { background: rgba(0, 0, 0, .65); }
+.oof-sources-dialog h2 { font-size: 19px; margin: 0 0 12px; }
+.oof-sources-dialog ul { padding: 0; margin: 12px 0 0; list-style: none; }
+.oof-sources-dialog li { border-top: 1px solid #909a9c; }
+.oof-sources-dialog li a { display: block; color: inherit; padding: 10px 0; overflow-wrap: anywhere; }
+.oof-sources-dialog a:focus-visible, .oof-sources-dialog button:focus-visible { outline: 2px solid #d4e9ff; outline-offset: 2px; }
 .oof-dashboard-sources .oof-source-acquisition { margin: 8px 0 0; font-size: 12px; line-height: 1.45; }
 @media screen and (min-width: 1200px) {
   /* The map determines row height, not the number of source publishers. */
