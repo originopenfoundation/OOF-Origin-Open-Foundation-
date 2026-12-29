@@ -66,12 +66,13 @@ def rss_candidates(known):
             prefix = f'Incident {number}: '
             if not (page.title.startswith(prefix) and page.summary and reports & page.reports):
                 raise ValueError('Unmatched report')
-            day = date.fromisoformat(page.day.strip())
-            if day > datetime.now(timezone.utc).date():
+            date_text = page.day.strip()
+            day = date.fromisoformat(date_text) if date_text else None
+            if day and day > datetime.now(timezone.utc).date():
                 raise ValueError('Future incident')
             record = ai.AIIDWeeklyExcelAdapter().normalize({
                 'Incident ID': number, 'title': page.title[len(prefix):],
-                'description': page.summary, 'date': day.isoformat()})
+                'description': page.summary, 'date': day.isoformat() if day else None})
             record['sources'][0]['sourceType'] = 'AIID RSS and incident citation'
             # The feed and citation are one publisher, not two independent accounts.
             record.update(sourceReviewRequired=True, publicationStatus='Pending Review',

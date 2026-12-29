@@ -48,6 +48,20 @@ class WatchTests(unittest.TestCase):
         with patch.object(watch, 'fetch', side_effect=[FEED]):
             self.assertEqual(list(watch.rss_candidates({'aiid:42'})), [])
 
+    def test_missing_event_date_is_queued_for_review(self):
+        page = PAGE.replace(b'<div data-testid="Incident Date">2025-01-01</div>', b'')
+        with patch.object(watch, 'fetch', side_effect=[FEED, page]):
+            record, = watch.rss_candidates(set())
+        self.assertIsNone(record['occurredAt'])
+        self.assertTrue(record['sourceReviewRequired'])
+        self.assertEqual(record['publicationStatus'], 'Pending Review')
+
+    def test_invalid_or_future_event_date_is_held(self):
+        for value in (b'not-a-date', b'9999-12-31'):
+            page = PAGE.replace(b'2025-01-01', value)
+            with self.subTest(value=value), patch.object(watch, 'fetch', side_effect=[FEED, page]):
+                self.assertEqual(list(watch.rss_candidates(set())), [])
+
     def test_new_records_need_verification_and_unique_identity(self):
         record = watch.ai.AIIDWeeklyExcelAdapter().normalize({'Incident ID': 42, 'title': 'Test incident'})
         self.assertTrue(watch.ai.require_source_review(record, {})['sourceReviewRequired'])
