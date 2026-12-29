@@ -71,8 +71,6 @@ def run() -> dict:
         "historicalPlaceholderDerivedOutputs": historical_noise,
         "currentPlaceholderDerivedOutputs": sum(1 for error in errors if "placeholder-derived" in error),
         "analysisStatuses": dict(statuses),
-        "humanReviewPending": summary.get("humanReviewPending"),
-        "architectureCoverageReviewRequired": summary.get("architectureCoverageReviewRequired"),
         "errors": errors,
         "result": "PASS" if not errors else "FAIL",
         "independenceStatement": "This audit reads the generated public artifacts and does not invoke the incident intelligence validator.",
@@ -86,8 +84,7 @@ def run() -> dict:
         f"- Latest assessments audited: {result['latestAssessmentsAudited']}\n"
         f"- Historical placeholder-derived outputs: {result['historicalPlaceholderDerivedOutputs']}\n"
         f"- Current placeholder-derived public outputs: {result['currentPlaceholderDerivedOutputs']}\n"
-        f"- Human review pending: {result['humanReviewPending']}\n"
-        f"- Architecture coverage review required: {result['architectureCoverageReviewRequired']}\n\n"
+        "\n"
         "The audit independently checks public index/detail consistency, source attribution, publication eligibility and generated-placeholder patterns. "
         "It does not alter source incident facts or assessment history.\n",
         encoding="utf-8",

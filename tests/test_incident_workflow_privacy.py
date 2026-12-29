@@ -1,13 +1,31 @@
 import os
 import subprocess
+import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from tools import ai_incidents
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class IncidentWorkflowPrivacyTests(unittest.TestCase):
+    def test_public_summary_excludes_processing_and_review_diagnostics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(ai_incidents, 'PUBLIC_ROOT', Path(directory)):
+                ai_incidents.export_public([])
+            summary = json.loads((Path(directory) / 'summary.json').read_text(encoding='utf-8'))
+            for name in ('humanReviewPriorityQueue', 'humanReviewPriorityQueueDetail',
+                         'unreviewedAssessments', 'completedAuthorizedReviews',
+                         'sourceAcquisition', 'architectureCoverageReviewRequired'):
+                self.assertNotIn(name, summary)
+            self.assertNotIn('pendingCandidateCount', summary['operationalStatus'])
+            self.assertNotIn('sourceErrors', summary['operationalStatus'])
+            self.assertIn('generatedAt', summary)
+
     def test_daily_staging_excludes_audit_reports(self):
         workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
         add_lines = [line.strip() for line in workflow.splitlines() if line.strip().startswith('git add ')]

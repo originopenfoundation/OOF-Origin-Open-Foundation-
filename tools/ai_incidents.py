@@ -1736,9 +1736,6 @@ def export_public(records: list[dict]) -> None:
         for source in (sync_state.get("sources") or {}).values()
         if source.get("lastSuccessfulSync")
     ]
-    aiid_state = (sync_state.get("sources") or {}).get("AIIDWeeklyExcelAdapter") or {}
-    diddled_state = (sync_state.get("sources") or {}).get("DiddledByAIAdapter") or {}
-    queued_candidates = read_json(CANDIDATE_QUEUE_PATH, {}).get("candidates") or []
     source_publishers = {
         source.get("publisher")
         for record in records for source in (record.get("sources") or []) if source.get("publisher")
@@ -1758,14 +1755,9 @@ def export_public(records: list[dict]) -> None:
                 architectures.add(architecture["architectureId"])
     month = datetime.now(timezone.utc).strftime("%Y-%m")
     coverage = Counter(item.get("architectureRelevance", {}).get("status", "NOT_ASSESSED") for item in records)
-    review_queue = read_json(DATA_ROOT / "human-review-queue.json", {})
     analysis_available = sum(
         1 for item in records
         if (item.get("automatedAnalysis") or {}).get("analysisStatus") == "AUTOMATED_ANALYSIS_AVAILABLE"
-    )
-    review_statuses = Counter(
-        (item.get("automatedAnalysis") or {}).get("reviewStatus") or "Not performed"
-        for item in records
     )
     summary = {
         "generatedAt": generated,
@@ -1780,52 +1772,15 @@ def export_public(records: list[dict]) -> None:
         "stressTestsCompleted": sum(1 for item in records if (item.get("automatedAnalysis") or {}).get("oofApproved") is True),
         "automatedAnalyses": analysis_available,
         "automatedAssessmentsAvailable": analysis_available,
-        "humanReviewPriorityQueue": len(review_queue.get("items") or []),
-        "unreviewedAssessments": sum(count for status, count in review_statuses.items() if status != "Completed"),
-        "completedAuthorizedReviews": review_statuses["Completed"],
         "sourceTransparency": {
             "publisherCount": len(source_publishers),
             "publishers": sorted(source_publishers),
             "disclosure": "Current records are attributed to their listed source publisher. Independent corroboration and authorized human review remain separate record-level statuses.",
         },
-        "sourceAcquisition": {
-            "diddledByAI": {
-                "status": diddled_state.get("syncStatus") or "not-configured",
-                "lastSuccessfulSync": diddled_state.get("lastSuccessfulSync"),
-                "datasetGeneratedAt": diddled_state.get("datasetGeneratedAt"),
-                "recordsRetrieved": diddled_state.get("recordsRetrieved", 0),
-                "pendingSourceReview": sum(candidate_source(item) == "diddledbyai" and item.get("candidateKind") == "source-review" for item in queued_candidates),
-                "publicIncidentsPublished": sum(any(str(s.get("sourceId") or "").startswith("diddledbyai:") for s in r.get("sources") or []) for r in records),
-                "license": "CC BY 4.0", "sourceUrl": "https://diddledby.ai/",
-                "limitation": "Catalogue entries require source review and cross-source identity resolution; availability does not establish corroboration.",
-            },
-        },
-        "humanReviewPriorityQueueDetail": {
-            "count": len(review_queue.get("items") or []),
-            "label": "Human review priority queue",
-            "scope": "A selected subset of public incidents awaiting authorized human review. It is not a count of every record whose review status is Not performed.",
-            "selectionCriteria": [
-                "High or Critical automated severity",
-                "Weak or unresolved methodological assignment",
-                "Causal wording without established corroboration",
-            ],
-        },
-        "architectureCoverageReviewRequired": sum(
-            1 for item in records
-            if ((item.get("automatedAnalysis") or {}).get("coverageAssessment") or {}).get("status") == "UNDER_REVIEW"
-        ),
-        "oofApprovedAssessments": sum(1 for item in records if (item.get("automatedAnalysis") or {}).get("oofApproved") is True),
         "operationalStatus": {
             "lastSuccessfulSourceCheck": max(successful_checks) if successful_checks else None,
             "lastSuccessfulIncidentUpdate": latest_run.get("createdAt"),
             "latestPublicExport": generated,
-            "newlyPublishedIncidents": latest_run.get("recordsCreated", 0),
-            "updatedIncidents": latest_run.get("recordsUpdated", 0),
-            "pendingCandidateCount": len(queued_candidates),
-            "runStatus": latest_run.get("status") or "not-recorded",
-            "latestSourceSnapshot": aiid_state.get("snapshotUrl"),
-            "sourceFreshness": _source_snapshot_freshness(aiid_state.get("snapshotUrl"), generated),
-            "sourceErrors": latest_run.get("sourceErrors") or [],
         },
         "coverage": {
             "identified": coverage["ARCHITECTURE_IDENTIFIED"],

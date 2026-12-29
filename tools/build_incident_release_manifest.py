@@ -58,7 +58,6 @@ def main():
         'datasetVersion': version,
         'hashAlgorithm': 'SHA-256 over bytes with CRLF normalized to LF',
         'generatedAt': datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
-        'sourceSnapshot': (summary.get('operationalStatus') or {}).get('latestSourceSnapshot'),
         'incidentCount': len(items),
         'automatedAssessmentCount': summary.get('automatedAnalyses'),
         'validationStatus': 'artifact counts and page presence checked; full workflow validation required',
