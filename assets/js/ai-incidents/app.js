@@ -1045,6 +1045,11 @@ function createIncidentCard(incident, architectureLinks) {
     element("time", "", incident.occurredAt ? `Event: ${incident.occurredAt.slice(0, 10)}` : incident.reportedAt ? `Record timestamp: ${incident.reportedAt.slice(0, 10)} (event date unknown)` : "Event date unknown"),
   );
   headingBlock.append(eyebrow);
+  if (incident.summary) {
+    const text = String(incident.summary).replace(/\s+/g, ' ').trim();
+    const excerpt = text.length > 240 ? `${text.slice(0, 237).trimEnd()}...` : text;
+    headingBlock.append(element('p', 'oof-card-source-summary', `Source-reported: ${excerpt}`));
+  }
 
   const status = element("dl", "oof-incident-card-status");
   [

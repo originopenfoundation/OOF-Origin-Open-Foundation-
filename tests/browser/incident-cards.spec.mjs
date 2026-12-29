@@ -27,6 +27,13 @@ test('public dashboard excludes internal processing diagnostics', async ({page})
   await expect(page.locator('.oof-dashboard-sources .oof-source-name').first()).toBeVisible();
 });
 
+test('incident overview is available on regular and filtered cards', async ({page}) => {
+  await page.goto('/ai-incidents/');
+  await expect(page.locator('.oof-card-source-summary').first()).toContainText('Source-reported:');
+  await page.goto('/ai-incidents/?severity=Critical');
+  await expect(page.locator('.oof-card-source-summary').first()).toContainText('Source-reported:');
+});
+
 test('incident list actions fit cards beside the site sidebar', async ({page}) => {
   await page.goto('/ai-incidents/latest/');
   const actions = page.locator('.oof-incident-card-actions').first();

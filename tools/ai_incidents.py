@@ -1538,7 +1538,7 @@ def _list_projection(record: dict) -> dict:
 
 def _search_projection(projection: dict) -> dict:
     """Keep only the card and filtering fields needed for in-browser search."""
-    return {
+    result = {
         key: projection.get(key)
         for key in (
             "id", "slug", "title", "eventType", "occurredAt", "reportedAt", "country",
@@ -1547,6 +1547,8 @@ def _search_projection(projection: dict) -> dict:
             "governanceInsight", "systemFailure", "preventionPreview", "preventionFocus", "searchText", "detailUrl", "verifyUrl",
         )
     }
+    result['summary'] = _preview_text(projection.get('summary'), limit=240)
+    return result
 
 
 def _source_snapshot_freshness(snapshot_url: str | None, generated: str) -> dict:

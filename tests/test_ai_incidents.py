@@ -1127,7 +1127,7 @@ class IncidentDomainTests(unittest.TestCase):
     def test_search_projection_is_compact_and_keeps_card_filtering_fields(self):
         projection = incidents._list_projection(incidents.public_records([record()])[0])
         search = incidents._search_projection(projection)
-        self.assertNotIn("summary", search)
+        self.assertLessEqual(len(search.get("summary") or ""), 240)
         self.assertNotIn("oofReport", search)
         self.assertEqual(search["id"], projection["id"])
         self.assertEqual(search["detailUrl"], projection["detailUrl"])
