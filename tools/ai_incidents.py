@@ -1888,6 +1888,27 @@ def check_publication_queue(existing, path=CANDIDATE_QUEUE_PATH):
         write_atomic_json(path, payload)
 
 
+def source_queue_metrics(retrieved: int, rejected: int, queue_result: dict) -> dict:
+    normalized = retrieved - rejected
+    added = queue_result['added']
+    refreshed = queue_result['refreshed']
+    unchanged_or_held = normalized - added - refreshed
+    if min(retrieved, rejected, normalized, added, refreshed, unchanged_or_held) < 0:
+        raise ValueError('Inconsistent source queue counts')
+    return {
+        'recordsRetrieved': retrieved,
+        'recordsNormalized': normalized,
+        'recordsRejected': rejected,
+        'recordsQueued': added,
+        'recordsRefreshed': refreshed,
+        'recordsNotNewOrRefreshed': unchanged_or_held,
+        # Unchanged records, prior rejections, and possible matches are not
+        # independently verified duplicate incidents.
+        'duplicatesDetected': None,
+        'duplicatesStatus': 'NOT_MEASURED',
+    }
+
+
 def sync() -> dict:
     repository = FileIncidentRepository()
     state = read_json(SYNC_STATE_PATH, {"sources": {}, "lastDailySummary": None})
@@ -1897,7 +1918,9 @@ def sync() -> dict:
     totals = {
         "recordsRetrieved": 0, "recordsQueued": 0, "newCandidates": 0, "changedCandidates": 0,
         "recordsProcessed": 0, "processedNew": 0, "processedSourceChanges": 0,
-        "recordsCreated": 0, "recordsUpdated": 0, "duplicatesDetected": 0,
+        "recordsCreated": 0, "recordsUpdated": 0, "duplicatesDetected": None,
+        "duplicatesStatus": "NOT_MEASURED", "recordsNormalized": 0, "recordsRejected": 0,
+        "recordsRefreshed": 0, "recordsNotNewOrRefreshed": 0,
         "queueRemaining": 0, "queueRemainingNew": 0, "queueRemainingSourceChanges": 0,
         "queueRemainingSourceReview": 0, "sourceErrors": [], "sourceWarnings": [], "baselineIncidentCount": baseline_count,
     }
@@ -1928,15 +1951,16 @@ def sync() -> dict:
                 adapter.latest_seen_id = prior_latest_seen_id
             existing = repository.list()
             queue_result = queue_candidates(normalized, existing)
+            metrics = source_queue_metrics(len(raw), rejected, queue_result)
             totals["recordsRetrieved"] += len(raw)
             totals["recordsQueued"] += queue_result["added"]
+            for key in ('recordsNormalized', 'recordsRejected', 'recordsRefreshed', 'recordsNotNewOrRefreshed'):
+                totals[key] += metrics[key]
             totals["newCandidates"] += queue_result["newCandidates"]
             totals["changedCandidates"] += queue_result["changedCandidates"]
-            totals["duplicatesDetected"] += max(0, len(raw) - queue_result["added"] - queue_result["refreshed"])
             state["sources"][adapter.name] = {
                 "lastAttemptedSync": attempted, "lastSuccessfulSync": source_state.get("lastSuccessfulSync") if rejected else now_iso(),
-                "recordsRetrieved": len(raw), "recordsQueued": queue_result["added"], "recordsRejected": rejected,
-                "duplicatesDetected": max(0, len(raw) - queue_result["added"] - queue_result["refreshed"]), "syncStatus": "partial" if rejected else "success", "sourceErrors": [],
+                **metrics, "syncStatus": "partial" if rejected else "success", "sourceErrors": [],
                 **adapter.metadata(),
             }
         except Exception as error:  # keep source failures isolated
