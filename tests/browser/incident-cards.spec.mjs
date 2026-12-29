@@ -6,6 +6,19 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
+test('severity bars reconcile with all public records including undated cases', async ({page}) => {
+  await page.goto('/ai-incidents/');
+  const search = await page.evaluate(async () => (await fetch('/data/ai-incidents/public/incident-search.json')).json());
+  const rows = page.locator('.oof-severity-bars .oof-severity-row');
+  await expect(rows).toHaveCount(6);
+  const counts = await rows.locator('b').allTextContents();
+  expect(counts.reduce((sum, count) => sum + Number(count.replaceAll(',', '')), 0)).toBe(search.items.length);
+  await expect(page.locator('.oof-chart-note')).toContainText('including those without an event date');
+  expect(await page.locator('.oof-severity-donut').count()).toBe(0);
+  const undated = search.items.filter(item => !item.occurredAt);
+  expect(undated.length).toBeGreaterThan(0);
+});
+
 test('incident list actions fit cards beside the site sidebar', async ({page}) => {
   await page.goto('/ai-incidents/latest/');
   const actions = page.locator('.oof-incident-card-actions').first();

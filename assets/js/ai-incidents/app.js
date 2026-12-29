@@ -301,42 +301,35 @@ function renderDashboardCharts(aggregations, summary) {
     trend.querySelector('p, .oof-trend-line')?.replaceWith(bars);
     trend.title = 'Monthly event dates in the public dataset; records without dates are excluded.';
   }
+}
+
+function renderSeverityDistribution(items) {
   const panel = document.querySelector('.oof-dashboard-severity');
-  if (panel) {
-    const values = ['critical', 'high', 'moderate', 'low'].map((key) => ({key, count: trends.reduce((sum, row) => sum + Number(row[key] || 0), 0)}));
-    const classified = values.reduce((sum, item) => sum + item.count, 0);
-    let offset = 0;
-    const colors = ['#e9a46d', '#3172b6', '#6ea4de', '#bdd3e9'];
-    const stops = values.map((item, index) => {
-      const start = offset;
-      offset += classified ? item.count / classified * 100 : 0;
-      return `${colors[index]} ${start}% ${offset}%`;
-    });
-    const chart = element('div', 'oof-severity-chart');
-    const donut = element('div', 'oof-severity-donut');
-    donut.style.background = classified ? `conic-gradient(${stops.join(',')})` : '#aaa';
-    const center = element('div', 'oof-severity-center');
-    center.append(element('strong', '', String(classified)), element('span', '', 'dated records'));
-    donut.append(center);
-    const legend = element('ul', 'oof-severity-legend');
-    values.forEach((item, index) => {
-      const row = document.createElement('li');
-      const swatch = document.createElement('i');
-      swatch.style.backgroundColor = colors[index];
-      const label = item.key[0].toUpperCase() + item.key.slice(1);
-      const link = element('a', 'oof-severity-filter', label);
-      link.href = `/ai-incidents/?severity=${encodeURIComponent(label)}`;
-      link.title = `View ${label.toLowerCase()} records, including any without an event date`;
-      const value = `${item.count} (${classified ? Math.round(item.count * 1000 / classified) / 10 : 0}%)`;
-      row.append(swatch, link, element('b', '', value));
-      legend.append(row);
-    });
-    chart.append(donut, legend);
-    panel.querySelector('p, .oof-severity-chart')?.replaceWith(chart);
-    let note = panel.querySelector('.oof-chart-note');
-    if (!note) { note = element('p', 'oof-chart-note'); panel.append(note); }
-    note.textContent = `${classified} of ${summary.totalIncidents} public records have both an event month and a listed severity.`;
-  }
+  if (!panel) return;
+  const labels = ['Critical', 'High', 'Moderate', 'Low', 'Unclassified', 'Insufficient Evidence'];
+  const counts = new Map(labels.map((label) => [label, 0]));
+  items.forEach((item) => {
+    const label = labels.find((name) => name.toLowerCase() === String(item.severity || '').toLowerCase()) || 'Unclassified';
+    counts.set(label, counts.get(label) + 1);
+  });
+  const chart = element('ul', 'oof-severity-bars');
+  labels.forEach((label) => {
+    const count = counts.get(label);
+    const row = element('li', 'oof-severity-row');
+    const header = element('div', 'oof-severity-row-header');
+    const link = element('a', 'oof-severity-filter', label);
+    link.href = `/ai-incidents/?severity=${encodeURIComponent(label)}`;
+    header.append(link, element('b', '', count.toLocaleString('en')));
+    const track = element('div', 'oof-severity-track');
+    const bar = element('span', 'oof-severity-bar');
+    bar.style.width = `${items.length ? count / items.length * 100 : 0}%`;
+    track.setAttribute('aria-hidden', 'true');
+    track.append(bar);
+    row.append(header, track);
+    chart.append(row);
+  });
+  const note = element('p', 'oof-chart-note', `All ${items.length.toLocaleString('en')} public records, including those without an event date. Global totals are not affected by filters.`);
+  panel.replaceChildren(element('h2', '', 'Incidents by Severity'), chart, note);
 }
 
 function renderDailyTrend(items, generatedAt) {
@@ -423,7 +416,10 @@ async function start() {
     setState("success", "Public incident dataset loaded.");
     if (view === 'dashboard') {
       repository.search(signal).then((data) => {
-        if (!signal.aborted) renderDailyTrend(data.items || [], summary.generatedAt);
+        if (!signal.aborted) {
+          renderDailyTrend(data.items || [], summary.generatedAt);
+          renderSeverityDistribution(data.items || []);
+        }
       }).catch((error) => {
         if (error.name !== 'AbortError') console.warn('Daily trend unavailable; showing monthly trend.', error);
       });
@@ -881,7 +877,11 @@ function applyFilters(items) {
     const normalizedIdQuery = query.replace(/[^a-z0-9]/g, "");
     return text.includes(query) || (normalizedIdQuery.length >= 4 && String(item.id || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(normalizedIdQuery));
   });
-  if (params.get("severity")) result = result.filter((item) => item.severity === params.get("severity"));
+  if (params.get("severity")) result = result.filter((item) => {
+    const severity = item.severity || 'Unclassified';
+    return severity === params.get("severity") || (params.get("severity") === 'Unclassified'
+      && !['Critical', 'High', 'Moderate', 'Low', 'Insufficient Evidence'].includes(severity));
+  });
   if (params.get("eventType")) result = result.filter((item) => item.eventType === params.get("eventType"));
   if (params.get("analysisStatus")) result = result.filter((item) => item.assessment?.analysisStatus === params.get("analysisStatus"));
   if (params.get("reviewStatus")) result = result.filter((item) => item.assessment?.reviewStatus === params.get("reviewStatus"));
