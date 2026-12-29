@@ -11,6 +11,16 @@ from tools.ai_incidents import FileIncidentRepository, public_incident_slug
 
 
 class IncidentSeoTests(unittest.TestCase):
+    def test_snapshot_includes_ten_escaped_source_summaries(self):
+        records = [{'id': f'OOF-AII-{n:06}', 'title': f'Reported incident {n}',
+                    'reportedAt': f'2023-02-{n:02}', 'summary': f'Source reported event {n} <script>'}
+                   for n in range(1, 13)]
+        page = build_snapshot_markup(records, {'totalIncidents': 12, 'generatedAt': '2026-12-22T09:05:56Z'})
+        self.assertEqual(page.count('<li>'), 10)
+        self.assertIn('Source reported event 12 &lt;script&gt;', page)
+        self.assertNotIn('Source reported event 1 &lt;script&gt;', page)
+        self.assertNotIn('<script>', page)
+
     def test_snapshot_is_dated_crawlable_and_source_bounded(self):
         records = [{'id': 'OOF-AII-123456', 'title': 'A reported AI incident', 'reportedAt': '2023-02-01'}]
         page = build_snapshot_markup(records, {'totalIncidents': 1, 'generatedAt': '2026-12-22T09:05:56Z'})

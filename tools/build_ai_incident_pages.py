@@ -463,8 +463,12 @@ fetch("/header.html").then(r=>r.text()).then(v=>{{document.getElementById("heade
 def build_snapshot_markup(records: list[dict], summary: dict) -> str:
     if summary.get('totalIncidents') != len(records) or not summary.get('generatedAt'):
         raise ValueError('Public summary must match the incident records and include its generation time')
-    recent = sorted(records, key=lambda item: (str(item.get('reportedAt') or ''), item['id']), reverse=True)[:5]
-    links = ''.join(f'<li><a href="/ai-incidents/incidents/{text(public_slug(item))}/">{text(item["title"])}</a></li>' for item in recent)
+    recent = sorted(records, key=lambda item: (str(item.get('reportedAt') or ''), item['id']), reverse=True)[:10]
+    links = ''.join(
+        f'<li><a href="/ai-incidents/incidents/{text(public_slug(item))}/">{text(item["title"])}</a>'
+        + (f'<p>{text(str(item.get("summary") or "")[:240])}</p>' if item.get('summary') else '')
+        + '</li>' for item in recent
+    )
     return (f'<section class="oof-incident-static-snapshot" aria-labelledby="incident-static-snapshot-title">'
             f'<h2 id="incident-static-snapshot-title" data-oof-section-id="true" role="heading" aria-level="2">Public incident dataset snapshot</h2>'
             f'<p>{len(records)} public incident records in the snapshot generated {text(summary["generatedAt"])}. '
