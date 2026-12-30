@@ -28,23 +28,28 @@ class ELGAPageTests(unittest.TestCase):
         parser = Links()
         parser.feed((DIR / 'index.html').read_text(encoding='utf-8'))
         modules = [link for link in parser.links if '#module-' in link]
-        self.assertEqual(len(modules), 32)
+        self.assertEqual(len(modules), 35)
         for link in modules:
             path, fragment = link.split('#', 1)
             target = Links()
             target.feed((DIR / path).read_text(encoding='utf-8'))
             self.assertEqual(target.ids.count(fragment), 1, link)
         index = (DIR / 'index.html').read_text(encoding='utf-8')
-        self.assertEqual(index.count('full module text not received'), 3)
-        self.assertIn('source incomplete', index)
+        self.assertNotIn('full module text not received', index)
+        self.assertNotIn('source incomplete', index)
 
-    def test_parent_documents_and_partial_source_notice(self):
+    def test_parent_documents_include_complete_eiis(self):
         for name in STANDARDS:
             text = (DIR / (name + '.html')).read_text(encoding='utf-8')
             self.assertNotIn('\ufffd', text)
             self.assertIn('ELGA', text)
             self.assertIn('https://originopenfoundation.org/content/elga/' + name + '.html', text)
-        self.assertIn('forwarded source ends during ECIM', (DIR / 'eiis.html').read_text(encoding='utf-8'))
+        eiis = (DIR / 'eiis.html').read_text(encoding='utf-8')
+        self.assertNotIn('forwarded source ends during ECIM', eiis)
+        self.assertIn('Material and construction.', eiis)
+        self.assertIn('Modernize electrical infrastructure because the requirements justify', eiis)
+        for module in ('ectm', 'ecim', 'ejim', 'eidm', 'eimm'):
+            self.assertIn(f'id="module-{module}"', eiis)
 
     def test_map_registry_and_header_include_elga(self):
         registry = json.loads((ROOT / 'data/oof-architecture-registry.json').read_text(encoding='utf-8'))
