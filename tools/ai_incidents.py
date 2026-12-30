@@ -1119,6 +1119,11 @@ class FileIncidentRepository(IncidentRepository):
                     updated += 1
                 elif record_id == record["id"]:
                     candidate = {**record, "createdAt": current.get("createdAt") or record["createdAt"]}
+                    # A provider's refreshed record is not an instruction to
+                    # remove evidence previously added from other sources.
+                    candidate["sources"] = [*record["sources"], *(
+                        source for source in current["sources"] if source.get("sourceId") not in incoming_sources
+                    )]
                     candidate.pop("canonicalSlug", None)
                     if current.get("canonicalSlug") or current.get("title") != record.get("title"):
                         candidate["canonicalSlug"] = public_incident_slug(current)
@@ -1858,6 +1863,18 @@ def require_source_review(record, existing_by_id):
     return {**record, "sourceReviewRequired": True, "publicationStatus": "Pending Review"}
 
 
+def prepare_source_record(record, existing_by_id):
+    item = require_source_review(record, existing_by_id)
+    prior = existing_by_id.get(item['id'])
+    if prior and source_record_fingerprint(prior) == source_record_fingerprint(item):
+        # Derived enrichment must not turn an unchanged source into an update.
+        return item
+    if prior and record.get('publicationStatus') == 'Pending Review':
+        # Do not replace a published account with materially changed, unreviewed data.
+        return {**item, 'sourceReviewRequired': True, 'publicationStatus': 'Pending Review'}
+    return item if item.get('sourceReviewRequired') else enrich_incident(item)
+
+
 def check_publication_queue(existing, path=CANDIDATE_QUEUE_PATH):
     payload = read_json(path, {"candidates": []})
     decisions = {event["sourceId"]: event for event in payload.get("sourceReviewHistory", [])}
@@ -1940,8 +1957,7 @@ def sync() -> dict:
             rejected = 0
             for source_record in raw:
                 try:
-                    item = require_source_review(adapter.normalize(source_record), existing_by_id)
-                    normalized.append(item if item.get("sourceReviewRequired") else enrich_incident(item))
+                    normalized.append(prepare_source_record(adapter.normalize(source_record), existing_by_id))
                 except (ValueError, TypeError, KeyError) as error:
                     rejected += 1
                     totals['sourceWarnings'].append({'source': adapter.name, 'error': f'Record rejected: {error}'})

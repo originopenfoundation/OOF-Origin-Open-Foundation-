@@ -577,6 +577,37 @@ class IncidentDomainTests(unittest.TestCase):
             self.assertEqual(len(stored), 1)
             self.assertEqual(len(stored[0]["sources"]), 2)
 
+    def test_source_refresh_preserves_other_sources(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = incidents.FileIncidentRepository(Path(temporary) / 'store.json')
+            first = record('source-1')
+            second = record('source-2')
+            repository.upsert_sources([first, second])
+            updated = {**first, 'summary': 'A corrected source description.'}
+            repository.upsert_sources([updated])
+            stored, = repository.list()
+            self.assertEqual(stored['summary'], 'A corrected source description.')
+            self.assertEqual({source['sourceId'] for source in stored['sources']}, {'source-1', 'source-2'})
+
+    def test_unchanged_pending_source_does_not_replace_published_record(self):
+        existing = record('source-1')
+        incoming = {**existing, 'publicationStatus': 'Pending Review', 'verificationState': 'Pending Review'}
+        with mock.patch.object(incidents, 'enrich_incident', side_effect=AssertionError('unexpected enrichment')):
+            prepared = incidents.prepare_source_record(incoming, {existing['id']: existing})
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'queue.json'
+            result = incidents.queue_candidates([prepared], [existing], path)
+            self.assertEqual(result['added'], 0)
+            self.assertEqual(incidents.read_json(path, {})['candidates'], [])
+
+    def test_changed_pending_source_is_held_without_unpublishing_existing(self):
+        existing = record('source-1')
+        incoming = {**existing, 'summary': 'A materially changed claim.', 'publicationStatus': 'Pending Review'}
+        prepared = incidents.prepare_source_record(incoming, {existing['id']: existing})
+        self.assertTrue(prepared['sourceReviewRequired'])
+        self.assertEqual(prepared['publicationStatus'], 'Pending Review')
+        self.assertEqual(existing['publicationStatus'], 'Monitored')
+
     def test_public_projection_rejects_unknown_architecture_identity(self):
         item = record()
         item["architectureRelevance"] = {
@@ -695,7 +726,7 @@ class IncidentDomainTests(unittest.TestCase):
 
     def test_v3_analysis_is_separate_versioned_and_never_implicitly_approved(self):
         original = (ROOT / "data" / "ai-incidents" / "incident-store.json").read_bytes()
-        expected = len(incidents.public_records(incidents.FileIncidentRepository().list()))
+        expected = len(incidents.FileIncidentRepository().list())
         with tempfile.TemporaryDirectory() as temporary:
             temporary = Path(temporary)
             analysis_path = temporary / "analysis.json"
@@ -777,7 +808,7 @@ class IncidentDomainTests(unittest.TestCase):
 
     def test_v3_assignments_are_explainable_and_source_linked(self):
         latest = engine.latest_assessments()
-        expected = len(incidents.public_records(incidents.FileIncidentRepository().list()))
+        expected = len(incidents.FileIncidentRepository().list())
         self.assertEqual(len(latest), expected)
         for assessment in latest.values():
             architecture = assessment["architectureAnalysis"]
