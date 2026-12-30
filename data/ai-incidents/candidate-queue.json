@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-30T10:36:17Z",
+  "updatedAt": "2026-12-30T10:44:53Z",
   "candidates": [
     {
       "incidentId": "OOF-AII-007212",
@@ -237311,6 +237311,156 @@
         "updatedAt": "2026-12-30T10:35:43Z",
         "sourceReviewRequired": true
       }
+    },
+    {
+      "incidentId": "OOF-AII-916239",
+      "fingerprint": "7549d658920347dd1f73157150d3679b7f3e1b52525bd6d326e2775c992f4ba1",
+      "discoveredAt": "2026-12-30T10:44:46Z",
+      "candidateKind": "new",
+      "record": {
+        "id": "OOF-AII-916239",
+        "slug": "oof-aii-916239-google-reports-gemini-model-code-copied-from-a-cloud-testing-environment",
+        "title": "Google Reports Gemini Model Code Copied From a Cloud Testing Environment",
+        "summary": "Google reported that an attacker accessed a standalone cloud testing environment on December 24 and 25, 2026, and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Alphabet's subsequent SEC filing attributed the access to a vulnerability involving an employee credential and said Google blocked the attacker's access. Google reported no signs of model tampering or unauthorized access to customer, user or training data; those statements do not independently establish that other exposure did not occur. The available disclosures do not establish whether model weights were copied.",
+        "eventType": "Incident",
+        "occurredAt": "2026-12-24",
+        "reportedAt": "2026-12-29",
+        "country": null,
+        "countryCode": null,
+        "region": null,
+        "coordinates": null,
+        "organization": "Google LLC / Alphabet Inc.",
+        "system": "Standalone cloud testing environment hosting Gemini models",
+        "technology": "Gemini 4 Hydrogen and Gemini 4 Carbon",
+        "industry": "Technology",
+        "aiSystemType": null,
+        "severity": "Unclassified",
+        "impactTypes": [],
+        "affectedParties": [],
+        "evidenceConfidence": "Unverified",
+        "verificationState": "Source Catalogued / OOF Not Assessed",
+        "publicationStatus": "Monitored",
+        "sources": [
+          {
+            "sourceId": "oof:alphabet-gemini-test-environment-2026-12-24",
+            "publisher": "Google",
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "publicationDate": "2026-12-29",
+            "sourceType": "Company security statement",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          },
+          {
+            "sourceId": "sec:alphabet-8k-000165204426000091",
+            "publisher": "Alphabet Inc. / U.S. Securities and Exchange Commission",
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "publicationDate": "2026-12-29",
+            "sourceType": "Regulatory filing by affected company",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          },
+          {
+            "sourceId": "ap:a51f30e04f8287febea1b03cefcbf938",
+            "publisher": "Associated Press",
+            "url": "https://apnews.com/article/a51f30e04f8287febea1b03cefcbf938",
+            "publicationDate": "2026-12-30",
+            "sourceType": "News report of company statement",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          }
+        ],
+        "architectureRelevance": {
+          "status": "NOT_ASSESSED",
+          "classification": "Not Assessed",
+          "primaryArchitectureId": null,
+          "secondaryArchitectureIds": [],
+          "architectureIndexState": null,
+          "classifiedAt": null,
+          "confidence": null,
+          "rationale": null
+        },
+        "assessment": null,
+        "createdAt": "2026-12-30T10:39:21Z",
+        "updatedAt": "2026-12-30T10:39:21Z",
+        "sourceReviewRequired": false
+      },
+      "sourceReview": {
+        "sourceId": "oof:alphabet-gemini-test-environment-2026-12-24",
+        "incidentId": "OOF-AII-916239",
+        "decision": "accept",
+        "reviewer": "Codex automated source review",
+        "reason": "Primary company statement and SEC filing checked; AP reports the same disclosure, not independent technical corroboration. Published as source-reported; model weights and broader exposure remain unestablished.",
+        "reviewedAt": "2026-12-30T10:44:53Z",
+        "candidateFingerprint": "7549d658920347dd1f73157150d3679b7f3e1b52525bd6d326e2775c992f4ba1",
+        "sourceSnapshot": {
+          "id": "OOF-AII-916239",
+          "slug": "oof-aii-916239-google-reports-gemini-model-code-copied-from-a-cloud-testing-environment",
+          "title": "Google Reports Gemini Model Code Copied From a Cloud Testing Environment",
+          "summary": "Google reported that an attacker accessed a standalone cloud testing environment on December 24 and 25, 2026, and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Alphabet's subsequent SEC filing attributed the access to a vulnerability involving an employee credential and said Google blocked the attacker's access. Google reported no signs of model tampering or unauthorized access to customer, user or training data; those statements do not independently establish that other exposure did not occur. The available disclosures do not establish whether model weights were copied.",
+          "eventType": "Incident",
+          "occurredAt": "2026-12-24",
+          "reportedAt": "2026-12-29",
+          "country": null,
+          "countryCode": null,
+          "region": null,
+          "coordinates": null,
+          "organization": "Google LLC / Alphabet Inc.",
+          "system": "Standalone cloud testing environment hosting Gemini models",
+          "technology": "Gemini 4 Hydrogen and Gemini 4 Carbon",
+          "industry": "Technology",
+          "aiSystemType": null,
+          "severity": "Unclassified",
+          "impactTypes": [],
+          "affectedParties": [],
+          "evidenceConfidence": "Unverified",
+          "verificationState": "Pending Review",
+          "publicationStatus": "Pending Review",
+          "sources": [
+            {
+              "sourceId": "oof:alphabet-gemini-test-environment-2026-12-24",
+              "publisher": "Google",
+              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+              "publicationDate": "2026-12-29",
+              "sourceType": "Company security statement",
+              "retrievedAt": "2026-12-30T10:39:21Z",
+              "verificationStatus": "Source-reported"
+            },
+            {
+              "sourceId": "sec:alphabet-8k-000165204426000091",
+              "publisher": "Alphabet Inc. / U.S. Securities and Exchange Commission",
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+              "publicationDate": "2026-12-29",
+              "sourceType": "Regulatory filing by affected company",
+              "retrievedAt": "2026-12-30T10:39:21Z",
+              "verificationStatus": "Source-reported"
+            },
+            {
+              "sourceId": "ap:a51f30e04f8287febea1b03cefcbf938",
+              "publisher": "Associated Press",
+              "url": "https://apnews.com/article/a51f30e04f8287febea1b03cefcbf938",
+              "publicationDate": "2026-12-30",
+              "sourceType": "News report of company statement",
+              "retrievedAt": "2026-12-30T10:39:21Z",
+              "verificationStatus": "Source-reported"
+            }
+          ],
+          "architectureRelevance": {
+            "status": "NOT_ASSESSED",
+            "classification": "Not Assessed",
+            "primaryArchitectureId": null,
+            "secondaryArchitectureIds": [],
+            "architectureIndexState": null,
+            "classifiedAt": null,
+            "confidence": null,
+            "rationale": null
+          },
+          "assessment": null,
+          "createdAt": "2026-12-30T10:39:21Z",
+          "updatedAt": "2026-12-30T10:39:21Z",
+          "sourceReviewRequired": true
+        },
+        "oofApproval": false
+      }
     }
   ],
   "newIncidentBudget": {
@@ -237324,5 +237474,84 @@
   },
   "sourceRotation": {
     "lastPrioritySource": "aithreat"
-  }
+  },
+  "sourceReviewHistory": [
+    {
+      "sourceId": "oof:alphabet-gemini-test-environment-2026-12-24",
+      "incidentId": "OOF-AII-916239",
+      "decision": "accept",
+      "reviewer": "Codex automated source review",
+      "reason": "Primary company statement and SEC filing checked; AP reports the same disclosure, not independent technical corroboration. Published as source-reported; model weights and broader exposure remain unestablished.",
+      "reviewedAt": "2026-12-30T10:44:53Z",
+      "candidateFingerprint": "7549d658920347dd1f73157150d3679b7f3e1b52525bd6d326e2775c992f4ba1",
+      "sourceSnapshot": {
+        "id": "OOF-AII-916239",
+        "slug": "oof-aii-916239-google-reports-gemini-model-code-copied-from-a-cloud-testing-environment",
+        "title": "Google Reports Gemini Model Code Copied From a Cloud Testing Environment",
+        "summary": "Google reported that an attacker accessed a standalone cloud testing environment on December 24 and 25, 2026, and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Alphabet's subsequent SEC filing attributed the access to a vulnerability involving an employee credential and said Google blocked the attacker's access. Google reported no signs of model tampering or unauthorized access to customer, user or training data; those statements do not independently establish that other exposure did not occur. The available disclosures do not establish whether model weights were copied.",
+        "eventType": "Incident",
+        "occurredAt": "2026-12-24",
+        "reportedAt": "2026-12-29",
+        "country": null,
+        "countryCode": null,
+        "region": null,
+        "coordinates": null,
+        "organization": "Google LLC / Alphabet Inc.",
+        "system": "Standalone cloud testing environment hosting Gemini models",
+        "technology": "Gemini 4 Hydrogen and Gemini 4 Carbon",
+        "industry": "Technology",
+        "aiSystemType": null,
+        "severity": "Unclassified",
+        "impactTypes": [],
+        "affectedParties": [],
+        "evidenceConfidence": "Unverified",
+        "verificationState": "Pending Review",
+        "publicationStatus": "Pending Review",
+        "sources": [
+          {
+            "sourceId": "oof:alphabet-gemini-test-environment-2026-12-24",
+            "publisher": "Google",
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "publicationDate": "2026-12-29",
+            "sourceType": "Company security statement",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          },
+          {
+            "sourceId": "sec:alphabet-8k-000165204426000091",
+            "publisher": "Alphabet Inc. / U.S. Securities and Exchange Commission",
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "publicationDate": "2026-12-29",
+            "sourceType": "Regulatory filing by affected company",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          },
+          {
+            "sourceId": "ap:a51f30e04f8287febea1b03cefcbf938",
+            "publisher": "Associated Press",
+            "url": "https://apnews.com/article/a51f30e04f8287febea1b03cefcbf938",
+            "publicationDate": "2026-12-30",
+            "sourceType": "News report of company statement",
+            "retrievedAt": "2026-12-30T10:39:21Z",
+            "verificationStatus": "Source-reported"
+          }
+        ],
+        "architectureRelevance": {
+          "status": "NOT_ASSESSED",
+          "classification": "Not Assessed",
+          "primaryArchitectureId": null,
+          "secondaryArchitectureIds": [],
+          "architectureIndexState": null,
+          "classifiedAt": null,
+          "confidence": null,
+          "rationale": null
+        },
+        "assessment": null,
+        "createdAt": "2026-12-30T10:39:21Z",
+        "updatedAt": "2026-12-30T10:39:21Z",
+        "sourceReviewRequired": true
+      },
+      "oofApproval": false
+    }
+  ]
 }
