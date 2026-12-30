@@ -5,12 +5,28 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup, universal_intelligence_markup
+from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup, universal_intelligence_markup, related_index, related_incidents, related_markup
 from tools.audit_ai_incident_seo import audit
 from tools.ai_incidents import FileIncidentRepository, public_incident_slug
 
 
 class IncidentSeoTests(unittest.TestCase):
+    def test_related_incidents_use_specific_shared_names_not_generic_architectures(self):
+        base = {'id': 'OOF-AII-000001', 'organization': 'Example Corp', 'system': 'Example Model', 'title': 'First', 'summary': 'Example Corp used Example Model.'}
+        same = {'id': 'OOF-AII-000002', 'organization': 'Example Corp', 'system': 'Example Model', 'title': 'Second', 'summary': 'Example Corp used Example Model.'}
+        other = {'id': 'OOF-AII-000003', 'organization': 'Other Corp', 'system': 'Other Model', 'title': 'Third'}
+        unknown = {'id': 'OOF-AII-000004', 'organization': 'Unknown', 'system': 'AI system', 'title': 'Fourth'}
+        matches = related_incidents(base, related_index([base, same, other, unknown]))
+        self.assertEqual([item['id'] for item in matches], ['OOF-AII-000002'])
+        self.assertEqual(matches[0]['relationshipReasons'], ['Shared organization name', 'Shared named system'])
+        page = related_markup(matches)
+        self.assertIn('/ai-incidents/incidents/oof-aii-000002-second/', page)
+        self.assertIn('do not establish a shared cause', page)
+        self.assertEqual(related_markup([]), '')
+        self.assertEqual(related_incidents(unknown, related_index([unknown, {**other, 'system': 'AI system', 'organization': 'Unknown'}])), [])
+        uncertain = {'id': 'OOF-AII-000005', 'system': 'maybe', 'title': 'An unrelated event', 'summary': 'A bot failed.'}
+        self.assertEqual(related_incidents(uncertain, related_index([uncertain, {**other, 'system': 'maybe'}])), [])
+
     def test_snapshot_includes_ten_escaped_source_summaries(self):
         records = [{'id': f'OOF-AII-{n:06}', 'title': f'Reported incident {n}',
                     'reportedAt': f'2023-02-{n:02}', 'summary': f'Source reported event {n} <script>'}

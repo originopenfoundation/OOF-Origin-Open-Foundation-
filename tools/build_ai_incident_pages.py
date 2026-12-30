@@ -2,6 +2,7 @@
 """Generate indexable static entry routes for the incident intelligence UI."""
 
 from pathlib import Path
+from collections import defaultdict
 import argparse
 import html
 import json
@@ -326,18 +327,69 @@ def checklist_markup(analysis: dict) -> str:
     return f'<section><h2>Practical verification checklist</h2><ol class="oof-checklist">{rows}</ol></section>'
 
 
+def related_index(records: list[dict]) -> dict:
+    index = defaultdict(list)
+    for record in records:
+        for field in ('organization', 'system', 'technology'):
+            value = record.get(field)
+            if not isinstance(value, str) or re.search(r'[,;|\n]', value):
+                continue
+            key = ai_incidents.normalized_text(value)
+            if (len(key) < 3 or len(key) > 100 or key in {
+                'unknown', 'unknown organization', 'unknown system', 'not specified', 'not established',
+                'not identified', 'not applicable', 'unspecified', 'none', 'multiple', 'various',
+                'maybe', 'yes', 'true', 'false', 'other', 'n a',
+                'organization not specified', 'system not specified', 'technology not specified',
+                'artificial intelligence', 'generative ai', 'ai system', 'ai systems', 'machine learning',
+                'large language model', 'large language models', 'llm', 'llms', 'chatbot', 'chatbots',
+            }):
+                continue
+            source_text = ai_incidents.normalized_text(f'{record.get("title") or ""} {record.get("summary") or ""}')
+            if f' {key} ' not in f' {source_text} ':
+                continue
+            index[(field, key)].append(record)
+    return index
+
+
+def related_incidents(record: dict, index: dict, limit: int = 5) -> list[dict]:
+    matches = {}
+    labels = {'organization': 'Shared organization name', 'system': 'Shared named system',
+              'technology': 'Shared named technology'}
+    for field in labels:
+        value = record.get(field)
+        if not isinstance(value, str) or re.search(r'[,;|\n]', value):
+            continue
+        key = ai_incidents.normalized_text(value)
+        source_text = ai_incidents.normalized_text(f'{record.get("title") or ""} {record.get("summary") or ""}')
+        if f' {key} ' not in f' {source_text} ':
+            continue
+        for candidate in index.get((field, key), []):
+            if candidate.get('id') == record.get('id'):
+                continue
+            match = matches.setdefault(candidate['id'], {'record': candidate, 'reasons': []})
+            match['reasons'].append(labels[field])
+    ranked = sorted(matches.values(), key=lambda item: (
+        len(item['reasons']), str(item['record'].get('occurredAt') or item['record'].get('reportedAt') or ''),
+        str(item['record'].get('id') or ''),
+    ), reverse=True)
+    return [{**item['record'], 'relationshipReasons': item['reasons']} for item in ranked[:max(0, limit)]]
+
+
 def related_markup(records: list[dict]) -> str:
     if not records:
         return ""
     cards = []
-    for record in records[:4]:
+    for record in records[:5]:
         analysis = record.get("automatedAnalysis") or {}
         status = (analysis.get("evidenceSnapshot") or {}).get("publicEvidenceStatus") or "Evidence Insufficient"
         cards.append(
             '<article><h3><a href="/ai-incidents/incidents/' + text(public_slug(record)) + '/">' + text(record.get("title")) + '</a></h3>'
+            f'<p>{text(", ".join(record.get("relationshipReasons") or []))}</p>'
             f'<p>{text(record.get("country") or "Location not specified")} · {text(status)}</p></article>'
         )
-    return f'<section><h2>Related governance failure patterns</h2><div class="oof-related-incidents">{"".join(cards)}</div></section>'
+    return (f'<section><h2>Related incidents</h2><p>Matches reflect names recorded in the source data. '
+            'They do not establish a shared cause, responsibility, or a connection between events.</p>'
+            f'<div class="oof-related-incidents">{"".join(cards)}</div></section>')
 
 
 def history_markup(history: list[dict]) -> str:
@@ -513,20 +565,9 @@ def build(check: bool = False) -> None:
         target = ROOT / "ai-incidents" / route / "index.html"
         emit(target, page)
     detail_count = 0
+    related_lookup = related_index(public_records)
     for record in public_records:
-        analysis = record.get("automatedAnalysis") or {}
-        pattern = (analysis.get("governanceFailurePattern") or {}).get("patternKey")
-        architecture_id = ((analysis.get("architectureAnalysis") or {}).get("primaryArchitecture") or {}).get("architectureId")
-        related = []
-        for candidate in public_records:
-            if candidate["id"] == record["id"]:
-                continue
-            candidate_analysis = candidate.get("automatedAnalysis") or {}
-            candidate_pattern = (candidate_analysis.get("governanceFailurePattern") or {}).get("patternKey")
-            candidate_architecture = ((candidate_analysis.get("architectureAnalysis") or {}).get("primaryArchitecture") or {}).get("architectureId")
-            if (pattern and candidate_pattern == pattern) or (architecture_id and candidate_architecture == architecture_id):
-                related.append(candidate)
-        related.sort(key=lambda item: str(item.get("occurredAt") or item.get("reportedAt") or ""), reverse=True)
+        related = related_incidents(record, related_lookup)
         history = sorted(
             [item for item in analyses.get("assessments", []) if item.get("incidentId") == record["id"]],
             key=lambda item: item.get("analysisVersion", 0),
