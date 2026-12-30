@@ -285,6 +285,8 @@ class IncidentDomainTests(unittest.TestCase):
         result = incidents.public_automated_analysis(analysis)
         self.assertIsNone(result['architectureAnalysis']['primaryArchitecture']['confidence'])
         self.assertIsNone(result['architectureAnalysis']['contributingArchitectures'][0]['confidence'])
+        self.assertIn('requires independent methodological review', result['architectureAnalysis']['primaryArchitecture']['reasonForRelevance'])
+        self.assertIn('do not establish applicability', result['architectureAnalysis']['contributingArchitectures'][0]['whyItMattersHere'])
         self.assertEqual(analysis, original)
 
     def test_public_findings_do_not_present_heuristic_confidence_as_verified(self):
@@ -1130,6 +1132,8 @@ class IncidentDomainTests(unittest.TestCase):
         self.assertTrue(assigned)
         self.assertEqual(assigned[0]["role"], "Primary")
         self.assertTrue(all(value["whyItMattersHere"] and value["governanceFocus"] for value in assigned))
+        self.assertTrue(all('independent methodological review' in value['reasonForRelevance'] for value in assigned))
+        self.assertTrue(all('do not establish applicability' in value['whyItMattersHere'] for value in assigned))
         self.assertTrue(all(finding["evidenceBasis"] and finding["architectureReference"] for finding in assessment["governanceFindings"]))
 
     def test_public_export_is_complete_lightweight_and_valid(self):

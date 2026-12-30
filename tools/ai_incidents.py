@@ -1322,6 +1322,14 @@ def public_automated_analysis(analysis: dict | None, record: dict | None = None)
             if assignment:
                 assignment["confidence"] = None
                 assignment["confidenceLimitation"] = "Automated descriptor matching has no calibrated confidence estimate."
+                assignment["reasonForRelevance"] = (
+                    "Automated text matching identified this architecture as a candidate. "
+                    "Applicability requires independent methodological review."
+                )
+                assignment["whyItMattersHere"] = (
+                    "This candidate may be relevant to the reported circumstances; "
+                    "text matches do not establish applicability or a governance failure."
+                )
     public["architectureAnalysis"] = architecture_analysis
     if not eligible:
         public["incidentGovernanceInsight"] = "Governance Analysis Pending"

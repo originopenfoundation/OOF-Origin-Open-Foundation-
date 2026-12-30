@@ -1361,7 +1361,7 @@ function appendAnalysis(body, analysis, architectureLinks) {
   appendAnalysisList(body, "Reported claims", evidence.reportedClaims, (row, item) => { row.textContent = item; });
   appendAnalysisList(body, "Material unknowns", evidence.materialUnknowns, (row, item) => { row.textContent = item; });
   appendAnalysisText(body, "Primary governance problem", analysis.primaryGovernanceProblem);
-  appendArchitectureCards(body, [analysis.architectureAnalysis?.primaryArchitecture, ...(analysis.architectureAnalysis?.contributingArchitectures || [])].filter(Boolean), architectureLinks);
+  appendArchitectureCards(body, [analysis.architectureAnalysis?.primaryArchitecture, ...(analysis.architectureAnalysis?.contributingArchitectures || [])].filter(Boolean), architectureLinks, analysis.analysisType === "Automated" || analysis.reviewStatus !== "Completed");
   appendAnalysisText(body, "Incident governance insight", analysis.incidentGovernanceInsight, "oof-governance-insight");
   appendAnalysisList(body, "Preliminary findings", analysis.governanceFindings, (row, item) => { row.textContent = `${item.finding || item.statement} [${item.status || "Unresolved"}] ${item.limitation || ""}`.trim(); });
   appendAnalysisList(body, "Key governance questions", analysis.governanceQuestions, (row, item) => { row.textContent = item; });
@@ -1394,7 +1394,7 @@ function appendAnalysisText(container, heading, value, className = "") {
   if (value) container.append(element("h5", "", heading), element("p", className, value));
 }
 
-function appendArchitectureCards(container, items, architectureLinks) {
+function appendArchitectureCards(container, items, architectureLinks, needsReview) {
   if (!items.length) return;
   container.append(element("h5", "", "Architecture intelligence"));
   const cards = element("div", "oof-architecture-intelligence");
@@ -1407,8 +1407,13 @@ function appendArchitectureCards(container, items, architectureLinks) {
       link.href = href;
       heading.append(link);
     } else heading.textContent = item.label || item.architectureId?.toUpperCase() || "Architecture not identified";
-    card.append(heading, element("span", "", item.role === "Primary" ? "Primary Architecture" : "Contributing Architecture"));
-    if (item.whyItMattersHere || item.reasonForRelevance) card.append(element("b", "", "Why it matters here"), element("p", "", item.whyItMattersHere || item.reasonForRelevance));
+    card.append(heading, element("span", "", needsReview ? "Candidate architecture — review required" : item.role === "Primary" ? "Primary Architecture" : "Contributing Architecture"));
+    if (item.whyItMattersHere || item.reasonForRelevance) {
+      const explanation = needsReview
+        ? "Automated text matching identified this architecture as a candidate. Applicability and relevance require independent methodological review."
+        : item.whyItMattersHere || item.reasonForRelevance;
+      card.append(element("b", "", needsReview ? "Why it may be relevant" : "Why it matters here"), element("p", "", explanation));
+    }
     if (item.governanceFocus) card.append(element("b", "", "Governance focus"), element("p", "", item.governanceFocus));
     const references = item.relevantStandardsModules || [];
     if (references.length) {

@@ -875,11 +875,12 @@ def architecture_analysis(record: dict, knowledge: KnowledgeLayer) -> dict:
             "role": "Primary" if index == 0 else "Contributing",
             "governedMechanism": mechanism,
             "reasonForRelevance": (
-                f"Available reporting describes {mechanism}. This makes {candidate['label']} relevant to examining "
-                f"{methodology_focus} in this specific incident; relevance does not establish governance failure."
+                f"Automated text matching identified {candidate['label']} as a candidate for examining "
+                f"{methodology_focus}. Applicability requires independent methodological review."
             ),
             "whyItMattersHere": (
-                f"The reported {mechanism} concern falls within the governed questions represented by {candidate['label']}."
+                f"The reported {mechanism} may warrant consideration of {candidate['label']}; "
+                "text matches do not establish applicability or a governance failure."
             ),
             "governanceFocus": governance_focus,
             "methodologyDepth": deepest.get("artifactType") if deepest else "Architecture",
