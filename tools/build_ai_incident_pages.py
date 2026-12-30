@@ -57,6 +57,7 @@ def list_markup(title: str, values: list) -> str:
 
 def architecture_markup(analysis: dict) -> str:
     architecture = analysis.get("architectureAnalysis") or {}
+    needs_review = analysis.get("analysisType") == "Automated" or analysis.get("reviewStatus") != "Completed"
     values = [architecture.get("primaryArchitecture"), *(architecture.get("contributingArchitectures") or [])]
     cards = []
     for item in filter(None, values):
@@ -74,9 +75,10 @@ def architecture_markup(analysis: dict) -> str:
             '<p class="oof-methodology-withheld">Deeper methodology is withheld because the available evidence does not justify a Parent Standard or Core Module.</p>'
             if item.get("methodologyDepth") == "Architecture" else ""
         )
+        role = "Candidate architecture — review required" if needs_review else f'{item.get("role") or ""} architecture'
         cards.append(
             '<article class="oof-incident-detail-architecture">'
-            f'<h3>{heading}</h3><p class="oof-detail-role">{text(item.get("role"))} architecture</p>'
+            f'<h3>{heading}</h3><p class="oof-detail-role">{text(role)}</p>'
             f'<p>{text(item.get("whyItMattersHere") or item.get("reasonForRelevance"))}</p>'
             f'<p><b>Governance focus:</b> {text(item.get("governanceFocus"))}</p>{methodology}</article>'
         )

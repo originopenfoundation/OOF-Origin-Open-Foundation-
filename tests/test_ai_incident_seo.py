@@ -5,12 +5,23 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import build_incident_detail, build_snapshot_markup, universal_intelligence_markup, related_index, related_incidents, related_markup
+from tools.build_ai_incident_pages import architecture_markup, build_incident_detail, build_snapshot_markup, universal_intelligence_markup, related_index, related_incidents, related_markup
 from tools.audit_ai_incident_seo import audit
 from tools.ai_incidents import FileIncidentRepository, public_incident_slug
 
 
 class IncidentSeoTests(unittest.TestCase):
+    def test_static_architecture_candidate_is_not_presented_as_confirmed(self):
+        candidate = {'role': 'Primary', 'label': 'Example architecture'}
+        analysis = {'analysisType': 'Automated', 'reviewStatus': 'Not reviewed',
+                    'architectureAnalysis': {'primaryArchitecture': candidate}}
+        page = architecture_markup(analysis)
+        self.assertIn('Candidate architecture', page)
+        self.assertIn('review required', page)
+        self.assertNotIn('Primary architecture', page)
+        analysis.update(analysisType='Manual', reviewStatus='Completed')
+        self.assertIn('Primary architecture', architecture_markup(analysis))
+
     def test_related_incidents_use_specific_shared_names_not_generic_architectures(self):
         base = {'id': 'OOF-AII-000001', 'organization': 'Example Corp', 'system': 'Example Model', 'title': 'First', 'summary': 'Example Corp used Example Model.'}
         same = {'id': 'OOF-AII-000002', 'organization': 'Example Corp', 'system': 'Example Model', 'title': 'Second', 'summary': 'Example Corp used Example Model.'}
