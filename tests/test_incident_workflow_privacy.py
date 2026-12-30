@@ -13,6 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class IncidentWorkflowPrivacyTests(unittest.TestCase):
+    def test_analysis_changes_trigger_public_rebuild(self):
+        workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
+        push_config = workflow.split('  push:', 1)[1].split('  workflow_dispatch:', 1)[0]
+        for path in ('tools/ai_incidents.py', 'tools/incident_intelligence_v2.py'):
+            self.assertIn(f"'{path}'", push_config)
+
     def test_public_summary_excludes_processing_and_review_diagnostics(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(ai_incidents, 'PUBLIC_ROOT', Path(directory)):
