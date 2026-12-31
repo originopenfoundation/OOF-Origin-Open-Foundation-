@@ -29,6 +29,12 @@ class IncidentWorkflowPrivacyTests(unittest.TestCase):
         for path in ('tools/ai_incidents.py', 'tools/incident_intelligence_v2.py'):
             self.assertIn(f"'{path}'", push_config)
 
+    def test_sync_refreshes_language_inventory_from_knowledge_registry(self):
+        workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
+        self.assertIn('actions/setup-node@v4', workflow)
+        self.assertEqual(workflow.count('node tools/build_lara_language_inventory.cjs'), 2)
+        self.assertIn('git add data/localization/lara-language-inventory.json', workflow)
+
     def test_public_summary_excludes_processing_and_review_diagnostics(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(ai_incidents, 'PUBLIC_ROOT', Path(directory)):

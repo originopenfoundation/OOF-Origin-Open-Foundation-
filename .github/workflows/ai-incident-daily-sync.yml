@@ -36,6 +36,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-ai-incidents.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install incident sync dependencies
         run: pip install -r requirements-ai-incidents.txt
       - name: Check incident feeds and reviewed candidates
@@ -72,6 +75,7 @@ jobs:
           python tools/build_ai_compatibility.py
           python tools/build_url_governance.py
           python tools/build_knowledge_infrastructure.py
+          node tools/build_lara_language_inventory.cjs
           python tools/validate_ai_compatibility.py --allow-visible-changes
           python tools/validate_url_governance.py
           python tools/validate_knowledge_infrastructure.py
@@ -92,6 +96,7 @@ jobs:
           git add ar/index.html de/index.html es/index.html fr/index.html hi/index.html it/index.html ja/index.html ko/index.html pt/index.html ru/index.html zh-cn/index.html zh-hk/index.html
           git add content/d/ai-agent-authority-verification.html content/d/ai-computational-efficiency-assessment.html content/d/ai-discovery-guides.html content/d/ai-governance-audit-evidence-validation.html content/d/autonomous-systems-governance.html content/d/workplace-qualification-authorization-verification.html
           git add data/knowledge
+          git add data/localization/lara-language-inventory.json
           if git diff --cached --quiet; then
             echo "No publishable incident data changes."
             exit 0
@@ -101,9 +106,10 @@ jobs:
           python tools/build_incident_release_manifest.py --verify
           git push
           python tools/build_knowledge_infrastructure.py
+          node tools/build_lara_language_inventory.cjs
           python tools/validate_knowledge_infrastructure.py
-          if ! git diff --quiet -- data/knowledge; then
-            git add data/knowledge
+          if ! git diff --quiet -- data/knowledge data/localization/lara-language-inventory.json; then
+            git add data/knowledge data/localization/lara-language-inventory.json
             git commit -m "Refresh OOF knowledge provenance"
             git pull --rebase --autostash origin main1
             python tools/build_incident_release_manifest.py --verify
