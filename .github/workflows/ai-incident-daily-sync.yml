@@ -97,12 +97,16 @@ jobs:
             exit 0
           fi
           git commit -m "Update OOF AI incident public data"
+          git pull --rebase --autostash origin main1
+          python tools/build_incident_release_manifest.py --verify
           git push
           python tools/build_knowledge_infrastructure.py
           python tools/validate_knowledge_infrastructure.py
           if ! git diff --quiet -- data/knowledge; then
             git add data/knowledge
             git commit -m "Refresh OOF knowledge provenance"
+            git pull --rebase --autostash origin main1
+            python tools/build_incident_release_manifest.py --verify
             git push
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

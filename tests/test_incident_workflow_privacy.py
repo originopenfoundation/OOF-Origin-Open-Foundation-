@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class IncidentWorkflowPrivacyTests(unittest.TestCase):
+    def test_publication_rebases_and_checks_release_before_each_push(self):
+        workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
+        publish = workflow.split('      - name: Commit changed public projections', 1)[1]
+        publish = publish.split('      - name: Request Pages build', 1)[0]
+        self.assertEqual(publish.count('git pull --rebase --autostash origin main1'), 2)
+        self.assertEqual(publish.count('python tools/build_incident_release_manifest.py --verify'), 2)
+        for segment in publish.split('git push')[:-1]:
+            self.assertLess(segment.rfind('git pull --rebase --autostash origin main1'),
+                            segment.rfind('python tools/build_incident_release_manifest.py --verify'))
+
     def test_analysis_changes_trigger_public_rebuild(self):
         workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
         push_config = workflow.split('  push:', 1)[1].split('  workflow_dispatch:', 1)[0]
