@@ -5,12 +5,19 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from tools.build_ai_incident_pages import architecture_markup, build_incident_detail, build_snapshot_markup, universal_intelligence_markup, related_index, related_incidents, related_markup
+from tools.build_ai_incident_pages import architecture_markup, build_incident_detail, build_snapshot_markup, category_markup, universal_intelligence_markup, related_index, related_incidents, related_markup
 from tools.audit_ai_incident_seo import audit
 from tools.ai_incidents import FileIncidentRepository, public_incident_slug
 
 
 class IncidentSeoTests(unittest.TestCase):
+    def test_category_disclosure_links_to_filter(self):
+        record = {'title': 'Ransomware affected a hospital', 'sources': [{'sourceId': 'one'}]}
+        page = category_markup(record)
+        self.assertIn('/ai-incidents/?category=IC03', page)
+        self.assertIn('not independently verified', page)
+        self.assertEqual(category_markup({'title': 'Unknown issue'}), '')
+
     def test_static_architecture_candidate_is_not_presented_as_confirmed(self):
         candidate = {'role': 'Primary', 'label': 'Example architecture'}
         analysis = {'analysisType': 'Automated', 'reviewStatus': 'Not reviewed',

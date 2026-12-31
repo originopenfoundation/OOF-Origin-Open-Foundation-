@@ -32,9 +32,11 @@ from openpyxl import load_workbook
 
 try:
     from tools.incident_analysis_storage import read_assessments
+    from tools.incident_categories import operational_category_candidates
     from tools.incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments
+    from incident_categories import operational_category_candidates
     from incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 
 
@@ -1483,6 +1485,7 @@ def _list_projection(record: dict) -> dict:
     failure = analysis.get("systemFailureClassification") or {}
     report = analysis.get("oofIncidentReport") or {}
     public_slug = public_incident_slug(record)
+    categories = operational_category_candidates(record)
     return {
         "id": record["id"],
         "slug": public_slug,
@@ -1495,6 +1498,7 @@ def _list_projection(record: dict) -> dict:
         "country": record.get("country") or "Location not specified",
         "countryCode": record.get("countryCode"),
         "industry": _normalized_public_field(record, "industry") or "Industry not specified",
+        "operationalCategories": categories,
         "system": _normalized_public_field(record, "system"),
         "severity": _public_severity(record),
         "source": {
@@ -1543,6 +1547,8 @@ def _list_projection(record: dict) -> dict:
             record.get("id"), record.get("title"), record.get("summary"), record.get("country"),
             _normalized_public_field(record, "system"), (primary or {}).get("label"),
             *(item.get("label") for item in architecture_analysis.get("contributingArchitectures", [])),
+            *(category['label'] for category in categories),
+            *(subcategory['label'] for category in categories for subcategory in category['subcategories']),
         )).casefold(),
         "detailUrl": f"/ai-incidents/incidents/{public_slug}/",
         "verifyUrl": f"/ai-incidents/verify/?incident={public_slug}",
@@ -1555,7 +1561,7 @@ def _search_projection(projection: dict) -> dict:
         key: projection.get(key)
         for key in (
             "id", "slug", "title", "eventType", "occurredAt", "reportedAt", "country",
-            "countryCode", "industry", "system", "severity", "source", "sourcePublishers", "primaryArchitecture",
+            "countryCode", "industry", "operationalCategories", "system", "severity", "source", "sourcePublishers", "primaryArchitecture",
             "contributingArchitectures", "architectureCount", "assessment", "governanceFocus",
             "governanceInsight", "systemFailure", "preventionPreview", "preventionFocus", "searchText", "detailUrl", "verifyUrl",
         )

@@ -11,6 +11,7 @@ on:
       - 'tools/build_ai_incident_pages.py'
       - 'tools/ai_incidents.py'
       - 'tools/incident_intelligence_v2.py'
+      - 'tools/incident_categories.py'
       - '.github/workflows/ai-incident-daily-sync.yml'
   workflow_dispatch:
 
@@ -55,7 +56,7 @@ jobs:
       - name: Validate incident records
         if: steps.intake.outcome == 'success'
         run: |
-          python -m unittest tests.test_incident_watch tests.test_nhtsa_crash_source tests.test_incident_source_metrics
+          python -m unittest tests.test_incident_watch tests.test_incident_categories tests.test_nhtsa_crash_source tests.test_incident_source_metrics
           python tools/incident_intelligence_v2.py build
           python tools/incident_intelligence_v2.py validate
           python tools/ai_incidents.py export

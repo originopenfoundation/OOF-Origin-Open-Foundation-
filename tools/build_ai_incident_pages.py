@@ -7,7 +7,7 @@ import argparse
 import html
 import json
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 import ai_incidents
 import build_ai_compatibility as discovery
@@ -53,6 +53,22 @@ def list_markup(title: str, values: list) -> str:
     if not values:
         return ""
     return f'<section><h2>{text(title)}</h2><ul>{"".join(f"<li>{text(value)}</li>" for value in values)}</ul></section>'
+
+
+def category_markup(record: dict) -> str:
+    categories = ai_incidents.operational_category_candidates(record)
+    if not categories:
+        return ''
+    entries = []
+    for category in categories:
+        href = '/ai-incidents/?category=' + category['id']
+        links = [f'<a href="/ai-incidents/?{text(urlencode({"category": category["id"], "subcategory": item["label"]}))}">{text(item["label"])}</a>'
+                 for item in category['subcategories']]
+        suffix = ': ' + ', '.join(links) if links else ''
+        entries.append(f'<li><a href="{href}">{text(category["label"])}</a>{suffix}</li>')
+    return ('<section><h2>Candidate operational areas</h2>'
+            '<p>These are automated source-language matches, not independently verified classifications. Review is required.</p>'
+            f'<ul>{"".join(entries)}</ul></section>')
 
 
 def architecture_markup(analysis: dict) -> str:
@@ -441,6 +457,7 @@ def build_incident_detail(record: dict, related: list[dict] | None = None, histo
 <nav class="oof-detail-breadcrumb" aria-label="Breadcrumb"><a href="/index.html">OOF®</a><span>/</span><a href="/ai-incidents/">AI Incident Map™</a><span>/</span><span aria-current="page">Incident record</span></nav>
 <header><p class="oof-incident-id">{text(record['id'])}</p><h1>{text(record['title'])}</h1><p class="oof-detail-lede">{text(record.get('summary') or 'No public summary is available.')}</p></header>
 <dl class="oof-incident-detail-facts"><div><dt>Event date</dt><dd>{text((record.get('occurredAt') or 'Unknown')[:10])}</dd></div><div><dt>Record reported date</dt><dd>{text((record.get('reportedAt') or 'Unknown')[:10])}</dd></div><div><dt>Record updated</dt><dd>{text((record.get('updatedAt') or 'Unknown')[:10])}</dd></div><div><dt>Country</dt><dd>{text(record.get('country') or 'Location not specified')}</dd></div><div><dt>Severity</dt><dd>{text(severity)}</dd></div><div><dt>Evidence status</dt><dd>{text((analysis.get('evidenceSnapshot') or {}).get('publicEvidenceStatus') or 'Evidence Insufficient')}</dd></div></dl>
+{category_markup(record)}
 <section class="oof-detail-disclosure"><h2>Assessment status</h2><p>{text(assessment_note)}</p><p>{text(public_limitation)}</p><p>{text(disclosure)}</p><p>{text(report.get('uncertaintyStatement'))}</p></section>
 {universal_intelligence_markup(record, analysis, normalized)}
 {report_markup(analysis)}

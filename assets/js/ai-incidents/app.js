@@ -441,7 +441,7 @@ function markCurrentView() {
 
 function requiresSearchProjection() {
   return ["critical", "stress-tests"].includes(view)
-    || ["q", "severity", "eventType", "analysisStatus", "reviewStatus", "evidenceStatus", "source", "country", "architecture", "dateFrom", "dateTo", "recordFrom", "recordTo", "lens", "domain", "component", "mechanism", "prevention", "saved"].some((key) => params.get(key));
+    || ["q", "severity", "eventType", "analysisStatus", "reviewStatus", "evidenceStatus", "source", "country", "architecture", "dateFrom", "dateTo", "recordFrom", "recordTo", "lens", "domain", "category", "subcategory", "component", "mechanism", "prevention", "saved"].some((key) => params.get(key));
 }
 
 async function renderRoute(result, mapData, aggregations, architectureLinks, signal) {
@@ -778,6 +778,24 @@ function wireFilters() {
   filtersWired = true;
   const form = document.getElementById("incident-filters");
   setFilterFormValues(form);
+  const categorySelect = form.elements.namedItem("category");
+  const subcategoryInput = form.elements.namedItem("subcategory");
+  const updateSubcategories = () => {
+    repository.search().then((data) => {
+      const currentCategory = categorySelect?.value || "";
+      const labels = new Set((data.items || []).flatMap((item) => (item.operationalCategories || [])
+        .filter((category) => !currentCategory || category.id === currentCategory)
+        .flatMap((category) => (category.subcategories || []).map((entry) => entry.label))));
+      const list = document.getElementById("incident-subcategories");
+      if (list) list.replaceChildren(...[...labels].sort().map((label) => {
+        const option = document.createElement("option");
+        option.value = label;
+        return option;
+      }));
+    }).catch((error) => console.warn("Candidate subcategories unavailable", error));
+  };
+  subcategoryInput?.addEventListener("focus", updateSubcategories);
+  categorySelect?.addEventListener("change", updateSubcategories);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = new URLSearchParams();
@@ -842,6 +860,13 @@ function applyFilters(items) {
     (item.sourcePublishers || [item.source?.publisher]).includes(params.get("source")));
   if (params.get("country")) result = result.filter((item) => item.countryCode === params.get("country"));
   if (params.get("domain")) result = result.filter((item) => (item.systemFailure?.domains || []).includes(params.get("domain")));
+  if (params.get("category")) result = result.filter((item) => (item.operationalCategories || []).some((category) => category.id === params.get("category")));
+  if (params.get("subcategory")) {
+    const subcategory = params.get("subcategory").trim().toLowerCase();
+    if (subcategory) result = result.filter((item) => (item.operationalCategories || []).some((category) =>
+      (!params.get("category") || category.id === params.get("category")) &&
+      (category.subcategories || []).some((entry) => entry.label.toLowerCase().includes(subcategory))));
+  }
   if (params.get("component")) result = result.filter((item) => (item.systemFailure?.components || []).includes(params.get("component")));
   if (params.get("mechanism")) result = result.filter((item) => (item.systemFailure?.candidateMechanisms || []).includes(params.get("mechanism")));
   if (params.get("prevention")) result = result.filter((item) => Boolean(item.preventionPreview?.conditionalIdeaAvailable) === (params.get("prevention") === "conditional"));
@@ -1099,6 +1124,10 @@ function createIncidentCard(incident, architectureLinks) {
     status.append(group);
   });
   headingBlock.append(status);
+  if (incident.operationalCategories?.length) {
+    const labels = incident.operationalCategories.map((category) => category.label).join(", ");
+    headingBlock.append(element("p", "oof-card-architecture-status", `Candidate areas: ${labels}. Source-language matches; review required.`));
+  }
   const additionalPublishers = (incident.sourcePublishers || []).filter((name) => name !== incident.source?.publisher);
   if (additionalPublishers.length) {
     headingBlock.append(element("p", "oof-card-architecture-status", `Additional cited source: ${additionalPublishers.join(", ")}. This does not establish independent corroboration.`));

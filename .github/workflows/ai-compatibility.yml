@@ -36,7 +36,7 @@ jobs:
         run: npx playwright test tests/browser/incident-assessment-report.spec.mjs --config=playwright.config.mjs
 
       - name: Verify incident sources, saved cases and map actions
-        run: npx playwright test tests/browser/incident-cards.spec.mjs --config=playwright.config.mjs --grep "additional source publisher|saved incidents persist|map bookmark help|recent record links|six incident intelligence layers|severity bars|public dashboard excludes|incident overview is available|all source publishers"
+        run: npx playwright test tests/browser/incident-cards.spec.mjs --config=playwright.config.mjs --grep "additional source publisher|saved incidents persist|map bookmark help|recent record links|six incident intelligence layers|severity bars|public dashboard excludes|incident overview is available|all source publishers|candidate area filters"
 
   validate:
     runs-on: ubuntu-latest
@@ -100,7 +100,7 @@ jobs:
           python tools/incident_intelligence_v2.py validate
 
       - name: Run incident intelligence tests
-        run: python -m unittest tests.test_ai_incidents tests.test_incident_card_summary tests.test_incident_historical_references tests.test_incident_protection_verification tests.test_incident_evidence_independence tests.test_incident_modernization tests.test_oecd_source_evidence tests.test_nhtsa_crash_source tests.test_incident_benchmark tests.test_verify_incident_publication
+        run: python -m unittest tests.test_ai_incidents tests.test_incident_categories tests.test_incident_card_summary tests.test_incident_historical_references tests.test_incident_protection_verification tests.test_incident_evidence_independence tests.test_incident_modernization tests.test_oecd_source_evidence tests.test_nhtsa_crash_source tests.test_incident_benchmark tests.test_verify_incident_publication
 
       - name: Test local applicability comparison
         run: node --test tests/local-applicability.test.mjs tests/assessment-report.test.mjs tests/site-search-worker.test.mjs

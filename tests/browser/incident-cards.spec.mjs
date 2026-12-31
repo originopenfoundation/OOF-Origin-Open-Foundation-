@@ -34,6 +34,20 @@ test('incident overview is available on regular and filtered cards', async ({pag
   await expect(page.locator('.oof-card-source-summary').first()).toContainText('Source-reported:');
 });
 
+test('candidate area filters use source-derived categories and preserve uncertainty', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/ai-incidents/?category=IC13');
+  await expect(page.locator('.oof-incident-row').first()).toContainText('Environment & Agriculture');
+  await expect(page.locator('.oof-incident-row').first()).toContainText('review required');
+  await expect(page.locator('select[name="category"]')).toHaveValue('IC13');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.goto('/ai-incidents/?category=IC03&subcategory=Ransomware');
+  await expect(page.locator('input[name="subcategory"]')).toHaveValue('Ransomware');
+  await expect(page.locator('.oof-incident-row').first()).toContainText(/ransomware/i);
+  await page.locator('input[name="subcategory"]').focus();
+  await expect(page.locator('#incident-subcategories option[value="Ransomware"]')).toHaveCount(1);
+});
+
 test('all source publishers are accessible on mobile without expanding the map', async ({page}) => {
   await page.setViewportSize({width: 320, height: 900});
   await page.goto('/ai-incidents/');
