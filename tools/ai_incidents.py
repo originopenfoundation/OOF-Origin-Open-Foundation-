@@ -33,20 +33,23 @@ from openpyxl import load_workbook
 try:
     from tools.incident_analysis_storage import read_assessments
     from tools.incident_categories import operational_category_candidates
+    from tools.incident_private_paths import private_state_root, require_private_state
     from tools.incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments
     from incident_categories import operational_category_candidates
+    from incident_private_paths import private_state_root, require_private_state
     from incident_intelligence_v2 import scenario_reconstruction, system_failure_classification
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data" / "ai-incidents"
+PRIVATE_ROOT = private_state_root(ROOT)
 PUBLIC_ROOT = DATA_ROOT / "public"
 STORE_PATH = DATA_ROOT / "incident-store.json"
-INBOX_PATH = DATA_ROOT / "manual-inbox.json"
-SYNC_STATE_PATH = DATA_ROOT / "sync-state.json"
-CANDIDATE_QUEUE_PATH = DATA_ROOT / "candidate-queue.json"
+INBOX_PATH = PRIVATE_ROOT / "manual-inbox.json"
+SYNC_STATE_PATH = PRIVATE_ROOT / "sync-state.json"
+CANDIDATE_QUEUE_PATH = PRIVATE_ROOT / "candidate-queue.json"
 ARCHITECTURE_REGISTRY = ROOT / "data" / "oof-architecture-registry.json"
 ANALYSIS_STORE_PATH = DATA_ROOT / "analysis-store.json"
 SOURCE_CLARIFICATIONS_PATH = DATA_ROOT / "source-clarifications.json"
@@ -2104,6 +2107,8 @@ def main() -> int:
     parser.add_argument("--evidence-url")
     parser.add_argument("--confirm-distinct", action="store_true", help="Reviewer confirms a flagged possible match is a different incident")
     args = parser.parse_args()
+    if args.command in {'record-identity-lead', 'review-source', 'sync-diddled-review', 'sync', 'export'}:
+        require_private_state(ROOT)
     repository = FileIncidentRepository()
     if args.command == "record-identity-lead":
         if not all((args.source_id, args.related_incident, args.evidence_url, args.reason)):

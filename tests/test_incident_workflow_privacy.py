@@ -13,6 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class IncidentWorkflowPrivacyTests(unittest.TestCase):
+    def test_processing_state_is_not_tracked_in_the_public_site(self):
+        names = ('candidate-queue.json', 'sync-state.json', 'manual-inbox.json',
+                 'human-review-queue.json', 'knowledge-reassessment-state.json')
+        paths = [f'data/ai-incidents/{name}' for name in names]
+        result = subprocess.run(['git', 'ls-files', '--', *paths], cwd=ROOT,
+                                check=True, capture_output=True, text=True)
+        self.assertEqual(result.stdout.strip(), '', 'Private processing state is tracked publicly')
+
+    def test_private_state_is_prepared_before_publication_and_promoted_after(self):
+        workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
+        self.assertIn('OOF_INCIDENT_PRIVATE_ROOT=$RUNNER_TEMP/oof-private-state/data/ai-incidents', workflow)
+        self.assertIn("ls-remote --heads origin 'refs/heads/prepared/*'", workflow)
+        publish = workflow.split('      - name: Commit changed public projections', 1)[1]
+        publish = publish.split('      - name: Request Pages build', 1)[0]
+        self.assertLess(publish.index('HEAD:refs/heads/prepared/$GITHUB_RUN_ID'), publish.index('git push\n'))
+        self.assertGreater(publish.rindex('promote_private\n'), publish.rindex('git push\n'))
+
     def test_publication_rebases_and_checks_release_before_each_push(self):
         workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
         publish = workflow.split('      - name: Commit changed public projections', 1)[1]

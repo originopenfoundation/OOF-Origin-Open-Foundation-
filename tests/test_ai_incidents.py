@@ -42,6 +42,8 @@ def record(source_id="source-1", title="Test incident"):
 
 class IncidentDomainTests(unittest.TestCase):
     def test_queue_identifiers_are_unique_and_match_reserved_sources(self):
+        if not incidents.CANDIDATE_QUEUE_PATH.is_file():
+            self.skipTest('Private processing state is unavailable in this read-only checkout')
         queued = incidents.read_json(incidents.CANDIDATE_QUEUE_PATH, {})['candidates']
         seen = set()
         for item in queued:
@@ -455,7 +457,7 @@ class IncidentDomainTests(unittest.TestCase):
         sleep.assert_not_called()
 
     def test_sync_entrypoint_fails_when_any_source_fails(self):
-        with mock.patch.object(sys, 'argv', ['ai_incidents.py', 'sync']), mock.patch.object(incidents, 'sync', return_value={'sourceErrors': [{'source': 'AIID'}]}), mock.patch('builtins.print'):
+        with mock.patch.object(sys, 'argv', ['ai_incidents.py', 'sync']), mock.patch.object(incidents, 'require_private_state'), mock.patch.object(incidents, 'sync', return_value={'sourceErrors': [{'source': 'AIID'}]}), mock.patch('builtins.print'):
             self.assertEqual(incidents.main(), 1)
 
     def test_production_sync_generates_incident_pages_before_discovery(self):

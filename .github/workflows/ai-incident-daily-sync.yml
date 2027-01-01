@@ -6,12 +6,11 @@ on:
   push:
     branches: [main1]
     paths:
-      - 'data/ai-incidents/manual-inbox.json'
-      - 'data/ai-incidents/candidate-queue.json'
       - 'tools/build_ai_incident_pages.py'
       - 'tools/ai_incidents.py'
       - 'tools/incident_intelligence_v2.py'
       - 'tools/incident_categories.py'
+      - 'tools/incident_private_paths.py'
       - '.github/workflows/ai-incident-daily-sync.yml'
   workflow_dispatch:
 
@@ -39,6 +38,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Load protected incident processing state
+        id: private_state
+        env:
+          PRIVATE_STATE_KEY: ${{ secrets.OOF_INCIDENT_PRIVATE_STATE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$PRIVATE_STATE_KEY"
+          umask 077
+          printf '%s\n' "$PRIVATE_STATE_KEY" > "$RUNNER_TEMP/oof-state-key"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/oof-known-hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/oof-state-key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/oof-known-hosts"
+          git clone --quiet --branch main git@github.com:samuelmalicky2-collab/oof-ai-incident-private-state.git "$RUNNER_TEMP/oof-private-state"
+          if test -n "$(git -C "$RUNNER_TEMP/oof-private-state" ls-remote --heads origin 'refs/heads/prepared/*')"; then
+            echo 'An unresolved private-state publication requires recovery before another sync.' >&2
+            exit 1
+          fi
+          echo "OOF_INCIDENT_PRIVATE_ROOT=$RUNNER_TEMP/oof-private-state/data/ai-incidents" >> "$GITHUB_ENV"
+          echo "GIT_SSH_COMMAND=$GIT_SSH_COMMAND" >> "$GITHUB_ENV"
       - name: Install incident sync dependencies
         run: pip install -r requirements-ai-incidents.txt
       - name: Check incident feeds and reviewed candidates
@@ -59,7 +76,7 @@ jobs:
       - name: Validate incident records
         if: steps.intake.outcome == 'success'
         run: |
-          python -m unittest tests.test_incident_watch tests.test_incident_categories tests.test_nhtsa_crash_source tests.test_incident_source_metrics
+          python -m unittest tests.test_incident_private_paths tests.test_incident_private_transaction tests.test_incident_watch tests.test_incident_categories tests.test_nhtsa_crash_source tests.test_incident_source_metrics
           python tools/incident_intelligence_v2.py build
           python tools/incident_intelligence_v2.py validate
           python tools/ai_incidents.py export
@@ -87,8 +104,25 @@ jobs:
         if: steps.intake.outcome == 'success'
         id: publish
         run: |
+          set -euo pipefail
           git config user.name "OOF Incident Sync"
           git config user.email "actions@users.noreply.github.com"
+          private_repo="$RUNNER_TEMP/oof-private-state"
+          git -C "$private_repo" config user.name "OOF Incident Sync"
+          git -C "$private_repo" config user.email "actions@users.noreply.github.com"
+          git -C "$private_repo" add -- data/ai-incidents/candidate-queue.json data/ai-incidents/sync-state.json data/ai-incidents/human-review-queue.json data/ai-incidents/manual-inbox.json data/ai-incidents/knowledge-reassessment-state.json
+          private_prepared=false
+          if ! git -C "$private_repo" diff --cached --quiet; then
+            git -C "$private_repo" commit -m "Prepare incident processing state for run $GITHUB_RUN_ID"
+            git -C "$private_repo" push origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
+            private_prepared=true
+          fi
+          promote_private() {
+            if [ "$private_prepared" = true ]; then
+              git -C "$private_repo" push origin HEAD:refs/heads/main
+              git -C "$private_repo" push origin ":refs/heads/prepared/$GITHUB_RUN_ID"
+            fi
+          }
           git add data/ai-incidents ai-incidents sitemap.xml search-index.json llms.txt llms-full.txt ':(exclude)data/ai-incidents/*audit*'
           git add data/oof-site-knowledge-graph.json data/oof-typed-relationships.json
           git add data/oof-url-registry.json
@@ -99,6 +133,7 @@ jobs:
           git add data/localization/lara-language-inventory.json
           if git diff --cached --quiet; then
             echo "No publishable incident data changes."
+            promote_private
             exit 0
           fi
           git commit -m "Update OOF AI incident public data"
@@ -115,7 +150,20 @@ jobs:
             python tools/build_incident_release_manifest.py --verify
             git push
           fi
+          promote_private
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Preserve protected state after an interrupted sync
+        if: failure() && steps.private_state.outcome == 'success'
+        run: |
+          set -euo pipefail
+          private_repo="$RUNNER_TEMP/oof-private-state"
+          git -C "$private_repo" config user.name "OOF Incident Sync"
+          git -C "$private_repo" config user.email "actions@users.noreply.github.com"
+          git -C "$private_repo" add -- data/ai-incidents/candidate-queue.json data/ai-incidents/sync-state.json data/ai-incidents/human-review-queue.json data/ai-incidents/manual-inbox.json data/ai-incidents/knowledge-reassessment-state.json
+          if ! git -C "$private_repo" diff --cached --quiet; then
+            git -C "$private_repo" commit -m "Preserve interrupted incident sync $GITHUB_RUN_ID"
+            git -C "$private_repo" push origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
+          fi
       - name: Request Pages build for incident release
         if: steps.publish.outputs.changed == 'true'
         env:

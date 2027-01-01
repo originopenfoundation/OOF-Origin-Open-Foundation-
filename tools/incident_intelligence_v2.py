@@ -21,18 +21,21 @@ from urllib.parse import urlparse
 
 try:
     from tools.incident_analysis_storage import read_assessments, write_assessments
+    from tools.incident_private_paths import private_state_root, require_private_state
     from tools.incident_relevance import classify_relevance
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments, write_assessments
+    from incident_private_paths import private_state_root, require_private_state
     from incident_relevance import classify_relevance
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data" / "ai-incidents"
+PRIVATE_ROOT = private_state_root(ROOT)
 STORE_PATH = DATA_ROOT / "incident-store.json"
 ANALYSIS_PATH = DATA_ROOT / "analysis-store.json"
-KNOWLEDGE_SNAPSHOT_PATH = DATA_ROOT / "knowledge-reassessment-state.json"
-REVIEW_QUEUE_PATH = DATA_ROOT / "human-review-queue.json"
+KNOWLEDGE_SNAPSHOT_PATH = PRIVATE_ROOT / "knowledge-reassessment-state.json"
+REVIEW_QUEUE_PATH = PRIVATE_ROOT / "human-review-queue.json"
 KNOWLEDGE_ROOT = ROOT / "data" / "knowledge"
 ENGINE_VERSION = "3.4.6"
 QUALITY_GATE_VERSION = "OOF-AII-QG-3.4.5.5"
@@ -1552,6 +1555,7 @@ def main() -> int:
     parser.add_argument("command", choices=("build", "validate"))
     args = parser.parse_args()
     if args.command == "build":
+        require_private_state(ROOT)
         print(json.dumps(build(), indent=2))
     else:
         historical_reviews = []

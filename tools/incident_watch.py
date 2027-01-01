@@ -137,6 +137,7 @@ def check():
 
 
 if __name__ == '__main__':
+    ai.require_private_state(ai.ROOT)
     reasons = check()
     print(', '.join(reasons) or 'No new source IDs or ready candidates')
     if os.getenv('GITHUB_OUTPUT'):
