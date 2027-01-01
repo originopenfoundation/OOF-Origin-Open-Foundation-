@@ -460,6 +460,14 @@ class IncidentDomainTests(unittest.TestCase):
         with mock.patch.object(sys, 'argv', ['ai_incidents.py', 'sync']), mock.patch.object(incidents, 'require_private_state'), mock.patch.object(incidents, 'sync', return_value={'sourceErrors': [{'source': 'AIID'}]}), mock.patch('builtins.print'):
             self.assertEqual(incidents.main(), 1)
 
+    def test_sync_refuses_to_run_without_private_state(self):
+        with mock.patch.object(sys, 'argv', ['ai_incidents.py', 'sync']), \
+             mock.patch.object(incidents, 'require_private_state', side_effect=RuntimeError('Private state unavailable')), \
+             mock.patch.object(incidents, 'sync') as sync:
+            with self.assertRaises(RuntimeError):
+                incidents.main()
+            sync.assert_not_called()
+
     def test_production_sync_generates_incident_pages_before_discovery(self):
         workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
         self.assertIn('schedule:', workflow)
