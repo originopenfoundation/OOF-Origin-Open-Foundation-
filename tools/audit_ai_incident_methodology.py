@@ -11,10 +11,10 @@ import incident_intelligence_v2 as engine
 
 
 ROOT = Path(__file__).resolve().parents[1]
-JSON_REPORT = ROOT / "data" / "ai-incidents" / "methodological-accuracy-audit.json"
-MARKDOWN_REPORT = ROOT / "docs" / "AI_INCIDENT_KNOWLEDGE_LAYER_METHODOLOGICAL_ACCURACY.md"
-STAGE_A_JSON_REPORT = ROOT / "data" / "ai-incidents" / "v3-2-stage-a-capability-audit.json"
-STAGE_A_REPORT = ROOT / "docs" / "AI_INCIDENT_V3_2_STAGE_A_IMPLEMENTATION_CAPABILITY_AUDIT.md"
+JSON_REPORT = engine.PRIVATE_ROOT / "methodological-accuracy-audit.json"
+MARKDOWN_REPORT = engine.PRIVATE_ROOT / "AI_INCIDENT_KNOWLEDGE_LAYER_METHODOLOGICAL_ACCURACY.md"
+STAGE_A_JSON_REPORT = engine.PRIVATE_ROOT / "v3-2-stage-a-capability-audit.json"
+STAGE_A_REPORT = engine.PRIVATE_ROOT / "AI_INCIDENT_V3_2_STAGE_A_IMPLEMENTATION_CAPABILITY_AUDIT.md"
 
 
 def load_records() -> dict[str, dict]:

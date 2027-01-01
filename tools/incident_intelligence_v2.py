@@ -1349,7 +1349,10 @@ def build(
         "architectureSignatures": knowledge.signatures,
         "assessedAt": snapshot_assessed_at,
     })
-    report_path = backfill_report_path or analysis_path.with_name("v3-backfill-report.json")
+    report_path = backfill_report_path or (
+        PRIVATE_ROOT / "v3-backfill-report.json" if analysis_path == ANALYSIS_PATH
+        else analysis_path.with_name("v3-backfill-report.json")
+    )
     if created or failures or not report_path.exists():
         write_json(report_path, {
             "schemaVersion": "3.0",

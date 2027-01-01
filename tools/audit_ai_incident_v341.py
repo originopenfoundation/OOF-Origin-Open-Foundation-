@@ -11,15 +11,17 @@ from pathlib import Path
 
 try:
     from tools.incident_analysis_storage import read_assessments
+    from tools.incident_private_paths import private_state_root
 except ModuleNotFoundError:
     from incident_analysis_storage import read_assessments
+    from incident_private_paths import private_state_root
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "ai-incidents"
 PUBLIC = DATA / "public"
-REPORT = DATA / "v3-4-1-production-audit.json"
-MARKDOWN = ROOT / "docs" / "AI_INCIDENT_V3_4_1_PRODUCTION_REMEDIATION_AUDIT.md"
+REPORT = private_state_root(ROOT) / "v3-4-1-production-audit.json"
+MARKDOWN = private_state_root(ROOT) / "AI_INCIDENT_V3_4_1_PRODUCTION_REMEDIATION_AUDIT.md"
 NOISE = re.compile(r"\b(?:how|involving)\s+(?:yes|no|been|including|while|without|otherwise|previously|whether)\b", re.I)
 
 

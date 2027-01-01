@@ -15,8 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 class IncidentWorkflowPrivacyTests(unittest.TestCase):
     def test_processing_state_is_not_tracked_in_the_public_site(self):
         names = ('candidate-queue.json', 'sync-state.json', 'manual-inbox.json',
-                 'human-review-queue.json', 'knowledge-reassessment-state.json')
+                 'human-review-queue.json', 'knowledge-reassessment-state.json',
+                 'historical-reference-review.json', 'v3-backfill-report.json',
+                 'methodological-accuracy-audit.json', 'v3-2-stage-a-capability-audit.json',
+                 'v3-4-1-production-audit.json')
         paths = [f'data/ai-incidents/{name}' for name in names]
+        paths.extend(('docs/AI_INCIDENT_KNOWLEDGE_LAYER_METHODOLOGICAL_ACCURACY.md',
+                      'docs/AI_INCIDENT_V3_2_STAGE_A_IMPLEMENTATION_CAPABILITY_AUDIT.md',
+                      'docs/AI_INCIDENT_V3_4_1_PRODUCTION_REMEDIATION_AUDIT.md'))
         result = subprocess.run(['git', 'ls-files', '--', *paths], cwd=ROOT,
                                 check=True, capture_output=True, text=True)
         self.assertEqual(result.stdout.strip(), '', 'Private processing state is tracked publicly')

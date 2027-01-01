@@ -20,7 +20,7 @@ def main():
         'validationErrors': errors,
         'result': 'FAIL' if errors else 'PASS_WITH_HISTORICAL_REVIEW_REQUIRED',
     }
-    engine.write_json(engine.DATA_ROOT / 'historical-reference-review.json', report)
+    engine.write_json(engine.PRIVATE_ROOT / 'historical-reference-review.json', report)
     print(report['result'], 'retained:', len(reviews), 'errors:', len(errors))
     return 1 if errors else 0
 
