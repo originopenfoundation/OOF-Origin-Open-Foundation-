@@ -20,6 +20,7 @@ from update_global_interest_heat_map import (  # noqa: E402
     classify,
     classify_legacy,
     classify_month_relative,
+    country_names,
     observation_window,
     public_payload,
     request_json,
@@ -147,6 +148,12 @@ class GlobalInterestHeatMapTests(unittest.TestCase):
         self.assertEqual(resolve_iso("Slovakia", names), "SK")
         self.assertIsNone(resolve_iso("AQ", names))
         self.assertIsNone(resolve_iso("Antarctica", names))
+
+    def test_bundled_country_names_cover_cloudflare_labels(self) -> None:
+        names = country_names()
+        for label, iso in [('Singapore', 'SG'), ('China', 'CN'), ('Slovakia', 'SK'),
+                           ('United States', 'US'), ('Korea, South', 'KR')]:
+            self.assertEqual(resolve_iso(label, names), iso)
 
     def test_fewer_than_three_visits_is_insufficient(self) -> None:
         public, internal = self.classify_one(distributed("AA", [1, 1], spacing=3))

@@ -127,7 +127,7 @@ def country_names(path: Path = COUNTRY_GEOMETRY) -> dict[str, str]:
                 names[str(props[key]).strip().casefold()] = iso
     if not names:
         raise ValueError('Bundled country metadata is unavailable')
-    names.update({'korea, south': 'KR', 'united states of america': 'US'})
+    names.update({'korea, south': 'KR', 'united states': 'US', 'united states of america': 'US'})
     return names
 
 

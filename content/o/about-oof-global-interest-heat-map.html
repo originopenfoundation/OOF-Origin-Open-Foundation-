@@ -84,8 +84,9 @@
 <section class="container">
 <div class="oof-warning3">
 <h1 id="classification-methodology" data-oof-section-id="true" role="heading" aria-level="2">Classification Methodology</h1>
-<p>Algorithm version 4 uses the latest seven complete UTC calendar days. The start is inclusive, the end is exclusive, and the current incomplete day is excluded. Daily aggregate rows returned by the source are summed for each country; a day without a returned row contributes no recorded activity. Source failures do not create a zero-activity dataset.</p>
-<p>Each classification is derived from the average daily aggregate activity over that period without rounding. This is a raw activity indicator, not a population-adjusted score or a count of people. The separate quality-adjusted view remains unavailable until a defensible method is verified.</p>
+<p>Where the dual-period dataset is available, the default view uses the latest fourteen complete UTC calendar days. The view named All Time is currently limited to the latest thirty complete UTC days; it is not the lifetime history of the website. Both start dates are inclusive, the end dates are exclusive, and the current incomplete day is excluded.</p>
+<p>The recent classification uses average daily aggregate activity. The thirty-day view uses a provisional relative distribution of aggregate traffic by country, including unresolved country activity in its denominator. A country's category can fall when its share decreases even if its own activity rises. These classifications are raw activity indicators, not population-adjusted scores or counts of people. The separate quality-adjusted view remains unavailable until a defensible method is verified.</p>
+<p>Older algorithm version 4 datasets use seven complete UTC days and may remain displayed until a successful refresh. A day without a returned source row contributes no recorded activity; source failures do not create a zero-activity dataset.</p>
 <p>Older published datasets may temporarily retain the previous classification method until a successful refresh; the map displays the actual observation window and warns when data is stale.</p>
 </div>
 <section class="viewbor"></section>
