@@ -11,6 +11,8 @@ on:
       - 'tools/incident_intelligence_v2.py'
       - 'tools/incident_categories.py'
       - 'tools/incident_private_paths.py'
+      - 'tools/validate_public_incident_review_fields.py'
+      - 'tests/test_validate_public_incident_review_fields.py'
       - '.github/workflows/ai-incident-daily-sync.yml'
   workflow_dispatch:
 
@@ -92,6 +94,8 @@ jobs:
             exit 1
           fi
           python tools/incident_intelligence_v2.py validate
+          python -m unittest tests.test_validate_public_incident_review_fields
+          python tools/validate_public_incident_review_fields.py
           python tools/ai_incidents.py export
           python tools/ai_incidents.py validate
           if ! python tools/run_incident_ci_audits.py incident > "$RUNNER_TEMP/oof-incident-audits.log" 2>&1; then
@@ -157,6 +161,7 @@ jobs:
           fi
           git commit -m "Update OOF AI incident public data"
           git pull --rebase --autostash origin main1
+          python tools/validate_public_incident_review_fields.py
           python tools/build_incident_release_manifest.py --verify
           git push
           python tools/build_knowledge_infrastructure.py
@@ -166,6 +171,7 @@ jobs:
             git add data/knowledge data/localization/lara-language-inventory.json
             git commit -m "Refresh OOF knowledge provenance"
             git pull --rebase --autostash origin main1
+            python tools/validate_public_incident_review_fields.py
             python tools/build_incident_release_manifest.py --verify
             git push
           fi
