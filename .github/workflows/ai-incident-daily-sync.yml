@@ -60,7 +60,11 @@ jobs:
         run: pip install -r requirements-ai-incidents.txt
       - name: Check incident feeds and reviewed candidates
         id: watch
-        run: python tools/incident_watch.py
+        run: |
+          if ! python tools/incident_watch.py > "$RUNNER_TEMP/oof-watch.log" 2>&1; then
+            echo '::error::Incident feed check failed; internal diagnostics are not published.'
+            exit 1
+          fi
       - name: Build Architecture Index registry
         if: steps.watch.outputs.sync == 'true' || github.event_name != 'schedule'
         run: |
@@ -72,17 +76,32 @@ jobs:
         if: steps.watch.outputs.sync == 'true' || github.event_name != 'schedule'
         run: |
           python -c "from tools.incident_analysis_storage import recover_interrupted_write; from pathlib import Path; recover_interrupted_write(Path('data/ai-incidents/analysis-store.json'))"
-          python tools/ai_incidents.py sync
+          if ! python tools/ai_incidents.py sync > "$RUNNER_TEMP/oof-sync.log" 2>&1; then
+            echo '::error::Incident synchronization failed; internal diagnostics are not published.'
+            exit 1
+          fi
       - name: Validate incident records
         if: steps.intake.outcome == 'success'
         run: |
-          python -m unittest tests.test_incident_private_paths tests.test_incident_private_transaction tests.test_incident_watch tests.test_incident_categories tests.test_nhtsa_crash_source tests.test_incident_source_metrics
-          python tools/incident_intelligence_v2.py build
+          if ! python -m unittest tests.test_incident_private_paths tests.test_incident_private_transaction tests.test_incident_watch tests.test_incident_categories tests.test_nhtsa_crash_source tests.test_incident_source_metrics > "$RUNNER_TEMP/oof-private-tests.log" 2>&1; then
+            echo '::error::Incident state checks failed; internal diagnostics are not published.'
+            exit 1
+          fi
+          if ! python tools/incident_intelligence_v2.py build > "$RUNNER_TEMP/oof-analysis.log" 2>&1; then
+            echo '::error::Incident analysis failed; internal diagnostics are not published.'
+            exit 1
+          fi
           python tools/incident_intelligence_v2.py validate
           python tools/ai_incidents.py export
           python tools/ai_incidents.py validate
-          python tools/run_incident_ci_audits.py incident
-          python -m unittest tests.test_ai_incidents tests.test_incident_storage_capacity tests.test_incident_relevance tests.test_incident_recognition_reference tests.test_ai_metadata_escaping tests.test_oecd_source_evidence tests.test_incident_evidence_independence tests.test_verify_incident_publication tests.test_incident_workflow_privacy
+          if ! python tools/run_incident_ci_audits.py incident > "$RUNNER_TEMP/oof-incident-audits.log" 2>&1; then
+            echo '::error::Incident audit checks failed; internal diagnostics are not published.'
+            exit 1
+          fi
+          if ! python -m unittest tests.test_ai_incidents tests.test_incident_storage_capacity tests.test_incident_relevance tests.test_incident_recognition_reference tests.test_ai_metadata_escaping tests.test_oecd_source_evidence tests.test_incident_evidence_independence tests.test_verify_incident_publication tests.test_incident_workflow_privacy > "$RUNNER_TEMP/oof-incident-tests.log" 2>&1; then
+            echo '::error::Incident regression checks failed; internal diagnostics are not published.'
+            exit 1
+          fi
       - name: Rebuild public incident pages and discovery metadata
         if: steps.intake.outcome == 'success'
         run: |
@@ -113,14 +132,14 @@ jobs:
           git -C "$private_repo" add -- data/ai-incidents/candidate-queue.json data/ai-incidents/sync-state.json data/ai-incidents/human-review-queue.json data/ai-incidents/manual-inbox.json data/ai-incidents/knowledge-reassessment-state.json
           private_prepared=false
           if ! git -C "$private_repo" diff --cached --quiet; then
-            git -C "$private_repo" commit -m "Prepare incident processing state for run $GITHUB_RUN_ID"
-            git -C "$private_repo" push origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
+            git -C "$private_repo" commit --quiet -m "Prepare incident processing state for run $GITHUB_RUN_ID"
+            git -C "$private_repo" push --quiet origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
             private_prepared=true
           fi
           promote_private() {
             if [ "$private_prepared" = true ]; then
-              git -C "$private_repo" push origin HEAD:refs/heads/main
-              git -C "$private_repo" push origin ":refs/heads/prepared/$GITHUB_RUN_ID"
+              git -C "$private_repo" push --quiet origin HEAD:refs/heads/main
+              git -C "$private_repo" push --quiet origin ":refs/heads/prepared/$GITHUB_RUN_ID"
             fi
           }
           git add data/ai-incidents ai-incidents sitemap.xml search-index.json llms.txt llms-full.txt ':(exclude)data/ai-incidents/*audit*'
@@ -161,8 +180,8 @@ jobs:
           git -C "$private_repo" config user.email "actions@users.noreply.github.com"
           git -C "$private_repo" add -- data/ai-incidents/candidate-queue.json data/ai-incidents/sync-state.json data/ai-incidents/human-review-queue.json data/ai-incidents/manual-inbox.json data/ai-incidents/knowledge-reassessment-state.json
           if ! git -C "$private_repo" diff --cached --quiet; then
-            git -C "$private_repo" commit -m "Preserve interrupted incident sync $GITHUB_RUN_ID"
-            git -C "$private_repo" push origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
+            git -C "$private_repo" commit --quiet -m "Preserve interrupted incident sync $GITHUB_RUN_ID"
+            git -C "$private_repo" push --quiet origin "HEAD:refs/heads/prepared/$GITHUB_RUN_ID"
           fi
       - name: Request Pages build for incident release
         if: steps.publish.outputs.changed == 'true'

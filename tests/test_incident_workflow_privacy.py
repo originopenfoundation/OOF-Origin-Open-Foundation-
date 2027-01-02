@@ -36,6 +36,12 @@ class IncidentWorkflowPrivacyTests(unittest.TestCase):
         self.assertLess(publish.index('HEAD:refs/heads/prepared/$GITHUB_RUN_ID'), publish.index('git push\n'))
         self.assertGreater(publish.rindex('promote_private\n'), publish.rindex('git push\n'))
 
+    def test_internal_sync_diagnostics_are_not_printed_to_public_logs(self):
+        workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
+        for output in ('oof-watch.log', 'oof-sync.log', 'oof-analysis.log',
+                       'oof-incident-audits.log', 'oof-incident-tests.log'):
+            self.assertIn(f'$RUNNER_TEMP/{output}', workflow)
+
     def test_publication_rebases_and_checks_release_before_each_push(self):
         workflow = (ROOT / '.github/workflows/ai-incident-daily-sync.yml').read_text(encoding='utf-8')
         publish = workflow.split('      - name: Commit changed public projections', 1)[1]
