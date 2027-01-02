@@ -16,6 +16,7 @@ class IncidentWorkflowPrivacyTests(unittest.TestCase):
     def test_processing_state_is_not_tracked_in_the_public_site(self):
         names = ('candidate-queue.json', 'sync-state.json', 'manual-inbox.json',
                  'human-review-queue.json', 'knowledge-reassessment-state.json',
+                 'analysis-store.json',
                  'historical-reference-review.json', 'v3-backfill-report.json',
                  'methodological-accuracy-audit.json', 'v3-2-stage-a-capability-audit.json',
                  'v3-4-1-production-audit.json')
