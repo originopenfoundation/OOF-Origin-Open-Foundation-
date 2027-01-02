@@ -58,6 +58,33 @@ async function mockDataset(page, overrides = {}) {
   }));
 }
 
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  test(`14-day and explicitly limited 30-day views switch at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const recent = [{ iso: 'CN', status: 'emerging' }];
+    const monthly = [{ iso: 'US', status: 'high' }];
+    const raw = { ...dataset.trafficViews.raw, periods: {
+      recent: { windowStart: '2026-09-16T00:00:00Z', windowEnd: '2026-09-30T00:00:00Z', countries: recent },
+      allTime: { windowStart: '2026-08-31T00:00:00Z', windowEnd: '2026-09-30T00:00:00Z', countries: monthly }
+    }};
+    await mockDataset(page, { algorithmVersion: '5.0', windowStart: '2026-09-16T00:00:00Z',
+      windowEnd: '2026-09-30T00:00:00Z', countries: recent,
+      trafficViews: { ...dataset.trafficViews, raw } });
+    await page.goto('/global-interest-heat-map.html');
+    await expect(page.getByRole('button', { name: 'Last 14 Days' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#global-interest-window')).toContainText('Rolling 14 days');
+    await page.getByRole('button', { name: 'All Time', exact: true }).click();
+    await expect(page.locator('#global-interest-period-limitation')).toBeVisible();
+    await expect(page.locator('#global-interest-period-limitation')).toContainText('not the full lifetime history');
+    await expect(page.locator('#global-interest-window')).toContainText('Rolling 30 days');
+    await expect(page.locator('#global-interest-country-list')).toContainText('USA');
+    await page.getByRole('button', { name: 'Last 14 Days' }).click();
+    await expect(page.locator('#global-interest-period-limitation')).toBeHidden();
+    await expect(page.locator('#global-interest-country-list')).toContainText('China');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  });
+}
+
 test("country card only appears after selection and hides on reset", async ({ page }) => {
   await mockDataset(page);
   await page.goto("/global-interest-heat-map.html");

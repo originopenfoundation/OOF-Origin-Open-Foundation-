@@ -50,16 +50,21 @@ def validate(path: Path) -> dict:
         "windowStart", "windowEnd", "generatedAt", "lastCheckedAt",
         "lastSuccessfulCloudflareRetrievalAt", "lastSuccessfulDatasetGenerationAt", "lastSuccessfulDatasetPublicationAt",
     ):
-        if field == "lastSuccessfulDatasetPublicationAt" and payload[field] is None and payload.get("algorithmVersion") == "4.0":
+        if field == "lastSuccessfulDatasetPublicationAt" and payload[field] is None and payload.get("algorithmVersion") in {"4.0", "5.0"}:
             continue
         parse_timestamp(payload[field], field)
-    if payload["schemaVersion"] != "1.3" or payload["algorithmVersion"] not in {"3.2", "4.0"}:
+    if payload["schemaVersion"] != "1.3" or payload["algorithmVersion"] not in {"3.2", "4.0", "5.0"}:
         raise ValueError("Unsupported Global Interest Heat Map schema or algorithm version")
     if payload["algorithmVersion"] == "4.0":
         start = parse_timestamp(payload["windowStart"], "windowStart").astimezone(timezone.utc)
         end = parse_timestamp(payload["windowEnd"], "windowEnd").astimezone(timezone.utc)
         if end - start != timedelta(days=7) or any((start.hour, start.minute, start.second, end.hour, end.minute, end.second)):
             raise ValueError("The observation window must contain seven complete UTC days")
+    if payload["algorithmVersion"] == "5.0":
+        start = parse_timestamp(payload["windowStart"], "windowStart").astimezone(timezone.utc)
+        end = parse_timestamp(payload["windowEnd"], "windowEnd").astimezone(timezone.utc)
+        if end - start != timedelta(days=14) or any((start.hour, start.minute, start.second, end.hour, end.minute, end.second)):
+            raise ValueError("Recent observation must contain fourteen complete UTC days")
     if not re.fullmatch(r"[a-f0-9]{64}", str(payload["dataRevision"])):
         raise ValueError("dataRevision must be a SHA-256 value")
     if payload["source"] != "Cloudflare Web Analytics":
@@ -76,6 +81,30 @@ def validate(path: Path) -> dict:
     adjusted_view = traffic_views["qualityAdjusted"]
     if raw_view.get("status") != "available" or raw_view.get("countryData") != "countries":
         raise ValueError("Raw traffic view must use the unchanged public country dataset")
+    if payload['algorithmVersion'] == '5.0':
+        periods = raw_view.get('periods')
+        if not isinstance(periods, dict) or set(periods) != {'recent', 'allTime'}:
+            raise ValueError('Both observation periods must be supplied')
+        for name, days in (('recent', 14), ('allTime', 30)):
+            period = periods[name]
+            if not isinstance(period, dict) or set(period) != {'windowStart', 'windowEnd', 'countries'}:
+                raise ValueError('Invalid period metadata')
+            period_start = parse_timestamp(period['windowStart'], 'period windowStart').astimezone(timezone.utc)
+            period_end = parse_timestamp(period['windowEnd'], 'period windowEnd').astimezone(timezone.utc)
+            if period_end != end or period_end - period_start != timedelta(days=days) or any((period_start.hour, period_start.minute, period_start.second)):
+                raise ValueError('Period does not cover the expected complete UTC days')
+            if not isinstance(period['countries'], list):
+                raise ValueError('Period countries must be a list')
+            found = set()
+            for entry in period['countries']:
+                if not isinstance(entry, dict) or set(entry) != {'iso', 'status'}:
+                    raise ValueError('Period exposes unsupported country fields')
+                iso = entry['iso']
+                if not isinstance(iso, str) or not re.fullmatch(r'[A-Z]{2}', iso) or iso == 'AQ' or iso in found or entry['status'] not in STATUSES:
+                    raise ValueError('Invalid period country classification')
+                found.add(iso)
+        if periods['recent']['countries'] != payload['countries'] or periods['recent']['windowStart'] != payload['windowStart']:
+            raise ValueError('Recent period must match the primary dataset')
     if adjusted_view.get("status") != "unavailable" or not isinstance(adjusted_view.get("reason"), str) or not adjusted_view["reason"].strip():
         raise ValueError("Quality-adjusted traffic view must remain explicitly unavailable without sufficient evidence")
     continuity = payload["continuitySignalReview"]

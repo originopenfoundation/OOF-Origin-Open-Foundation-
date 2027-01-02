@@ -27,8 +27,7 @@ ARCHITECTURE_INDEX = ROOT / "data" / "oof-architecture-registry.json"
 SCHEMA_VERSION = "1.3"
 INTEREST_ALGORITHM_VERSION = "4.0"
 GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
-POPULATION_METADATA_URL = "https://api.worldbank.org/v2/country?format=json&per_page=400"
-POPULATION_VALUES_URL = "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=5000&date=2020:2025"
+COUNTRY_GEOMETRY = ROOT / "assets" / "data" / "ne_50m_admin_0_countries.geojson"
 HOST = "originopenfoundation.org"
 WINDOW_DAYS = 7
 CLASSIFICATION_CONFIG = {
@@ -114,21 +113,22 @@ def cloudflare_rows(account_id: str, site_tag: str, token: str, start: datetime,
     return rows
 
 
-def population_data() -> tuple[dict[str, int], dict[str, str], str]:
-    metadata_response = request_json(POPULATION_METADATA_URL)
-    metadata = metadata_response[1] if isinstance(metadata_response, list) and len(metadata_response) > 1 else []
-    iso3_to_iso2: dict[str, str] = {}
-    names_to_iso2: dict[str, str] = {}
-    for country in metadata:
-        iso2 = str(country.get("iso2Code") or "").upper()
-        iso3 = str(country.get("id") or "").upper()
-        region = country.get("region") or {}
-        if re.fullmatch(r"[A-Z]{2}", iso2) and region.get("value") != "Aggregates":
-            iso3_to_iso2[iso3] = iso2
-            names_to_iso2[str(country.get("name") or "").casefold()] = iso2
-    if not names_to_iso2:
-        raise RuntimeError("Country metadata source returned no usable countries")
-    return {}, names_to_iso2, "not used"
+def country_names(path: Path = COUNTRY_GEOMETRY) -> dict[str, str]:
+    geometry = json.loads(path.read_text(encoding='utf-8'))
+    names = {}
+    for feature in geometry.get('features', []):
+        props = feature.get('properties') or {}
+        iso = next((str(props.get(key) or '').upper() for key in ('ISO_A2_EH', 'ISO_A2')
+                    if re.fullmatch(r'[A-Z]{2}', str(props.get(key) or '').upper())), None)
+        if not iso or iso == 'AQ':
+            continue
+        for key in ('NAME_EN', 'NAME', 'ADMIN', 'NAME_LONG'):
+            if props.get(key):
+                names[str(props[key]).strip().casefold()] = iso
+    if not names:
+        raise ValueError('Bundled country metadata is unavailable')
+    names.update({'korea, south': 'KR', 'united states of america': 'US'})
+    return names
 
 
 def resolve_iso(value: str, names_to_iso2: dict[str, str]) -> str | None:
@@ -287,25 +287,25 @@ def classify_legacy(
     return public, internal
 
 
-def observation_window(now: datetime) -> tuple[datetime, datetime]:
-    """The seven most recent complete UTC calendar days, with an exclusive end."""
+def observation_window(now: datetime, days: int = WINDOW_DAYS) -> tuple[datetime, datetime]:
+    """Return complete UTC calendar days, with an exclusive end."""
     if now.tzinfo is None:
         raise ValueError("Observation time must be timezone-aware")
+    if days <= 0:
+        raise ValueError("Observation days must be positive")
     end = now.astimezone(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    return end - timedelta(days=WINDOW_DAYS), end
+    return end - timedelta(days=days), end
 
 
-def classify(rows: list[dict], populations: dict[str, int], names_to_iso2: dict[str, str], now: datetime) -> tuple[list[dict], dict]:
-    start, end = observation_window(now)
+def classify(rows: list[dict], populations: dict[str, int], names_to_iso2: dict[str, str], now: datetime, days: int = WINDOW_DAYS) -> tuple[list[dict], dict]:
+    start, end = observation_window(now, days)
     totals: dict[str, float] = defaultdict(float)
     unresolved: set[str] = set()
+    unresolved_total = 0.0
     for row in rows:
         dimensions = row.get("dimensions") or {}
         source = str(dimensions.get("countryName") or "Unknown")
         iso = resolve_iso(source, names_to_iso2)
-        if not iso:
-            unresolved.add(source)
-            continue
         try:
             day = datetime.fromisoformat(str(dimensions.get("date") or "")).date()
             visits = float((row.get("sum") or {}).get("visits"))
@@ -313,10 +313,14 @@ def classify(rows: list[dict], populations: dict[str, int], names_to_iso2: dict[
             raise ValueError("Cloudflare returned an invalid date or activity value")
         if not start.date() <= day < end.date() or not math.isfinite(visits) or visits < 0:
             raise ValueError("Cloudflare returned an out-of-window or invalid activity value")
+        if not iso:
+            unresolved.add(source)
+            unresolved_total += visits
+            continue
         totals[iso] += visits
     public, internal = [], {}
     for iso, total in sorted(totals.items()):
-        average = total / WINDOW_DAYS
+        average = total / days
         status = ("very-high" if average >= 80 else "high" if average >= 40 else
                   "moderate" if average >= 20 else "emerging" if average >= 3 else "insufficient")
         internal[iso] = {"classification": status, "activityTotal": total, "dailyAverage": average,
@@ -324,8 +328,27 @@ def classify(rows: list[dict], populations: dict[str, int], names_to_iso2: dict[
         if status != "insufficient":
             public.append({"iso": iso, "status": status})
     internal["_coverage"] = {"sourceRows": len(rows), "sourceCountries": len(totals),
-                             "classifiedCountries": len(public), "unresolvedCountries": sorted(unresolved)}
+                             "classifiedCountries": len(public), "unresolvedCountries": sorted(unresolved),
+                             "unresolvedActivityTotal": unresolved_total}
     return public, internal
+
+
+def classify_month_relative(internal: dict) -> list[dict]:
+    """Classify relative shares for the available rolling month, not lifetime."""
+    countries = {key: value for key, value in internal.items() if key != '_coverage'}
+    total = sum(item['activityTotal'] for item in countries.values()) + internal.get('_coverage', {}).get('unresolvedActivityTotal', 0)
+    if total < 30:
+        return []
+    result = []
+    for iso, item in sorted(countries.items()):
+        value = item['activityTotal']
+        if value < 3:
+            continue
+        share = value / total
+        status = ('very-high' if share >= .25 else 'high' if share >= .10 else
+                  'moderate' if share >= .03 else 'emerging')
+        result.append({'iso': iso, 'status': status})
+    return result
 
 
 def revision_for(countries: list[dict], governance_spaces: list[dict]) -> str:
@@ -424,12 +447,29 @@ def main() -> None:
     account_id = os.environ["CLOUDFLARE_ACCOUNT_ID"]
     site_tag = os.environ["CLOUDFLARE_WEB_ANALYTICS_SITE_TAG"]
     token = os.environ["CLOUDFLARE_ANALYTICS_API_TOKEN"]
-    start, end = observation_window(now)
-    rows = cloudflare_rows(account_id, site_tag, token, start, end)
-    populations, names_to_iso2, population_year = population_data()
-    public_countries, internal_countries = classify(rows, populations, names_to_iso2, now)
+    start, end = observation_window(now, 14)
+    month_start, _ = observation_window(now, 30)
+    rows = cloudflare_rows(account_id, site_tag, token, month_start, end)
+    names_to_iso2 = country_names()
+    _, month_internal = classify(rows, {}, names_to_iso2, now, days=30)
+    recent_rows = [row for row in rows if str((row.get('dimensions') or {}).get('date') or '') >= start.date().isoformat()]
+    public_countries, internal_countries = classify(recent_rows, {}, names_to_iso2, now, days=14)
+    month_countries = classify_month_relative(month_internal)
     governance_spaces = canonical_governance_spaces()
     payload = public_payload(public_countries, governance_spaces, start, now)
+    payload['algorithmVersion'] = '5.0'
+    payload['continuitySignalReview'] = {**CONTINUITY_SIGNAL_REVIEW,
+        'limitation': 'Only the most recent 30 complete UTC days are available; lifetime history is not stored.'}
+    payload['trafficViews']['raw']['periods'] = {
+        'recent': {'windowStart': start.isoformat().replace('+00:00', 'Z'),
+                   'windowEnd': end.isoformat().replace('+00:00', 'Z'), 'countries': public_countries},
+        'allTime': {'windowStart': month_start.isoformat().replace('+00:00', 'Z'),
+                    'windowEnd': end.isoformat().replace('+00:00', 'Z'), 'countries': month_countries},
+    }
+    payload['dataRevision'] = hashlib.sha256(json.dumps({
+        'algorithmVersion': '5.0', 'periods': payload['trafficViews']['raw']['periods'],
+        'governanceSpaces': governance_spaces, 'technicalTraffic': TECHNICAL_TRAFFIC_POLICY,
+    }, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest()
     payload["windowEnd"] = end.isoformat().replace("+00:00", "Z")
     changed = atomic_write(PUBLIC_DATASET, payload)
     coverage = internal_countries.pop("_coverage")
@@ -440,10 +480,11 @@ def main() -> None:
             "lastCheckedAt": payload["lastCheckedAt"],
             "dataWindowStart": start.isoformat().replace("+00:00", "Z"),
             "dataWindowEnd": payload["windowEnd"],
-            "algorithmVersion": INTEREST_ALGORITHM_VERSION,
-            "populationVersion": f"World Bank SP.POP.TOTL {population_year}",
+            "algorithmVersion": payload["algorithmVersion"],
+            "countryNamesSource": "Bundled Natural Earth country geometry",
             "countryCoverage": coverage,
             "countries": internal_countries,
+            "monthCountries": month_internal,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     if args.diagnostic_output:
         write_refresh_diagnostic(

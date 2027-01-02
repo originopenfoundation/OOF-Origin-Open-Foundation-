@@ -19,6 +19,7 @@ from update_global_interest_heat_map import (  # noqa: E402
     cloudflare_rows,
     classify,
     classify_legacy,
+    classify_month_relative,
     observation_window,
     public_payload,
     request_json,
@@ -41,6 +42,51 @@ def distributed(country: str, visits: list[float], spacing: int = 1) -> list[dic
 
 
 class GlobalInterestHeatMapTests(unittest.TestCase):
+    def test_month_relative_share_is_dynamic_and_private(self) -> None:
+        low = {'AA': {'activityTotal': 60}, 'BB': {'activityTotal': 140}}
+        higher_other = {'AA': {'activityTotal': 80}, 'BB': {'activityTotal': 720}}
+        self.assertEqual(classify_month_relative(low)[0], {'iso': 'AA', 'status': 'very-high'})
+        self.assertEqual(classify_month_relative(higher_other)[0], {'iso': 'AA', 'status': 'high'})
+        self.assertEqual(classify_month_relative({'AA': {'activityTotal': 10}}), [])
+        self.assertEqual(classify_month_relative({}), [])
+
+    def test_unknown_country_activity_is_in_relative_denominator(self) -> None:
+        _, internal = classify([row('AA', '2026-09-10', 100), row('Unknown', '2026-09-10', 900)], {}, {}, NOW, days=30)
+        self.assertEqual(classify_month_relative(internal), [{'iso': 'AA', 'status': 'high'}])
+
+    def test_dual_period_main_uses_one_month_of_cloudflare_and_no_public_counts(self) -> None:
+        import update_global_interest_heat_map as module
+        from verify_global_interest_internal import verify_consistency
+        rows = [row('AA', '2026-09-01', 100), row('AA', '2026-09-20', 42),
+                row('BB', '2026-09-25', 84)]
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'public.json'
+            internal = Path(directory) / 'private.json'
+            with patch.object(module, 'PUBLIC_DATASET', target), \
+                 patch.object(module, 'cloudflare_rows', return_value=rows) as fetch, \
+                 patch.object(module, 'country_names', return_value={}), \
+                 patch.object(module, 'datetime', wraps=datetime) as clock, \
+                 patch.dict('os.environ', {'CLOUDFLARE_ACCOUNT_ID': 'a' * 32,
+                                           'CLOUDFLARE_WEB_ANALYTICS_SITE_TAG': 'b' * 32,
+                                           'CLOUDFLARE_ANALYTICS_API_TOKEN': 'not-a-real-token'}), \
+                 patch.object(sys, 'argv', ['test', '--internal-output', str(internal)]):
+                clock.now.return_value = NOW
+                module.main()
+            self.assertEqual(fetch.call_args.args[3], datetime(2026, 8, 31, tzinfo=timezone.utc))
+            data = validate(target)
+            periods = data['trafficViews']['raw']['periods']
+            self.assertEqual(data['algorithmVersion'], '5.0')
+            self.assertEqual(periods['recent']['windowStart'], '2026-09-16T00:00:00Z')
+            self.assertEqual(periods['allTime']['windowStart'], '2026-08-31T00:00:00Z')
+            self.assertEqual(periods['recent']['countries'], data['countries'])
+            self.assertFalse(verify_consistency(json.loads(internal.read_text(encoding='utf-8')), data))
+            self.assertNotIn('activityTotal', target.read_text(encoding='utf-8'))
+            self.assertNotIn('dailyAverage', target.read_text(encoding='utf-8'))
+            data['trafficViews']['raw']['periods']['allTime']['countries'][0]['visits'] = 1
+            target.write_text(json.dumps(data), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'unsupported country fields'):
+                validate(target)
+
     @patch("update_global_interest_heat_map.time.sleep")
     @patch("update_global_interest_heat_map.urllib.request.urlopen")
     def test_transient_source_timeout_is_retried(self, urlopen, sleep) -> None:

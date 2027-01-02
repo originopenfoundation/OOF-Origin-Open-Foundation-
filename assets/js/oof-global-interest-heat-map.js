@@ -19,7 +19,9 @@
   const countryStatus = document.getElementById("global-interest-country-status");
   const countryMomentum = document.getElementById("global-interest-country-momentum");
   const viewControls = document.querySelector(".oof-global-interest-view-controls");
-  const dataModeControls = document.querySelector(".oof-global-interest-data-mode");
+  const dataModeControls = document.querySelector('.oof-global-interest-data-mode[aria-label="Traffic quality view"]');
+  const periodControls = document.querySelector(".oof-global-interest-period-mode");
+  const periodLimitation = document.getElementById("global-interest-period-limitation");
   const mapTitle = document.getElementById("global-interest-map-title");
   const viewNotice = document.getElementById("global-interest-view-notice");
   const updated = document.getElementById("global-interest-updated");
@@ -38,6 +40,7 @@
   let activeDataset = null;
   let activeWorld = null;
   let interestView = "raw";
+  let interestPeriod = "recent";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const precisePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -107,6 +110,9 @@
 
   function countriesForView(dataset) {
     const definition = viewDefinition(dataset);
+    if (interestView === "raw" && dataset.algorithmVersion === "5.0" && definition && definition.periods) {
+      return definition.periods[interestPeriod].countries;
+    }
     return interestView === "raw" && definition && definition.countryData === "countries" ? dataset.countries || [] : definition && Array.isArray(definition.countries) ? definition.countries : [];
   }
 
@@ -174,11 +180,12 @@
   function applyFreshness(dataset) {
     const retrieved = validDate(dataset.lastSuccessfulCloudflareRetrievalAt || dataset.lastCheckedAt);
     if (updated) { updated.dateTime = ""; updated.textContent = "Not yet verified"; }
-    const start = validDate(dataset.windowStart);
-    const end = validDate(dataset.windowEnd);
+    const period = dataset.algorithmVersion === "5.0" && dataset.trafficViews.raw.periods[interestPeriod];
+    const start = validDate(period ? period.windowStart : dataset.windowStart);
+    const end = validDate(period ? period.windowEnd : dataset.windowEnd);
     if (dataWindow) {
       const formatter = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-      const lastDay = end && dataset.algorithmVersion === "4.0" ? new Date(end.getTime() - 1) : end;
+      const lastDay = end && ["4.0", "5.0"].includes(dataset.algorithmVersion) ? new Date(end.getTime() - 1) : end;
       const days = start && end ? Math.round((end - start) / 86400000) : null;
       dataWindow.textContent = start && lastDay ? `Rolling ${days} days: ${formatter.format(start)} to ${formatter.format(lastDay)} (UTC)` : "Observation period unavailable";
     }
@@ -415,6 +422,7 @@
     countryLayers = [];
     labelLayers = [];
     applyViewPresentation();
+    if (activeDataset) { applyFreshness(activeDataset); loadVerifiedPublication(activeDataset); }
     if (activeWorld) initializeMap(activeWorld, activeDataset);
     else if (activeDataset) prepareDataset(activeDataset);
     showCountry(null);
@@ -435,12 +443,23 @@
     rebuildMap();
   });
 
+  if (periodControls) periodControls.addEventListener("click", event => {
+    const button = event.target.closest("button[data-interest-period]");
+    if (!button || !activeDataset || activeDataset.algorithmVersion !== "5.0" || button.dataset.interestPeriod === interestPeriod) return;
+    interestPeriod = button.dataset.interestPeriod;
+    periodControls.querySelectorAll("button[data-interest-period]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.interestPeriod === interestPeriod)));
+    if (periodLimitation) periodLimitation.hidden = interestPeriod !== "allTime";
+    rebuildMap();
+  });
+
   fetch("data/oof-global-interest-heat-map.json", { cache: "no-store" })
     .then(response => { if (!response.ok) throw new Error("Public interest dataset unavailable"); return response.json(); })
     .then(dataset => {
-      if (!dataset || dataset.schemaVersion !== "1.3" || !["3.2", "4.0"].includes(dataset.algorithmVersion) || !Array.isArray(dataset.countries) || !dataset.trafficViews) throw new Error("Public Global Interest Heat Map dataset is invalid");
+      if (!dataset || dataset.schemaVersion !== "1.3" || !["3.2", "4.0", "5.0"].includes(dataset.algorithmVersion) || !Array.isArray(dataset.countries) || !dataset.trafficViews) throw new Error("Public Global Interest Heat Map dataset is invalid");
+      if (dataset.algorithmVersion === "5.0" && (!dataset.trafficViews.raw || !dataset.trafficViews.raw.periods || !dataset.trafficViews.raw.periods.recent || !dataset.trafficViews.raw.periods.allTime)) throw new Error("Public observation periods are unavailable");
       activeDataset = dataset;
-      if (dataset.algorithmVersion === "4.0") {
+      if (periodControls) periodControls.hidden = dataset.algorithmVersion !== "5.0";
+      if (["4.0", "5.0"].includes(dataset.algorithmVersion)) {
         Object.assign(COLORS, { "very-high": "#22bd79", high: "#418eeb", moderate: "#ed8739", emerging: "#e8ba39" });
         STATUS_LABELS["very-high"] = "Very High Interest";
         document.body.classList.add("oof-interest-v4");
